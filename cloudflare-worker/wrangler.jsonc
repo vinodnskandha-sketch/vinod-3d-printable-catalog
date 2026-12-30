@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "forgeverse-ai-render",
+  "main": "gemini-render-worker.js",
+  "compatibility_date": "2026-12-30",
+  "observability": {
+    "enabled": true
+  }
+}
