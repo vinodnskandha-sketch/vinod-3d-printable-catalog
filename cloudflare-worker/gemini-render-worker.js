@@ -63,6 +63,13 @@ export default {
     if (request.method !== "POST") {
       return new Response(JSON.stringify({ error: "POST required" }), { status: 405, headers });
     }
+    if (!ALLOWED_ORIGINS.includes(origin)) {
+      return new Response(JSON.stringify({ error: "Forbidden origin" }), { status: 403, headers });
+    }
+    const contentLen = parseInt(request.headers.get("content-length") || "0", 10);
+    if (contentLen > 4 * 1024 * 1024) {
+      return new Response(JSON.stringify({ error: "Payload too large (max 4MB)" }), { status: 413, headers });
+    }
     if (!env.GEMINI_API_KEY) {
       return new Response(JSON.stringify({ error: "GEMINI_API_KEY secret not configured" }), { status: 500, headers });
     }

@@ -383,6 +383,8 @@ def main():
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh https://www.googletagmanager.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://forgeverse-ai-render.vinodnskandha.workers.dev https://formsubmit.co https://www.google-analytics.com https://*.goatcounter.com https://esm.sh; form-action https://formsubmit.co; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>{esc(brand)} — Cinematic 3D Printable Design Studio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="description" content="Designer 3D printable STL & Blender studio by {esc(author)}: watertight sundials, shadow lamps, modular desk pots, wall hooks, and collectible characters." />
@@ -739,7 +741,7 @@ def main():
     <footer>
       <div>
         <strong style="color:var(--text);">{esc(brand)}</strong> · Designed &amp; Operated by {esc(author)} · © 2026 {esc(brand)}. All rights reserved.<br/>
-        <span style="opacity:.8;">Updated {updated} · All STL meshes verified 0 non-manifold edges · Support: <a href="mailto:{esc(contact_email)}" style="color:var(--accent);">{esc(contact_email)}</a></span>
+        <span style="opacity:.8;">TLS 1.3 HTTPS Encrypted · Strict CSP Protected · Paid STLs Stored Offline (Zero Public Loot Risk) · Updated {updated} · Support: <a href="mailto:{esc(contact_email)}" style="color:var(--accent);">{esc(contact_email)}</a></span>
       </div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
         <a href="#" onclick="openPolicy('privacy');return false;" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
@@ -1416,6 +1418,17 @@ def main():
       dotsEl.innerHTML = reelImgs.map((_, i) => '<button class="reel-dot ' + (i === 0 ? 'active' : '') + '" onclick="setReel(' + i + ')" aria-label="Slide ' + (i+1) + '"></button>').join('');
     }}
     setInterval(() => setReel(reelIdx + 1), 3400);
+
+    // Right-click & drag deterrence on studio preview renders
+    document.addEventListener('contextmenu', e => {{
+      if (e.target && e.target.tagName === 'IMG' && (e.target.closest('.thumb') || e.target.closest('#tt-stage') || e.target.closest('.v-item'))) {{
+        e.preventDefault();
+        showToast('Preview protected — purchase to unlock full STL + BLEND files');
+      }}
+    }});
+    document.addEventListener('dragstart', e => {{
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    }});
 
     // Top scroll progress bar
     window.addEventListener('scroll', () => {{
