@@ -247,17 +247,42 @@ def main():
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {{
-      --bg:#06080c; --bg2:#0d1119; --card:#101520; --border:rgba(255,255,255,.08);
-      --text:#f3f5f8; --muted:#94a3b8; --accent:#d6b26e; --accent-fg:#090b10;
-      --btn-pri:#d6b26e; --btn-pri-hover:#e5c687; --ok-bg:rgba(45,212,191,.10); --ok-fg:#5eead4;
+      --bg:#06080c; --bg2:#0d1119; --card:#101520; --border:rgba(255,255,255,.09);
+      --text:#f3f5f8; --muted:#94a3b8; --accent:#d6b26e; --accent2:#5eead4; --accent-fg:#090b10;
+      --btn-pri:#d6b26e; --btn-pri-hover:#e5c687; --ok-bg:rgba(45,212,191,.11); --ok-fg:#5eead4;
       --shadow:0 22px 48px rgba(0,0,0,.45);
     }}
-    [data-theme="light"] {{
-      --bg:#f8f6f2; --bg2:#f0ece4; --card:#ffffff; --border:rgba(15,23,42,.09);
-      --text:#11141a; --muted:#5a6475; --accent:#9b7228; --accent-fg:#ffffff;
-      --btn-pri:#11141a; --btn-pri-hover:#262c38; --ok-bg:#e6f4ea; --ok-fg:#137333;
-      --shadow:0 16px 36px rgba(15,23,42,.07);
+    [data-theme="cyber"] {{
+      --bg:#070815; --bg2:#0f1229; --card:#131735; --border:rgba(129,140,248,.18);
+      --text:#f1f5f9; --muted:#94a3b8; --accent:#22d3ee; --accent2:#c084fc; --accent-fg:#060812;
+      --btn-pri:#22d3ee; --btn-pri-hover:#67e8f9; --ok-bg:rgba(192,132,252,.14); --ok-fg:#e9d5ff;
+      --shadow:0 22px 52px rgba(34,211,238,.12);
     }}
+    [data-theme="emerald"] {{
+      --bg:#06100d; --bg2:#0c1d18; --card:#10251f; --border:rgba(52,211,153,.16);
+      --text:#ecfdf5; --muted:#9ca3af; --accent:#34d399; --accent2:#fbbf24; --accent-fg:#05140e;
+      --btn-pri:#34d399; --btn-pri-hover:#6ee7b7; --ok-bg:rgba(251,191,36,.12); --ok-fg:#fde68a;
+      --shadow:0 22px 50px rgba(16,185,129,.12);
+    }}
+    [data-theme="crimson"] {{
+      --bg:#0e070a; --bg2:#1b0d13; --card:#211118; --border:rgba(244,63,94,.18);
+      --text:#fff1f2; --muted:#b8a0a8; --accent:#f43f5e; --accent2:#f59e0b; --accent-fg:#ffffff;
+      --btn-pri:#f43f5e; --btn-pri-hover:#fb7185; --ok-bg:rgba(245,158,11,.14); --ok-fg:#fcd34d;
+      --shadow:0 22px 50px rgba(244,63,94,.14);
+    }}
+    [data-theme="light"] {{
+      --bg:#f8f6f2; --bg2:#efeae1; --card:#ffffff; --border:rgba(15,23,42,.10);
+      --text:#11141a; --muted:#5a6475; --accent:#9b7228; --accent2:#2563eb; --accent-fg:#ffffff;
+      --btn-pri:#11141a; --btn-pri-hover:#262c38; --ok-bg:#e6f4ea; --ok-fg:#137333;
+      --shadow:0 16px 36px rgba(15,23,42,.08);
+    }}
+    .theme-swatches {{ display:flex; gap:6px; align-items:center; background:var(--card); border:1px solid var(--border); padding:4px 8px; border-radius:999px; }}
+    .swatch {{ width:16px; height:16px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; transition:transform .15s; }}
+    .swatch:hover {{ transform:scale(1.2); }}
+    .swatch.active {{ border-color:var(--text); transform:scale(1.15); }}
+    .grad-text {{ background:linear-gradient(110deg, var(--text) 15%, var(--accent) 55%, var(--accent2) 95%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }}
+    .hero {{ position:relative; border:1px solid var(--border); background:radial-gradient(ellipse 70% 65% at 85% 18%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 58%), radial-gradient(ellipse 55% 60% at 10% 90%, color-mix(in srgb, var(--accent2) 18%, transparent), transparent 60%), linear-gradient(160deg, var(--bg2), var(--bg)); border-radius:26px; padding:48px 42px; margin-bottom:48px; box-shadow:var(--shadow); overflow:hidden; }}
+    .btn:active {{ transform:scale(.96); }}
     * {{ box-sizing:border-box; }}
     html {{ scroll-behavior:smooth; }}
     body {{ margin:0; font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; transition:background .25s,color .25s; overflow-x:hidden; }}
@@ -383,8 +408,15 @@ def main():
         <a class="btn ghost" href="#custom-hero">Face-to-3D</a>
         <a class="btn ghost" href="#free">Free Drops</a>
         <a class="btn ghost" href="#catalog">Catalog ({len(singles)})</a>
+        <button class="btn ghost" onclick="surpriseMe()">✦ Surprise 360°</button>
+        <div class="theme-swatches" title="Switch Studio Color Palette">
+          <button class="swatch" data-t="dark" style="background:linear-gradient(135deg,#0d1119,#d6b26e);" onclick="applyTheme('dark')" aria-label="Obsidian Gold"></button>
+          <button class="swatch" data-t="cyber" style="background:linear-gradient(135deg,#22d3ee,#a855f7);" onclick="applyTheme('cyber')" aria-label="Cyber Neon"></button>
+          <button class="swatch" data-t="emerald" style="background:linear-gradient(135deg,#34d399,#fbbf24);" onclick="applyTheme('emerald')" aria-label="Emerald Studio"></button>
+          <button class="swatch" data-t="crimson" style="background:linear-gradient(135deg,#f43f5e,#f59e0b);" onclick="applyTheme('crimson')" aria-label="Crimson Forge"></button>
+          <button class="swatch" data-t="light" style="background:linear-gradient(135deg,#ffffff,#9b7228);" onclick="applyTheme('light')" aria-label="Gallery Ivory"></button>
+        </div>
         <button class="btn primary" id="cart-btn" onclick="openCart()">Cart (0)</button>
-        <button class="btn order" id="theme-btn" onclick="toggleTheme()">Light Mode</button>
       </div>
     </div>
   </nav>
@@ -394,7 +426,7 @@ def main():
       <div class="hero-grid">
         <div>
           <div class="eyebrow">Cinematic 3D Printable Design Studio · {len(verified_items)} Verified Releases</div>
-          <h1>Sculpted for Your Desk. Engineered to Print Flawlessly.</h1>
+          <h1 class="grad-text">Sculpted for Your Desk. Engineered to Print Flawlessly.</h1>
           <p>Watertight STLs, editable Blender sources, precision sundials, organic vessels, shadow lamps, and custom hero figurines — verified manifold and priced <strong>$0.50 below</strong> market benchmarks.</p>
           <div class="btns" style="padding-top:0;">
             <a class="btn primary" href="#custom-hero">Launch Face-to-3D Studio</a>
@@ -633,13 +665,16 @@ def main():
 
     function applyTheme(t) {{
       document.documentElement.setAttribute('data-theme', t);
-      document.getElementById('theme-btn').textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+      document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.t === t));
       localStorage.setItem('studio_theme', t);
     }}
-    function toggleTheme() {{
-      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    applyTheme(localStorage.getItem('studio_theme') || 'cyber');
+    function surpriseMe() {{
+      const btns = Array.from(document.querySelectorAll('#catalog-grid .card button[data-imgs]'));
+      if (!btns.length) return;
+      const pick = btns[Math.floor(Math.random() * btns.length)];
+      pick.click();
     }}
-    applyTheme(localStorage.getItem('studio_theme') || 'dark');
 
     function setCat(btn) {{
       btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
