@@ -1,0 +1,1013 @@
+[
+  {
+    "id": "bot-sentinel-01",
+    "name": "Aegis-01 Chibi Sentinel",
+    "archetype": "sentinel",
+    "series": "Desk Guardians Vol. 1",
+    "regions": [
+      "JP",
+      "US",
+      "GLOBAL"
+    ],
+    "region_tags": {
+      "JP": [
+        "mecha",
+        "chibi",
+        "robot",
+        "desktoy",
+        "figurine"
+      ],
+      "US": [
+        "scifi",
+        "miniature",
+        "collectible",
+        "deskdecor"
+      ]
+    },
+    "height_mm": 90.0,
+    "price_usd": 4.99,
+    "primary_hex": "#2F5D8A",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#252B36",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "hex_pedestal",
+    "seed": 101,
+    "tags": [
+      "3dprintable",
+      "robot",
+      "chibi",
+      "sentinel",
+      "desktoy",
+      "figurine",
+      "miniature",
+      "scifi"
+    ],
+    "summary": "A compact armored chibi sentinel guardian featuring riveted shoulder pauldrons, chest core emblem, twin telemetry antennae, articulated-look joints, and a chamfered hex display base.",
+    "status": "published_gumroad",
+    "gumroad_url": "https://vinodskandha.gumroad.com/l/bot-sentinel-01",
+    "built_at": "2026-12-29T05:01:40.178358+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 45.15,
+        "y": 51.83,
+        "z": 90.0
+      },
+      "vertices": 10098,
+      "triangles": 19824,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 54.68,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bot-scout-02",
+    "name": "Vesper-02 Recon Scout",
+    "archetype": "scout",
+    "series": "Desk Guardians Vol. 1",
+    "height_mm": 95.0,
+    "price_usd": 4.49,
+    "primary_hex": "#3B7A57",
+    "accent_hex": "#F06449",
+    "dark_hex": "#202624",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "round_pedestal",
+    "seed": 202,
+    "tags": [
+      "3dprintable",
+      "scout",
+      "mecha",
+      "chibi",
+      "figurine",
+      "scifi",
+      "miniature",
+      "tabletop"
+    ],
+    "summary": "An agile recon mech miniature with dual optical goggles, dorsal sensor fin, armored belt pouches, utility pack, and a beveled circular display base.",
+    "status": "published_gumroad",
+    "benchmark_price_usd": 4.99,
+    "regions": [
+      "JP",
+      "US",
+      "GLOBAL"
+    ],
+    "built_at": "2026-12-29T07:16:43.302727+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 54.85,
+        "y": 54.85,
+        "z": 95.0
+      },
+      "vertices": 11048,
+      "triangles": 21712,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 67.73,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    "gumroad_url": "https://vinodskandha.gumroad.com/l/bot-scout-02",
+    "gumroad_product_id": "azK3CJu-57FDftbt5-7_8w=="
+  },
+  {
+    "id": "bot-paladin-03",
+    "name": "Solis-03 Clockwork Paladin",
+    "archetype": "paladin",
+    "series": "Desk Guardians Vol. 1",
+    "height_mm": 100.0,
+    "price_usd": 5.49,
+    "primary_hex": "#B8862D",
+    "accent_hex": "#3D5A80",
+    "dark_hex": "#2A2420",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "oct_pedestal",
+    "seed": 303,
+    "tags": [
+      "3dprintable",
+      "paladin",
+      "knight",
+      "clockwork",
+      "fantasy",
+      "miniature",
+      "figurine",
+      "rpg"
+    ],
+    "summary": "A heroic clockwork paladin figurine with a crowned helm, recessed visor slit, layered pauldron plates, dorsal power cylinder, and an octagonal stone-style pedestal.",
+    "status": "published_gumroad",
+    "benchmark_price_usd": 5.99,
+    "regions": [
+      "US",
+      "JP",
+      "GLOBAL"
+    ],
+    "built_at": "2026-12-29T07:16:48.166729+00:00",
+    "qa": {
+      "target_height_mm": 100.0,
+      "dimensions_mm": {
+        "x": 57.7,
+        "y": 57.7,
+        "z": 100.0
+      },
+      "vertices": 9820,
+      "triangles": 19276,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 77.08,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    "gumroad_url": "https://vinodskandha.gumroad.com/l/bot-paladin-03",
+    "gumroad_product_id": "f4aLHTQE-vmFN4J0HlNeJw=="
+  },
+  {
+    "id": "bot-astronaut-04",
+    "name": "Orbit-04 Pocket Cosmonaut",
+    "archetype": "cosmonaut",
+    "series": "Orbital Crew Vol. 1",
+    "height_mm": 88.0,
+    "price_usd": 4.49,
+    "primary_hex": "#D8DEE9",
+    "accent_hex": "#D95D39",
+    "dark_hex": "#2E3440",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "round_pedestal",
+    "seed": 404,
+    "tags": [
+      "3dprintable",
+      "astronaut",
+      "cosmonaut",
+      "space",
+      "chibi",
+      "desktoy",
+      "gift",
+      "scifi"
+    ],
+    "summary": "A chunky retro-futuristic pocket cosmonaut featuring a wide panoramic visor dome, comms dish pack, ribbed suit collar, reinforced boots, and a sleek orbital pedestal.",
+    "status": "published_gumroad",
+    "benchmark_price_usd": 4.99,
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "built_at": "2026-12-29T07:16:53.057168+00:00",
+    "qa": {
+      "target_height_mm": 88.0,
+      "dimensions_mm": {
+        "x": 49.63,
+        "y": 49.63,
+        "z": 88.0
+      },
+      "vertices": 11014,
+      "triangles": 21652,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 50.56,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    "gumroad_url": "https://vinodskandha.gumroad.com/l/bot-astronaut-04",
+    "gumroad_product_id": "X9E79LFMPpqOG1_fmR1b7g=="
+  },
+  {
+    "id": "cricket-trophy-01",
+    "name": "Stylized Cricket Batter Trophy (Original)",
+    "archetype": "cricket_collectible",
+    "builder": "planned",
+    "series": "Sports Collectibles Vol. 1",
+    "height_mm": 110.0,
+    "price_usd": 5.49,
+    "tags": [
+      "3dprintable",
+      "cricket",
+      "sports",
+      "trophy",
+      "deskdecor",
+      "gift",
+      "figurine"
+    ],
+    "summary": "Original generic cricket batter silhouette with helmet grill detail, willow bat, pads, and hexagonal pitch pedestal (IP-safe, no real-player likeness).",
+    "status": "backlog",
+    "benchmark_price_usd": 5.99
+  },
+  {
+    "id": "gadget-phone-stand-01",
+    "name": "ErgoFold Dual-Angle Phone Stand",
+    "archetype": "functional_gadget",
+    "builder": "planned",
+    "series": "Everyday Desk Gadgets Vol. 1",
+    "height_mm": 85.0,
+    "price_usd": 2.49,
+    "tags": [
+      "3dprintable",
+      "phonestand",
+      "desk",
+      "gadget",
+      "functional",
+      "cablepass",
+      "office"
+    ],
+    "summary": "Support-free dual-angle smartphone stand with charging cable pass-through channel, rounded contact lips, and anti-tip weighted base.",
+    "status": "published_gumroad",
+    "benchmark_price_usd": 2.99,
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "built_at": "2026-12-29T07:16:58.273787+00:00",
+    "qa": {
+      "target_height_mm": 85.0,
+      "dimensions_mm": {
+        "x": 61.28,
+        "y": 71.49,
+        "z": 85.0
+      },
+      "vertices": 744,
+      "triangles": 1452,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 120.97,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    "gumroad_url": "https://vinodskandha.gumroad.com/l/gadget-phone-stand-01",
+    "gumroad_product_id": "OKU5X8hfaNpQTWKBUU43wg=="
+  },
+  {
+    "id": "gadget-cable-clip-01",
+    "name": "SnapLock Desk Cable Organizer (4-Slot)",
+    "archetype": "functional_gadget",
+    "builder": "planned",
+    "series": "Everyday Desk Gadgets Vol. 1",
+    "height_mm": 18.0,
+    "price_usd": 1.99,
+    "tags": [
+      "3dprintable",
+      "cableclip",
+      "organizer",
+      "desk",
+      "functional",
+      "usb",
+      "minimal"
+    ],
+    "summary": "Print-in-place chamfered 4-slot desk cable clip sized for USB-C, Lightning, and braided charging cords.",
+    "status": "published_gumroad",
+    "benchmark_price_usd": 2.49,
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "built_at": "2026-12-29T07:17:03.047244+00:00",
+    "qa": {
+      "target_height_mm": 18.0,
+      "dimensions_mm": {
+        "x": 50.29,
+        "y": 14.82,
+        "z": 18.0
+      },
+      "vertices": 1112,
+      "triangles": 2176,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 9.03,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    "gumroad_url": "https://vinodskandha.gumroad.com/l/gadget-cable-clip-01",
+    "gumroad_product_id": "KMbrpjpz815qW5Lh-cZ_0g=="
+  },
+  {
+    "id": "hero-guardian-01",
+    "name": "Vanguard Prime \u2014 Original Armored Hero",
+    "archetype": "superhero_original",
+    "builder": "planned",
+    "series": "Original Comic Heroes Vol. 1",
+    "height_mm": 100.0,
+    "price_usd": 5.99,
+    "tags": [
+      "3dprintable",
+      "superhero",
+      "armored",
+      "comic",
+      "figurine",
+      "miniature",
+      "original"
+    ],
+    "summary": "Original comic-inspired armored hero bust/figurine with layered chest plating, recessed visor, shoulder pauldrons, and chamfered display plinth (DMCA-safe original design).",
+    "status": "published_gumroad",
+    "benchmark_price_usd": 6.49,
+    "regions": [
+      "US",
+      "IN",
+      "GLOBAL"
+    ],
+    "primary_hex": "#284B7A",
+    "accent_hex": "#C93838",
+    "dark_hex": "#1F242D",
+    "visor_style": "slit",
+    "crest_style": "fin",
+    "base_style": "oct_pedestal",
+    "built_at": "2026-12-29T07:17:08.155090+00:00",
+    "qa": {
+      "target_height_mm": 100.0,
+      "dimensions_mm": {
+        "x": 57.46,
+        "y": 57.46,
+        "z": 100.0
+      },
+      "vertices": 10274,
+      "triangles": 20176,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 78.83,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    "gumroad_url": "https://vinodskandha.gumroad.com/l/hero-guardian-01",
+    "gumroad_product_id": "pOZ342koP2aKEeoDuHpHZQ=="
+  },
+  {
+    "id": "seasonal-newyear-2027-01",
+    "name": "2027 Geometric Desk Trophy & Countdown Stand",
+    "archetype": "seasonal_newyear",
+    "builder": "planned",
+    "series": "Seasonal Drops \u2014 New Year",
+    "height_mm": 90.0,
+    "price_usd": 3.49,
+    "tags": [
+      "3dprintable",
+      "newyear",
+      "2027",
+      "seasonal",
+      "trophy",
+      "deskdecor",
+      "gift"
+    ],
+    "summary": "Celebratory 2027 faceted star-and-plinth tabletop centerpiece designed for dual-color filament swaps and support-free printing.",
+    "status": "published_gumroad",
+    "benchmark_price_usd": 3.99,
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "built_at": "2026-12-29T07:17:13.206376+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 69.64,
+        "y": 44.08,
+        "z": 90.0
+      },
+      "vertices": 682,
+      "triangles": 1332,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 81.78,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    "gumroad_url": "https://vinodskandha.gumroad.com/l/seasonal-newyear-2027-01",
+    "gumroad_product_id": "yrK1G0d2WwpwFoz0KoHMPg=="
+  },
+  {
+    "id": "seasonal-holiday-sleigh-01",
+    "name": "Holiday Sleigh & Gift Crate Figurine (Multi-Part)",
+    "archetype": "seasonal_holiday",
+    "builder": "planned",
+    "series": "Seasonal Drops \u2014 Winter Holidays",
+    "height_mm": 85.0,
+    "price_usd": 5.49,
+    "parts": [
+      "sleigh_body.stl",
+      "gift_crates.stl",
+      "snow_plinth.stl"
+    ],
+    "tags": [
+      "3dprintable",
+      "christmas",
+      "holiday",
+      "sleigh",
+      "seasonal",
+      "toy",
+      "decoration"
+    ],
+    "summary": "Multi-part stylized holiday sleigh diorama with curved runners, detachable gift crates, and snow-banked display plinth (includes step-by-step assembly guide).",
+    "status": "backlog",
+    "benchmark_price_usd": 5.99
+  },
+  {
+    "id": "planter-geometric-01",
+    "name": "Ribbed Ceramic-Style Succulent Planter",
+    "archetype": "home_planter",
+    "builder": "planned",
+    "series": "Modern Planters Vol. 1",
+    "height_mm": 80.0,
+    "price_usd": 2.99,
+    "parts": [
+      "planter_pot.stl",
+      "drip_tray.stl"
+    ],
+    "tags": [
+      "3dprintable",
+      "planter",
+      "succulent",
+      "pot",
+      "homedecor",
+      "functional",
+      "drainage"
+    ],
+    "summary": "Watertight ribbed desk planter with integrated drainage hole and matching clip-in drip tray.",
+    "status": "published_gumroad",
+    "benchmark_price_usd": 3.49,
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP"
+    ],
+    "built_at": "2026-12-29T07:17:19.912959+00:00",
+    "qa": {
+      "target_height_mm": 80.0,
+      "dimensions_mm": {
+        "x": 93.24,
+        "y": 93.24,
+        "z": 80.0
+      },
+      "vertices": 3024,
+      "triangles": 5956,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 549.93,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    "gumroad_url": "https://vinodskandha.gumroad.com/l/planter-geometric-01",
+    "gumroad_product_id": "lB14j8xZfETAaGTEn6bt6g=="
+  },
+  {
+    "id": "gadget-sundial-01",
+    "name": "SolarTime Precision Desk & Garden Sundial",
+    "archetype": "functional_physics",
+    "builder": "planned",
+    "series": "Optical & Shadow Engineering Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "region_tags": {
+      "GLOBAL": [
+        "sundial",
+        "shadow",
+        "clock",
+        "science",
+        "physics",
+        "garden",
+        "educational"
+      ],
+      "US": [
+        "stem",
+        "outdoor",
+        "gadget",
+        "timemachine"
+      ],
+      "IN": [
+        "jantarmantar",
+        "solar",
+        "garden",
+        "science"
+      ]
+    },
+    "height_mm": 115.0,
+    "benchmark_price_usd": 5.99,
+    "price_usd": 5.49,
+    "parts": [
+      "sundial_dial.stl",
+      "gnomon_vane.stl",
+      "compass_base.stl"
+    ],
+    "tags": [
+      "3dprintable",
+      "sundial",
+      "shadowclock",
+      "stem",
+      "garden",
+      "science",
+      "functional",
+      "multipart"
+    ],
+    "summary": "Multi-part equatorial sundial that projects sun shadow onto engraved hour markers to tell accurate solar time; includes north-alignment and tilt setup guide in ASSEMBLY_GUIDE.md.",
+    "status": "published_gumroad",
+    "built_at": "2026-12-29T07:17:25.296372+00:00",
+    "qa": {
+      "target_height_mm": 115.0,
+      "dimensions_mm": {
+        "x": 151.11,
+        "y": 151.11,
+        "z": 115.0
+      },
+      "vertices": 1576,
+      "triangles": 3080,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 491.16,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    },
+    "gumroad_url": "https://vinodskandha.gumroad.com/l/gadget-sundial-01",
+    "gumroad_product_id": "YOmisK_e3xc_YMGVt_yIXQ=="
+  },
+  {
+    "id": "lamp-shadow-wolf-01",
+    "name": "Howling Wolf Shadow-Projection LED Lamp Shade",
+    "archetype": "shadow_lamp",
+    "builder": "planned",
+    "series": "Optical & Shadow Engineering Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "region_tags": {
+      "GLOBAL": [
+        "lamp",
+        "shadow",
+        "wolf",
+        "projector",
+        "led",
+        "nightlight",
+        "homedecor"
+      ],
+      "US": [
+        "bedroom",
+        "gift",
+        "camping",
+        "moodlight"
+      ],
+      "JP": [
+        "ambient",
+        "lantern",
+        "shadowart"
+      ]
+    },
+    "height_mm": 140.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "parts": [
+      "lamp_shade_wolf.stl",
+      "tea_light_base.stl"
+    ],
+    "tags": [
+      "3dprintable",
+      "shadowlamp",
+      "wolf",
+      "projector",
+      "nightlight",
+      "decor",
+      "led",
+      "multipart"
+    ],
+    "summary": "Hollow LED tea-light lamp shade with precision silhouette cutouts that project a dramatic howling wolf and pine forest shadow onto surrounding walls (LED only \u2014 no real flame).",
+    "status": "verified",
+    "built_at": "2026-12-29T07:17:31.556022+00:00",
+    "qa": {
+      "target_height_mm": 140.0,
+      "dimensions_mm": {
+        "x": 120.08,
+        "y": 120.08,
+        "z": 140.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 461.26,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "pot-hex-selfwater-01",
+    "name": "HexaBloom Self-Watering Modular Desk Pot",
+    "archetype": "hex_pot",
+    "series": "Optical & Shadow Engineering Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#3D6B59",
+    "accent_hex": "#DDA15E",
+    "dark_hex": "#262B31",
+    "tags": [
+      "3dprintable",
+      "planter",
+      "selfwatering",
+      "deskpot",
+      "hexagonal",
+      "succulent",
+      "functional",
+      "homedecor"
+    ],
+    "summary": "Hexagonal self-watering modular desk pot with integrated side water-fill spout, brass-style accent band, and chamfered reservoir saucer.",
+    "status": "verified",
+    "built_at": "2026-12-29T07:27:37.049152+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 104.45,
+        "y": 103.75,
+        "z": 90.0
+      },
+      "vertices": 1008,
+      "triangles": 1968,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 572.92,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "pot-spiral-twist-01",
+    "name": "HelixTwist Ribbed Desk Pen & Plant Pot",
+    "archetype": "spiral_pot",
+    "series": "Optical & Shadow Engineering Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "height_mm": 100.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#C86D51",
+    "accent_hex": "#E9C46A",
+    "dark_hex": "#2B2D42",
+    "tags": [
+      "3dprintable",
+      "planter",
+      "penholder",
+      "spiral",
+      "deskpot",
+      "twist",
+      "homedecor",
+      "functional"
+    ],
+    "summary": "Helical-twisted 10-sided geometric desk pot designed to double as a succulent planter or desktop pen organizer with clean support-free layers.",
+    "status": "verified",
+    "built_at": "2026-12-29T07:24:25.200501+00:00",
+    "qa": {
+      "target_height_mm": 100.0,
+      "dimensions_mm": {
+        "x": 92.04,
+        "y": 91.09,
+        "z": 100.0
+      },
+      "vertices": 2116,
+      "triangles": 4176,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 673.3,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "shadow-moon-coaster-01",
+    "name": "Eclipse Shadow-Dial Desk Coaster & Pen Caddy",
+    "archetype": "shadow_caddy",
+    "series": "Optical & Shadow Engineering Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "height_mm": 95.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#253243",
+    "accent_hex": "#E09F3E",
+    "dark_hex": "#1B2028",
+    "tags": [
+      "3dprintable",
+      "shadow",
+      "deskcaddy",
+      "penholder",
+      "coaster",
+      "optical",
+      "modern",
+      "functional"
+    ],
+    "summary": "Architectural radial shadow-fin desk caddy with a front pen/tea-light cup that casts dramatic striped shadows across your desk under sunlight or desk lamps.",
+    "status": "verified",
+    "built_at": "2026-12-29T07:24:31.327389+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 135.84,
+        "y": 135.84,
+        "z": 95.0
+      },
+      "vertices": 1424,
+      "triangles": 2788,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 434.84,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bundle-desk-guardians-v1",
+    "name": "Desk Guardians Vol. 1 \u2014 4-Character Collector Bundle",
+    "series": "Collector Bundles Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "price_usd": 12.99,
+    "benchmark_price_usd": 19.46,
+    "members": [
+      "bot-sentinel-01",
+      "bot-scout-02",
+      "bot-paladin-03",
+      "bot-astronaut-04"
+    ],
+    "tags": [
+      "3dprintable",
+      "bundle",
+      "robots",
+      "chibi",
+      "figurines",
+      "miniatures",
+      "desktoy",
+      "stlpack"
+    ],
+    "summary": "Save 33% with all 4 Desk Guardians in one pack: Aegis-01 Sentinel, Vesper-02 Scout, Solis-03 Paladin, and Orbit-04 Cosmonaut \u2014 watertight STLs, BLEND sources, renders, and print guides.",
+    "archetype": "bundle",
+    "status": "verified",
+    "built_at": "2026-12-29T07:27:49.050141+00:00",
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bundle-optical-shadow-desk-v1",
+    "name": "Optical Shadow & Modern Desk Studio \u2014 5-Model Bundle",
+    "series": "Collector Bundles Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "price_usd": 13.99,
+    "benchmark_price_usd": 20.95,
+    "members": [
+      "gadget-sundial-01",
+      "lamp-shadow-wolf-01",
+      "pot-hex-selfwater-01",
+      "pot-spiral-twist-01",
+      "shadow-moon-coaster-01"
+    ],
+    "tags": [
+      "3dprintable",
+      "bundle",
+      "sundial",
+      "planter",
+      "shadowlamp",
+      "deskdecor",
+      "functional",
+      "stlpack"
+    ],
+    "summary": "Save 33% with our 5 best-selling functional & optical desk designs: SolarTime Sundial, Octagonal Shadow LED Lamp, HexaBloom Self-Watering Pot, HelixTwist Pot, and Eclipse Shadow Caddy.",
+    "archetype": "bundle",
+    "status": "verified",
+    "built_at": "2026-12-29T07:27:49.304334+00:00",
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "gadget-wall-hook-01",
+    "name": "ApexMount Heavy-Duty Wall & Key Hook (Free Funnel Hook)",
+    "archetype": "wall_hook",
+    "series": "Modular Wall Hooks & Organizers Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 95.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "free_lead_magnet_platforms": [
+      "MakerWorld",
+      "Printables"
+    ],
+    "tags": [
+      "3dprintable",
+      "wallhook",
+      "coathook",
+      "keyholder",
+      "organizer",
+      "functional",
+      "freehook",
+      "homedecor"
+    ],
+    "summary": "Heavy-duty chamfered wall hook with twin screw bosses and lower key peg. Ideal as a FREE teaser on MakerWorld/Printables linking buyers to your full paid Desk & Organizer Bundles on Gumroad.",
+    "status": "verified",
+    "built_at": "2026-12-29T07:27:42.332242+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 44.44,
+        "y": 65.58,
+        "z": 95.0
+      },
+      "vertices": 994,
+      "triangles": 1956,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 82.15,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-bulb-holder-01",
+    "name": "PrismGlow Architectural LED Bulb Holder",
+    "archetype": "shadow_lamp",
+    "series": "Creative LED Bulb Holders Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 135.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#2B3A4A",
+    "accent_hex": "#E8B931",
+    "dark_hex": "#1B2028",
+    "tags": [
+      "3dprintable",
+      "bulbholder",
+      "ledlamp",
+      "desklamp",
+      "lighting",
+      "homedecor",
+      "modern",
+      "shadow"
+    ],
+    "summary": "Architectural octagonal LED bulb holder and geometric light-diffuser cage designed for cool E26/E27 LED Edison bulbs (LED only \u2014 never hot incandescent).",
+    "status": "verified",
+    "built_at": "2026-12-29T07:27:48.699972+00:00",
+    "qa": {
+      "target_height_mm": 135.0,
+      "dimensions_mm": {
+        "x": 115.8,
+        "y": 115.8,
+        "z": 135.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 413.58,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  }
+]

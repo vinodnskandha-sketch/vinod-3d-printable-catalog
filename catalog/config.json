@@ -1,0 +1,12 @@
+{
+  "author_name": "Vinod N",
+  "brand_name": "Vinod N 3D Studio",
+  "license_summary": "Personal use only. No redistribution or resale of digital STL/3MF files.",
+  "default_layer_height_mm": "0.12–0.16",
+  "default_infill_pct": "15% Gyroid",
+  "default_tolerance_mm": 0.2,
+  "default_currency": "USD",
+  "pricing_strategy": "benchmark_minus_0.50_usd",
+  "pricing_undercut_usd": 0.50,
+  "min_price_usd": 1.99
+}

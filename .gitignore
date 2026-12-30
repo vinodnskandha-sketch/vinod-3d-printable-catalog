@@ -1,0 +1,11 @@
+# Secrets & local environment
+.env
+.env.*
+*.env
+
+# Generated release artifacts & logs
+releases/
+daily.log
+daily.err.log
+__pycache__/
+*.pyc
