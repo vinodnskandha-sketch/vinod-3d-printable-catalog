@@ -99,11 +99,20 @@
     .trust-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:-24px 0 38px; }
     .trust-item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 15px; font-size:12px; color:var(--muted); display:flex; align-items:center; gap:9px; }
     .trust-item strong { color:var(--text); display:block; font-size:12.5px; }
-    .cart-drawer { display:none; position:fixed; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(6px); z-index:95; justify-content:flex-end; }
-    .cart-panel { width:100%; max-width:430px; background:var(--card); border-left:1px solid var(--border); height:100%; display:flex; flex-direction:column; padding:20px; }
+    .cart-drawer { display:none; position:fixed; inset:0; background:rgba(0,0,0,.76); backdrop-filter:blur(8px); z-index:95; justify-content:flex-end; }
+    .cart-panel { width:100%; max-width:450px; background:var(--card); border-left:1px solid var(--border); height:100%; display:flex; flex-direction:column; padding:22px; animation:slideIn .22s ease; }
+    @keyframes slideIn { from { transform:translateX(40px); opacity:0; } to { transform:translateX(0); opacity:1; } }
     .cart-items { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; margin:14px 0; }
-    .cart-row { display:flex; gap:10px; align-items:center; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:9px; }
-    .cart-row img { width:48px; height:48px; object-fit:cover; border-radius:7px; }
+    .cart-row { display:flex; gap:10px; align-items:center; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:10px; }
+    .cart-row img { width:52px; height:52px; object-fit:cover; border-radius:8px; }
+    .progress-track { height:6px; background:var(--bg); border-radius:999px; overflow:hidden; margin-top:6px; border:1px solid var(--border); }
+    .progress-fill { height:100%; background:linear-gradient(90deg, var(--accent), var(--ok-fg)); width:0%; transition:width .3s ease; }
+    .stepper { display:flex; gap:6px; margin-bottom:16px; }
+    .step-pill { flex:1; text-align:center; font-size:11px; font-weight:600; padding:6px 8px; border-radius:8px; background:var(--bg); color:var(--muted); border:1px solid var(--border); }
+    .step-pill.active { background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent); border-color:var(--accent); }
+    .load-more-wrap { text-align:center; margin-top:28px; }
+    .results-meta { font-size:12.5px; color:var(--muted); margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    .top-btn { position:fixed; left:20px; bottom:24px; background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:999px; width:40px; height:40px; display:none; align-items:center; justify-content:center; cursor:pointer; z-index:80; box-shadow:var(--shadow); }
     .toast { position:fixed; right:20px; bottom:24px; background:var(--accent); color:var(--accent-fg); padding:10px 16px; border-radius:10px; font-size:12.5px; font-weight:700; z-index:110; display:none; box-shadow:var(--shadow); }
     footer { margin-top:64px; padding-top:22px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
   </style>
@@ -116,7 +125,7 @@
       <div class="nav-actions">
         <a class="btn ghost" href="#custom-hero">Face-to-3D</a>
         <a class="btn ghost" href="#free">Free Drops</a>
-        <a class="btn ghost" href="#catalog">Catalog (104)</a>
+        <a class="btn ghost" href="#catalog">Catalog (115)</a>
         <button class="btn primary" id="cart-btn" onclick="openCart()">Cart (0)</button>
         <button class="btn order" id="theme-btn" onclick="toggleTheme()">Light Mode</button>
       </div>
@@ -127,7 +136,7 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">Cinematic 3D Printable Design Studio · 106 Verified Releases</div>
+          <div class="eyebrow">Cinematic 3D Printable Design Studio · 117 Verified Releases</div>
           <h1>Sculpted for Your Desk. Engineered to Print Flawlessly.</h1>
           <p>Watertight STLs, editable Blender sources, precision sundials, organic vessels, shadow lamps, and custom hero figurines — verified manifold and priced <strong>$0.50 below</strong> market benchmarks.</p>
           <div class="btns" style="padding-top:0;">
@@ -148,7 +157,7 @@
     </section>
 
     <div class="trust-strip">
-      <div class="trust-item"><div><strong>106 Verified Watertight STLs</strong>0 non-manifold edges · Pre-scaled in mm</div></div>
+      <div class="trust-item"><div><strong>117 Verified Watertight STLs</strong>0 non-manifold edges · Pre-scaled in mm</div></div>
       <div class="trust-item"><div><strong>Verified UPI &amp; Card Checkout</strong>Instant QR / GPay / PhonePe / Gumroad</div></div>
       <div class="trust-item"><div><strong>Editable .BLEND + Print Guides</strong>Included with every model &amp; bundle</div></div>
       <div class="trust-item"><div><strong>Auto Cart Bundle Savings</strong>15% off 3+ models · 25% off 5+ models</div></div>
@@ -423,7 +432,7 @@
           </div>
         </article></section>
 
-    <h2 id="catalog">Complete 3D Printable Catalog (104 Models)</h2>
+    <h2 id="catalog">Complete 3D Printable Catalog (115 Models)</h2>
     <div class="filter-bar">
       <div class="filter-row">
         <input class="search" id="search" type="search" placeholder="Search sundial, shaded lamp, gyro, diya, torii, castle, hero..." oninput="applyFilters()" />
@@ -435,7 +444,11 @@
         </select>
         <button class="pill active" data-reg="ALL" onclick="setReg(this)">All Regions</button><button class="pill " data-reg="US" onclick="setReg(this)">US</button><button class="pill " data-reg="IN" onclick="setReg(this)">India</button><button class="pill " data-reg="JP" onclick="setReg(this)">Japan</button><button class="pill " data-reg="GLOBAL" onclick="setReg(this)">Global</button>
       </div>
-      <div class="filter-row"><button class="pill active" data-cat="ALL" onclick="setCat(this)">All (104)</button><button class="pill" data-cat="Characters &amp; Heroes" onclick="setCat(this)">Characters &amp; Heroes (19)</button><button class="pill" data-cat="Desk Pots &amp; Planters" onclick="setCat(this)">Desk Pots &amp; Planters (13)</button><button class="pill" data-cat="Mini Buildings &amp; Heritage" onclick="setCat(this)">Mini Buildings &amp; Heritage (12)</button><button class="pill" data-cat="Musical Micro-Instruments" onclick="setCat(this)">Musical Micro-Instruments (4)</button><button class="pill" data-cat="Organic &amp; Nature" onclick="setCat(this)">Organic &amp; Nature (6)</button><button class="pill" data-cat="Seasonal &amp; Trophies" onclick="setCat(this)">Seasonal &amp; Trophies (9)</button><button class="pill" data-cat="Small Desk Gadgets &amp; Toys" onclick="setCat(this)">Small Desk Gadgets &amp; Toys (18)</button><button class="pill" data-cat="Sundials &amp; Shadow Lamps" onclick="setCat(this)">Sundials &amp; Shadow Lamps (23)</button></div>
+      <div class="filter-row"><button class="pill active" data-cat="ALL" onclick="setCat(this)">All (115)</button><button class="pill" data-cat="Characters &amp; Heroes" onclick="setCat(this)">Characters &amp; Heroes (19)</button><button class="pill" data-cat="Desk Pots &amp; Planters" onclick="setCat(this)">Desk Pots &amp; Planters (13)</button><button class="pill" data-cat="Flagship Micro-Detail Series" onclick="setCat(this)">Flagship Micro-Detail Series (6)</button><button class="pill" data-cat="Mini Buildings &amp; Heritage" onclick="setCat(this)">Mini Buildings &amp; Heritage (12)</button><button class="pill" data-cat="Musical Micro-Instruments" onclick="setCat(this)">Musical Micro-Instruments (9)</button><button class="pill" data-cat="Organic &amp; Nature" onclick="setCat(this)">Organic &amp; Nature (6)</button><button class="pill" data-cat="Seasonal &amp; Trophies" onclick="setCat(this)">Seasonal &amp; Trophies (9)</button><button class="pill" data-cat="Small Desk Gadgets &amp; Toys" onclick="setCat(this)">Small Desk Gadgets &amp; Toys (18)</button><button class="pill" data-cat="Sundials &amp; Shadow Lamps" onclick="setCat(this)">Sundials &amp; Shadow Lamps (23)</button></div>
+    </div>
+    <div class="results-meta">
+      <span id="results-count">Showing 12 of 115 verified designs</span>
+      <span>Click any card's <strong>360°</strong> button to inspect all angles</span>
     </div>
     <section class="grid" id="catalog-grid">
         <article class="card reveal" data-cat="Characters &amp; Heroes" data-reg="JP,US,GLOBAL" data-price="4.99" data-vol="54.7" data-search="aegis-01 chibi sentinel bot-sentinel-01 characters &amp; heroes jp,us,global 3dprintable robot chibi sentinel desktoy figurine miniature scifi">
@@ -1997,7 +2010,175 @@
             <div class="savings">Print at home: ~246g PLA (~$5.49 / ₹467) vs. ~$28 online · Save 80%</div>
             <div class="btns"><button class="btn primary" onclick="addToCart('music-horn-gramo-01', 'GramoDock Passive Acoustic Phone Amplifier', 382, 4.49, 'assets/music-horn-gramo-01.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('music-horn-gramo-01', 'GramoDock Passive Acoustic Phone Amplifier', 382, 4.49)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/music-horn-gramo-01.png&quot;, &quot;assets/music-horn-gramo-01_side.png&quot;, &quot;assets/music-horn-gramo-01_back.png&quot;]" onclick="openTurntableModal(this, 'GramoDock Passive Acoustic Phone Amplifier', '106.08×136.44×105.0 mm')">360°</button></div>
           </div>
+        </article>
+        <article class="card reveal" data-cat="Musical Micro-Instruments" data-reg="GLOBAL,US,IN" data-price="4.49" data-vol="760.7" data-search="retrobrass smartphone gramophone horn music-horn-vintage-02 musical micro-instruments global,us,in 3dprintable music instrument acoustic_horn pocket gift viral fastprint">
+          <div class="thumb">
+            <img src="assets/music-horn-vintage-02.png" alt="RetroBrass Smartphone Gramophone Horn" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Musical Micro-Instruments</span>
+              <span class="price-pill">$4.49 / ₹382</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">111.13×142.94×110.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>RetroBrass Smartphone Gramophone Horn</h3>
+            <div class="savings">Print at home: ~283g PLA (~$6.31 / ₹536) vs. ~$28 online · Save 77%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('music-horn-vintage-02', 'RetroBrass Smartphone Gramophone Horn', 382, 4.49, 'assets/music-horn-vintage-02.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('music-horn-vintage-02', 'RetroBrass Smartphone Gramophone Horn', 382, 4.49)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/music-horn-vintage-02.png&quot;, &quot;assets/music-horn-vintage-02_side.png&quot;, &quot;assets/music-horn-vintage-02_back.png&quot;]" onclick="openTurntableModal(this, 'RetroBrass Smartphone Gramophone Horn', '111.13×142.94×110.0 mm')">360°</button></div>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="Musical Micro-Instruments" data-reg="GLOBAL,US,JP" data-price="3.99" data-vol="606.5" data-search="nordic slate acoustic desk phone horn music-horn-nordic-03 musical micro-instruments global,us,jp 3dprintable music instrument acoustic_horn pocket gift viral fastprint">
+          <div class="thumb">
+            <img src="assets/music-horn-nordic-03.png" alt="Nordic Slate Acoustic Desk Phone Horn" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Musical Micro-Instruments</span>
+              <span class="price-pill">$3.99 / ₹339</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">103.05×132.54×102.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>Nordic Slate Acoustic Desk Phone Horn</h3>
+            <div class="savings">Print at home: ~226g PLA (~$5.05 / ₹429) vs. ~$26 online · Save 81%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('music-horn-nordic-03', 'Nordic Slate Acoustic Desk Phone Horn', 339, 3.99, 'assets/music-horn-nordic-03.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('music-horn-nordic-03', 'Nordic Slate Acoustic Desk Phone Horn', 339, 3.99)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/music-horn-nordic-03.png&quot;, &quot;assets/music-horn-nordic-03_side.png&quot;, &quot;assets/music-horn-nordic-03_back.png&quot;]" onclick="openTurntableModal(this, 'Nordic Slate Acoustic Desk Phone Horn', '103.05×132.54×102.0 mm')">360°</button></div>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="Musical Micro-Instruments" data-reg="GLOBAL,US,IN,JP" data-price="3.49" data-vol="3807.4" data-search="palmkalimba 7-key mini resonator body music-kalimba-walnut-01 musical micro-instruments global,us,in,jp 3dprintable music instrument kalimba_body pocket gift viral fastprint">
+          <div class="thumb">
+            <img src="assets/music-kalimba-walnut-01.png" alt="PalmKalimba 7-Key Mini Resonator Body" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Musical Micro-Instruments</span>
+              <span class="price-pill">$3.49 / ₹297</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">198.31×243.76×88.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>PalmKalimba 7-Key Mini Resonator Body</h3>
+            <div class="savings">Print at home: ~1416g PLA (~$31.23 / ₹2655) vs. ~$24 online · Save 70%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('music-kalimba-walnut-01', 'PalmKalimba 7-Key Mini Resonator Body', 297, 3.49, 'assets/music-kalimba-walnut-01.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('music-kalimba-walnut-01', 'PalmKalimba 7-Key Mini Resonator Body', 297, 3.49)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/music-kalimba-walnut-01.png&quot;, &quot;assets/music-kalimba-walnut-01_side.png&quot;, &quot;assets/music-kalimba-walnut-01_back.png&quot;]" onclick="openTurntableModal(this, 'PalmKalimba 7-Key Mini Resonator Body', '198.31×243.76×88.0 mm')">360°</button></div>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="Musical Micro-Instruments" data-reg="GLOBAL,IN,US,JP" data-price="3.49" data-vol="3431.1" data-search="indigobrass pocket thumb-kalimba box music-kalimba-indigo-02 musical micro-instruments global,in,us,jp 3dprintable music instrument kalimba_body pocket gift viral fastprint">
+          <div class="thumb">
+            <img src="assets/music-kalimba-indigo-02.png" alt="IndigoBrass Pocket Thumb-Kalimba Box" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Musical Micro-Instruments</span>
+              <span class="price-pill">$3.49 / ₹297</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">191.55×235.45×85.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>IndigoBrass Pocket Thumb-Kalimba Box</h3>
+            <div class="savings">Print at home: ~1276g PLA (~$28.15 / ₹2393) vs. ~$24 online · Save 70%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('music-kalimba-indigo-02', 'IndigoBrass Pocket Thumb-Kalimba Box', 297, 3.49, 'assets/music-kalimba-indigo-02.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('music-kalimba-indigo-02', 'IndigoBrass Pocket Thumb-Kalimba Box', 297, 3.49)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/music-kalimba-indigo-02.png&quot;, &quot;assets/music-kalimba-indigo-02_side.png&quot;, &quot;assets/music-kalimba-indigo-02_back.png&quot;]" onclick="openTurntableModal(this, 'IndigoBrass Pocket Thumb-Kalimba Box', '191.55×235.45×85.0 mm')">360°</button></div>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="Musical Micro-Instruments" data-reg="GLOBAL,JP,US" data-price="3.49" data-vol="3553.7" data-search="sagewood mini acoustic kalimba shell music-kalimba-sage-03 musical micro-instruments global,jp,us 3dprintable music instrument kalimba_body pocket gift viral fastprint">
+          <div class="thumb">
+            <img src="assets/music-kalimba-sage-03.png" alt="SageWood Mini Acoustic Kalimba Shell" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Musical Micro-Instruments</span>
+              <span class="price-pill">$3.49 / ₹297</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">193.8×238.22×86.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>SageWood Mini Acoustic Kalimba Shell</h3>
+            <div class="savings">Print at home: ~1322g PLA (~$29.16 / ₹2479) vs. ~$24 online · Save 70%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('music-kalimba-sage-03', 'SageWood Mini Acoustic Kalimba Shell', 297, 3.49, 'assets/music-kalimba-sage-03.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('music-kalimba-sage-03', 'SageWood Mini Acoustic Kalimba Shell', 297, 3.49)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/music-kalimba-sage-03.png&quot;, &quot;assets/music-kalimba-sage-03_side.png&quot;, &quot;assets/music-kalimba-sage-03_back.png&quot;]" onclick="openTurntableModal(this, 'SageWood Mini Acoustic Kalimba Shell', '193.8×238.22×86.0 mm')">360°</button></div>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="Flagship Micro-Detail Series" data-reg="GLOBAL,US,JP,IN" data-price="6.49" data-vol="284.9" data-search="crimsonwyrm articulated mech-dragon (12-segment) dragon-crimson-wyrm-01 flagship micro-detail series global,us,jp,in 3dprintable microdetail cinematic collector flexi_dragon dragon hero flagship">
+          <div class="thumb">
+            <img src="assets/dragon-crimson-wyrm-01.png" alt="CrimsonWyrm Articulated Mech-Dragon (12-Segment)" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Flagship Micro-Detail Series</span>
+              <span class="price-pill">$6.49 / ₹552</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">222.89×402.1×68.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>CrimsonWyrm Articulated Mech-Dragon (12-Segment)</h3>
+            <div class="savings">Print at home: ~106g PLA (~$2.41 / ₹205) vs. ~$37 online · Save 93%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('dragon-crimson-wyrm-01', 'CrimsonWyrm Articulated Mech-Dragon (12-Segment)', 552, 6.49, 'assets/dragon-crimson-wyrm-01.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('dragon-crimson-wyrm-01', 'CrimsonWyrm Articulated Mech-Dragon (12-Segment)', 552, 6.49)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/dragon-crimson-wyrm-01.png&quot;, &quot;assets/dragon-crimson-wyrm-01_side.png&quot;, &quot;assets/dragon-crimson-wyrm-01_back.png&quot;]" onclick="openTurntableModal(this, 'CrimsonWyrm Articulated Mech-Dragon (12-Segment)', '222.89×402.1×68.0 mm')">360°</button></div>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="Flagship Micro-Detail Series" data-reg="GLOBAL,JP,IN,US" data-price="6.49" data-vol="310.8" data-search="jadeemperor articulated celestial dragon dragon-jade-emperor-02 flagship micro-detail series global,jp,in,us 3dprintable microdetail cinematic collector flexi_dragon dragon hero flagship">
+          <div class="thumb">
+            <img src="assets/dragon-jade-emperor-02.png" alt="JadeEmperor Articulated Celestial Dragon" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Flagship Micro-Detail Series</span>
+              <span class="price-pill">$6.49 / ₹552</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">229.45×413.93×70.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>JadeEmperor Articulated Celestial Dragon</h3>
+            <div class="savings">Print at home: ~116g PLA (~$2.63 / ₹224) vs. ~$37 online · Save 93%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('dragon-jade-emperor-02', 'JadeEmperor Articulated Celestial Dragon', 552, 6.49, 'assets/dragon-jade-emperor-02.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('dragon-jade-emperor-02', 'JadeEmperor Articulated Celestial Dragon', 552, 6.49)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/dragon-jade-emperor-02.png&quot;, &quot;assets/dragon-jade-emperor-02_side.png&quot;, &quot;assets/dragon-jade-emperor-02_back.png&quot;]" onclick="openTurntableModal(this, 'JadeEmperor Articulated Celestial Dragon', '229.45×413.93×70.0 mm')">360°</button></div>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="Flagship Micro-Detail Series" data-reg="GLOBAL,US,JP" data-price="6.99" data-vol="338.2" data-search="obsidianfrost articulated cyber-dragon dragon-obsidian-frost-03 flagship micro-detail series global,us,jp 3dprintable microdetail cinematic collector flexi_dragon dragon hero flagship">
+          <div class="thumb">
+            <img src="assets/dragon-obsidian-frost-03.png" alt="ObsidianFrost Articulated Cyber-Dragon" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Flagship Micro-Detail Series</span>
+              <span class="price-pill">$6.99 / ₹594</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">236.0×425.76×72.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>ObsidianFrost Articulated Cyber-Dragon</h3>
+            <div class="savings">Print at home: ~126g PLA (~$2.85 / ₹242) vs. ~$39 online · Save 93%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('dragon-obsidian-frost-03', 'ObsidianFrost Articulated Cyber-Dragon', 594, 6.99, 'assets/dragon-obsidian-frost-03.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('dragon-obsidian-frost-03', 'ObsidianFrost Articulated Cyber-Dragon', 594, 6.99)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/dragon-obsidian-frost-03.png&quot;, &quot;assets/dragon-obsidian-frost-03_side.png&quot;, &quot;assets/dragon-obsidian-frost-03_back.png&quot;]" onclick="openTurntableModal(this, 'ObsidianFrost Articulated Cyber-Dragon', '236.0×425.76×72.0 mm')">360°</button></div>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="Flagship Micro-Detail Series" data-reg="GLOBAL,US,IN,JP" data-price="7.49" data-vol="171.5" data-search="aetheris prime — cinematic armored legend (cape + blade + buckler) legend-valkyr-knight-01 flagship micro-detail series global,us,in,jp 3dprintable microdetail cinematic collector cinematic_legend dragon hero flagship">
+          <div class="thumb">
+            <img src="assets/legend-valkyr-knight-01.png" alt="Aetheris Prime — Cinematic Armored Legend (Cape + Blade + Buckler)" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Flagship Micro-Detail Series</span>
+              <span class="price-pill">$7.49 / ₹637</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">77.95×88.47×125.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>Aetheris Prime — Cinematic Armored Legend (Cape + Blade + Buckler)</h3>
+            <div class="savings">Print at home: ~64g PLA (~$1.49 / ₹127) vs. ~$42 online · Save 96%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('legend-valkyr-knight-01', 'Aetheris Prime — Cinematic Armored Legend (Cape + Blade + Buckler)', 637, 7.49, 'assets/legend-valkyr-knight-01.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('legend-valkyr-knight-01', 'Aetheris Prime — Cinematic Armored Legend (Cape + Blade + Buckler)', 637, 7.49)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/legend-valkyr-knight-01.png&quot;, &quot;assets/legend-valkyr-knight-01_side.png&quot;, &quot;assets/legend-valkyr-knight-01_back.png&quot;]" onclick="openTurntableModal(this, 'Aetheris Prime — Cinematic Armored Legend (Cape + Blade + Buckler)', '77.95×88.47×125.0 mm')">360°</button></div>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="Flagship Micro-Detail Series" data-reg="GLOBAL,JP,US,IN" data-price="7.99" data-vol="178.6" data-search="akira shogun — cinematic cyber-ronin collector edition legend-crimson-ronin-02 flagship micro-detail series global,jp,us,in 3dprintable microdetail cinematic collector cinematic_legend dragon hero flagship">
+          <div class="thumb">
+            <img src="assets/legend-crimson-ronin-02.png" alt="Akira Shogun — Cinematic Cyber-Ronin Collector Edition" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Flagship Micro-Detail Series</span>
+              <span class="price-pill">$7.99 / ₹679</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">79.49×90.21×128.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>Akira Shogun — Cinematic Cyber-Ronin Collector Edition</h3>
+            <div class="savings">Print at home: ~66g PLA (~$1.53 / ₹130) vs. ~$44 online · Save 97%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('legend-crimson-ronin-02', 'Akira Shogun — Cinematic Cyber-Ronin Collector Edition', 679, 7.99, 'assets/legend-crimson-ronin-02.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('legend-crimson-ronin-02', 'Akira Shogun — Cinematic Cyber-Ronin Collector Edition', 679, 7.99)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/legend-crimson-ronin-02.png&quot;, &quot;assets/legend-crimson-ronin-02_side.png&quot;, &quot;assets/legend-crimson-ronin-02_back.png&quot;]" onclick="openTurntableModal(this, 'Akira Shogun — Cinematic Cyber-Ronin Collector Edition', '79.49×90.21×128.0 mm')">360°</button></div>
+          </div>
+        </article>
+        <article class="card reveal" data-cat="Flagship Micro-Detail Series" data-reg="GLOBAL,US,IN,JP" data-price="7.99" data-vol="192.7" data-search="noctis warden — cinematic stealth paladin (winged armor) legend-obsidian-warden-03 flagship micro-detail series global,us,in,jp 3dprintable microdetail cinematic collector cinematic_legend dragon hero flagship">
+          <div class="thumb">
+            <img src="assets/legend-obsidian-warden-03.png" alt="Noctis Warden — Cinematic Stealth Paladin (Winged Armor)" loading="lazy" />
+            <div class="thumb-top">
+              <span class="tag">Flagship Micro-Detail Series</span>
+              <span class="price-pill">$7.99 / ₹679</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="meta-row"><span class="dim">80.99×91.91×130.0 mm</span><span class="dim">0 Non-Manifold</span></div>
+            <h3>Noctis Warden — Cinematic Stealth Paladin (Winged Armor)</h3>
+            <div class="savings">Print at home: ~72g PLA (~$1.66 / ₹141) vs. ~$44 online · Save 96%</div>
+            <div class="btns"><button class="btn primary" onclick="addToCart('legend-obsidian-warden-03', 'Noctis Warden — Cinematic Stealth Paladin (Winged Armor)', 679, 7.99, 'assets/legend-obsidian-warden-03.png')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('legend-obsidian-warden-03', 'Noctis Warden — Cinematic Stealth Paladin (Winged Armor)', 679, 7.99)">Buy Now</button><button class="btn ghost" data-imgs="[&quot;assets/legend-obsidian-warden-03.png&quot;, &quot;assets/legend-obsidian-warden-03_side.png&quot;, &quot;assets/legend-obsidian-warden-03_back.png&quot;]" onclick="openTurntableModal(this, 'Noctis Warden — Cinematic Stealth Paladin (Winged Armor)', '80.99×91.91×130.0 mm')">360°</button></div>
+          </div>
         </article></section>
+    <div class="load-more-wrap">
+      <button class="btn primary" id="load-more-btn" onclick="loadMore()">Load More Designs</button>
+    </div>
 
     <section class="contact-box" id="contact">
       <h2 style="margin-top:0;">Direct Checkout Request &amp; Commercial Licensing</h2>
@@ -2037,7 +2218,8 @@
         <strong style="font-size:17px;">Your 3D Print Cart</strong>
         <button class="btn ghost" onclick="closeCart()">Close</button>
       </div>
-      <div id="cart-promo" style="font-size:12px;color:var(--ok-fg);margin-top:6px;"></div>
+      <div id="cart-promo" style="font-size:12px;color:var(--ok-fg);margin-top:8px;"></div>
+      <div class="progress-track"><div id="cart-bar" class="progress-fill"></div></div>
       <div id="cart-items" class="cart-items"></div>
       <div style="border-top:1px solid var(--border);padding-top:12px;">
         <div id="cart-summary" style="font-size:13px;margin-bottom:10px;"></div>
@@ -2047,6 +2229,7 @@
     </div>
   </div>
   <div id="toast" class="toast"></div>
+  <button id="top-btn" class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
 
   <!-- First-Visit Privacy & Analytics Consent Banner -->
   <div id="consent" class="consent">
@@ -2077,17 +2260,25 @@
       document.getElementById('m-title').textContent = 'Verified UPI Checkout — ' + name;
       document.getElementById('m-sub').textContent = 'Order Ref: ' + orderRef + ' · Amount: ₹' + inrAmt + ' ($' + usdAmt.toFixed(2) + ') · STL + BLEND Delivery';
       document.getElementById('m-body').innerHTML = `
-        <div style="display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start;">
-          <div style="text-align:center;background:#fff;padding:14px;border-radius:12px;color:#111;">
+        <div class="stepper">
+          <div class="step-pill active">1. Order Summary</div>
+          <div class="step-pill active">2. Pay ₹${inrAmt} via UPI</div>
+          <div class="step-pill active">3. Enter UTR &amp; Receive Files</div>
+        </div>
+        <div style="display:grid;grid-template-columns:235px 1fr;gap:22px;align-items:start;">
+          <div style="text-align:center;background:#fff;padding:15px;border-radius:14px;color:#111;">
             <img src="${qrUrl}" alt="UPI QR Code" style="width:190px;height:190px;display:block;margin:0 auto;" />
-            <div style="font-size:11px;font-weight:700;margin-top:8px;">Scan with GPay / PhonePe / Paytm</div>
+            <div style="font-size:11px;font-weight:700;margin-top:8px;">Scan with GPay · PhonePe · Paytm</div>
             <div style="font-size:11px;color:#444;word-break:break-all;margin-top:4px;">${UPI_ID}</div>
-            <a class="btn primary" style="margin-top:10px;display:block;text-align:center;" href="${upiUrl}">Open UPI App (₹${inrAmt}) ↗</a>
+            <div style="display:flex;gap:6px;margin-top:10px;">
+              <a class="btn primary" style="flex:1;text-align:center;padding:7px 8px;" href="${upiUrl}">Open UPI ↗</a>
+              <button class="btn ghost" style="color:#111;border-color:#ccc;padding:7px 8px;" onclick="navigator.clipboard.writeText(UPI_ID);showToast('UPI ID Copied!')">Copy ID</button>
+            </div>
           </div>
           <div>
-            <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
-              <strong>Step 1:</strong> Pay <strong>₹${inrAmt}</strong> via UPI QR or App.<br/>
-              <strong>Step 2:</strong> Enter your <strong>12-digit UPI UTR / Transaction ID</strong> below to verify payment and receive your STL + OBJ download link by email.
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;line-height:1.6;">
+              <strong>Ref:</strong> <code>${orderRef}</code> · <strong>Total:</strong> <strong style="color:var(--accent);">₹${inrAmt} ($${usdAmt.toFixed(2)})</strong><br/>
+              Pay via QR or UPI app, then enter your <strong>12-digit UTR</strong> below. You'll receive an instant receipt email and your <strong>STL + BLEND</strong> download link right after verification.
             </div>
             <div class="btns" style="margin:0 0 10px;">${rzpHtml}</div>
             <form action="https://formsubmit.co/${CONTACT_EMAIL}" method="POST">
@@ -2098,10 +2289,10 @@
               <input type="hidden" name="order_ref" value="${orderRef}" />
               <input type="hidden" name="model_id" value="${slug}" />
               <input type="hidden" name="amount_inr" value="₹${inrAmt}" />
-              <input type="text" name="utr_transaction_id" placeholder="12-Digit UPI UTR / Reference Number (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;" />
-              <input type="email" name="email" placeholder="Your Email for STL/OBJ Delivery (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;" />
-              <input type="text" name="buyer_name" placeholder="Your Name" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:10px;font-size:12.5px;" />
-              <button class="btn primary" type="submit" style="width:100%;">Submit Payment Receipt &amp; Get Files ↗</button>
+              <input type="text" name="utr_transaction_id" placeholder="12-Digit UPI UTR / Reference Number (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;" />
+              <input type="email" name="email" placeholder="Your Email for STL/OBJ Delivery (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;" />
+              <input type="text" name="buyer_name" placeholder="Your Name" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;" />
+              <button class="btn primary" type="submit" style="width:100%;padding:11px;">Confirm Payment &amp; Claim Files →</button>
             </form>
           </div>
         </div>`;
@@ -2126,15 +2317,36 @@
       btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active'); activeReg = btn.dataset.reg; applyFilters();
     }
+    let visibleLimit = 12;
+    function loadMore() { visibleLimit += 12; applyFilters(); }
     function applyFilters() {
       const q = (document.getElementById('search').value || '').toLowerCase().trim();
-      document.querySelectorAll('#catalog-grid .card').forEach(card => {
+      const cards = Array.from(document.querySelectorAll('#catalog-grid .card'));
+      let matched = 0, shown = 0;
+      cards.forEach(card => {
         const okCat = activeCat === 'ALL' || card.dataset.cat === activeCat;
         const okReg = activeReg === 'ALL' || (card.dataset.reg || '').split(',').includes(activeReg);
         const okQ = !q || (card.dataset.search || '').includes(q);
-        card.style.display = (okCat && okReg && okQ) ? 'flex' : 'none';
+        if (okCat && okReg && okQ) {
+          matched++;
+          if (shown < visibleLimit) { card.style.display = 'flex'; shown++; }
+          else { card.style.display = 'none'; }
+        } else {
+          card.style.display = 'none';
+        }
       });
+      const rc = document.getElementById('results-count');
+      if (rc) rc.textContent = 'Showing ' + shown + ' of ' + matched + ' verified designs';
+      const lmb = document.getElementById('load-more-btn');
+      if (lmb) {
+        lmb.style.display = shown < matched ? 'inline-block' : 'none';
+        lmb.textContent = 'Load More Designs (' + (matched - shown) + ' remaining)';
+      }
     }
+    window.addEventListener('scroll', () => {
+      const tb = document.getElementById('top-btn');
+      if (tb) tb.style.display = window.scrollY > 500 ? 'flex' : 'none';
+    });
     function prefillOrder(id, name, price) {
       const el = document.getElementById('model-field');
       if (el) el.value = name + ' (' + id + ') — ' + price;
@@ -2296,6 +2508,7 @@
     function addToCart(id, name, inr, usd, img) {
       if (!cart.find(x => x.id === id)) cart.push({ id, name, inr, usd, img });
       saveCart();
+    applyFilters();
       showToast('Added to Cart (' + cart.length + ')');
     }
     function removeFromCart(id) { cart = cart.filter(x => x.id !== id); saveCart(); renderCart(); }
@@ -2319,7 +2532,9 @@
         promo.textContent = ''; sum.innerHTML = ''; return;
       }
       const t = calcCartTotals();
-      promo.textContent = t.discPct ? ('Bundle Discount Unlocked: ' + t.discPct + '% OFF!') : ('Add ' + (3 - cart.length) + ' more model(s) to unlock 15% OFF');
+      const bar = document.getElementById('cart-bar');
+      if (bar) bar.style.width = Math.min(100, (cart.length / 5) * 100) + '%';
+      promo.textContent = t.discPct === 25 ? 'Max Bundle Discount Unlocked: 25% OFF!' : (t.discPct === 15 ? '15% OFF Unlocked · Add ' + (5 - cart.length) + ' more for 25% OFF!' : ('Add ' + (3 - cart.length) + ' more model(s) to unlock 15% OFF'));
       box.innerHTML = cart.map(x => `
         <div class="cart-row">
           <img src="${x.img}" />
@@ -2345,6 +2560,7 @@
       cards.forEach(c => grid.appendChild(c));
     }
     saveCart();
+    applyFilters();
 
     const prevConsent = localStorage.getItem('studio_privacy_consent');
     if (!prevConsent) document.getElementById('consent').style.display = 'block';

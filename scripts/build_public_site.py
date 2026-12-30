@@ -52,6 +52,8 @@ def category_of(item: dict) -> str:
         return "Bundles"
     if arch in ("organic_vase", "organic_lotus"):
         return "Organic & Nature"
+    if arch in ("cinematic_legend", "flexi_dragon"):
+        return "Flagship Micro-Detail Series"
     if arch in ("pan_flute", "acoustic_horn", "kalimba_body"):
         return "Musical Micro-Instruments"
     if arch in ("cultural_diorama", "heritage_diya", "castle_tower"):
@@ -313,11 +315,20 @@ def main():
     .trust-strip {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:-24px 0 38px; }}
     .trust-item {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 15px; font-size:12px; color:var(--muted); display:flex; align-items:center; gap:9px; }}
     .trust-item strong {{ color:var(--text); display:block; font-size:12.5px; }}
-    .cart-drawer {{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(6px); z-index:95; justify-content:flex-end; }}
-    .cart-panel {{ width:100%; max-width:430px; background:var(--card); border-left:1px solid var(--border); height:100%; display:flex; flex-direction:column; padding:20px; }}
+    .cart-drawer {{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.76); backdrop-filter:blur(8px); z-index:95; justify-content:flex-end; }}
+    .cart-panel {{ width:100%; max-width:450px; background:var(--card); border-left:1px solid var(--border); height:100%; display:flex; flex-direction:column; padding:22px; animation:slideIn .22s ease; }}
+    @keyframes slideIn {{ from {{ transform:translateX(40px); opacity:0; }} to {{ transform:translateX(0); opacity:1; }} }}
     .cart-items {{ flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; margin:14px 0; }}
-    .cart-row {{ display:flex; gap:10px; align-items:center; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:9px; }}
-    .cart-row img {{ width:48px; height:48px; object-fit:cover; border-radius:7px; }}
+    .cart-row {{ display:flex; gap:10px; align-items:center; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:10px; }}
+    .cart-row img {{ width:52px; height:52px; object-fit:cover; border-radius:8px; }}
+    .progress-track {{ height:6px; background:var(--bg); border-radius:999px; overflow:hidden; margin-top:6px; border:1px solid var(--border); }}
+    .progress-fill {{ height:100%; background:linear-gradient(90deg, var(--accent), var(--ok-fg)); width:0%; transition:width .3s ease; }}
+    .stepper {{ display:flex; gap:6px; margin-bottom:16px; }}
+    .step-pill {{ flex:1; text-align:center; font-size:11px; font-weight:600; padding:6px 8px; border-radius:8px; background:var(--bg); color:var(--muted); border:1px solid var(--border); }}
+    .step-pill.active {{ background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent); border-color:var(--accent); }}
+    .load-more-wrap {{ text-align:center; margin-top:28px; }}
+    .results-meta {{ font-size:12.5px; color:var(--muted); margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }}
+    .top-btn {{ position:fixed; left:20px; bottom:24px; background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:999px; width:40px; height:40px; display:none; align-items:center; justify-content:center; cursor:pointer; z-index:80; box-shadow:var(--shadow); }}
     .toast {{ position:fixed; right:20px; bottom:24px; background:var(--accent); color:var(--accent-fg); padding:10px 16px; border-radius:10px; font-size:12.5px; font-weight:700; z-index:110; display:none; box-shadow:var(--shadow); }}
     footer {{ margin-top:64px; padding-top:22px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }}
   </style>
@@ -441,7 +452,14 @@ def main():
       </div>
       <div class="filter-row">{cat_btns}</div>
     </div>
+    <div class="results-meta">
+      <span id="results-count">Showing 12 of {len(singles)} verified designs</span>
+      <span>Click any card's <strong>360°</strong> button to inspect all angles</span>
+    </div>
     <section class="grid" id="catalog-grid">{single_html}</section>
+    <div class="load-more-wrap">
+      <button class="btn primary" id="load-more-btn" onclick="loadMore()">Load More Designs</button>
+    </div>
 
     <section class="contact-box" id="contact">
       <h2 style="margin-top:0;">Direct Checkout Request &amp; Commercial Licensing</h2>
@@ -481,7 +499,8 @@ def main():
         <strong style="font-size:17px;">Your 3D Print Cart</strong>
         <button class="btn ghost" onclick="closeCart()">Close</button>
       </div>
-      <div id="cart-promo" style="font-size:12px;color:var(--ok-fg);margin-top:6px;"></div>
+      <div id="cart-promo" style="font-size:12px;color:var(--ok-fg);margin-top:8px;"></div>
+      <div class="progress-track"><div id="cart-bar" class="progress-fill"></div></div>
       <div id="cart-items" class="cart-items"></div>
       <div style="border-top:1px solid var(--border);padding-top:12px;">
         <div id="cart-summary" style="font-size:13px;margin-bottom:10px;"></div>
@@ -491,6 +510,7 @@ def main():
     </div>
   </div>
   <div id="toast" class="toast"></div>
+  <button id="top-btn" class="top-btn" onclick="window.scrollTo({{top:0,behavior:'smooth'}})" title="Back to top">↑</button>
 
   <!-- First-Visit Privacy & Analytics Consent Banner -->
   <div id="consent" class="consent">
@@ -521,17 +541,25 @@ def main():
       document.getElementById('m-title').textContent = 'Verified UPI Checkout — ' + name;
       document.getElementById('m-sub').textContent = 'Order Ref: ' + orderRef + ' · Amount: ₹' + inrAmt + ' ($' + usdAmt.toFixed(2) + ') · STL + BLEND Delivery';
       document.getElementById('m-body').innerHTML = `
-        <div style="display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start;">
-          <div style="text-align:center;background:#fff;padding:14px;border-radius:12px;color:#111;">
+        <div class="stepper">
+          <div class="step-pill active">1. Order Summary</div>
+          <div class="step-pill active">2. Pay ₹${{inrAmt}} via UPI</div>
+          <div class="step-pill active">3. Enter UTR &amp; Receive Files</div>
+        </div>
+        <div style="display:grid;grid-template-columns:235px 1fr;gap:22px;align-items:start;">
+          <div style="text-align:center;background:#fff;padding:15px;border-radius:14px;color:#111;">
             <img src="${{qrUrl}}" alt="UPI QR Code" style="width:190px;height:190px;display:block;margin:0 auto;" />
-            <div style="font-size:11px;font-weight:700;margin-top:8px;">Scan with GPay / PhonePe / Paytm</div>
+            <div style="font-size:11px;font-weight:700;margin-top:8px;">Scan with GPay · PhonePe · Paytm</div>
             <div style="font-size:11px;color:#444;word-break:break-all;margin-top:4px;">${{UPI_ID}}</div>
-            <a class="btn primary" style="margin-top:10px;display:block;text-align:center;" href="${{upiUrl}}">Open UPI App (₹${{inrAmt}}) ↗</a>
+            <div style="display:flex;gap:6px;margin-top:10px;">
+              <a class="btn primary" style="flex:1;text-align:center;padding:7px 8px;" href="${{upiUrl}}">Open UPI ↗</a>
+              <button class="btn ghost" style="color:#111;border-color:#ccc;padding:7px 8px;" onclick="navigator.clipboard.writeText(UPI_ID);showToast('UPI ID Copied!')">Copy ID</button>
+            </div>
           </div>
           <div>
-            <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
-              <strong>Step 1:</strong> Pay <strong>₹${{inrAmt}}</strong> via UPI QR or App.<br/>
-              <strong>Step 2:</strong> Enter your <strong>12-digit UPI UTR / Transaction ID</strong> below to verify payment and receive your STL + OBJ download link by email.
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;line-height:1.6;">
+              <strong>Ref:</strong> <code>${{orderRef}}</code> · <strong>Total:</strong> <strong style="color:var(--accent);">₹${{inrAmt}} ($${{usdAmt.toFixed(2)}})</strong><br/>
+              Pay via QR or UPI app, then enter your <strong>12-digit UTR</strong> below. You'll receive an instant receipt email and your <strong>STL + BLEND</strong> download link right after verification.
             </div>
             <div class="btns" style="margin:0 0 10px;">${{rzpHtml}}</div>
             <form action="https://formsubmit.co/${{CONTACT_EMAIL}}" method="POST">
@@ -542,10 +570,10 @@ def main():
               <input type="hidden" name="order_ref" value="${{orderRef}}" />
               <input type="hidden" name="model_id" value="${{slug}}" />
               <input type="hidden" name="amount_inr" value="₹${{inrAmt}}" />
-              <input type="text" name="utr_transaction_id" placeholder="12-Digit UPI UTR / Reference Number (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;" />
-              <input type="email" name="email" placeholder="Your Email for STL/OBJ Delivery (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;" />
-              <input type="text" name="buyer_name" placeholder="Your Name" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:10px;font-size:12.5px;" />
-              <button class="btn primary" type="submit" style="width:100%;">Submit Payment Receipt &amp; Get Files ↗</button>
+              <input type="text" name="utr_transaction_id" placeholder="12-Digit UPI UTR / Reference Number (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;" />
+              <input type="email" name="email" placeholder="Your Email for STL/OBJ Delivery (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;" />
+              <input type="text" name="buyer_name" placeholder="Your Name" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;" />
+              <button class="btn primary" type="submit" style="width:100%;padding:11px;">Confirm Payment &amp; Claim Files →</button>
             </form>
           </div>
         </div>`;
@@ -570,15 +598,36 @@ def main():
       btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active'); activeReg = btn.dataset.reg; applyFilters();
     }}
+    let visibleLimit = 12;
+    function loadMore() {{ visibleLimit += 12; applyFilters(); }}
     function applyFilters() {{
       const q = (document.getElementById('search').value || '').toLowerCase().trim();
-      document.querySelectorAll('#catalog-grid .card').forEach(card => {{
+      const cards = Array.from(document.querySelectorAll('#catalog-grid .card'));
+      let matched = 0, shown = 0;
+      cards.forEach(card => {{
         const okCat = activeCat === 'ALL' || card.dataset.cat === activeCat;
         const okReg = activeReg === 'ALL' || (card.dataset.reg || '').split(',').includes(activeReg);
         const okQ = !q || (card.dataset.search || '').includes(q);
-        card.style.display = (okCat && okReg && okQ) ? 'flex' : 'none';
+        if (okCat && okReg && okQ) {{
+          matched++;
+          if (shown < visibleLimit) {{ card.style.display = 'flex'; shown++; }}
+          else {{ card.style.display = 'none'; }}
+        }} else {{
+          card.style.display = 'none';
+        }}
       }});
+      const rc = document.getElementById('results-count');
+      if (rc) rc.textContent = 'Showing ' + shown + ' of ' + matched + ' verified designs';
+      const lmb = document.getElementById('load-more-btn');
+      if (lmb) {{
+        lmb.style.display = shown < matched ? 'inline-block' : 'none';
+        lmb.textContent = 'Load More Designs (' + (matched - shown) + ' remaining)';
+      }}
     }}
+    window.addEventListener('scroll', () => {{
+      const tb = document.getElementById('top-btn');
+      if (tb) tb.style.display = window.scrollY > 500 ? 'flex' : 'none';
+    }});
     function prefillOrder(id, name, price) {{
       const el = document.getElementById('model-field');
       if (el) el.value = name + ' (' + id + ') — ' + price;
@@ -740,6 +789,7 @@ def main():
     function addToCart(id, name, inr, usd, img) {{
       if (!cart.find(x => x.id === id)) cart.push({{ id, name, inr, usd, img }});
       saveCart();
+    applyFilters();
       showToast('Added to Cart (' + cart.length + ')');
     }}
     function removeFromCart(id) {{ cart = cart.filter(x => x.id !== id); saveCart(); renderCart(); }}
@@ -763,7 +813,9 @@ def main():
         promo.textContent = ''; sum.innerHTML = ''; return;
       }}
       const t = calcCartTotals();
-      promo.textContent = t.discPct ? ('Bundle Discount Unlocked: ' + t.discPct + '% OFF!') : ('Add ' + (3 - cart.length) + ' more model(s) to unlock 15% OFF');
+      const bar = document.getElementById('cart-bar');
+      if (bar) bar.style.width = Math.min(100, (cart.length / 5) * 100) + '%';
+      promo.textContent = t.discPct === 25 ? 'Max Bundle Discount Unlocked: 25% OFF!' : (t.discPct === 15 ? '15% OFF Unlocked · Add ' + (5 - cart.length) + ' more for 25% OFF!' : ('Add ' + (3 - cart.length) + ' more model(s) to unlock 15% OFF'));
       box.innerHTML = cart.map(x => `
         <div class="cart-row">
           <img src="${{x.img}}" />
@@ -789,6 +841,7 @@ def main():
       cards.forEach(c => grid.appendChild(c));
     }}
     saveCart();
+    applyFilters();
 
     const prevConsent = localStorage.getItem('studio_privacy_consent');
     if (!prevConsent) document.getElementById('consent').style.display = 'block';
