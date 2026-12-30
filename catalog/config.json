@@ -16,5 +16,5 @@
   "upi_id": "8050239240@ybl",
   "upi_payee_name": "Vinod N",
   "razorpay_payment_link": "",
-  "gemini_render_endpoint": ""
+  "gemini_render_endpoint": "https://forgeverse-ai-render.vinodnskandha.workers.dev"
 }
