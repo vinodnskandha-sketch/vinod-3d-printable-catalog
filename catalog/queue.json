@@ -5385,5 +5385,291 @@
       "checks_passed": 15,
       "checks_total": 15
     }
+  },
+  {
+    "id": "music-panflute-bamboo-01",
+    "name": "Pentatonic 5-Tube Pocket Pan Flute (Terracotta)",
+    "archetype": "pan_flute",
+    "series": "Musical Micro-Instruments Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#B55D3C",
+    "accent_hex": "#D9A441",
+    "dark_hex": "#262B31",
+    "tags": [
+      "3dprintable",
+      "music",
+      "instrument",
+      "pan_flute",
+      "pocket",
+      "gift",
+      "viral",
+      "fastprint"
+    ],
+    "summary": "Pentatonic 5-Tube Pocket Pan Flute (Terracotta) \u2014 compact watertight 3D-printable micro musical instrument (92 mm) with STL, BLEND source & print guide.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:35:22.077249+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 84.74,
+        "y": 20.9,
+        "z": 92.0
+      },
+      "vertices": 2328,
+      "triangles": 4584,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 82.98,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "music-panflute-jade-02",
+    "name": "ZenJade 5-Pipe Mini Pan Flute",
+    "archetype": "pan_flute",
+    "series": "Musical Micro-Instruments Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "JP",
+      "US",
+      "IN"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#2D6A4F",
+    "accent_hex": "#E9C46A",
+    "dark_hex": "#1B262C",
+    "tags": [
+      "3dprintable",
+      "music",
+      "instrument",
+      "pan_flute",
+      "pocket",
+      "gift",
+      "viral",
+      "fastprint"
+    ],
+    "summary": "ZenJade 5-Pipe Mini Pan Flute \u2014 compact watertight 3D-printable micro musical instrument (90 mm) with STL, BLEND source & print guide.",
+    "status": "pending"
+  },
+  {
+    "id": "music-panflute-obsidian-03",
+    "name": "Obsidian Gold Pocket Pan Flute",
+    "archetype": "pan_flute",
+    "series": "Musical Micro-Instruments Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "height_mm": 95.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#22272E",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#121519",
+    "tags": [
+      "3dprintable",
+      "music",
+      "instrument",
+      "pan_flute",
+      "pocket",
+      "gift",
+      "viral",
+      "fastprint"
+    ],
+    "summary": "Obsidian Gold Pocket Pan Flute \u2014 compact watertight 3D-printable micro musical instrument (95 mm) with STL, BLEND source & print guide.",
+    "status": "pending"
+  },
+  {
+    "id": "music-horn-gramo-01",
+    "name": "GramoDock Passive Acoustic Phone Amplifier",
+    "archetype": "acoustic_horn",
+    "series": "Musical Micro-Instruments Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 105.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#2B3A4A",
+    "accent_hex": "#D9A441",
+    "dark_hex": "#1B2028",
+    "tags": [
+      "3dprintable",
+      "music",
+      "instrument",
+      "acoustic_horn",
+      "pocket",
+      "gift",
+      "viral",
+      "fastprint"
+    ],
+    "summary": "GramoDock Passive Acoustic Phone Amplifier \u2014 compact watertight 3D-printable micro musical instrument (105 mm) with STL, BLEND source & print guide.",
+    "status": "pending"
+  },
+  {
+    "id": "music-horn-vintage-02",
+    "name": "RetroBrass Smartphone Gramophone Horn",
+    "archetype": "acoustic_horn",
+    "series": "Musical Micro-Instruments Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "height_mm": 110.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#4A2C2A",
+    "accent_hex": "#E8B931",
+    "dark_hex": "#1F1615",
+    "tags": [
+      "3dprintable",
+      "music",
+      "instrument",
+      "acoustic_horn",
+      "pocket",
+      "gift",
+      "viral",
+      "fastprint"
+    ],
+    "summary": "RetroBrass Smartphone Gramophone Horn \u2014 compact watertight 3D-printable micro musical instrument (110 mm) with STL, BLEND source & print guide.",
+    "status": "pending"
+  },
+  {
+    "id": "music-horn-nordic-03",
+    "name": "Nordic Slate Acoustic Desk Phone Horn",
+    "archetype": "acoustic_horn",
+    "series": "Musical Micro-Instruments Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP"
+    ],
+    "height_mm": 102.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#334155",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#0F172A",
+    "tags": [
+      "3dprintable",
+      "music",
+      "instrument",
+      "acoustic_horn",
+      "pocket",
+      "gift",
+      "viral",
+      "fastprint"
+    ],
+    "summary": "Nordic Slate Acoustic Desk Phone Horn \u2014 compact watertight 3D-printable micro musical instrument (102 mm) with STL, BLEND source & print guide.",
+    "status": "pending"
+  },
+  {
+    "id": "music-kalimba-walnut-01",
+    "name": "PalmKalimba 7-Key Mini Resonator Body",
+    "archetype": "kalimba_body",
+    "series": "Musical Micro-Instruments Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 88.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#7C4D32",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#231F20",
+    "tags": [
+      "3dprintable",
+      "music",
+      "instrument",
+      "kalimba_body",
+      "pocket",
+      "gift",
+      "viral",
+      "fastprint"
+    ],
+    "summary": "PalmKalimba 7-Key Mini Resonator Body \u2014 compact watertight 3D-printable micro musical instrument (88 mm) with STL, BLEND source & print guide.",
+    "status": "pending"
+  },
+  {
+    "id": "music-kalimba-indigo-02",
+    "name": "IndigoBrass Pocket Thumb-Kalimba Box",
+    "archetype": "kalimba_body",
+    "series": "Musical Micro-Instruments Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "JP"
+    ],
+    "height_mm": 85.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#1E3A5F",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#0F172A",
+    "tags": [
+      "3dprintable",
+      "music",
+      "instrument",
+      "kalimba_body",
+      "pocket",
+      "gift",
+      "viral",
+      "fastprint"
+    ],
+    "summary": "IndigoBrass Pocket Thumb-Kalimba Box \u2014 compact watertight 3D-printable micro musical instrument (85 mm) with STL, BLEND source & print guide.",
+    "status": "pending"
+  },
+  {
+    "id": "music-kalimba-sage-03",
+    "name": "SageWood Mini Acoustic Kalimba Shell",
+    "archetype": "kalimba_body",
+    "series": "Musical Micro-Instruments Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "JP",
+      "US"
+    ],
+    "height_mm": 86.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#52796F",
+    "accent_hex": "#F2CC8F",
+    "dark_hex": "#2F3E46",
+    "tags": [
+      "3dprintable",
+      "music",
+      "instrument",
+      "kalimba_body",
+      "pocket",
+      "gift",
+      "viral",
+      "fastprint"
+    ],
+    "summary": "SageWood Mini Acoustic Kalimba Shell \u2014 compact watertight 3D-printable micro musical instrument (86 mm) with STL, BLEND source & print guide.",
+    "status": "pending"
   }
 ]
