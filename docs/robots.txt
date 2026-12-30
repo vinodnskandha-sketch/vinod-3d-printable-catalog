@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Sitemap: https://forgeverse-3d.pages.dev/sitemap.xml
 
 # Block bulk AI & image scrapers from harvesting studio renders
 User-agent: GPTBot
