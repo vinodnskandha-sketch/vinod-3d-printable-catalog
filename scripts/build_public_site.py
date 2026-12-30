@@ -52,6 +52,8 @@ def category_of(item: dict) -> str:
         return "Bundles"
     if arch in ("organic_vase", "organic_lotus"):
         return "Organic & Nature"
+    if arch in ("epic_archer", "epic_mace", "epic_divine", "epic_artifact"):
+        return "Ramayana & Mahabharata Miniatures"
     if arch in ("cinematic_legend", "flexi_dragon"):
         return "Flagship Micro-Detail Series"
     if arch in ("pan_flute", "acoustic_horn", "kalimba_body"):
@@ -812,9 +814,9 @@ def main():
           html: '<p style="font-size:13px;color:var(--muted);line-height:1.7;"><strong>1. Personal Use License:</strong> Standard purchases grant a non-exclusive, lifetime personal license to 3D print models for private use or gifts. Resale, sharing, or redistribution of digital STL/OBJ/BLEND files is strictly prohibited.<br/><strong>2. Commercial Print-Farm License:</strong> Commercial rights to sell physical 3D prints are available via the Commercial tier or direct inquiry.<br/><strong>3. Original IP:</strong> All catalog designs are original studio creations engineered for FDM &amp; resin printing.</p>'
         }},
         refund: {{
-          title: 'Digital Delivery &amp; Refund Policy',
-          sub: 'Instant Gumroad &amp; Verified UPI Delivery',
-          html: '<p style="font-size:13px;color:var(--muted);line-height:1.7;"><strong>1. Delivery:</strong> Gumroad card orders deliver immediately; Verified UPI orders are fulfilled to your email right after UTR verification.<br/><strong>2. Mesh Guarantee:</strong> Every STL is verified watertight (0 non-manifold edges). If you encounter any slicing or geometry issue within 7 days, email <strong>' + CONTACT_EMAIL + '</strong> with your Order Ref for a free repaired file or replacement.<br/><strong>3. Digital Goods:</strong> Due to the nature of digital STL downloads, refunds apply to duplicate payments or unresolvable file defects.</p>'
+          title: 'Digital Delivery &amp; Replacement Policy',
+          sub: 'All Digital 3D File Sales Are Final · Re-Download Support Only',
+          html: '<p style="font-size:13px;color:var(--muted);line-height:1.7;"><strong>1. Digital Delivery:</strong> Gumroad card orders deliver immediately; Verified UPI orders are fulfilled to your email right after UTR verification.<br/><strong>2. Broken / Corrupted File Support:</strong> Every STL is verified watertight (0 non-manifold edges). If your downloaded file is corrupted or has a 3D mesh issue, email <strong>' + CONTACT_EMAIL + '</strong> with your Order Ref and we will share a clean re-download copy or repaired mesh file.<br/><strong>3. No Refunds Beyond Re-Download:</strong> Because these are digital 3D model files (STL/OBJ/BLEND), all sales are final. We provide a replacement re-download copy for broken files only—no monetary refunds or claims beyond file replacement.</p>'
         }}
       }};
       const p = policies[kind] || policies.privacy;
