@@ -171,11 +171,58 @@ def main():
     singles = [x for x in verified_items if x.get("archetype") != "bundle"]
     free_samples = [x for x in verified_items if x.get("free_stl_rel")]
 
+    ARCHETYPE_LABELS = {
+        "shadow_lamp": "Shadow-Projection LED Lamps",
+        "epic_divine": "Indian Epics — Divine & Sage Collection",
+        "epic_archer": "Indian Epics — Royal Archers (Ramayana & Mahabharata)",
+        "epic_mace": "Indian Epics — Gada Warriors (Hanuman & Bhima)",
+        "epic_artifact": "Indian Epics — Sacred Temples & Artifacts",
+        "seasonal_newyear": "Geometric Desk Trophies & Awards",
+        "functional_gadget": "Desk Stands & Cable Organizers",
+        "superhero_original": "Original Armored Hero Collectibles",
+        "functional_physics": "Precision Solar Sundials",
+        "sundial_slim": "Ultra-Thin Pocket Sundials (Fast Print)",
+        "hex_pot": "HexaBloom Self-Watering Desk Pots",
+        "spiral_pot": "HelixTwist Ribbed Pen & Plant Pots",
+        "home_planter": "Fluted Ceramic-Style Succulent Planters",
+        "wall_hook": "ApexMount Heavy-Duty Wall & Key Hooks",
+        "gyro_fidget": "OrbitSpin Gyroscopic Fidget Rings",
+        "paladin": "Clockwork & Mecha Paladin Bots",
+        "sentinel": "Chibi Sentinel & Guardian Bots",
+        "cosmonaut": "Pocket Cosmonaut & Explorer Droids",
+        "scout": "Recon Scout & Cyber Droids",
+        "heritage_diya": "Festive Lotus Tea-Light Diyas",
+        "cultural_diorama": "Zen Bonsai Torii Gates",
+        "castle_tower": "Tabletop Citadel Watchtowers",
+        "cricket_collectible": "Cricket Batter Collector Figurines",
+        "shadow_caddy": "Eclipse Shadow-Dial Desk Caddies",
+        "organic_vase": "DuneWave Organic Sculptural Vases",
+        "organic_lotus": "BloomLotus Organic Ring & Tea-Light Dishes",
+        "pan_flute": "Pentatonic Pocket Pan Flutes",
+        "acoustic_horn": "GramoDock Passive Phone Amplifiers",
+        "kalimba_body": "PalmKalimba Mini Resonator Bodies",
+        "flexi_dragon": "Articulated 12-Segment Mech-Dragons",
+        "cinematic_legend": "Cinematic Armored Legends (Flagship)",
+        "seasonal_holiday": "Holiday Sleigh & Gift Crate",
+    }
+
+    family_map = {}
+    family_order = []
+    for item in singles:
+        arch = item.get("archetype") or item["id"]
+        if arch not in family_map:
+            family_map[arch] = []
+            family_order.append(arch)
+        family_map[arch].append(item)
+
+    family_groups = [(arch, ARCHETYPE_LABELS.get(arch, family_map[arch][0]["name"]), family_map[arch]) for arch in family_order]
+
     categories = sorted({x["category"] for x in singles})
-    cat_btns = f'<button class="pill active" data-cat="ALL" onclick="setCat(this)">All ({len(singles)})</button>'
+    cat_btns = f'<button class="pill active" data-cat="ALL" onclick="setCat(this)">All ({len(family_groups)} Collections)</button>'
     for cat in categories:
-        cnt = sum(1 for x in singles if x["category"] == cat)
-        cat_btns += f'<button class="pill" data-cat="{esc(cat)}" onclick="setCat(this)">{esc(cat)} ({cnt})</button>'
+        cnt = sum(1 for _, _, mems in family_groups if mems[0]["category"] == cat)
+        if cnt:
+            cat_btns += f'<button class="pill" data-cat="{esc(cat)}" onclick="setCat(this)">{esc(cat)} ({cnt})</button>'
 
     region_defs = [("ALL", "All Regions"), ("US", "US"), ("IN", "India"), ("JP", "Japan"), ("GLOBAL", "Global")]
     reg_btns = "".join(
@@ -231,9 +278,105 @@ def main():
           </div>
         </article>"""
 
+    family_client_data = {}
+
+    def render_family_card(fam_id, fam_title, members):
+        m = members[0]
+        variants_payload = []
+        all_regs = set()
+        search_parts = [fam_title, fam_id]
+        for v in members:
+            qa = v.get("qa") or {}
+            dims = qa.get("dimensions_mm")
+            dim_txt = f"{dims['x']}×{dims['y']}×{dims['z']} mm" if dims else "Multi-Model Pack"
+            inr = int(round(float(v["price_usd"]) * USD_TO_INR))
+            regs = v.get("regions") or ["GLOBAL"]
+            all_regs.update(regs)
+            search_parts.extend([v["name"], v["id"], v.get("category", ""), " ".join(v.get("tags", []))])
+            variants_payload.append(
+                {
+                    "id": v["id"],
+                    "name": v["name"],
+                    "hero": v.get("hero_rel") or "",
+                    "angles": v.get("angle_rels") or ([v["hero_rel"]] if v.get("hero_rel") else []),
+                    "dim": dim_txt,
+                    "price_usd": round(float(v["price_usd"]), 2),
+                    "price_inr": inr,
+                    "free_stl": v.get("free_stl_rel") or "",
+                    "cults": v.get("cults3d_url") or "",
+                    "primary_hex": v.get("primary_hex") or "#c8a45d",
+                    "accent_hex": v.get("accent_hex") or "#38bdf8",
+                    "specs": estimate_print_specs(v),
+                    "savings": estimate_print_savings(v),
+                }
+            )
+        family_client_data[fam_id] = {"title": fam_title, "category": m["category"], "variants": variants_payload}
+        v0 = variants_payload[0]
+        regs_str = ",".join(sorted(all_regs))
+        vol_num = float((m.get("qa") or {}).get("estimated_volume_cm3") or 9999)
+        search_blob = esc(" ".join(search_parts).lower())
+
+        # Color / variant dots
+        swatch_html = ""
+        if len(variants_payload) > 1:
+            dots = []
+            for i, vp in enumerate(variants_payload[:10]):
+                act = " active" if i == 0 else ""
+                bg = f"linear-gradient(135deg, {vp['primary_hex']} 55%, {vp['accent_hex']} 100%)"
+                dots.append(
+                    f'<button class="v-dot{act}" style="background:{bg};" title="{esc(vp["name"])}" '
+                    f'onclick="selectVariant(\'{esc(fam_id)}\', {i})"></button>'
+                )
+            extra = (
+                f'<button class="v-more" onclick="openVariantsModal(\'{esc(fam_id)}\')">+{len(variants_payload)-10} more</button>'
+                if len(variants_payload) > 10
+                else ""
+            )
+            swatch_html = (
+                f'<div class="v-bar">'
+                f'<div class="v-dots">{"".join(dots)}{extra}</div>'
+                f'<button class="v-all-btn" onclick="openVariantsModal(\'{esc(fam_id)}\')">All {len(variants_payload)} Variants ↗</button>'
+                f'</div>'
+            )
+
+        var_badge = f'<span class="tag">{esc(m["category"])} · {len(variants_payload)} Variants</span>' if len(variants_payload) > 1 else f'<span class="tag">{esc(m["category"])}</span>'
+        if v0["free_stl"]:
+            pill_html = f'<span class="price-pill free-pill" data-f="pill"><s>${v0["price_usd"]:.2f}</s> FREE · New Year Drop</span>'
+            btns_html = (
+                f'<a class="btn free" href="{esc(v0["free_stl"])}" download>Download Free STL</a>'
+                f'<button class="btn ghost" onclick="open3DViewer(\'{esc(v0["free_stl"])}\', \'{esc(v0["name"])}\')">360° 3D Spin</button>'
+            )
+        else:
+            pill_html = f'<span class="price-pill" data-f="pill">${v0["price_usd"]:.2f} / ₹{v0["price_inr"]}</span>'
+            btns_html = (
+                f'<button class="btn primary" onclick="addToCart(\'{esc(v0["id"])}\', \'{esc(v0["name"])}\', {v0["price_inr"]}, {v0["price_usd"]:.2f}, \'{esc(v0["hero"])}\')">+ Add to Cart</button>'
+                f'<button class="btn order" onclick="openUpiCheckout(\'{esc(v0["id"])}\', \'{esc(v0["name"])}\', {v0["price_inr"]}, {v0["price_usd"]:.2f})">Buy Now</button>'
+                f'<button class="btn ghost" data-imgs="{esc(json.dumps(v0["angles"]))}" onclick="openTurntableModal(this, \'{esc(v0["name"])}\', \'{esc(v0["dim"])}\')">360°</button>'
+            )
+
+        return f"""
+        <article class="card reveal" id="fam-{esc(fam_id)}" data-fam="{esc(fam_id)}" data-cat="{esc(m['category'])}" data-reg="{esc(regs_str)}" data-price="{v0['price_usd']:.2f}" data-vol="{vol_num:.1f}" data-search="{search_blob}">
+          <div class="thumb">
+            <img data-f="img" src="{esc(v0['hero'])}" alt="{esc(v0['name'])}" loading="lazy" />
+            <div class="thumb-top">
+              {var_badge}
+              {pill_html}
+            </div>
+          </div>
+          <div class="body">
+            <div class="fam-kicker">{esc(fam_title)}</div>
+            {swatch_html}
+            <div class="meta-row"><span class="dim" data-f="dim">{esc(v0['dim'])}</span><span class="dim">0 Non-Manifold</span></div>
+            <h3 data-f="name">{esc(v0['name'])}</h3>
+            <div class="specs" data-f="specs">{esc(v0['specs'])}</div>
+            <div class="savings" data-f="savings">{esc(v0['savings'])}</div>
+            <div class="btns" data-f="btns">{btns_html}</div>
+          </div>
+        </article>"""
+
     free_html = "".join(render_card(m) for m in free_samples)
     bundle_html = "".join(render_card(m, is_bundle=True) for m in bundles)
-    single_html = "".join(render_card(m) for m in singles)
+    single_html = "".join(render_family_card(fid, ftitle, mems) for fid, ftitle, mems in family_groups)
 
     page = f"""<!doctype html>
 <html lang="en" data-theme="dark">
@@ -348,6 +491,18 @@ def main():
     .price-pill {{ background:rgba(6,8,12,.82); backdrop-filter:blur(8px); color:#fff; border:1px solid rgba(255,255,255,.14); padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }}
     .free-pill {{ background:rgba(16,60,42,.92); color:#6ee7b7; border-color:rgba(110,231,183,.45); }}
     .free-pill s {{ opacity:.65; margin-right:4px; }}
+    .fam-kicker {{ font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:700; margin-bottom:6px; }}
+    .v-bar {{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; padding:6px 8px; background:var(--bg); border:1px solid var(--border); border-radius:10px; flex-wrap:wrap; }}
+    .v-dots {{ display:flex; gap:5px; align-items:center; flex-wrap:wrap; }}
+    .v-dot {{ width:17px; height:17px; border-radius:50%; border:2px solid rgba(255,255,255,.22); cursor:pointer; padding:0; transition:transform .14s, border-color .14s; }}
+    .v-dot:hover {{ transform:scale(1.2); border-color:#fff; }}
+    .v-dot.active {{ border-color:var(--accent); transform:scale(1.18); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent); }}
+    .v-more, .v-all-btn {{ background:transparent; border:1px solid var(--border); color:var(--accent2); font-size:10.5px; font-weight:600; border-radius:999px; padding:2px 8px; cursor:pointer; }}
+    .v-all-btn:hover, .v-more:hover {{ border-color:var(--accent); color:var(--accent); }}
+    .v-grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; max-height:65vh; overflow-y:auto; padding-right:4px; }}
+    .v-item {{ background:var(--bg); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }}
+    .v-item img {{ width:100%; height:150px; object-fit:cover; background:#070a0f; }}
+    .v-item-body {{ padding:10px; display:flex; flex-direction:column; flex:1; gap:6px; }}
     .body {{ padding:16px 17px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }}
     .meta-row {{ display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px; }}
     .tag {{ background:rgba(6,8,12,.78); backdrop-filter:blur(8px); color:var(--accent); border:1px solid rgba(214,178,110,.35); padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:600; }}
@@ -525,7 +680,7 @@ def main():
     <h2 id="bundles">Discounted Collector Bundles (Save 33%)</h2>
     <section class="grid">{bundle_html}</section>
 
-    <h2 id="catalog">Complete 3D Printable Catalog ({len(singles)} Models)</h2>
+    <h2 id="catalog">Complete 3D Printable Catalog ({len(family_groups)} Model Types · {len(singles)} Color &amp; Character Variants)</h2>
     <div class="filter-bar">
       <div class="filter-row">
         <input class="search" id="search" type="search" placeholder="Search sundial, shaded lamp, gyro, diya, torii, castle, hero..." oninput="applyFilters()" />
@@ -699,6 +854,60 @@ def main():
       btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active'); activeReg = btn.dataset.reg; applyFilters();
     }}
+    const FAMILY_DATA = {json.dumps(family_client_data)};
+    function selectVariant(famId, idx) {{
+      const fam = FAMILY_DATA[famId];
+      if (!fam || !fam.variants[idx]) return;
+      const v = fam.variants[idx];
+      const card = document.getElementById('fam-' + famId);
+      if (!card) return;
+      card.querySelectorAll('.v-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+      const img = card.querySelector('[data-f="img"]'); if (img) {{ img.src = v.hero; img.alt = v.name; }}
+      const nm = card.querySelector('[data-f="name"]'); if (nm) nm.textContent = v.name;
+      const dm = card.querySelector('[data-f="dim"]'); if (dm) dm.textContent = v.dim;
+      const sp = card.querySelector('[data-f="specs"]'); if (sp) sp.textContent = v.specs;
+      const sv = card.querySelector('[data-f="savings"]'); if (sv) sv.textContent = v.savings;
+      const pill = card.querySelector('[data-f="pill"]');
+      const btns = card.querySelector('[data-f="btns"]');
+      const safeName = v.name.replace(/'/g, "\\'");
+      const safeId = v.id.replace(/'/g, "\\'");
+      const safeHero = v.hero.replace(/'/g, "\\'");
+      const safeDim = v.dim.replace(/'/g, "\\'");
+      if (v.free_stl) {{
+        if (pill) {{ pill.className = 'price-pill free-pill'; pill.innerHTML = '<s>$' + v.price_usd.toFixed(2) + '</s> FREE · New Year Drop'; }}
+        if (btns) btns.innerHTML = `<a class="btn free" href="${{v.free_stl}}" download>Download Free STL</a><button class="btn ghost" onclick="open3DViewer('${{v.free_stl}}', '${{safeName}}')">360° 3D Spin</button>`;
+      }} else {{
+        if (pill) {{ pill.className = 'price-pill'; pill.textContent = '$' + v.price_usd.toFixed(2) + ' / ₹' + v.price_inr; }}
+        if (btns) btns.innerHTML = `<button class="btn primary" onclick="addToCart('${{safeId}}', '${{safeName}}', ${{v.price_inr}}, ${{v.price_usd.toFixed(2)}}, '${{safeHero}}')">+ Add to Cart</button><button class="btn order" onclick="openUpiCheckout('${{safeId}}', '${{safeName}}', ${{v.price_inr}}, ${{v.price_usd.toFixed(2)}})">Buy Now</button><button class="btn ghost" data-imgs='${{JSON.stringify(v.angles)}}' onclick="openTurntableModal(this, '${{safeName}}', '${{safeDim}}')">360°</button>`;
+      }}
+    }}
+    function openVariantsModal(famId) {{
+      if (ttTimer) {{ clearInterval(ttTimer); ttTimer = null; }}
+      const fam = FAMILY_DATA[famId];
+      if (!fam) return;
+      document.getElementById('m-title').textContent = fam.title + ' (' + fam.variants.length + ' Variants)';
+      document.getElementById('m-sub').textContent = 'Select any color or edition below for instant 360° preview, cart, or UPI checkout';
+      document.getElementById('m-body').innerHTML = '<div class="v-grid">' + fam.variants.map((v, idx) => {{
+        const safeName = v.name.replace(/'/g, "\\'");
+        const safeId = v.id.replace(/'/g, "\\'");
+        const safeHero = v.hero.replace(/'/g, "\\'");
+        const safeDim = v.dim.replace(/'/g, "\\'");
+        const priceTxt = v.free_stl ? '<span style="color:#6ee7b7;font-weight:700;">FREE · New Year Drop</span>' : `<strong style="color:var(--accent);">$${{v.price_usd.toFixed(2)}} / ₹${{v.price_inr}}</strong>`;
+        const actBtns = v.free_stl
+          ? `<a class="btn free" href="${{v.free_stl}}" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('${{v.free_stl}}', '${{safeName}}')">3D</button>`
+          : `<button class="btn primary" onclick="addToCart('${{safeId}}', '${{safeName}}', ${{v.price_inr}}, ${{v.price_usd.toFixed(2)}}, '${{safeHero}}')">+ Cart</button><button class="btn order" onclick="openUpiCheckout('${{safeId}}', '${{safeName}}', ${{v.price_inr}}, ${{v.price_usd.toFixed(2)}})">Buy</button><button class="btn ghost" data-imgs='${{JSON.stringify(v.angles)}}' onclick="openTurntableModal(this, '${{safeName}}', '${{safeDim}}')">360°</button>`;
+        return `<div class="v-item">
+          <img src="${{v.hero}}" alt="${{v.name}}" loading="lazy" />
+          <div class="v-item-body">
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:50%;display:inline-block;background:linear-gradient(135deg,${{v.primary_hex}},${{v.accent_hex}});border:1px solid rgba(255,255,255,.3);"></span><span style="font-size:11px;color:var(--muted);">${{v.dim}}</span></div>
+            <div style="font-size:12.5px;font-weight:700;line-height:1.3;">${{v.name}}</div>
+            <div style="font-size:11.5px;">${{priceTxt}}</div>
+            <div class="btns" style="margin-top:auto;">${{actBtns}}</div>
+          </div>
+        </div>`;
+      }}).join('') + '</div>';
+      document.getElementById('modal').style.display = 'flex';
+    }}
     let visibleLimit = 12;
     function loadMore() {{ visibleLimit += 12; applyFilters(); }}
     function applyFilters() {{
@@ -711,6 +920,10 @@ def main():
         const okQ = !q || (card.dataset.search || '').includes(q);
         if (okCat && okReg && okQ) {{
           matched++;
+          if (q && card.dataset.fam && FAMILY_DATA[card.dataset.fam]) {{
+            const vi = FAMILY_DATA[card.dataset.fam].variants.findIndex(v => (v.name + ' ' + v.id).toLowerCase().includes(q));
+            if (vi >= 0) selectVariant(card.dataset.fam, vi);
+          }}
           if (shown < visibleLimit) {{ card.style.display = 'flex'; shown++; }}
           else {{ card.style.display = 'none'; }}
         }} else {{
@@ -718,11 +931,11 @@ def main():
         }}
       }});
       const rc = document.getElementById('results-count');
-      if (rc) rc.textContent = 'Showing ' + shown + ' of ' + matched + ' verified designs';
+      if (rc) rc.textContent = 'Showing ' + shown + ' of ' + matched + ' model collections (click color dots or All Variants to browse every color)';
       const lmb = document.getElementById('load-more-btn');
       if (lmb) {{
         lmb.style.display = shown < matched ? 'inline-block' : 'none';
-        lmb.textContent = 'Load More Designs (' + (matched - shown) + ' remaining)';
+        lmb.textContent = 'Load More Collections (' + (matched - shown) + ' remaining)';
       }}
     }}
     window.addEventListener('scroll', () => {{
