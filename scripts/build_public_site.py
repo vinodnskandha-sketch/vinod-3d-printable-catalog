@@ -71,6 +71,22 @@ def category_of(item: dict) -> str:
     return "Characters & Heroes"
 
 
+def estimate_print_specs(item: dict) -> str:
+    arch = item.get("archetype", "")
+    qa = item.get("qa") or {}
+    vol = float(qa.get("estimated_volume_cm3") or 90.0)
+    est_hrs = max(0.6, round((vol * 0.30) / 14.0, 1))
+    if arch in ("hex_pot", "spiral_pot", "home_planter", "wall_hook", "functional_physics"):
+        return f"PETG / PLA+ · 215°C / 65°C · 0.16mm · 60mm/s · 20% Infill · ~{est_hrs}h"
+    if arch in ("sundial_slim", "gyro_fidget", "functional_gadget", "organic_vase", "organic_lotus", "heritage_diya"):
+        return f"PLA / PLA+ · 205°C / 60°C · 0.16mm · 60mm/s · No Supports · ~{est_hrs}h"
+    if arch in ("shadow_lamp", "shadow_caddy", "pan_flute", "acoustic_horn", "kalimba_body", "cultural_diorama", "castle_tower"):
+        return f"PLA+ Matte · 205°C / 60°C · 0.16mm · 55mm/s · 15% Gyroid · ~{est_hrs}h"
+    if arch == "bundle":
+        return "PLA / PETG · 205–230°C / 60°C · 0.12–0.16mm · 50–60mm/s · FDM & Resin"
+    return f"PLA+ / Resin · 205°C / 60°C · 0.12mm · 50mm/s · Tree Supports · ~{est_hrs}h"
+
+
 def estimate_print_savings(item: dict) -> str:
     qa = item.get("qa") or {}
     vol_cm3 = float(qa.get("estimated_volume_cm3") or 0)
@@ -193,6 +209,7 @@ def main():
             else ""
         )
         savings_txt = estimate_print_savings(m)
+        specs_txt = estimate_print_specs(m)
         vol_num = float((m.get("qa") or {}).get("estimated_volume_cm3") or 9999)
         search_blob = esc(f"{m['name']} {m['id']} {m.get('category','')} {regs} {' '.join(m.get('tags',[]))}".lower())
         return f"""
@@ -207,6 +224,7 @@ def main():
           <div class="body">
             <div class="meta-row"><span class="dim">{esc(dim_txt)}</span><span class="dim">0 Non-Manifold</span></div>
             <h3>{esc(m['name'])}</h3>
+            <div class="specs">{esc(specs_txt)}</div>
             <div class="savings">{esc(savings_txt)}</div>
             <div class="btns">{buy_btn}{free_btn}{cults_btn}</div>
           </div>
@@ -310,6 +328,7 @@ def main():
     .tag.bundle {{ background:rgba(16,60,42,.88); color:#6ee7b7; border-color:rgba(110,231,183,.35); }}
     .dim {{ color:var(--muted); }}
     .card h3 {{ margin:0; font-size:15.5px; line-height:1.28; letter-spacing:-.01em; }}
+    .specs {{ font-size:11px; color:var(--muted); background:var(--bg); border:1px solid var(--border); padding:5px 8px; border-radius:7px; line-height:1.4; }}
     .savings {{ font-size:11px; color:var(--ok-fg); background:var(--ok-bg); padding:6px 9px; border-radius:8px; font-weight:500; }}
     .btns {{ display:flex; gap:7px; flex-wrap:wrap; margin-top:auto; padding-top:8px; }}
     .btn {{ display:inline-block; padding:8px 13px; border-radius:10px; font-size:12px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--text); cursor:pointer; background:transparent; transition:all .15s; }}
