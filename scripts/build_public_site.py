@@ -209,6 +209,20 @@ def main():
     .tier {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }}
     .tier strong {{ font-size:13px; display:block; margin-bottom:3px; }}
     .tier span {{ font-size:12px; color:var(--muted); }}
+    .customizer {{ border:1px solid var(--accent); background:var(--card); border-radius:18px; padding:26px; margin-bottom:36px; box-shadow:var(--shadow); }}
+    .cust-grid {{ display:grid; grid-template-columns:1.1fr 1fr; gap:22px; align-items:start; }}
+    @media (max-width:860px) {{ .cust-grid {{ grid-template-columns:1fr; }} }}
+    .upload-row {{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0; }}
+    .up-slot {{ border:1px dashed var(--border); border-radius:10px; padding:10px; text-align:center; background:var(--bg); cursor:pointer; font-size:11.5px; color:var(--muted); }}
+    .up-slot img {{ width:100%; height:76px; object-fit:cover; border-radius:6px; margin-top:6px; display:none; }}
+    .suit-grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; margin:10px 0 14px; }}
+    .suit-btn {{ border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:10px; padding:8px 10px; font-size:12px; cursor:pointer; text-align:left; }}
+    .suit-btn.active {{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 18%, transparent); }}
+    .preview-stage {{ background:#090c11; border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center; }}
+    .preview-stage img.suit-img {{ width:100%; max-height:280px; object-fit:contain; border-radius:10px; }}
+    .face-strip {{ display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap; }}
+    .face-strip img {{ width:54px; height:54px; object-fit:cover; border-radius:50%; border:2px solid var(--accent); }}
+    .step-badge {{ display:inline-block; background:var(--accent); color:var(--accent-fg); font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; margin-right:6px; }}
     h2 {{ margin:42px 0 14px; font-size:20px; letter-spacing:-.01em; }}
     .filter-bar {{ display:flex; flex-direction:column; gap:10px; margin-bottom:18px; background:var(--card); border:1px solid var(--border); padding:14px; border-radius:14px; }}
     .filter-row {{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }}
@@ -274,7 +288,60 @@ def main():
       </div>
     </section>
 
-    <h2 id="free">Free Open-Source Sample Print (Interactive 3D Preview)</h2>
+    <h2 id="custom-hero">Custom Face-to-3D Hero Studio (STL + OBJ)</h2>
+    <section class="customizer">
+      <div class="cust-grid">
+        <div>
+          <div class="eyebrow">Flagship Experience · Custom 3D Figurine Checkout</div>
+          <h3 style="margin:0 0 8px;font-size:20px;">Turn Your Multi-Angle Photos into a 3D Printable Hero</h3>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:13px;">Upload front, left, and right side photos, blend them with your favorite original comic-style armor or collector suit, pick STL + OBJ format, and submit for custom sculpting &amp; print-ready delivery.</p>
+
+          <div style="font-size:12px;font-weight:700;"><span class="step-badge">1</span>Upload Multi-Angle Face Photos (Local Browser Preview)</div>
+          <div class="upload-row">
+            <label class="up-slot">Front View<input type="file" accept="image/*" hidden onchange="previewFace(this,'f-front')" /><img id="f-front" /></label>
+            <label class="up-slot">Left Profile<input type="file" accept="image/*" hidden onchange="previewFace(this,'f-left')" /><img id="f-left" /></label>
+            <label class="up-slot">Right Profile<input type="file" accept="image/*" hidden onchange="previewFace(this,'f-right')" /><img id="f-right" /></label>
+          </div>
+
+          <div style="font-size:12px;font-weight:700;margin-top:12px;"><span class="step-badge">2</span>Choose Character Suit &amp; Blending Style</div>
+          <div class="suit-grid">
+            <button class="suit-btn active" data-suit="Vanguard Shield Hero" data-img="assets/hero-guardian-01.png" data-stl="free/hero-guardian-01.stl" onclick="pickSuit(this)"><strong>Shield Hero</strong><br/><span style="font-size:11px;color:var(--muted);">Armored w/ Shield</span></button>
+            <button class="suit-btn" data-suit="Ironcrest Tech Armor" data-img="assets/hero-aegis-02.png" data-stl="free/bot-sentinel-01.stl" onclick="pickSuit(this)"><strong>Tech Armor</strong><br/><span style="font-size:11px;color:var(--muted);">Reactor Chest Suit</span></button>
+            <button class="suit-btn" data-suit="Solaris Golden Knight" data-img="assets/hero-solar-03.png" data-stl="free/bot-sentinel-01.stl" onclick="pickSuit(this)"><strong>Golden Knight</strong><br/><span style="font-size:11px;color:var(--muted);">Crowned Armor</span></button>
+            <button class="suit-btn" data-suit="Nightwatch Stealth Suit" data-img="assets/hero-shadow-04.png" data-stl="free/bot-sentinel-01.stl" onclick="pickSuit(this)"><strong>Stealth Suit</strong><br/><span style="font-size:11px;color:var(--muted);">Tactical Matte</span></button>
+            <button class="suit-btn" data-suit="Crimson Vanguard Suit" data-img="assets/hero-crimson-05.png" data-stl="free/hero-guardian-01.stl" onclick="pickSuit(this)"><strong>Crimson Suit</strong><br/><span style="font-size:11px;color:var(--muted);">Red &amp; Gold Crest</span></button>
+            <button class="suit-btn" data-suit="Mecha Shogun Armor" data-img="assets/bot-shogun-07.png" data-stl="free/bot-sentinel-01.stl" onclick="pickSuit(this)"><strong>Mecha Shogun</strong><br/><span style="font-size:11px;color:var(--muted);">Samurai Mech</span></button>
+          </div>
+
+          <div style="font-size:12px;font-weight:700;margin-top:8px;"><span class="step-badge">3</span>Format &amp; Scale</div>
+          <div class="btns" style="margin-top:8px;">
+            <select id="cust-format" class="btn" style="background:var(--bg);">
+              <option value="STL + OBJ + BLEND ($9.99 / ₹849)">STL + OBJ + BLEND ($9.99 / ₹849)</option>
+              <option value="STL Only ($7.99 / ₹679)">STL Only ($7.99 / ₹679)</option>
+              <option value="Commercial Pack STL + OBJ ($19.99 / ₹1,699)">Commercial Pack STL + OBJ ($19.99 / ₹1,699)</option>
+            </select>
+            <select id="cust-scale" class="btn" style="background:var(--bg);">
+              <option value="100 mm Desk Scale">100 mm Desk Scale</option>
+              <option value="150 mm Collector Scale">150 mm Collector Scale</option>
+              <option value="75 mm Tabletop Scale">75 mm Tabletop Scale</option>
+            </select>
+          </div>
+          <div class="btns" style="margin-top:14px;">
+            <a class="btn primary" href="#contact" onclick="sendCustomToCheckout()">Proceed to Simple Checkout →</a>
+            <button class="btn ghost" onclick="openSelected3D()">Spin Base Suit in 3D</button>
+          </div>
+        </div>
+
+        <div class="preview-stage">
+          <div style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:8px;" id="stage-label">Selected Suit: Vanguard Shield Hero</div>
+          <img id="stage-img" class="suit-img" src="assets/hero-guardian-01.png" alt="Selected 3D Suit Preview" />
+          <div id="face-strip" class="face-strip"></div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">Photos preview locally in your browser. Once payment is confirmed, your custom blended <strong>.STL + .OBJ</strong> is sculpted &amp; delivered to your email.</div>
+        </div>
+      </div>
+    </section>
+
+    <h2 id="free">Free Open-Source Sample Prints (Interactive 3D Preview)</h2>
     <section class="grid">{free_html}</section>
 
     <h2 id="bundles">Discounted Collector Bundles (Save 33%)</h2>
@@ -366,7 +433,35 @@ def main():
     }}
     function prefillOrder(id, name, price) {{
       const el = document.getElementById('model-field');
-      if (el) el.value = name + ' (' + id + ') — $' + price;
+      if (el) el.value = name + ' (' + id + ') — ' + price;
+    }}
+    let selectedSuit = 'Vanguard Shield Hero';
+    let selectedStl = 'free/hero-guardian-01.stl';
+    const uploadedAngles = {{}};
+    function pickSuit(btn) {{
+      document.querySelectorAll('.suit-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedSuit = btn.dataset.suit;
+      selectedStl = btn.dataset.stl;
+      document.getElementById('stage-label').textContent = 'Selected Suit: ' + selectedSuit;
+      document.getElementById('stage-img').src = btn.dataset.img;
+    }}
+    function previewFace(input, imgId) {{
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = document.getElementById(imgId);
+      img.src = url; img.style.display = 'block';
+      uploadedAngles[imgId] = url;
+      document.getElementById('face-strip').innerHTML = Object.values(uploadedAngles).map(u => '<img src="' + u + '" />').join('');
+    }}
+    function openSelected3D() {{ open3DViewer(selectedStl, selectedSuit); }}
+    function sendCustomToCheckout() {{
+      const fmt = document.getElementById('cust-format').value;
+      const sc = document.getElementById('cust-scale').value;
+      const angles = Object.keys(uploadedAngles).length;
+      const el = document.getElementById('model-field');
+      if (el) el.value = 'CUSTOM FACE-TO-3D: ' + selectedSuit + ' | ' + sc + ' | ' + fmt + ' (' + angles + ' photo angles ready)';
     }}
     function closeModal() {{ document.getElementById('modal').style.display = 'none'; document.getElementById('m-body').innerHTML = ''; }}
     function openImgModal(src, title, sub) {{
