@@ -42,13 +42,17 @@ def hex_to_rgba(hex_color: str, alpha: float = 1.0):
     return (to_lin(r), to_lin(g), to_lin(b), alpha)
 
 
-def make_material(name: str, hex_color: str, roughness: float = 0.42, metallic: float = 0.15):
+def make_material(name: str, hex_color: str, roughness: float = 0.42, metallic: float = 0.15, subsurface: float = 0.0):
     mat = bpy.data.materials.new(name=name)
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
     if bsdf:
         bsdf.inputs["Base Color"].default_value = hex_to_rgba(hex_color)
         bsdf.inputs["Roughness"].default_value = roughness
         bsdf.inputs["Metallic"].default_value = metallic
+        if subsurface > 0 and "Subsurface Weight" in bsdf.inputs:
+            bsdf.inputs["Subsurface Weight"].default_value = subsurface
+            if "Subsurface Scale" in bsdf.inputs:
+                bsdf.inputs["Subsurface Scale"].default_value = 0.03
     return mat
 
 
@@ -105,15 +109,176 @@ def add_cylinder(name, location, radius, depth, vertices, mat, rotation=(0, 0, 0
     return obj
 
 
-def add_sphere(name, location, radius, mat, segments=32, rings=20, scale=(1, 1, 1)):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=radius, location=location)
+def add_sphere(name, location, radius, mat, segments=32, rings=20, scale=(1, 1, 1), rotation=(0, 0, 0)):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=radius, location=location, rotation=rotation)
     obj = bpy.context.active_object
     obj.name = name
     obj.scale = scale
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     assign_mat(obj, mat)
     set_smooth(obj, True)
     return obj
+
+
+def _voxel_sculpt_fuse(objs, name, mat, voxel_size=0.017, smooth_iters=3):
+    """Fuse overlapping anatomical volumes into one watertight, high-poly (~120k-210k tris) organic sculpt."""
+    for obj in objs:
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        for mod in list(obj.modifiers):
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in objs:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.join()
+    sculpt = bpy.context.active_object
+    sculpt.name = name
+    assign_mat(sculpt, mat)
+
+    rem = sculpt.modifiers.new(name="SculptRemesh", type="REMESH")
+    rem.mode = "VOXEL"
+    rem.voxel_size = voxel_size
+    rem.adaptivity = 0.0
+    rem.use_smooth_shade = True
+    bpy.ops.object.modifier_apply(modifier=rem.name)
+
+    if smooth_iters > 0:
+        sm = sculpt.modifiers.new(name="SculptSmooth", type="SMOOTH")
+        sm.factor = 0.5
+        sm.iterations = smooth_iters
+        bpy.ops.object.modifier_apply(modifier=sm.name)
+
+    set_smooth(sculpt, True)
+    return sculpt
+
+
+def _add_sculpted_human_anatomy(
+    skin_parts,
+    detail_parts,
+    tz,
+    hz,
+    head_r,
+    mat_skin,
+    mat_hair,
+    mat_eye,
+    mat_iris,
+    mat_gold=None,
+    beard=False,
+    tilak=True,
+    earrings=True,
+    athletic_build=1.0,
+    arm_pose="heroic",
+    include_torso=True,
+):
+    """Build realistic proportional human head (brow, eyelids, nose, nostrils, lips, cheekbones, jaw, ears) + optional anatomical torso/limbs."""
+    r = head_r
+    # --- 1. PROPORTIONAL CRANIUM, FACIAL MASK, CHEEKBONES & JAWLINE (facing -Y) ---
+    # Cranium front reaches ~ -0.74*r; FaceMask front reaches ~ -0.72*r so eyes/nose/lips project crisply!
+    skin_parts.append(add_sphere("Cranium", (0, 0.08 * r, hz + 0.16 * r), r * 0.84, mat_skin, 32, 20, scale=(0.90, 0.98, 1.02)))
+    skin_parts.append(add_sphere("FaceMask", (0, -0.10 * r, hz - 0.06 * r), r * 0.68, mat_skin, 28, 18, scale=(0.84, 0.90, 1.04)))
+    skin_parts.append(add_sphere("LowerJaw", (0, -0.14 * r, hz - 0.44 * r), r * 0.48, mat_skin, 24, 16, scale=(0.80, 0.88, 0.80)))
+    skin_parts.append(add_sphere("Chin", (0, -0.56 * r, hz - 0.60 * r), r * 0.22, mat_skin, 20, 14, scale=(0.92, 0.78, 0.74)))
+    # Subtle supraorbital brow ridge
+    skin_parts.append(add_sphere("BrowRidge", (0, -0.62 * r, hz + 0.22 * r), r * 0.22, mat_skin, 20, 14, scale=(2.05, 0.52, 0.34)))
+    # Subtle cheekbones (zygomatic arches) + jaw angles + eyelids + ears
+    for s in (-1, 1):
+        skin_parts.append(add_sphere(f"Cheekbone_{s}", (s * 0.38 * r, -0.44 * r, hz - 0.08 * r), r * 0.22, mat_skin, 20, 14, scale=(0.88, 0.72, 0.78)))
+        skin_parts.append(add_sphere(f"JawAngle_{s}", (s * 0.42 * r, -0.06 * r, hz - 0.40 * r), r * 0.22, mat_skin, 18, 12, scale=(0.72, 0.88, 0.82)))
+        # Sculpted eyelids cleanly framing the eyeball
+        skin_parts.append(add_sphere(f"UpperLid_{s}", (s * 0.27 * r, -0.67 * r, hz + 0.13 * r), r * 0.125, mat_skin, 18, 12, scale=(1.22, 0.48, 0.34), rotation=(0, 0, s * math.radians(-10))))
+        skin_parts.append(add_sphere(f"LowerLid_{s}", (s * 0.27 * r, -0.66 * r, hz - 0.02 * r), r * 0.105, mat_skin, 18, 12, scale=(1.15, 0.44, 0.28), rotation=(0, 0, s * math.radians(6))))
+        # Anatomical ear (helix + lobe)
+        skin_parts.append(add_sphere(f"Ear_{s}", (s * 0.76 * r, 0.04 * r, hz - 0.02 * r), r * 0.21, mat_skin, 18, 12, scale=(0.34, 0.66, 1.16), rotation=(0, s * math.radians(-10), s * math.radians(14))))
+        skin_parts.append(add_sphere(f"EarLobe_{s}", (s * 0.74 * r, 0.0, hz - 0.22 * r), r * 0.095, mat_skin, 14, 10, scale=(0.45, 0.62, 0.90)))
+
+    # --- 2. SCULPTED NOSE (BRIDGE, TIP & NOSTRIL ALAE) ---
+    skin_parts.append(add_cylinder("NoseBridge", (0, -0.70 * r, hz + 0.01 * r), r * 0.095, r * 0.34, 16, mat_skin, rotation=(math.radians(-18), 0, 0), bevel_width=0.01))
+    skin_parts.append(add_sphere("NoseTip", (0, -0.84 * r, hz - 0.14 * r), r * 0.115, mat_skin, 20, 14, scale=(0.92, 1.05, 0.82)))
+    for s in (-1, 1):
+        skin_parts.append(add_sphere(f"NostrilAla_{s}", (s * 0.105 * r, -0.75 * r, hz - 0.18 * r), r * 0.08, mat_skin, 16, 12, scale=(0.95, 0.88, 0.68)))
+
+    # --- 3. PHILTRUM & SCULPTED LIPS (CUPID'S BOW + LOWER LIP) ---
+    skin_parts.append(add_sphere("UpperLipL", (-0.085 * r, -0.71 * r, hz - 0.33 * r), r * 0.095, mat_skin, 18, 12, scale=(1.35, 0.68, 0.48), rotation=(0, 0, math.radians(12))))
+    skin_parts.append(add_sphere("UpperLipR", (0.085 * r, -0.71 * r, hz - 0.33 * r), r * 0.095, mat_skin, 18, 12, scale=(1.35, 0.68, 0.48), rotation=(0, 0, math.radians(-12))))
+    skin_parts.append(add_sphere("LowerLip", (0, -0.70 * r, hz - 0.42 * r), r * 0.105, mat_skin, 18, 12, scale=(1.50, 0.72, 0.54)))
+
+    # --- 4. ANATOMICAL NECK (+ OPTIONAL ATHLETIC TORSO & SMOOTHLY JOINTED ARMS) ---
+    neck_z = hz - 0.90 * r
+    skin_parts.append(add_cylinder("NeckCore", (0, 0.02 * r, neck_z), r * 0.42, r * 0.92, 24, mat_skin, bevel_width=0.015))
+    for s in (-1, 1):
+        skin_parts.append(add_cylinder(f"NeckSCM_{s}", (s * 0.22 * r, -0.08 * r, neck_z - 0.06 * r), r * 0.12, r * 0.68, 14, mat_skin, rotation=(math.radians(14), s * math.radians(-18), 0), bevel_width=0.01))
+
+    if include_torso:
+        for s in (-1, 1):
+            skin_parts.append(add_sphere(f"Trap_{s}", (s * 0.38, 0.04, tz + 2.16), 0.22 * athletic_build, mat_skin, 18, 12, scale=(1.15, 0.75, 0.62)))
+            # Sleek flat athletic pectorals (natural male warrior silhouette)
+            skin_parts.append(add_sphere(f"Pec_{s}", (s * 0.24 * athletic_build, -0.18, tz + 1.92), 0.28 * athletic_build, mat_skin, 20, 14, scale=(1.08, 0.52, 0.74)))
+            skin_parts.append(add_sphere(f"Deltoid_{s}", (s * 0.62 * athletic_build, -0.02, tz + 2.02), 0.23 * athletic_build, mat_skin, 20, 14, scale=(0.92, 0.88, 1.02)))
+            ax = s * 0.68 * athletic_build
+            if arm_pose == "divine":
+                skin_parts.append(add_cylinder(f"UpperArm_{s}", (ax, -0.05, tz + 1.78), 0.135 * athletic_build, 0.52, 18, mat_skin, rotation=(math.radians(20), s * math.radians(10), 0), bevel_width=0.01))
+                skin_parts.append(add_sphere(f"Elbow_{s}", (ax * 0.96, -0.14, tz + 1.56), 0.135 * athletic_build, mat_skin, 16, 12))
+                skin_parts.append(add_cylinder(f"Forearm_{s}", (ax * 0.84, -0.28, tz + 1.48), 0.118 * athletic_build, 0.46, 18, mat_skin, rotation=(math.radians(64), s * math.radians(-18), 0), bevel_width=0.01))
+                skin_parts.append(add_sphere(f"Hand_{s}", (ax * 0.68, -0.44, tz + 1.42), 0.125 * athletic_build, mat_skin, 16, 12, scale=(0.85, 1.15, 0.80)))
+            else:
+                skin_parts.append(add_cylinder(f"UpperArm_{s}", (ax, -0.04, tz + 1.76), 0.155 * athletic_build, 0.54, 18, mat_skin, rotation=(math.radians(10), s * math.radians(8), 0), bevel_width=0.01))
+                skin_parts.append(add_sphere(f"Elbow_{s}", (ax * 1.02, -0.09, tz + 1.52), 0.15 * athletic_build, mat_skin, 16, 12))
+                skin_parts.append(add_cylinder(f"Forearm_{s}", (ax * 1.02, -0.15, tz + 1.32), 0.132 * athletic_build, 0.46, 18, mat_skin, rotation=(math.radians(22), s * math.radians(-4), 0), bevel_width=0.01))
+                skin_parts.append(add_sphere(f"Hand_{s}", (ax * 1.00, -0.24, tz + 1.10), 0.135 * athletic_build, mat_skin, 16, 12, scale=(0.82, 1.08, 0.92)))
+        skin_parts.append(add_sphere("TorsoUpper", (0, 0.0, tz + 1.84), 0.50 * athletic_build, mat_skin, 24, 16, scale=(1.06, 0.64, 1.02)))
+        skin_parts.append(add_sphere("TorsoMid", (0, -0.02, tz + 1.44), 0.42 * athletic_build, mat_skin, 24, 16, scale=(0.96, 0.62, 0.95)))
+
+    # --- 5. CRISP FACIAL MICRO-DETAILS (SERENE DEEPER-SET EYES, IRISES, EYEBROWS, TILAK, HAIR, BEARD, EARRINGS) ---
+    for s in (-1, 1):
+        detail_parts.append(add_sphere(f"Eyeball_{s}", (s * 0.27 * r, -0.64 * r, hz + 0.055 * r), r * 0.092, mat_eye, 20, 14, scale=(1.08, 0.65, 0.80)))
+        detail_parts.append(add_sphere(f"Iris_{s}", (s * 0.27 * r, -0.695 * r, hz + 0.055 * r), r * 0.050, mat_iris, 16, 12, scale=(1.0, 0.42, 1.0)))
+        detail_parts.append(add_sphere(f"Eyebrow_{s}", (s * 0.28 * r, -0.71 * r, hz + 0.205 * r), r * 0.132, mat_hair, 16, 10, scale=(1.32, 0.26, 0.22), rotation=(0, s * math.radians(-8), s * math.radians(-10))))
+        if earrings and mat_gold:
+            detail_parts.append(add_cylinder(f"Kundala_{s}", (s * 0.80 * r, 0.0, hz - 0.32 * r), r * 0.14, r * 0.05, 20, mat_gold, rotation=(0, math.pi / 2, 0), bevel_width=0.01))
+    if tilak and mat_gold:
+        detail_parts.append(add_cube("ForeheadTilak", (0, -0.74 * r, hz + 0.32 * r), (r * 0.075, r * 0.04, r * 0.20), mat_gold, 0.01, 2))
+    # Flowing sculpted hair volume at back & sides of cranium
+    detail_parts.append(add_sphere("HairCap", (0, 0.18 * r, hz + 0.20 * r), r * 0.86, mat_hair, 28, 18, scale=(0.95, 1.02, 1.00)))
+    detail_parts.append(add_sphere("HairBack", (0, 0.54 * r, hz - 0.12 * r), r * 0.48, mat_hair, 22, 14, scale=(1.02, 0.70, 1.12)))
+    if beard:
+        detail_parts.append(add_sphere("MustacheL", (-0.15 * r, -0.73 * r, hz - 0.28 * r), r * 0.105, mat_hair, 16, 10, scale=(1.40, 0.58, 0.44), rotation=(0, math.radians(-12), math.radians(14))))
+        detail_parts.append(add_sphere("MustacheR", (0.15 * r, -0.73 * r, hz - 0.28 * r), r * 0.105, mat_hair, 16, 10, scale=(1.40, 0.58, 0.44), rotation=(0, math.radians(12), math.radians(-14))))
+        detail_parts.append(add_sphere("RoyalBeard", (0, -0.52 * r, hz - 0.60 * r), r * 0.34, mat_hair, 22, 14, scale=(1.00, 0.82, 0.96)))
+
+
+def _add_pleated_dhoti(parts, tz, radius_bot, height, mat_robe, mat_gold, flutes=20):
+    """Sculpted pleated dhoti / ceremonial skirt with vertical drapery folds & gold zari border."""
+    parts.append(add_cylinder("DhotiCore", (0, 0, tz + height * 0.5), radius_bot, height, 32, mat_robe, bevel_width=0.04))
+    for i in range(flutes):
+        ang = (2.0 * math.pi * i) / flutes
+        fx = math.cos(ang) * (radius_bot - 0.03)
+        fy = math.sin(ang) * (radius_bot - 0.03)
+        parts.append(add_cylinder(f"Pleat_{i}", (fx, fy, tz + height * 0.5), 0.075, height * 0.96, 12, mat_robe, bevel_width=0.015))
+    parts.append(add_cylinder("ZariHem", (0, 0, tz + 0.10), radius_bot + 0.06, 0.14, 32, mat_gold, bevel_width=0.025))
+    parts.append(add_cylinder("WaistGirdle", (0, 0, tz + height + 0.04), radius_bot * 0.96, 0.22, 32, mat_gold, bevel_width=0.03))
+    build_rivet_ring("BeltGem", (0, 0), radius_bot * 0.98, tz + height + 0.04, 16, 0.05, mat_gold, parts)
+
+
+def _add_ornate_mukuta_and_halo(parts, hz, r, mat_gold, halo_r=0.96, crest_mat=None):
+    """Multi-tiered carved Kirita Mukuta crown with micro-beads, lotus petals & 24-ray Prabhamandala halo."""
+    parts.append(add_cylinder("CrownBand1", (0, 0, hz + 0.62 * r), r * 0.86, r * 0.26, 28, mat_gold, bevel_width=0.025))
+    build_rivet_ring("CrownBead1", (0, 0), r * 0.88, hz + 0.62 * r, 18, r * 0.065, mat_gold, parts)
+    parts.append(add_cylinder("CrownTier2", (0, 0, hz + 0.96 * r), r * 0.66, r * 0.36, 24, mat_gold, bevel_width=0.025))
+    build_rivet_ring("CrownBead2", (0, 0), r * 0.68, hz + 0.96 * r, 14, r * 0.055, mat_gold, parts)
+    parts.append(add_cylinder("CrownTier3", (0, 0, hz + 1.30 * r), r * 0.44, r * 0.34, 20, mat_gold, bevel_width=0.02))
+    parts.append(add_sphere("CrownKalasha", (0, 0, hz + 1.56 * r), r * 0.20, mat_gold, 20, 14, scale=(1.0, 1.0, 1.35)))
+    if crest_mat:
+        parts.append(add_sphere("PeacockFeather", (0.34 * r, -0.10 * r, hz + 1.48 * r), r * 0.34, crest_mat, 20, 14, scale=(0.58, 0.28, 1.35), rotation=(0, math.radians(-18), 0)))
+    # Carved 24-ray Prabhamandala radiant halo
+    parts.append(add_cylinder("HaloRing", (0, 0.46, hz + 0.14), halo_r, 0.08, 40, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+    for i in range(24):
+        ang = (2.0 * math.pi * i) / 24.0
+        rx = math.cos(ang) * (halo_r + 0.06)
+        rz = hz + 0.14 + math.sin(ang) * (halo_r + 0.06)
+        parts.append(add_sphere(f"HaloRay_{i}", (rx, 0.46, rz), 0.075, mat_gold, 10, 8, scale=(1.2, 0.55, 1.2)))
 
 
 def build_rivet_ring(prefix, center, radius, z, count, rivet_r, mat, parts):
@@ -531,41 +696,86 @@ def build_organic_lotus(spec):
 
 
 def build_cricket_player(spec):
-    """Original, copyright-free stylized cricket batter figurine with helmet grill, pads & willow bat."""
-    mat_jersey = make_material("Jersey", spec.get("primary_hex", "#1D4ED8"), roughness=0.45, metallic=0.08)
-    mat_accent = make_material("JerseyTrim", spec.get("accent_hex", "#FACC15"), roughness=0.35, metallic=0.25)
-    mat_pad = make_material("PadsWhite", "#E5E7EB", roughness=0.52, metallic=0.05)
-    mat_bat = make_material("WillowBat", "#D4A373", roughness=0.58, metallic=0.05)
-    mat_base = make_material("PitchBase", spec.get("dark_hex", "#223326"), roughness=0.65, metallic=0.05)
+    """High-poly realistic cricket batter figurine (~160k-210k tris) with sculpted human face behind open helmet grill, ribbed pads & English willow bat."""
+    mat_jersey = make_material("Jersey", spec.get("primary_hex", "#1D4ED8"), roughness=0.45, metallic=0.06)
+    mat_accent = make_material("JerseyTrim", spec.get("accent_hex", "#FACC15"), roughness=0.32, metallic=0.28)
+    mat_pad = make_material("PadsWhite", "#ECEFF4", roughness=0.48, metallic=0.04)
+    mat_bat = make_material("WillowBat", "#D4A373", roughness=0.52, metallic=0.04)
+    mat_base = make_material("PitchBase", spec.get("dark_hex", "#1E2F23"), roughness=0.62, metallic=0.06)
+    mat_skin = make_material("PlayerSkin", spec.get("skin_hex", "#C68B59"), roughness=0.42, metallic=0.02, subsurface=0.14)
+    mat_hair = make_material("PlayerHair", "#1A1614", roughness=0.58, metallic=0.04)
+    mat_eye = make_material("PlayerEye", "#F8FAFC", roughness=0.18, metallic=0.0)
+    mat_iris = make_material("PlayerIris", "#231914", roughness=0.15, metallic=0.05)
+
     parts = []
-    # Pitch pedestal
-    parts.append(add_cylinder("PitchBase", (0, 0, 0.16), 1.42, 0.32, 6, mat_base, bevel_width=0.04))
-    parts.append(add_cylinder("PitchTrim", (0, 0, 0.34), 1.24, 0.08, 6, mat_accent, bevel_width=0.015))
+    # Engraved stadium pitch pedestal
+    parts.append(add_cylinder("PitchBase", (0, 0, 0.16), 1.46, 0.32, 24, mat_base, bevel_width=0.04))
+    parts.append(add_cylinder("PitchTrim", (0, 0, 0.34), 1.28, 0.08, 24, mat_accent, bevel_width=0.015))
     top_z = 0.38
-    # Legs with batting pads & boots
+
+    # Sculpted human head + neck fused via high-poly Voxel Remesh (clean clothed jersey below — zero clipping!)
+    hz = top_z + 3.04
+    skin_parts = []
+    detail_parts = []
+    _add_sculpted_human_anatomy(
+        skin_parts,
+        detail_parts,
+        top_z,
+        hz,
+        head_r=0.54,
+        mat_skin=mat_skin,
+        mat_hair=mat_hair,
+        mat_eye=mat_eye,
+        mat_iris=mat_iris,
+        mat_gold=None,
+        beard=True,
+        tilak=False,
+        earrings=False,
+        athletic_build=1.0,
+        arm_pose="heroic",
+        include_torso=False,
+    )
+    parts.append(_voxel_sculpt_fuse(skin_parts, "CricketPlayerHeadSculpt", mat_skin, voxel_size=0.014, smooth_iters=3))
+    parts.extend(detail_parts)
+
+    # Legs with ribbed batting pads, knee rolls & spiked cricket boots
     for side in (-1, 1):
         sx = side * 0.36
-        parts.append(add_cube(f"Boot_{side}", (sx, -0.10, top_z + 0.14), (0.44, 0.72, 0.28), mat_pad, 0.05))
-        parts.append(add_cube(f"Pad_{side}", (sx, -0.06, top_z + 0.68), (0.44, 0.44, 0.88), mat_pad, 0.07))
-        parts.append(add_cube(f"PadKnee_{side}", (sx, -0.26, top_z + 1.02), (0.38, 0.14, 0.22), mat_accent, 0.03))
-    # Torso jersey + collar
-    parts.append(add_cube("JerseyTorso", (0, 0, top_z + 1.78), (1.16, 0.76, 1.12), mat_jersey, 0.10, 3))
-    parts.append(add_cube("JerseyStripe", (0, -0.39, top_z + 1.88), (0.94, 0.08, 0.20), mat_accent, 0.02))
-    parts.append(add_cylinder("JerseyCollar", (0, 0, top_z + 2.38), 0.38, 0.18, 20, mat_accent, bevel_width=0.02))
-    # Arms & batting gloves
+        parts.append(add_cube(f"Boot_{side}", (sx, -0.10, top_z + 0.14), (0.42, 0.72, 0.28), mat_pad, 0.05, 3))
+        parts.append(add_cylinder(f"PadCore_{side}", (sx, -0.06, top_z + 0.70), 0.24, 0.92, 20, mat_pad, bevel_width=0.04))
+        for r_i in range(4):
+            parts.append(add_cylinder(f"PadRib_{side}_{r_i}", (sx, -0.24, top_z + 0.44 + r_i * 0.20), 0.07, 0.36, 14, mat_pad, rotation=(0, math.pi / 2, 0), bevel_width=0.015))
+        parts.append(add_sphere(f"PadKnee_{side}", (sx, -0.26, top_z + 1.06), 0.18, mat_accent, 18, 12, scale=(1.15, 0.62, 0.88)))
+
+    # Sculpted athletic jersey torso & sleeves fused organically (zero skin clipping!)
+    jersey_parts = [
+        add_sphere("JerseyChest", (0, 0.0, top_z + 1.88), 0.56, mat_jersey, 28, 18, scale=(1.08, 0.72, 1.02)),
+        add_sphere("JerseyWaist", (0, 0.0, top_z + 1.42), 0.48, mat_jersey, 24, 16, scale=(1.02, 0.68, 0.92)),
+    ]
     for side in (-1, 1):
-        parts.append(add_cylinder(f"Arm_{side}", (side * 0.74, -0.06, top_z + 1.82), 0.18, 0.88, 16, mat_jersey, rotation=(math.radians(16), side * math.radians(14), 0)))
-        parts.append(add_sphere(f"Glove_{side}", (side * 0.78, -0.22, top_z + 1.32), 0.22, mat_pad, 18, 12))
-    # Iconic willow cricket bat resting upright in front-right hand
-    parts.append(add_cylinder("BatHandle", (0.78, -0.36, top_z + 1.62), 0.07, 0.62, 14, mat_base, bevel_width=0.01))
-    parts.append(add_cube("BatBlade", (0.78, -0.36, top_z + 0.78), (0.34, 0.14, 1.24), mat_bat, 0.03, 2))
-    parts.append(add_cube("BatSpine", (0.78, -0.28, top_z + 0.78), (0.14, 0.10, 1.10), mat_bat, 0.02, 2))
-    # Stylized helmet + visor peak + face grill bars
-    hz = top_z + 3.02
-    parts.append(add_sphere("HeadDome", (0, 0, hz), 0.64, mat_jersey, 28, 18))
-    parts.append(add_cube("HelmetPeak", (0, -0.56, hz + 0.18), (0.84, 0.42, 0.10), mat_accent, 0.03))
-    for g_off in (-0.16, 0.0, 0.16):
-        parts.append(add_cube(f"GrillH_{g_off}", (0, -0.62, hz - 0.18 + g_off * 0.45), (0.72, 0.06, 0.05), mat_pad, 0.01, 1))
+        jersey_parts.append(add_sphere(f"JerseyShoulder_{side}", (side * 0.62, 0.0, top_z + 2.04), 0.24, mat_jersey, 20, 14))
+        jersey_parts.append(add_cylinder(f"JerseySleeve_{side}", (side * 0.70, -0.04, top_z + 1.84), 0.18, 0.48, 20, mat_jersey, rotation=(math.radians(12), side * math.radians(12), 0), bevel_width=0.02))
+    parts.append(_voxel_sculpt_fuse(jersey_parts, "CricketJerseySculpt", mat_jersey, voxel_size=0.017, smooth_iters=3))
+    parts.append(add_cube("JerseyStripe", (0, -0.44, top_z + 1.86), (0.84, 0.08, 0.18), mat_accent, 0.025, 2))
+    parts.append(add_cylinder("JerseyCollar", (0, 0, top_z + 2.34), 0.34, 0.14, 24, mat_accent, bevel_width=0.02))
+    for side in (-1, 1):
+        parts.append(add_cylinder(f"ForearmSkin_{side}", (side * 0.74, -0.14, top_z + 1.44), 0.135, 0.44, 18, mat_skin, rotation=(math.radians(24), side * math.radians(-4), 0), bevel_width=0.015))
+        parts.append(add_sphere(f"Glove_{side}", (side * 0.74, -0.26, top_z + 1.18), 0.19, mat_pad, 20, 14, scale=(0.95, 1.15, 1.05)))
+
+    # Contoured English willow cricket bat with ribbed rubber grip
+    parts.append(add_cylinder("BatHandle", (0.76, -0.38, top_z + 1.62), 0.065, 0.64, 18, mat_base, bevel_width=0.01))
+    for g_i in range(6):
+        parts.append(add_cylinder(f"BatGrip_{g_i}", (0.76, -0.38, top_z + 1.38 + g_i * 0.09), 0.074, 0.035, 16, mat_accent))
+    parts.append(add_cube("BatBlade", (0.76, -0.38, top_z + 0.78), (0.34, 0.14, 1.24), mat_bat, 0.035, 3))
+    parts.append(add_cube("BatSpine", (0.76, -0.29, top_z + 0.78), (0.14, 0.10, 1.12), mat_bat, 0.025, 3))
+
+    # High-sitting open-face cricket helmet + peak + titanium grill (revealing eyes, nose, lips & beard cleanly!)
+    parts.append(add_sphere("HelmetShell", (0, 0.12, hz + 0.34), 0.54, mat_jersey, 32, 20, scale=(0.98, 1.02, 0.78)))
+    parts.append(add_cube("HelmetPeak", (0, -0.44, hz + 0.32), (0.74, 0.34, 0.07), mat_accent, 0.025, 2, rotation=(math.radians(6), 0, 0)))
+    for side in (-1, 1):
+        parts.append(add_cube(f"HelmetGuard_{side}", (side * 0.48, -0.06, hz - 0.10), (0.10, 0.36, 0.44), mat_jersey, 0.02, 2))
+    for g_off in (-0.22, -0.10):
+        parts.append(add_cylinder(f"GrillBar_{g_off}", (0, -0.58, hz + g_off), 0.018, 0.84, 12, mat_pad, rotation=(0, math.pi / 2, 0)))
     return parts
 
 
@@ -827,103 +1037,171 @@ def _add_lotus_plinth(parts, mat_base, mat_gold):
 
 
 def build_epic_archer(spec):
-    """Stylized Ramayana/Mahabharata Archer miniature with mukut crown, angavastram sash, quiver & curved bow."""
-    mat_robe = make_material("EpicRobe", spec.get("primary_hex", "#D97706"), roughness=0.46, metallic=0.10)
-    mat_gold = make_material("EpicGold", spec.get("accent_hex", "#EAB308"), roughness=0.25, metallic=0.72)
+    """High-poly Ramayana/Mahabharata Archer statue (~160k-220k tris) with sculpted human face, pleated dhoti, mukuta crown, quiver & Kodanda bow."""
+    mat_robe = make_material("EpicRobe", spec.get("primary_hex", "#D97706"), roughness=0.46, metallic=0.08)
+    mat_gold = make_material("EpicGold", spec.get("accent_hex", "#EAB308"), roughness=0.22, metallic=0.78)
     mat_dark = make_material("EpicBase", spec.get("dark_hex", "#2B2118"), roughness=0.52, metallic=0.15)
-    mat_skin = make_material("EpicBronze", spec.get("skin_hex", "#C68B59"), roughness=0.48, metallic=0.12)
+    mat_skin = make_material("EpicSkin", spec.get("skin_hex", "#C68B59"), roughness=0.40, metallic=0.02, subsurface=0.16)
+    mat_hair = make_material("EpicHair", "#181412", roughness=0.55, metallic=0.05)
+    mat_eye = make_material("EpicEye", "#F8FAFC", roughness=0.16, metallic=0.0)
+    mat_iris = make_material("EpicIris", "#1E1612", roughness=0.14, metallic=0.05)
+
     parts = []
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
+    _add_pleated_dhoti(parts, tz, radius_bot=0.64, height=1.08, mat_robe=mat_robe, mat_gold=mat_gold, flutes=22)
 
-    # Lower dhoti robe + feet
-    parts.append(add_cylinder("DhotiLower", (0, 0, tz + 0.56), 0.62, 1.08, 16, mat_robe, bevel_width=0.05))
-    parts.append(add_cylinder("WaistSash", (0, 0, tz + 1.12), 0.66, 0.22, 20, mat_gold, bevel_width=0.03))
-    # Heroic torso + diagonal angavastram shawl
-    parts.append(add_cube("EpicTorso", (0, 0, tz + 1.72), (1.08, 0.68, 1.04), mat_skin, 0.14, 3))
-    parts.append(add_cube("Angavastram", (0, -0.34, tz + 1.76), (0.34, 0.12, 1.18), mat_robe, 0.04, 2, rotation=(0, math.radians(32), 0)))
-    parts.append(add_cylinder("NeckGarland", (0, 0, tz + 2.26), 0.44, 0.16, 20, mat_gold, bevel_width=0.02))
-    # Back quiver with arrow fletchings
-    parts.append(add_cylinder("Quiver", (0.28, 0.46, tz + 1.88), 0.18, 1.05, 16, mat_dark, rotation=(math.radians(12), math.radians(-18), 0), bevel_width=0.02))
-    for a in (-0.06, 0.0, 0.06):
-        parts.append(add_cylinder(f"Arrow_{a}", (0.36 + a, 0.52, tz + 2.48), 0.035, 0.34, 10, mat_gold))
-    # Arms
+    hz = tz + 2.86
+    skin_parts = []
+    detail_parts = []
+    slug_low = spec.get("id", "").lower()
+    has_beard = any(k in slug_low for k in ("drona", "bhishma", "ravana", "parashu", "valmiki", "vyasa", "dasharatha"))
+    _add_sculpted_human_anatomy(
+        skin_parts,
+        detail_parts,
+        tz,
+        hz,
+        head_r=0.54,
+        mat_skin=mat_skin,
+        mat_hair=mat_hair,
+        mat_eye=mat_eye,
+        mat_iris=mat_iris,
+        mat_gold=mat_gold,
+        beard=has_beard,
+        tilak=True,
+        earrings=True,
+        athletic_build=1.04,
+        arm_pose="heroic",
+    )
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicArcherAnatomy", mat_skin, voxel_size=0.015, smooth_iters=3))
+    parts.extend(detail_parts)
+
+    # Diagonal Angavastram shawl + beaded Hara necklace + Keyura armlets
+    parts.append(add_cube("Angavastram", (0, -0.36, tz + 1.78), (0.30, 0.10, 1.24), mat_robe, 0.035, 3, rotation=(0, math.radians(34), 0)))
+    build_rivet_ring("HaraBeads", (0, -0.04), 0.42, tz + 2.22, 18, 0.055, mat_gold, parts)
     for side in (-1, 1):
-        parts.append(add_cylinder(f"Arm_{side}", (side * 0.72, -0.05, tz + 1.78), 0.17, 0.88, 16, mat_skin, rotation=(math.radians(14), side * math.radians(14), 0)))
-        parts.append(add_cylinder(f"ArmBand_{side}", (side * 0.72, -0.05, tz + 1.98), 0.20, 0.12, 16, mat_gold))
+        parts.append(add_cylinder(f"Keyura_{side}", (side * 0.74, -0.04, tz + 1.92), 0.19, 0.12, 20, mat_gold, bevel_width=0.02))
+        parts.append(add_cylinder(f"Kankana_{side}", (side * 0.76, -0.18, tz + 1.26), 0.17, 0.10, 20, mat_gold, bevel_width=0.02))
+
+    # Back quiver with detailed fletched arrows
+    parts.append(add_cylinder("Quiver", (0.30, 0.48, tz + 1.88), 0.18, 1.08, 20, mat_dark, rotation=(math.radians(12), math.radians(-18), 0), bevel_width=0.02))
+    parts.append(add_cylinder("QuiverRim", (0.42, 0.56, tz + 2.38), 0.21, 0.08, 20, mat_gold, rotation=(math.radians(12), math.radians(-18), 0)))
+    for a in (-0.06, 0.0, 0.06):
+        parts.append(add_cylinder(f"Arrow_{a}", (0.40 + a, 0.56, tz + 2.52), 0.032, 0.36, 12, mat_gold))
+
     # Continuous solid Kodanda / Gandiva Bow fused cleanly to left arm
     for seg_i, (dz, dy, rot_x) in enumerate([(-0.88, -0.14, -28), (-0.44, -0.32, -14), (0.0, -0.38, 0), (0.44, -0.32, 14), (0.88, -0.14, 28)]):
-        parts.append(add_cylinder(f"BowSeg_{seg_i}", (-0.80, dy, tz + 1.62 + dz), 0.08, 0.64, 14, mat_gold, rotation=(math.radians(rot_x), 0, 0), bevel_width=0.015))
-    parts.append(add_cube("BowGripBridge", (-0.76, -0.22, tz + 1.62), (0.24, 0.34, 0.22), mat_gold, 0.03, 2))
-    # Head + tiered Mukut Crown + Prabhamandala halo
-    hz = tz + 2.86
-    parts.append(add_sphere("Head", (0, 0, hz), 0.56, mat_skin, 28, 18))
-    parts.append(add_cylinder("CrownBase", (0, 0, hz + 0.42), 0.48, 0.24, 20, mat_gold, bevel_width=0.03))
-    parts.append(add_cylinder("CrownMid", (0, 0, hz + 0.68), 0.34, 0.30, 16, mat_gold, bevel_width=0.03))
-    parts.append(add_sphere("CrownTip", (0, 0, hz + 0.92), 0.15, mat_gold, 16, 10))
-    parts.append(add_cylinder("HaloDisc", (0, 0.42, hz + 0.16), 0.88, 0.09, 32, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+        parts.append(add_cylinder(f"BowSeg_{seg_i}", (-0.84, dy, tz + 1.62 + dz), 0.075, 0.64, 18, mat_gold, rotation=(math.radians(rot_x), 0, 0), bevel_width=0.015))
+    parts.append(add_cube("BowGripBridge", (-0.80, -0.22, tz + 1.62), (0.26, 0.34, 0.22), mat_gold, 0.03, 2))
+
+    _add_ornate_mukuta_and_halo(parts, hz, 0.54, mat_gold, halo_r=0.94)
     return parts
 
 
 def build_epic_mace(spec):
-    """Stylized Ramayana/Mahabharata Gada Warrior miniature (Hanuman / Bhima / Balarama) with sculpted mace & halo."""
-    mat_robe = make_material("MaceRobe", spec.get("primary_hex", "#EA580C"), roughness=0.45, metallic=0.10)
-    mat_gold = make_material("MaceGold", spec.get("accent_hex", "#F59E0B"), roughness=0.24, metallic=0.75)
+    """High-poly Ramayana/Mahabharata Gada Warrior statue (~160k-220k tris) with sculpted human face, muscular anatomy, fluted Gada mace & sacred halo."""
+    mat_robe = make_material("MaceRobe", spec.get("primary_hex", "#EA580C"), roughness=0.45, metallic=0.08)
+    mat_gold = make_material("MaceGold", spec.get("accent_hex", "#F59E0B"), roughness=0.22, metallic=0.78)
     mat_dark = make_material("MaceBase", spec.get("dark_hex", "#291810"), roughness=0.52, metallic=0.15)
-    mat_skin = make_material("MaceBronze", spec.get("skin_hex", "#D97736"), roughness=0.46, metallic=0.14)
+    mat_skin = make_material("MaceSkin", spec.get("skin_hex", "#D97736"), roughness=0.40, metallic=0.02, subsurface=0.16)
+    mat_hair = make_material("MaceHair", "#181412", roughness=0.55, metallic=0.05)
+    mat_eye = make_material("MaceEye", "#F8FAFC", roughness=0.16, metallic=0.0)
+    mat_iris = make_material("MaceIris", "#1E1612", roughness=0.14, metallic=0.05)
+
     parts = []
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
+    _add_pleated_dhoti(parts, tz, radius_bot=0.70, height=1.08, mat_robe=mat_robe, mat_gold=mat_gold, flutes=22)
 
-    # Strong stance + dhoti + broad heroic chest
-    parts.append(add_cylinder("Dhoti", (0, 0, tz + 0.56), 0.68, 1.08, 16, mat_robe, bevel_width=0.05))
-    parts.append(add_cylinder("BeltGold", (0, 0, tz + 1.12), 0.72, 0.24, 20, mat_gold, bevel_width=0.03))
-    parts.append(add_cube("HeroChest", (0, 0, tz + 1.76), (1.26, 0.78, 1.12), mat_skin, 0.18, 3))
-    parts.append(add_cylinder("ChestGarland", (0, -0.10, tz + 2.18), 0.52, 0.18, 24, mat_gold, bevel_width=0.025))
-    for side in (-1, 1):
-        parts.append(add_sphere(f"Shoulder_{side}", (side * 0.76, 0, tz + 2.12), 0.26, mat_skin, 18, 12))
-        parts.append(add_cylinder(f"Arm_{side}", (side * 0.80, -0.06, tz + 1.68), 0.19, 0.86, 16, mat_skin))
-        parts.append(add_cylinder(f"Wrist_{side}", (side * 0.80, -0.06, tz + 1.32), 0.22, 0.14, 16, mat_gold))
-    # Iconic Sculpted Gada (Mace) with fluted gold sphere head
-    parts.append(add_cylinder("GadaShaft", (0.94, -0.18, tz + 1.38), 0.085, 1.65, 16, mat_gold, bevel_width=0.015))
-    parts.append(add_sphere("GadaHead", (0.94, -0.18, tz + 0.54), 0.42, mat_gold, 24, 16))
-    parts.append(add_cylinder("GadaCollar", (0.94, -0.18, tz + 0.94), 0.22, 0.16, 16, mat_robe, bevel_width=0.02))
-    parts.append(add_sphere("GadaPommel", (0.94, -0.18, tz + 2.24), 0.14, mat_gold, 14, 10))
-    # Head + Mukut Crown + Sacred Halo
     hz = tz + 2.90
-    parts.append(add_sphere("Head", (0, 0, hz), 0.58, mat_skin, 28, 18))
-    parts.append(add_cylinder("Crown1", (0, 0, hz + 0.44), 0.50, 0.24, 20, mat_gold, bevel_width=0.03))
-    parts.append(add_cylinder("Crown2", (0, 0, hz + 0.72), 0.34, 0.32, 16, mat_gold, bevel_width=0.03))
-    parts.append(add_sphere("CrownTip", (0, 0, hz + 0.96), 0.15, mat_gold, 16, 10))
-    parts.append(add_cylinder("SacredHalo", (0, 0.44, hz + 0.18), 0.96, 0.10, 36, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+    skin_parts = []
+    detail_parts = []
+    slug_low = spec.get("id", "").lower()
+    has_beard = any(k in slug_low for k in ("bhima", "duryodhana", "kumbhakarna", "shiva", "balarama", "sugriva", "vali", "jambavan"))
+    _add_sculpted_human_anatomy(
+        skin_parts,
+        detail_parts,
+        tz,
+        hz,
+        head_r=0.56,
+        mat_skin=mat_skin,
+        mat_hair=mat_hair,
+        mat_eye=mat_eye,
+        mat_iris=mat_iris,
+        mat_gold=mat_gold,
+        beard=has_beard,
+        tilak=True,
+        earrings=True,
+        athletic_build=1.14,
+        arm_pose="heroic",
+    )
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicMaceAnatomy", mat_skin, voxel_size=0.015, smooth_iters=3))
+    parts.extend(detail_parts)
+
+    # Ceremonial chest garland & armlets
+    build_rivet_ring("MaceGarland", (0, -0.06), 0.48, tz + 2.20, 20, 0.06, mat_gold, parts)
+    for side in (-1, 1):
+        parts.append(add_cylinder(f"Keyura_{side}", (side * 0.82, -0.04, tz + 1.94), 0.21, 0.13, 20, mat_gold, bevel_width=0.02))
+        parts.append(add_cylinder(f"Wrist_{side}", (side * 0.84, -0.18, tz + 1.24), 0.19, 0.12, 20, mat_gold, bevel_width=0.02))
+
+    # Iconic Sculpted Fluted Gada (Mace) with lotus petals
+    parts.append(add_cylinder("GadaShaft", (0.98, -0.22, tz + 1.38), 0.085, 1.68, 20, mat_gold, bevel_width=0.015))
+    parts.append(add_sphere("GadaHead", (0.98, -0.22, tz + 0.54), 0.42, mat_gold, 28, 18))
+    for i in range(12):
+        ang = (2.0 * math.pi * i) / 12.0
+        parts.append(add_sphere(f"GadaFlute_{i}", (0.98 + math.cos(ang) * 0.36, -0.22 + math.sin(ang) * 0.36, tz + 0.54), 0.11, mat_gold, 12, 10, scale=(0.8, 0.8, 2.2)))
+    parts.append(add_cylinder("GadaCollar", (0.98, -0.22, tz + 0.96), 0.22, 0.16, 20, mat_robe, bevel_width=0.02))
+    parts.append(add_sphere("GadaPommel", (0.98, -0.22, tz + 2.26), 0.14, mat_gold, 16, 12))
+
+    _add_ornate_mukuta_and_halo(parts, hz, 0.56, mat_gold, halo_r=0.98)
     return parts
 
 
 def build_epic_divine(spec):
-    """Stylized ceremonial heritage figurine (Krishna / Sita / Draupadi / Bhishma / Sages) with ornate halo & lotus plinth."""
-    mat_robe = make_material("DivRobe", spec.get("primary_hex", "#1D4ED8"), roughness=0.44, metallic=0.12)
-    mat_gold = make_material("DivGold", spec.get("accent_hex", "#FACC15"), roughness=0.24, metallic=0.74)
+    """High-poly ceremonial heritage statue (~160k-220k tris) with sculpted human face, pleated silk robes, beaded garlands, flute & radiant halo."""
+    mat_robe = make_material("DivRobe", spec.get("primary_hex", "#1D4ED8"), roughness=0.44, metallic=0.10)
+    mat_gold = make_material("DivGold", spec.get("accent_hex", "#FACC15"), roughness=0.22, metallic=0.78)
     mat_dark = make_material("DivBase", spec.get("dark_hex", "#1E293B"), roughness=0.50, metallic=0.15)
-    mat_skin = make_material("DivTone", spec.get("skin_hex", "#60A5FA"), roughness=0.45, metallic=0.12)
+    mat_skin = make_material("DivSkin", spec.get("skin_hex", "#C68B59"), roughness=0.38, metallic=0.02, subsurface=0.16)
+    mat_hair = make_material("DivHair", "#181412", roughness=0.52, metallic=0.05)
+    mat_eye = make_material("DivEye", "#F8FAFC", roughness=0.16, metallic=0.0)
+    mat_iris = make_material("DivIris", "#1E1612", roughness=0.14, metallic=0.05)
+
     parts = []
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
+    _add_pleated_dhoti(parts, tz, radius_bot=0.74, height=1.22, mat_robe=mat_robe, mat_gold=mat_gold, flutes=24)
 
-    # Flowing ceremonial robes + waist girdle
-    parts.append(add_cylinder("RobeSkirt", (0, 0, tz + 0.62), 0.74, 1.22, 24, mat_robe, bevel_width=0.06))
-    parts.append(add_cylinder("RobeTrim", (0, 0, tz + 0.14), 0.80, 0.16, 24, mat_gold, bevel_width=0.03))
-    parts.append(add_cylinder("WaistGirdle", (0, 0, tz + 1.24), 0.62, 0.22, 24, mat_gold, bevel_width=0.03))
-    parts.append(add_cube("UpperRobe", (0, 0, tz + 1.82), (0.98, 0.64, 1.02), mat_skin, 0.16, 3))
-    parts.append(add_cube("DrapeShawl", (0, -0.32, tz + 1.82), (0.36, 0.12, 1.15), mat_robe, 0.04, 2, rotation=(0, math.radians(-26), 0)))
-    # Graceful arms + ceremonial flute / staff across front
-    for side in (-1, 1):
-        parts.append(add_cylinder(f"Arm_{side}", (side * 0.66, -0.14, tz + 1.78), 0.15, 0.82, 16, mat_skin, rotation=(math.radians(24), side * math.radians(16), 0)))
-        parts.append(add_cylinder(f"Bangle_{side}", (side * 0.62, -0.26, tz + 1.46), 0.18, 0.10, 16, mat_gold))
-    parts.append(add_cylinder("CeremonialFlute", (0.12, -0.44, tz + 2.24), 0.06, 1.55, 16, mat_gold, rotation=(0, math.radians(78), math.radians(-10)), bevel_width=0.015))
-    # Head + Ornate Mukut + Crest + Radiant Halo Arch
     hz = tz + 2.86
-    parts.append(add_sphere("Head", (0, 0, hz), 0.54, mat_skin, 28, 18))
-    parts.append(add_cylinder("Crown1", (0, 0, hz + 0.42), 0.46, 0.22, 20, mat_gold, bevel_width=0.03))
-    parts.append(add_cylinder("Crown2", (0, 0, hz + 0.68), 0.30, 0.30, 16, mat_gold, bevel_width=0.03))
-    parts.append(add_sphere("PeacockCrest", (0.24, -0.06, hz + 0.92), 0.22, mat_robe, 16, 12, scale=(0.65, 0.35, 1.25)))
-    parts.append(add_cylinder("Prabhamandala", (0, 0.44, hz + 0.18), 1.02, 0.10, 36, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.025))
+    skin_parts = []
+    detail_parts = []
+    slug_low = spec.get("id", "").lower()
+    has_beard = any(k in slug_low for k in ("bhishma", "vyasa", "valmiki", "vishwamitra", "vasishtha", "narada", "drona", "shiva"))
+    _add_sculpted_human_anatomy(
+        skin_parts,
+        detail_parts,
+        tz,
+        hz,
+        head_r=0.53,
+        mat_skin=mat_skin,
+        mat_hair=mat_hair,
+        mat_eye=mat_eye,
+        mat_iris=mat_iris,
+        mat_gold=mat_gold,
+        beard=has_beard,
+        tilak=True,
+        earrings=True,
+        athletic_build=0.96,
+        arm_pose="divine",
+    )
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicDivineAnatomy", mat_skin, voxel_size=0.015, smooth_iters=3))
+    parts.extend(detail_parts)
+
+    # Flowing ceremonial shawl + pearl Hara necklace + wrist bangles + Bansuri flute
+    parts.append(add_cube("DrapeShawl", (0, -0.34, tz + 1.82), (0.34, 0.10, 1.18), mat_robe, 0.04, 3, rotation=(0, math.radians(-26), 0)))
+    build_rivet_ring("DivNecklace", (0, -0.04), 0.40, tz + 2.22, 18, 0.052, mat_gold, parts)
+    for side in (-1, 1):
+        parts.append(add_cylinder(f"Bangle_{side}", (side * 0.56, -0.36, tz + 1.46), 0.15, 0.10, 18, mat_gold, bevel_width=0.015))
+    parts.append(add_cylinder("CeremonialFlute", (0.10, -0.46, tz + 1.48), 0.055, 1.56, 18, mat_gold, rotation=(0, math.radians(78), math.radians(-8)), bevel_width=0.015))
+
+    _add_ornate_mukuta_and_halo(parts, hz, 0.53, mat_gold, halo_r=1.02, crest_mat=mat_robe)
     return parts
 
 
