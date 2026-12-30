@@ -1944,19 +1944,19 @@
       addSupMsg('user', q.replace(/</g, '&lt;'), q);
       const l = q.toLowerCase();
       if (l.includes('upi') || l.includes('pay') || l.includes('checkout') || l.includes('utr')) {
-        addSupMsg('bot', 'You can pay directly via UPI (<strong>' + UPI_ID + '</strong>) using the QR code or <em>Open UPI</em> button on any model or cart. After paying, enter your 12-digit UTR to receive your STL + BLEND files via email. Need help with an order? <button class="sup-chip" style="margin-top:6px;" onclick="showHumanForm('Order & UPI Delivery')">Escalate to Human →</button>');
+        addSupMsg('bot', `You can pay directly via UPI (<strong>${UPI_ID}</strong>) using the QR code or <em>Open UPI</em> button on any model or cart. After paying, enter your 12-digit UTR to receive your STL + BLEND files via email. Need help with an order? <button class="sup-chip" style="margin-top:6px;" onclick="showHumanForm('Order &amp; UPI Delivery')">Escalate to Human →</button>`);
       } else if (l.includes('print') || l.includes('setting') || l.includes('pla') || l.includes('slicer') || l.includes('temp')) {
-        addSupMsg('bot', 'All 157 models are <strong>100% watertight (0 non-manifold edges)</strong> and pre-scaled in mm. Recommended baseline: <strong>PLA 205°C / Bed 60°C, 0.12–0.16mm layer, 15% Gyroid infill, 0.2mm tolerance</strong>. Each card also shows model-specific specs!');
+        addSupMsg('bot', `All 157 models are <strong>100% watertight (0 non-manifold edges)</strong> and pre-scaled in mm. Recommended baseline: <strong>PLA 205°C / Bed 60°C, 0.12–0.16mm layer, 15% Gyroid infill, 0.2mm tolerance</strong>. Each card also shows model-specific specs!`);
       } else if (l.includes('broken') || l.includes('corrupt') || l.includes('redownload') || l.includes('re-download') || l.includes('refund')) {
-        addSupMsg('bot', 'All digital STL/OBJ sales are final, and if any file is broken or corrupted we immediately send a verified <strong>re-download copy</strong>. Let me connect you straight to Vinod N:');
+        addSupMsg('bot', `All digital STL/OBJ sales are final, and if any file is broken or corrupted we immediately send a verified <strong>re-download copy</strong>. Let me connect you straight to Vinod N:`);
         showHumanForm('File Re-Download / Broken File');
       } else if (l.includes('custom') || l.includes('photo') || l.includes('face') || l.includes('3d')) {
-        addSupMsg('bot', 'Use our <a href="#custom-hero" onclick="toggleSupport(false)" style="color:var(--accent);">Photo-to-3D Studio</a> to upload Front, Left &amp; Right photos (no suit required!), preview your render, and check out directly. Want a custom sculpt quote from a human? <button class="sup-chip" style="margin-top:6px;" onclick="showHumanForm('Custom 3D Request')">Ask Vinod Directly →</button>');
+        addSupMsg('bot', `Use our <a href="#custom-hero" onclick="toggleSupport(false)" style="color:var(--accent);">Photo-to-3D Studio</a> to upload Front, Left &amp; Right photos (no suit required!), preview your render, and check out directly. Want a custom sculpt quote from a human? <button class="sup-chip" style="margin-top:6px;" onclick="showHumanForm('Custom 3D Request')">Ask Vinod Directly →</button>`);
       } else if (l.includes('human') || l.includes('agent') || l.includes('person') || l.includes('email') || l.includes('talk') || l.includes('license') || l.includes('commercial')) {
-        addSupMsg('bot', 'Connecting you to <strong>Vinod N (Human Designer)</strong>. Fill out the quick ticket below—it triggers an instant email with our chat history so Vinod can reply directly to your inbox:');
+        addSupMsg('bot', `Connecting you to <strong>Vinod N (Human Designer)</strong>. Fill out the quick ticket below—it triggers an instant email with our chat history so Vinod can reply directly to your inbox:`);
         showHumanForm(l.includes('license') || l.includes('commercial') ? 'Commercial License' : 'General Human Support');
       } else {
-        addSupMsg('bot', 'Got it! I can help with UPI checkout, 3D print settings, free STL downloads, or Photo-to-3D orders—or escalate this straight to <strong>Vinod N</strong> via email. <div style="margin-top:6px;"><button class="sup-chip" onclick="showHumanForm('General Human Support')">Send to Human Support →</button></div>');
+        addSupMsg('bot', `Got it! I can help with UPI checkout, 3D print settings, free STL downloads, or Photo-to-3D orders—or escalate this straight to <strong>Vinod N</strong> via email. <div style="margin-top:6px;"><button class="sup-chip" onclick="showHumanForm('General Human Support')">Send to Human Support →</button></div>`);
       }
     }
     function sendBotInput() {
