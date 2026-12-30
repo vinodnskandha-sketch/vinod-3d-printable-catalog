@@ -220,6 +220,7 @@ def main():
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{esc(brand)} — Cinematic 3D Printable Design Studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="description" content="Designer 3D printable STL & Blender studio by {esc(author)}: watertight sundials, shadow lamps, modular desk pots, wall hooks, and collectible characters." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -337,7 +338,16 @@ def main():
   <div class="promo-bar">NEW YEAR STUDIO DROP · 12 Free 3D Printable STLs · Add 3+ Models to Cart for 15% OFF · Add 5+ for 25% OFF</div>
   <nav>
     <div class="nav-in">
-      <div class="logo"><span>◆</span> {esc(brand)}</div>
+      <a href="#" class="logo" style="text-decoration:none;color:var(--text);">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="fvG" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#f3d89b"/><stop offset="1" stop-color="#b68736"/></linearGradient></defs>
+          <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="#101520" stroke="url(#fvG)" stroke-width="3"/>
+          <polygon points="32,12 50,22 32,32 14,22" fill="url(#fvG)"/>
+          <polygon points="14,22 32,32 32,52 14,42" fill="#233044" stroke="url(#fvG)" stroke-width="1.5"/>
+          <polygon points="50,22 32,32 32,52 50,42" fill="#151d2b" stroke="url(#fvG)" stroke-width="1.5"/>
+        </svg>
+        <div>{esc(brand)} <span style="font-size:10px;letter-spacing:.14em;opacity:.75;display:block;font-weight:600;">3D PRINT STUDIO</span></div>
+      </a>
       <div class="nav-actions">
         <a class="btn ghost" href="#custom-hero">Face-to-3D</a>
         <a class="btn ghost" href="#free">Free Drops</a>
@@ -476,8 +486,16 @@ def main():
     </section>
 
     <footer>
-      <span>Designed by {esc(author)} ({esc(brand)}) · Updated {updated}</span>
-      <span><a href="#" onclick="resetPrivacy();return false;" style="color:var(--accent);">Privacy Preferences</a> · All meshes verified 0 non-manifold edges</span>
+      <div>
+        <strong style="color:var(--text);">{esc(brand)}</strong> · Designed &amp; Operated by {esc(author)} · © 2026 {esc(brand)}. All rights reserved.<br/>
+        <span style="opacity:.8;">Updated {updated} · All STL meshes verified 0 non-manifold edges · Support: <a href="mailto:{esc(contact_email)}" style="color:var(--accent);">{esc(contact_email)}</a></span>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+        <a href="#" onclick="openPolicy('privacy');return false;" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+        <a href="#" onclick="openPolicy('terms');return false;" style="color:var(--muted);text-decoration:none;">Corporate &amp; License Terms</a>
+        <a href="#" onclick="openPolicy('refund');return false;" style="color:var(--muted);text-decoration:none;">Refund &amp; Delivery</a>
+        <a href="#" onclick="resetPrivacy();return false;" style="color:var(--accent);text-decoration:none;">Cookie Preferences</a>
+      </div>
     </footer>
   </div>
 
@@ -768,6 +786,31 @@ def main():
         const g = document.createElement('script'); g.async = true; g.src = '//gc.zgo.at/count.js'; g.setAttribute('data-goatcounter', 'https://' + GOAT_SITE + '.goatcounter.com/count'); document.head.appendChild(g);
       }}
     }}
+    function openPolicy(kind) {{
+      if (ttTimer) {{ clearInterval(ttTimer); ttTimer = null; }}
+      const policies = {{
+        privacy: {{
+          title: 'Privacy Policy — FORGEVERSE 3D',
+          sub: 'Effective 2026 · Privacy-first studio policy',
+          html: '<p style="font-size:13px;color:var(--muted);line-height:1.7;"><strong>1. Local Photo Previews:</strong> Photos selected in the Face-to-3D Studio stay strictly inside your browser and are never uploaded automatically.<br/><strong>2. Order &amp; Contact Data:</strong> Your name, email, and UPI UTR reference are used exclusively to verify payment and deliver your STL/OBJ/BLEND files.<br/><strong>3. Analytics:</strong> Optional GoatCounter / Google Analytics scripts load only after you click Accept on the privacy banner. We never sell or share customer data.</p>'
+        }},
+        terms: {{
+          title: 'Corporate &amp; Licensing Policy — FORGEVERSE 3D',
+          sub: 'Operated by Vinod N · Original 3D Printable Assets',
+          html: '<p style="font-size:13px;color:var(--muted);line-height:1.7;"><strong>1. Personal Use License:</strong> Standard purchases grant a non-exclusive, lifetime personal license to 3D print models for private use or gifts. Resale, sharing, or redistribution of digital STL/OBJ/BLEND files is strictly prohibited.<br/><strong>2. Commercial Print-Farm License:</strong> Commercial rights to sell physical 3D prints are available via the Commercial tier or direct inquiry.<br/><strong>3. Original IP:</strong> All catalog designs are original studio creations engineered for FDM &amp; resin printing.</p>'
+        }},
+        refund: {{
+          title: 'Digital Delivery &amp; Refund Policy',
+          sub: 'Instant Gumroad &amp; Verified UPI Delivery',
+          html: '<p style="font-size:13px;color:var(--muted);line-height:1.7;"><strong>1. Delivery:</strong> Gumroad card orders deliver immediately; Verified UPI orders are fulfilled to your email right after UTR verification.<br/><strong>2. Mesh Guarantee:</strong> Every STL is verified watertight (0 non-manifold edges). If you encounter any slicing or geometry issue within 7 days, email <strong>' + CONTACT_EMAIL + '</strong> with your Order Ref for a free repaired file or replacement.<br/><strong>3. Digital Goods:</strong> Due to the nature of digital STL downloads, refunds apply to duplicate payments or unresolvable file defects.</p>'
+        }}
+      }};
+      const p = policies[kind] || policies.privacy;
+      document.getElementById('m-title').textContent = p.title;
+      document.getElementById('m-sub').textContent = p.sub;
+      document.getElementById('m-body').innerHTML = p.html;
+      document.getElementById('modal').style.display = 'flex';
+    }}
     function saveConsent(val) {{
       localStorage.setItem('studio_privacy_consent', val);
       document.getElementById('consent').style.display = 'none';
@@ -858,6 +901,10 @@ def main():
 </body>
 </html>"""
 
+    (DOCS_DIR / "favicon.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#f3d89b"/><stop offset="1" stop-color="#b68736"/></linearGradient></defs><polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="#101520" stroke="url(#g)" stroke-width="3"/><polygon points="32,12 50,22 32,32 14,22" fill="url(#g)"/><polygon points="14,22 32,32 32,52 14,42" fill="#233044"/><polygon points="50,22 32,32 32,52 50,42" fill="#151d2b"/></svg>\n',
+        encoding="utf-8",
+    )
     (DOCS_DIR / "index.html").write_text(page, encoding="utf-8")
     print(f"[SITE OK] Built posh designer studio at {DOCS_DIR / 'index.html'} with {len(verified_items)} verified items.")
 
