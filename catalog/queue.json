@@ -5464,7 +5464,27 @@
       "fastprint"
     ],
     "summary": "ZenJade 5-Pipe Mini Pan Flute \u2014 compact watertight 3D-printable micro musical instrument (90 mm) with STL, BLEND source & print guide.",
-    "status": "pending"
+    "status": "verified",
+    "built_at": "2026-12-30T07:35:26.471882+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 82.9,
+        "y": 20.44,
+        "z": 90.0
+      },
+      "vertices": 2328,
+      "triangles": 4584,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 77.68,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   },
   {
     "id": "music-panflute-obsidian-03",
@@ -5493,7 +5513,27 @@
       "fastprint"
     ],
     "summary": "Obsidian Gold Pocket Pan Flute \u2014 compact watertight 3D-printable micro musical instrument (95 mm) with STL, BLEND source & print guide.",
-    "status": "pending"
+    "status": "verified",
+    "built_at": "2026-12-30T07:35:31.167306+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 87.51,
+        "y": 21.58,
+        "z": 95.0
+      },
+      "vertices": 2328,
+      "triangles": 4584,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 91.36,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   },
   {
     "id": "music-horn-gramo-01",
@@ -5523,7 +5563,27 @@
       "fastprint"
     ],
     "summary": "GramoDock Passive Acoustic Phone Amplifier \u2014 compact watertight 3D-printable micro musical instrument (105 mm) with STL, BLEND source & print guide.",
-    "status": "pending"
+    "status": "verified",
+    "built_at": "2026-12-30T07:35:36.245871+00:00",
+    "qa": {
+      "target_height_mm": 105.0,
+      "dimensions_mm": {
+        "x": 106.08,
+        "y": 136.44,
+        "z": 105.0
+      },
+      "vertices": 1272,
+      "triangles": 2512,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 661.58,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   },
   {
     "id": "music-horn-vintage-02",
