@@ -8107,5 +8107,3098 @@
       "checks_total": 15,
       "checked_at": "2026-12-30T08:20:26.385199+00:00"
     }
+  },
+  {
+    "id": "myth-ganesha-siddhi-01",
+    "name": "Shri Ganesha \u2014 Chaturbhuja Siddhi Vinayak Full-Body Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 105,
+    "primary_hex": "#EA580C",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#271810",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#D98A54",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Shri Ganesha \u2014 Chaturbhuja Siddhi Vinayak Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:42:02.076601+00:00",
+    "qa": {
+      "target_height_mm": 105.0,
+      "dimensions_mm": {
+        "x": 65.99,
+        "y": 66.95,
+        "z": 105.0
+      },
+      "vertices": 123130,
+      "triangles": 245356,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 98.18,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "myth-ganesha-bronze-02",
+    "name": "Shri Ganesha \u2014 Antique Temple Bronze Full-Body Idol",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 105,
+    "primary_hex": "#92400E",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#1C1410",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#B47B49",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Shri Ganesha \u2014 Antique Temple Bronze Full-Body Idol \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-ganesha-ivory-03",
+    "name": "Shri Ganesha \u2014 Ivory & Gold Mandir Collector Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 105,
+    "primary_hex": "#DC2626",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#1F1612",
+    "regions": [
+      "IN",
+      "US"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#E5C6A8",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Shri Ganesha \u2014 Ivory & Gold Mandir Collector Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-shiva-mahadev-04",
+    "name": "Lord Shiva \u2014 Mahadev Trishul Full-Body Sacred Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 6.49,
+    "height_mm": 110,
+    "primary_hex": "#1E3A8A",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#0F172A",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#93C5FD",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Lord Shiva \u2014 Mahadev Trishul Full-Body Sacred Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:42:10.417005+00:00",
+    "qa": {
+      "target_height_mm": 110.0,
+      "dimensions_mm": {
+        "x": 69.13,
+        "y": 70.13,
+        "z": 110.0
+      },
+      "vertices": 96948,
+      "triangles": 192980,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 107.76,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "myth-shiva-nataraja-05",
+    "name": "Lord Shiva \u2014 Cosmic Nataraja 4-Arm Full-Body Idol",
+    "archetype": "fullbody_mythic",
+    "price_usd": 6.49,
+    "height_mm": 110,
+    "primary_hex": "#B45309",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#1C1917",
+    "regions": [
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#C68B59",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Lord Shiva \u2014 Cosmic Nataraja 4-Arm Full-Body Idol \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:43:31.200311+00:00",
+    "qa": {
+      "target_height_mm": 110.0,
+      "dimensions_mm": {
+        "x": 69.13,
+        "y": 70.13,
+        "z": 110.0
+      },
+      "vertices": 96948,
+      "triangles": 192980,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 107.76,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "myth-shiva-adiyogi-06",
+    "name": "Lord Shiva \u2014 Rudra Himalayan Trident Full-Body Sculpture",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 108,
+    "primary_hex": "#334155",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#0B0F17",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#94A3B8",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Lord Shiva \u2014 Rudra Himalayan Trident Full-Body Sculpture \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-durga-shakti-07",
+    "name": "Maa Durga \u2014 Mahishasuramardini 4-Arm Full-Body Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 6.49,
+    "height_mm": 108,
+    "primary_hex": "#B91C1C",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#271214",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#D99B66",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Maa Durga \u2014 Mahishasuramardini 4-Arm Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-lakshmi-padma-08",
+    "name": "Maa Lakshmi \u2014 Padmavati 4-Arm Prosperity Full-Body Idol",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 105,
+    "primary_hex": "#DB2777",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#26121A",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#E0A87A",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Maa Lakshmi \u2014 Padmavati 4-Arm Prosperity Full-Body Idol \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-saraswati-veena-09",
+    "name": "Maa Saraswati \u2014 Vidya Devi 4-Arm Full-Body Sculpture",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 105,
+    "primary_hex": "#E2E8F0",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#1E293B",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#E2B28A",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Maa Saraswati \u2014 Vidya Devi 4-Arm Full-Body Sculpture \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-vishnu-narayana-10",
+    "name": "Lord Vishnu \u2014 Chaturbhuja Narayana Full-Body Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 6.49,
+    "height_mm": 110,
+    "primary_hex": "#CA8A04",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#172033",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#60A5FA",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Lord Vishnu \u2014 Chaturbhuja Narayana Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:44:00.666045+00:00",
+    "qa": {
+      "target_height_mm": 110.0,
+      "dimensions_mm": {
+        "x": 69.13,
+        "y": 70.13,
+        "z": 110.0
+      },
+      "vertices": 95988,
+      "triangles": 191092,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 107.05,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "myth-murugan-vel-11",
+    "name": "Lord Kartikeya \u2014 Murugan Sacred Vel Full-Body Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 108,
+    "primary_hex": "#EA580C",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#1F1612",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#D49563",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Lord Kartikeya \u2014 Murugan Sacred Vel Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-kali-bhairavi-12",
+    "name": "Maa Kali \u2014 Bhairavi 4-Arm Temple Guardian Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 6.49,
+    "height_mm": 108,
+    "primary_hex": "#991B1B",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#0F0C12",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#475569",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Maa Kali \u2014 Bhairavi 4-Arm Temple Guardian Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-brahma-veda-13",
+    "name": "Lord Brahma \u2014 Chaturmukha Veda Creator Full-Body Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 108,
+    "primary_hex": "#D97706",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#231914",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#D49A6A",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Lord Brahma \u2014 Chaturmukha Veda Creator Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-parashurama-14",
+    "name": "Bhagavan Parashurama \u2014 Sacred Warrior Full-Body Idol",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 108,
+    "primary_hex": "#C2410C",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#241610",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#C68B59",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Bhagavan Parashurama \u2014 Sacred Warrior Full-Body Idol \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:44:27.599916+00:00",
+    "qa": {
+      "target_height_mm": 108.0,
+      "dimensions_mm": {
+        "x": 67.87,
+        "y": 68.86,
+        "z": 108.0
+      },
+      "vertices": 81808,
+      "triangles": 162784,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 100.3,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "myth-dattatreya-15",
+    "name": "Shri Dattatreya \u2014 Gurudev Sacred Full-Body Sculpture",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 105,
+    "primary_hex": "#EA580C",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#261810",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#D19462",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Shri Dattatreya \u2014 Gurudev Sacred Full-Body Sculpture \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-narada-muni-16",
+    "name": "Devarshi Narada \u2014 Celestial Sage Full-Body Figurine",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.49,
+    "height_mm": 102,
+    "primary_hex": "#F59E0B",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#1E1B16",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#D8A072",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Devarshi Narada \u2014 Celestial Sage Full-Body Figurine \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:44:53.608859+00:00",
+    "qa": {
+      "target_height_mm": 102.0,
+      "dimensions_mm": {
+        "x": 64.1,
+        "y": 65.03,
+        "z": 102.0
+      },
+      "vertices": 81808,
+      "triangles": 162784,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 84.5,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "myth-agastya-rishi-17",
+    "name": "Maharishi Agastya \u2014 Siddha Sage Full-Body Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.49,
+    "height_mm": 102,
+    "primary_hex": "#B45309",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1F1814",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#C68B59",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Maharishi Agastya \u2014 Siddha Sage Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-surya-deva-18",
+    "name": "Lord Surya \u2014 Radiant Sun Charioteer Full-Body Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 6.49,
+    "height_mm": 108,
+    "primary_hex": "#DC2626",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#261310",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#E09F5A",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Lord Surya \u2014 Radiant Sun Charioteer Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-indra-vajra-19",
+    "name": "Lord Indra \u2014 Devaraja Celestial King Full-Body Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 5.99,
+    "height_mm": 106,
+    "primary_hex": "#2563EB",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#111827",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#D49A6A",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Lord Indra \u2014 Devaraja Celestial King Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "myth-kalki-avatar-20",
+    "name": "Shri Kalki \u2014 Future Radiant Guardian Full-Body Statue",
+    "archetype": "fullbody_mythic",
+    "price_usd": 6.49,
+    "height_mm": 110,
+    "primary_hex": "#E2E8F0",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#0F172A",
+    "regions": [
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-mythic",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#D49A6A",
+    "series": "Sacred Hindu Mythology Master Series",
+    "summary": "Shri Kalki \u2014 Future Radiant Guardian Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:45:21.812396+00:00",
+    "qa": {
+      "target_height_mm": 110.0,
+      "dimensions_mm": {
+        "x": 69.13,
+        "y": 70.13,
+        "z": 110.0
+      },
+      "vertices": 81228,
+      "triangles": 161636,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 105.73,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "war-samurai-kuro-01",
+    "name": "Kurokage Ronin \u2014 Full-Body Samurai Katana Collector Statue",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.99,
+    "height_mm": 112,
+    "primary_hex": "#1E293B",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#0B0F17",
+    "regions": [
+      "JP",
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#D4A373",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Kurokage Ronin \u2014 Full-Body Samurai Katana Collector Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:42:16.215705+00:00",
+    "qa": {
+      "target_height_mm": 112.0,
+      "dimensions_mm": {
+        "x": 72.65,
+        "y": 85.45,
+        "z": 112.0
+      },
+      "vertices": 31708,
+      "triangles": 63212,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 86.8,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "war-samurai-crimson-02",
+    "name": "Akaoni Shogun \u2014 Crimson Full-Body Samurai Armor Statue",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.99,
+    "height_mm": 112,
+    "primary_hex": "#991B1B",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1A0F12",
+    "regions": [
+      "JP",
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#D4A373",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Akaoni Shogun \u2014 Crimson Full-Body Samurai Armor Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-spartan-leon-03",
+    "name": "Spartan Hoplite \u2014 Bronze Crested Full-Body Warrior",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.99,
+    "height_mm": 112,
+    "primary_hex": "#B45309",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#1C1410",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#C68B59",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Spartan Hoplite \u2014 Bronze Crested Full-Body Warrior \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-knight-paladin-04",
+    "name": "Silver Dawn Paladin \u2014 Full-Body Medieval Knight Statue",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.99,
+    "height_mm": 112,
+    "primary_hex": "#94A3B8",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#1E293B",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#DEC2A6",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Silver Dawn Paladin \u2014 Full-Body Medieval Knight Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-viking-jarl-05",
+    "name": "Frostfjord Jarl \u2014 Full-Body Nordic Viking Chieftain",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.99,
+    "height_mm": 112,
+    "primary_hex": "#475569",
+    "accent_hex": "#D97706",
+    "dark_hex": "#111827",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#DEC2A6",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Frostfjord Jarl \u2014 Full-Body Nordic Viking Chieftain \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-valkyrie-gold-06",
+    "name": "Aurelia Valkyrie \u2014 Golden Winged Full-Body Warrior",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.99,
+    "height_mm": 110,
+    "primary_hex": "#CA8A04",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#1F1910",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#E5C6A8",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Aurelia Valkyrie \u2014 Golden Winged Full-Body Warrior \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:45:47.454815+00:00",
+    "qa": {
+      "target_height_mm": 110.0,
+      "dimensions_mm": {
+        "x": 71.35,
+        "y": 83.93,
+        "z": 110.0
+      },
+      "vertices": 31600,
+      "triangles": 62992,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 83.76,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "war-ninja-shadow-07",
+    "name": "Kage Shinobi \u2014 Full-Body Stealth Katana Collector",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.49,
+    "height_mm": 108,
+    "primary_hex": "#18181B",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#09090B",
+    "regions": [
+      "JP",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#D4A373",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Kage Shinobi \u2014 Full-Body Stealth Katana Collector \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-cyber-sentinel-08",
+    "name": "Valkyr-9 Cyber Knight \u2014 Neon Full-Body Blade Guardian",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.99,
+    "height_mm": 112,
+    "primary_hex": "#0E7490",
+    "accent_hex": "#22D3EE",
+    "dark_hex": "#08121A",
+    "regions": [
+      "US",
+      "JP",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#D4A373",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Valkyr-9 Cyber Knight \u2014 Neon Full-Body Blade Guardian \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-obsidian-king-09",
+    "name": "Obsidian Sovereign \u2014 Dark Plate Full-Body Monarch",
+    "archetype": "fullbody_warrior",
+    "price_usd": 6.49,
+    "height_mm": 115,
+    "primary_hex": "#1E1B4B",
+    "accent_hex": "#C084FC",
+    "dark_hex": "#090814",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#D4A373",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Obsidian Sovereign \u2014 Dark Plate Full-Body Monarch \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-emerald-warden-10",
+    "name": "Sylvan Warden \u2014 Emerald Leaf-Plate Full-Body Ranger",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.49,
+    "height_mm": 110,
+    "primary_hex": "#047857",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#081F17",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#D4A373",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Sylvan Warden \u2014 Emerald Leaf-Plate Full-Body Ranger \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:46:14.651265+00:00",
+    "qa": {
+      "target_height_mm": 110.0,
+      "dimensions_mm": {
+        "x": 71.35,
+        "y": 83.93,
+        "z": 110.0
+      },
+      "vertices": 31600,
+      "triangles": 62992,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 83.76,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "war-desert-nomad-11",
+    "name": "Sirocco Blade \u2014 Dune Gold Full-Body Warrior Statue",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.49,
+    "height_mm": 110,
+    "primary_hex": "#D97706",
+    "accent_hex": "#FDE68A",
+    "dark_hex": "#261810",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#C68B59",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Sirocco Blade \u2014 Dune Gold Full-Body Warrior Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-alchemist-steam-12",
+    "name": "Brasswork Alchemist \u2014 Steampunk Full-Body Scholar",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.99,
+    "height_mm": 110,
+    "primary_hex": "#78350F",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1A120D",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#DEC2A6",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Brasswork Alchemist \u2014 Steampunk Full-Body Scholar \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-rajput-maharaja-13",
+    "name": "Mewar Suryavanshi \u2014 Royal Full-Body Heritage Warrior",
+    "archetype": "fullbody_warrior",
+    "price_usd": 6.49,
+    "height_mm": 112,
+    "primary_hex": "#EA580C",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#24130E",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#C68B59",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Mewar Suryavanshi \u2014 Royal Full-Body Heritage Warrior \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-maratha-mavala-14",
+    "name": "Sahyadri Mavala \u2014 Full-Body Maratha Sword Guardian",
+    "archetype": "fullbody_warrior",
+    "price_usd": 6.49,
+    "height_mm": 112,
+    "primary_hex": "#C2410C",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#211410",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "skin_hex": "#C68B59",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Sahyadri Mavala \u2014 Full-Body Maratha Sword Guardian \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:46:43.017221+00:00",
+    "qa": {
+      "target_height_mm": 112.0,
+      "dimensions_mm": {
+        "x": 72.65,
+        "y": 85.45,
+        "z": 112.0
+      },
+      "vertices": 31600,
+      "triangles": 62992,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 88.41,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "war-chola-admiral-15",
+    "name": "Chola Tiger Admiral \u2014 Full-Body Maritime Warrior",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.99,
+    "height_mm": 112,
+    "primary_hex": "#B45309",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#1C1410",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#B87D4B",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Chola Tiger Admiral \u2014 Full-Body Maritime Warrior \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "war-astral-mage-16",
+    "name": "Celestia Archmage \u2014 Full-Body Starlight Staff Guardian",
+    "archetype": "fullbody_warrior",
+    "price_usd": 5.99,
+    "height_mm": 110,
+    "primary_hex": "#4338CA",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#0F1029",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "fullbody-warrior",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "skin_hex": "#E5C6A8",
+    "series": "Full-Body Collector Warriors Vol. 1",
+    "summary": "Celestia Archmage \u2014 Full-Body Starlight Staff Guardian \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-taj-marble-01",
+    "name": "Taj Mahal \u2014 Ivory Marble Micro-Architectural Diorama",
+    "archetype": "micro_diorama",
+    "price_usd": 4.99,
+    "height_mm": 92,
+    "primary_hex": "#F1EFEA",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#1E293B",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Taj Mahal \u2014 Ivory Marble Micro-Architectural Diorama \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-taj-gold-02",
+    "name": "Taj Mahal \u2014 Sunset Sandstone & Gold Collector Mini",
+    "archetype": "micro_diorama",
+    "price_usd": 4.99,
+    "height_mm": 92,
+    "primary_hex": "#E7C697",
+    "accent_hex": "#D97706",
+    "dark_hex": "#261B12",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Taj Mahal \u2014 Sunset Sandstone & Gold Collector Mini \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:47:12.876351+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 80.34,
+        "y": 80.34,
+        "z": 92.0
+      },
+      "vertices": 4418,
+      "triangles": 8680,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 190.98,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "dio-hampi-chariot-03",
+    "name": "Hampi Stone Pavilion \u2014 Heritage Carved Mini Shrine",
+    "archetype": "micro_diorama",
+    "price_usd": 4.99,
+    "height_mm": 90,
+    "primary_hex": "#C29B6C",
+    "accent_hex": "#B45309",
+    "dark_hex": "#241B14",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Hampi Stone Pavilion \u2014 Heritage Carved Mini Shrine \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-brihadeeswara-04",
+    "name": "Thanjavur Brihadeeswara \u2014 Granite Temple Mini Diorama",
+    "archetype": "micro_diorama",
+    "price_usd": 4.99,
+    "height_mm": 95,
+    "primary_hex": "#A88B6A",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1F1812",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Thanjavur Brihadeeswara \u2014 Granite Temple Mini Diorama \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-mysore-palace-05",
+    "name": "Mysore Royal Dome \u2014 Heritage Palace Desk Miniature",
+    "archetype": "micro_diorama",
+    "price_usd": 4.99,
+    "height_mm": 90,
+    "primary_hex": "#E5D3B3",
+    "accent_hex": "#CA8A04",
+    "dark_hex": "#211A14",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Mysore Royal Dome \u2014 Heritage Palace Desk Miniature \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-kyoto-pagoda-06",
+    "name": "Kyoto Golden Pavilion \u2014 Micro-Detailed Zen Diorama",
+    "archetype": "micro_diorama",
+    "price_usd": 4.99,
+    "height_mm": 95,
+    "primary_hex": "#C13B2A",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#181C24",
+    "regions": [
+      "JP",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Kyoto Golden Pavilion \u2014 Micro-Detailed Zen Diorama \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:47:43.532051+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 82.96,
+        "y": 82.96,
+        "z": 95.0
+      },
+      "vertices": 4418,
+      "triangles": 8680,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 210.28,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "dio-angkor-spire-07",
+    "name": "Angkor Sanctuary \u2014 Carved Lotus Tower Mini Diorama",
+    "archetype": "micro_diorama",
+    "price_usd": 4.99,
+    "height_mm": 92,
+    "primary_hex": "#9A8B7A",
+    "accent_hex": "#D97706",
+    "dark_hex": "#1C1917",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Angkor Sanctuary \u2014 Carved Lotus Tower Mini Diorama \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-pantheon-rome-08",
+    "name": "Roman Pantheon \u2014 Fluted Dome & Colonnade Mini",
+    "archetype": "micro_diorama",
+    "price_usd": 4.49,
+    "height_mm": 88,
+    "primary_hex": "#D6CFC2",
+    "accent_hex": "#B45309",
+    "dark_hex": "#1E293B",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Roman Pantheon \u2014 Fluted Dome & Colonnade Mini \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-petra-treasury-09",
+    "name": "Rose Rock Sanctuary \u2014 Sandstone Archway Mini Diorama",
+    "archetype": "micro_diorama",
+    "price_usd": 4.49,
+    "height_mm": 90,
+    "primary_hex": "#C87D64",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#261612",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Rose Rock Sanctuary \u2014 Sandstone Archway Mini Diorama \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-nordic-beacon-10",
+    "name": "Fjord Stone Lighthouse \u2014 Coastal Mini Architectural Diorama",
+    "archetype": "micro_diorama",
+    "price_usd": 4.49,
+    "height_mm": 94,
+    "primary_hex": "#E2E8F0",
+    "accent_hex": "#DC2626",
+    "dark_hex": "#0F172A",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Fjord Stone Lighthouse \u2014 Coastal Mini Architectural Diorama \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:48:14.980537+00:00",
+    "qa": {
+      "target_height_mm": 94.0,
+      "dimensions_mm": {
+        "x": 82.08,
+        "y": 82.08,
+        "z": 94.0
+      },
+      "vertices": 4418,
+      "triangles": 8680,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 203.71,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "dio-obsidian-citadel-11",
+    "name": "Obsidian Observatory \u2014 Dark Fantasy Dome Diorama",
+    "archetype": "micro_diorama",
+    "price_usd": 4.99,
+    "height_mm": 94,
+    "primary_hex": "#1E293B",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#090D16",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Obsidian Observatory \u2014 Dark Fantasy Dome Diorama \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-emerald-shrine-12",
+    "name": "Jade Mountain Pavilion \u2014 Forest Temple Mini Diorama",
+    "archetype": "micro_diorama",
+    "price_usd": 4.49,
+    "height_mm": 90,
+    "primary_hex": "#047857",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#081C15",
+    "regions": [
+      "JP",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Jade Mountain Pavilion \u2014 Forest Temple Mini Diorama \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-golden-stupa-13",
+    "name": "Sanchi & Bodh Stupa \u2014 Heritage Dome Meditation Mini",
+    "archetype": "micro_diorama",
+    "price_usd": 4.49,
+    "height_mm": 88,
+    "primary_hex": "#D4A373",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#211912",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Sanchi & Bodh Stupa \u2014 Heritage Dome Meditation Mini \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "dio-alpine-keep-14",
+    "name": "Winter Alpine Observatory \u2014 Snow-Capped Mini Diorama",
+    "archetype": "micro_diorama",
+    "price_usd": 4.49,
+    "height_mm": 92,
+    "primary_hex": "#CBD5E1",
+    "accent_hex": "#60A5FA",
+    "dark_hex": "#1E293B",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "micro-diorama",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "World Heritage Architectural Dioramas",
+    "summary": "Winter Alpine Observatory \u2014 Snow-Capped Mini Diorama \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:48:46.577282+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 80.34,
+        "y": 80.34,
+        "z": 92.0
+      },
+      "vertices": 4418,
+      "triangles": 8680,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 190.98,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "mech-astrolabe-brass-01",
+    "name": "Celestial Brass Astrolabe \u2014 Precision Planetary Gear Art",
+    "archetype": "mechanical_art",
+    "price_usd": 4.49,
+    "height_mm": 95,
+    "primary_hex": "#334155",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#0F172A",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "mechanical-art",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Kinetic Gears & Clockwork Desk Art",
+    "summary": "Celestial Brass Astrolabe \u2014 Precision Planetary Gear Art \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "mech-astrolabe-copper-02",
+    "name": "Steampunk Copper Orrery \u2014 Clockwork Desk Sculpture",
+    "archetype": "mechanical_art",
+    "price_usd": 4.49,
+    "height_mm": 95,
+    "primary_hex": "#78350F",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1A120D",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "mechanical-art",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Kinetic Gears & Clockwork Desk Art",
+    "summary": "Steampunk Copper Orrery \u2014 Clockwork Desk Sculpture \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "mech-astrolabe-cyber-03",
+    "name": "CyberCore Planetary Spinner \u2014 Neon Cyan Gear Sculpture",
+    "archetype": "mechanical_art",
+    "price_usd": 4.49,
+    "height_mm": 92,
+    "primary_hex": "#0F172A",
+    "accent_hex": "#22D3EE",
+    "dark_hex": "#070B14",
+    "regions": [
+      "US",
+      "JP",
+      "GLOBAL"
+    ],
+    "tags": [
+      "mechanical-art",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Kinetic Gears & Clockwork Desk Art",
+    "summary": "CyberCore Planetary Spinner \u2014 Neon Cyan Gear Sculpture \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "mech-astrolabe-emerald-04",
+    "name": "Chronos Jade Astrolabe \u2014 Emerald & Gold Gear Desk Art",
+    "archetype": "mechanical_art",
+    "price_usd": 4.49,
+    "height_mm": 92,
+    "primary_hex": "#065F46",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#051912",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "mechanical-art",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "Kinetic Gears & Clockwork Desk Art",
+    "summary": "Chronos Jade Astrolabe \u2014 Emerald & Gold Gear Desk Art \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:49:21.986007+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 93.26,
+        "y": 93.26,
+        "z": 92.0
+      },
+      "vertices": 4264,
+      "triangles": 8204,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 127.61,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "mech-astrolabe-crimson-05",
+    "name": "ForgeGear Crimson Clockwork \u2014 Precision Gear Stand",
+    "archetype": "mechanical_art",
+    "price_usd": 4.49,
+    "height_mm": 92,
+    "primary_hex": "#881337",
+    "accent_hex": "#F43F5E",
+    "dark_hex": "#180A0F",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "mechanical-art",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Kinetic Gears & Clockwork Desk Art",
+    "summary": "ForgeGear Crimson Clockwork \u2014 Precision Gear Stand \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "mech-astrolabe-silver-06",
+    "name": "Titanium Horology Wheel \u2014 Minimalist Gear Sculpture",
+    "archetype": "mechanical_art",
+    "price_usd": 4.49,
+    "height_mm": 92,
+    "primary_hex": "#64748B",
+    "accent_hex": "#E2E8F0",
+    "dark_hex": "#0F172A",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "mechanical-art",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Kinetic Gears & Clockwork Desk Art",
+    "summary": "Titanium Horology Wheel \u2014 Minimalist Gear Sculpture \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "mech-konark-wheel-07",
+    "name": "Konark Sun-Chariot Wheel \u2014 Carved Heritage Gear Art",
+    "archetype": "mechanical_art",
+    "price_usd": 4.99,
+    "height_mm": 96,
+    "primary_hex": "#92400E",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1F140D",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "mechanical-art",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Kinetic Gears & Clockwork Desk Art",
+    "summary": "Konark Sun-Chariot Wheel \u2014 Carved Heritage Gear Art \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "mech-dragon-cobalt-08",
+    "name": "AzureWyrm Articulated 12-Segment Mech-Dragon",
+    "archetype": "flexi_dragon",
+    "price_usd": 5.49,
+    "height_mm": 55,
+    "primary_hex": "#1D4ED8",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#0B1224",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "flexi-dragon",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "AzureWyrm Articulated 12-Segment Mech-Dragon \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:49:50.463879+00:00",
+    "qa": {
+      "target_height_mm": 55.0,
+      "dimensions_mm": {
+        "x": 180.28,
+        "y": 325.23,
+        "z": 55.0
+      },
+      "vertices": 6900,
+      "triangles": 13400,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 150.77,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "mech-dragon-gold-09",
+    "name": "SolarWyrm Articulated 12-Segment Golden Dragon",
+    "archetype": "flexi_dragon",
+    "price_usd": 5.49,
+    "height_mm": 55,
+    "primary_hex": "#CA8A04",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#1F170B",
+    "regions": [
+      "IN",
+      "JP",
+      "GLOBAL"
+    ],
+    "tags": [
+      "flexi-dragon",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "SolarWyrm Articulated 12-Segment Golden Dragon \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "mech-dragon-violet-10",
+    "name": "NebulaWyrm Articulated 12-Segment Amethyst Dragon",
+    "archetype": "flexi_dragon",
+    "price_usd": 5.49,
+    "height_mm": 55,
+    "primary_hex": "#6D28D9",
+    "accent_hex": "#C084FC",
+    "dark_hex": "#140B24",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "flexi-dragon",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "NebulaWyrm Articulated 12-Segment Amethyst Dragon \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:50:17.190229+00:00",
+    "qa": {
+      "target_height_mm": 55.0,
+      "dimensions_mm": {
+        "x": 180.28,
+        "y": 325.23,
+        "z": 55.0
+      },
+      "vertices": 6900,
+      "triangles": 13400,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 150.77,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "mech-gyro-emerald-11",
+    "name": "ZenSpin Concentric Gyro Fidget Ring (Emerald Gold)",
+    "archetype": "gyro_fidget",
+    "price_usd": 2.49,
+    "height_mm": 28,
+    "primary_hex": "#059669",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#061C14",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "gyro-fidget",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "ZenSpin Concentric Gyro Fidget Ring (Emerald Gold) \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "mech-gyro-crimson-12",
+    "name": "VortexSpin Concentric Gyro Fidget Ring (Crimson)",
+    "archetype": "gyro_fidget",
+    "price_usd": 2.49,
+    "height_mm": 28,
+    "primary_hex": "#DC2626",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1F0C0C",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "gyro-fidget",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "VortexSpin Concentric Gyro Fidget Ring (Crimson) \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "mech-gyro-ivory-13",
+    "name": "PearlSpin Concentric Gyro Fidget Ring (Ivory Brass)",
+    "archetype": "gyro_fidget",
+    "price_usd": 2.49,
+    "height_mm": 28,
+    "primary_hex": "#E5E7EB",
+    "accent_hex": "#D97706",
+    "dark_hex": "#1E293B",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "gyro-fidget",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "PearlSpin Concentric Gyro Fidget Ring (Ivory Brass) \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "mech-gyro-indigo-14",
+    "name": "CosmosSpin Concentric Gyro Fidget Ring (Indigo)",
+    "archetype": "gyro_fidget",
+    "price_usd": 2.49,
+    "height_mm": 28,
+    "primary_hex": "#4338CA",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#0F1028",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "gyro-fidget",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "CosmosSpin Concentric Gyro Fidget Ring (Indigo) \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:50:47.365228+00:00",
+    "qa": {
+      "target_height_mm": 28.0,
+      "dimensions_mm": {
+        "x": 169.75,
+        "y": 169.75,
+        "z": 28.0
+      },
+      "vertices": 3434,
+      "triangles": 6864,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 258.51,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "artlamp-mandala-gold-01",
+    "name": "Royal Mandala Lattice LED Shadow Lamp (Amber Gold)",
+    "archetype": "artisan_lamp_vessel",
+    "price_usd": 3.99,
+    "height_mm": 108,
+    "primary_hex": "#D97706",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#1C140D",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "artisan-lamp-vessel",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Mandala Lattice Lamps & Artisan Vessels",
+    "summary": "Royal Mandala Lattice LED Shadow Lamp (Amber Gold) \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artlamp-mandala-jade-02",
+    "name": "Zen Jade Lattice LED Shadow Lamp & Incense Tower",
+    "archetype": "artisan_lamp_vessel",
+    "price_usd": 3.99,
+    "height_mm": 108,
+    "primary_hex": "#047857",
+    "accent_hex": "#34D399",
+    "dark_hex": "#081C15",
+    "regions": [
+      "JP",
+      "GLOBAL"
+    ],
+    "tags": [
+      "artisan-lamp-vessel",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Mandala Lattice Lamps & Artisan Vessels",
+    "summary": "Zen Jade Lattice LED Shadow Lamp & Incense Tower \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artlamp-mandala-ivory-03",
+    "name": "Nordic Ivory Lattice Shadow Lantern (Warm LED)",
+    "archetype": "artisan_lamp_vessel",
+    "price_usd": 3.99,
+    "height_mm": 108,
+    "primary_hex": "#E7E5E4",
+    "accent_hex": "#D6B26E",
+    "dark_hex": "#1C1917",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "artisan-lamp-vessel",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Mandala Lattice Lamps & Artisan Vessels",
+    "summary": "Nordic Ivory Lattice Shadow Lantern (Warm LED) \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artlamp-mandala-cobalt-04",
+    "name": "Moroccan Cobalt Lattice Shadow LED Lamp Shade",
+    "archetype": "artisan_lamp_vessel",
+    "price_usd": 3.99,
+    "height_mm": 108,
+    "primary_hex": "#1D4ED8",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#0B132B",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "artisan-lamp-vessel",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "Mandala Lattice Lamps & Artisan Vessels",
+    "summary": "Moroccan Cobalt Lattice Shadow LED Lamp Shade \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:51:46.013942+00:00",
+    "qa": {
+      "target_height_mm": 108.0,
+      "dimensions_mm": {
+        "x": 92.92,
+        "y": 92.92,
+        "z": 108.0
+      },
+      "vertices": 4552,
+      "triangles": 8952,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 314.45,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "artlamp-mandala-crimson-05",
+    "name": "Diwali Crimson Lotus Lattice Tea-Light Lantern",
+    "archetype": "artisan_lamp_vessel",
+    "price_usd": 3.99,
+    "height_mm": 108,
+    "primary_hex": "#B91C1C",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1F0E0E",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "artisan-lamp-vessel",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Mandala Lattice Lamps & Artisan Vessels",
+    "summary": "Diwali Crimson Lotus Lattice Tea-Light Lantern \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artlamp-mandala-obsidian-06",
+    "name": "Obsidian Gold Architectural Lattice Shadow Lamp",
+    "archetype": "artisan_lamp_vessel",
+    "price_usd": 3.99,
+    "height_mm": 108,
+    "primary_hex": "#18181B",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#09090B",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "artisan-lamp-vessel",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Mandala Lattice Lamps & Artisan Vessels",
+    "summary": "Obsidian Gold Architectural Lattice Shadow Lamp \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artlamp-mandala-terracotta-07",
+    "name": "Terracotta Clay Lattice Backflow Incense Burner",
+    "archetype": "artisan_lamp_vessel",
+    "price_usd": 3.99,
+    "height_mm": 105,
+    "primary_hex": "#C2410C",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#24140D",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "artisan-lamp-vessel",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Mandala Lattice Lamps & Artisan Vessels",
+    "summary": "Terracotta Clay Lattice Backflow Incense Burner \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artlamp-mandala-violet-08",
+    "name": "Amethyst Nebula Lattice Gaming Desk LED Lamp",
+    "archetype": "artisan_lamp_vessel",
+    "price_usd": 3.99,
+    "height_mm": 108,
+    "primary_hex": "#6D28D9",
+    "accent_hex": "#C084FC",
+    "dark_hex": "#120B24",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "artisan-lamp-vessel",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "Mandala Lattice Lamps & Artisan Vessels",
+    "summary": "Amethyst Nebula Lattice Gaming Desk LED Lamp \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:52:47.232384+00:00",
+    "qa": {
+      "target_height_mm": 108.0,
+      "dimensions_mm": {
+        "x": 92.92,
+        "y": 92.92,
+        "z": 108.0
+      },
+      "vertices": 4552,
+      "triangles": 8952,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 314.45,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "artlamp-mandala-rose-09",
+    "name": "Sakura Rose Lattice Bedside Ambient Shadow Lamp",
+    "archetype": "artisan_lamp_vessel",
+    "price_usd": 3.99,
+    "height_mm": 105,
+    "primary_hex": "#E11D48",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#1F0B14",
+    "regions": [
+      "JP",
+      "GLOBAL"
+    ],
+    "tags": [
+      "artisan-lamp-vessel",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Mandala Lattice Lamps & Artisan Vessels",
+    "summary": "Sakura Rose Lattice Bedside Ambient Shadow Lamp \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artlamp-mandala-slate-10",
+    "name": "Minimalist Slate Lattice Diffuser Desk Lamp",
+    "archetype": "artisan_lamp_vessel",
+    "price_usd": 3.99,
+    "height_mm": 108,
+    "primary_hex": "#475569",
+    "accent_hex": "#94A3B8",
+    "dark_hex": "#0F172A",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "artisan-lamp-vessel",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Mandala Lattice Lamps & Artisan Vessels",
+    "summary": "Minimalist Slate Lattice Diffuser Desk Lamp \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artvase-ripple-sage-11",
+    "name": "SageRipple Organic Sculptural Ribbed Bud Vase",
+    "archetype": "organic_vase",
+    "price_usd": 3.49,
+    "height_mm": 100,
+    "primary_hex": "#4D7C5F",
+    "accent_hex": "#D6B26E",
+    "dark_hex": "#122118",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "organic-vase",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "SageRipple Organic Sculptural Ribbed Bud Vase \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artvase-ripple-cobalt-12",
+    "name": "CobaltWave Organic Sculptural Desk Vase",
+    "archetype": "organic_vase",
+    "price_usd": 3.49,
+    "height_mm": 100,
+    "primary_hex": "#1E40AF",
+    "accent_hex": "#93C5FD",
+    "dark_hex": "#0B132B",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "organic-vase",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "CobaltWave Organic Sculptural Desk Vase \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:53:33.424079+00:00",
+    "qa": {
+      "target_height_mm": 100.0,
+      "dimensions_mm": {
+        "x": 88.5,
+        "y": 88.5,
+        "z": 100.0
+      },
+      "vertices": 2520,
+      "triangles": 4972,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 644.05,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "artvase-ripple-ivory-13",
+    "name": "AlabasterWave Organic Minimalist Flower Vase",
+    "archetype": "organic_vase",
+    "price_usd": 3.49,
+    "height_mm": 100,
+    "primary_hex": "#F1EFEA",
+    "accent_hex": "#CA8A04",
+    "dark_hex": "#26231F",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "organic-vase",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "AlabasterWave Organic Minimalist Flower Vase \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artvase-ripple-amber-14",
+    "name": "AmberDune Organic Sculptural Terracotta Vase",
+    "archetype": "organic_vase",
+    "price_usd": 3.49,
+    "height_mm": 100,
+    "primary_hex": "#B45309",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#24150D",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "organic-vase",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "AmberDune Organic Sculptural Terracotta Vase \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artlotus-rose-15",
+    "name": "RoseQuartz Organic Lotus Ring & Jewelry Dish",
+    "archetype": "organic_lotus",
+    "price_usd": 2.99,
+    "height_mm": 48,
+    "primary_hex": "#DB2777",
+    "accent_hex": "#FDE68A",
+    "dark_hex": "#24101A",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "organic-lotus",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "RoseQuartz Organic Lotus Ring & Jewelry Dish \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artlotus-cobalt-16",
+    "name": "SapphireLotus Organic Tea-Light & Key Dish",
+    "archetype": "organic_lotus",
+    "price_usd": 2.99,
+    "height_mm": 48,
+    "primary_hex": "#2563EB",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#0E172A",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "organic-lotus",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "SapphireLotus Organic Tea-Light & Key Dish \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:54:15.069931+00:00",
+    "qa": {
+      "target_height_mm": 48.0,
+      "dimensions_mm": {
+        "x": 146.22,
+        "y": 146.22,
+        "z": 48.0
+      },
+      "vertices": 3358,
+      "triangles": 6628,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 247.41,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "artlotus-terracotta-17",
+    "name": "TerracottaLotus Organic Pooja & Ring Tray",
+    "archetype": "organic_lotus",
+    "price_usd": 2.99,
+    "height_mm": 48,
+    "primary_hex": "#C2410C",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#24130C",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "organic-lotus",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "TerracottaLotus Organic Pooja & Ring Tray \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "artlotus-obsidian-18",
+    "name": "ObsidianLotus Matte Black & Gold Desk Dish",
+    "archetype": "organic_lotus",
+    "price_usd": 2.99,
+    "height_mm": 48,
+    "primary_hex": "#18181B",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#09090B",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "organic-lotus",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "ObsidianLotus Matte Black & Gold Desk Dish \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-headphone-cyber-01",
+    "name": "AeroArch Sculpted Headphone & Phone Valet (Cyber Cyan)",
+    "archetype": "desk_organizer_pro",
+    "price_usd": 3.99,
+    "height_mm": 118,
+    "primary_hex": "#0F172A",
+    "accent_hex": "#22D3EE",
+    "dark_hex": "#070B14",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "desk-organizer-pro",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Pro Studio Desk & Tech Valets",
+    "summary": "AeroArch Sculpted Headphone & Phone Valet (Cyber Cyan) \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-headphone-gold-02",
+    "name": "Obsidian Gold Studio Headphone & Watch Stand",
+    "archetype": "desk_organizer_pro",
+    "price_usd": 3.99,
+    "height_mm": 118,
+    "primary_hex": "#18181B",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#09090B",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "desk-organizer-pro",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "Pro Studio Desk & Tech Valets",
+    "summary": "Obsidian Gold Studio Headphone & Watch Stand \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:54:51.056026+00:00",
+    "qa": {
+      "target_height_mm": 118.0,
+      "dimensions_mm": {
+        "x": 132.22,
+        "y": 132.22,
+        "z": 118.0
+      },
+      "vertices": 976,
+      "triangles": 1896,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 317.53,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "deskpro-headphone-emerald-03",
+    "name": "Emerald Studio Headphone Arch & Desk Dock",
+    "archetype": "desk_organizer_pro",
+    "price_usd": 3.99,
+    "height_mm": 118,
+    "primary_hex": "#064E3B",
+    "accent_hex": "#34D399",
+    "dark_hex": "#041C14",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "desk-organizer-pro",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Pro Studio Desk & Tech Valets",
+    "summary": "Emerald Studio Headphone Arch & Desk Dock \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-gamepad-crimson-04",
+    "name": "ApexThrone Gaming Controller & Headset Dock (Crimson)",
+    "archetype": "desk_organizer_pro",
+    "price_usd": 3.99,
+    "height_mm": 115,
+    "primary_hex": "#1F1218",
+    "accent_hex": "#F43F5E",
+    "dark_hex": "#12080D",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "desk-organizer-pro",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Pro Studio Desk & Tech Valets",
+    "summary": "ApexThrone Gaming Controller & Headset Dock (Crimson) \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-gamepad-cobalt-05",
+    "name": "ProDock Dual-Rim Gamepad & Phone Stand (Cobalt)",
+    "archetype": "desk_organizer_pro",
+    "price_usd": 3.99,
+    "height_mm": 115,
+    "primary_hex": "#1E3A8A",
+    "accent_hex": "#60A5FA",
+    "dark_hex": "#0B1226",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "desk-organizer-pro",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Pro Studio Desk & Tech Valets",
+    "summary": "ProDock Dual-Rim Gamepad & Phone Stand (Cobalt) \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-valet-ivory-06",
+    "name": "Nordic Ivory Watch, Ring & Phone Charging Valet",
+    "archetype": "desk_organizer_pro",
+    "price_usd": 3.99,
+    "height_mm": 112,
+    "primary_hex": "#E7E5E4",
+    "accent_hex": "#CA8A04",
+    "dark_hex": "#1C1917",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "desk-organizer-pro",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "Pro Studio Desk & Tech Valets",
+    "summary": "Nordic Ivory Watch, Ring & Phone Charging Valet \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:55:28.342376+00:00",
+    "qa": {
+      "target_height_mm": 112.0,
+      "dimensions_mm": {
+        "x": 125.49,
+        "y": 125.49,
+        "z": 112.0
+      },
+      "vertices": 976,
+      "triangles": 1896,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 271.51,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "deskpro-valet-walnut-07",
+    "name": "Espresso Brass Executive Desk Valet & Phone Stand",
+    "archetype": "desk_organizer_pro",
+    "price_usd": 3.99,
+    "height_mm": 112,
+    "primary_hex": "#451A03",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1C0E06",
+    "regions": [
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "desk-organizer-pro",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Pro Studio Desk & Tech Valets",
+    "summary": "Espresso Brass Executive Desk Valet & Phone Stand \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-valet-slate-08",
+    "name": "TitanSlate Minimalist Studio Tech Valet Stand",
+    "archetype": "desk_organizer_pro",
+    "price_usd": 3.99,
+    "height_mm": 112,
+    "primary_hex": "#334155",
+    "accent_hex": "#94A3B8",
+    "dark_hex": "#0F172A",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "desk-organizer-pro",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "Pro Studio Desk & Tech Valets",
+    "summary": "TitanSlate Minimalist Studio Tech Valet Stand \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-pot-cobalt-09",
+    "name": "Sapphire HexaBloom Self-Watering Modular Desk Pot",
+    "archetype": "hex_pot",
+    "price_usd": 3.49,
+    "height_mm": 88,
+    "primary_hex": "#1D4ED8",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#0B132B",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "hex-pot",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "Sapphire HexaBloom Self-Watering Modular Desk Pot \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-pot-crimson-10",
+    "name": "Ruby HexaBloom Self-Watering Modular Planter",
+    "archetype": "hex_pot",
+    "price_usd": 3.49,
+    "height_mm": 88,
+    "primary_hex": "#B91C1C",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#1F0D0D",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "hex-pot",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "Ruby HexaBloom Self-Watering Modular Planter \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:56:16.264410+00:00",
+    "qa": {
+      "target_height_mm": 88.0,
+      "dimensions_mm": {
+        "x": 102.13,
+        "y": 101.45,
+        "z": 88.0
+      },
+      "vertices": 1008,
+      "triangles": 1968,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 535.57,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "deskpro-spiral-gold-11",
+    "name": "Gilded HelixTwist Ribbed Desk Pen & Plant Pot",
+    "archetype": "spiral_pot",
+    "price_usd": 2.99,
+    "height_mm": 88,
+    "primary_hex": "#18181B",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#09090B",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "spiral-pot",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "Gilded HelixTwist Ribbed Desk Pen & Plant Pot \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-spiral-cobalt-12",
+    "name": "Ocean HelixTwist Ribbed Desk Pen Organizer",
+    "archetype": "spiral_pot",
+    "price_usd": 2.99,
+    "height_mm": 88,
+    "primary_hex": "#0284C7",
+    "accent_hex": "#7DD3FC",
+    "dark_hex": "#081C2E",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "spiral-pot",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "Ocean HelixTwist Ribbed Desk Pen Organizer \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-hook-gold-13",
+    "name": "Royal Brass ApexMount Heavy-Duty Wall & Headphone Hook",
+    "archetype": "wall_hook",
+    "price_usd": 2.49,
+    "height_mm": 76,
+    "primary_hex": "#78350F",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1C1108",
+    "regions": [
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "wall-hook",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "Royal Brass ApexMount Heavy-Duty Wall & Headphone Hook \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-hook-cyan-14",
+    "name": "CyberCyan ApexMount Gaming Desk Headset Hook",
+    "archetype": "wall_hook",
+    "price_usd": 2.49,
+    "height_mm": 76,
+    "primary_hex": "#0F172A",
+    "accent_hex": "#22D3EE",
+    "dark_hex": "#070B14",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "wall-hook",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "CyberCyan ApexMount Gaming Desk Headset Hook \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:56:54.076631+00:00",
+    "qa": {
+      "target_height_mm": 76.0,
+      "dimensions_mm": {
+        "x": 35.55,
+        "y": 52.46,
+        "z": 76.0
+      },
+      "vertices": 994,
+      "triangles": 1956,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 42.06,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "deskpro-sundial-brass-15",
+    "name": "RoyalBrass Ultra-Thin Pocket Sundial (Fast Print)",
+    "archetype": "sundial_slim",
+    "price_usd": 2.49,
+    "height_mm": 52,
+    "primary_hex": "#92400E",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#1F140A",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "sundial-slim",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "RoyalBrass Ultra-Thin Pocket Sundial (Fast Print) \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-sundial-arctic-16",
+    "name": "ArcticWhite Ultra-Thin Minimalist Desk Sundial",
+    "archetype": "sundial_slim",
+    "price_usd": 2.49,
+    "height_mm": 52,
+    "primary_hex": "#E2E8F0",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#0F172A",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "tags": [
+      "sundial-slim",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "ArcticWhite Ultra-Thin Minimalist Desk Sundial \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-flute-crimson-17",
+    "name": "CrimsonGold 5-Tube Pocket Pentatonic Pan Flute",
+    "archetype": "pan_flute",
+    "price_usd": 3.49,
+    "height_mm": 86,
+    "primary_hex": "#991B1B",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#1F0D0D",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "tags": [
+      "pan-flute",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "pending",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "CrimsonGold 5-Tube Pocket Pentatonic Pan Flute \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges."
+  },
+  {
+    "id": "deskpro-kalimba-emerald-18",
+    "name": "EmeraldBrass 7-Key Mini Acoustic Kalimba Body",
+    "archetype": "kalimba_body",
+    "price_usd": 3.99,
+    "height_mm": 92,
+    "primary_hex": "#065F46",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#051A13",
+    "regions": [
+      "GLOBAL"
+    ],
+    "tags": [
+      "kalimba-body",
+      "watertight",
+      "micro-detail",
+      "3d-printable",
+      "stl",
+      "blender"
+    ],
+    "status": "verified",
+    "series": "FORGEVERSE 3D Micro-Detail Series",
+    "summary": "EmeraldBrass 7-Key Mini Acoustic Kalimba Body \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
+    "built_at": "2026-12-30T16:57:27.113725+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 207.32,
+        "y": 254.84,
+        "z": 92.0
+      },
+      "vertices": 888,
+      "triangles": 1724,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 4350.56,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   }
 ]

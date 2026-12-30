@@ -52,19 +52,19 @@ def category_of(item: dict) -> str:
         return "Bundles"
     if arch in ("organic_vase", "organic_lotus"):
         return "Organic & Nature"
-    if arch in ("epic_archer", "epic_mace", "epic_divine", "epic_artifact"):
+    if arch in ("epic_archer", "epic_mace", "epic_divine", "epic_artifact", "fullbody_mythic"):
         return "Ramayana & Mahabharata Miniatures"
-    if arch in ("cinematic_legend", "flexi_dragon"):
+    if arch in ("cinematic_legend", "flexi_dragon", "fullbody_warrior"):
         return "Flagship Micro-Detail Series"
     if arch in ("pan_flute", "acoustic_horn", "kalimba_body"):
         return "Musical Micro-Instruments"
-    if arch in ("cultural_diorama", "heritage_diya", "castle_tower"):
+    if arch in ("cultural_diorama", "heritage_diya", "castle_tower", "micro_diorama"):
         return "Mini Buildings & Heritage"
     if arch in ("hex_pot", "spiral_pot", "home_planter"):
         return "Desk Pots & Planters"
-    if arch in ("shadow_lamp", "shadow_caddy", "functional_physics", "sundial_slim"):
+    if arch in ("shadow_lamp", "shadow_caddy", "functional_physics", "sundial_slim", "artisan_lamp_vessel"):
         return "Sundials & Shadow Lamps"
-    if arch in ("wall_hook", "functional_gadget", "gyro_fidget"):
+    if arch in ("wall_hook", "functional_gadget", "gyro_fidget", "mechanical_art", "desk_organizer_pro"):
         return "Small Desk Gadgets & Toys"
     if arch in ("seasonal_newyear", "seasonal_holiday"):
         return "Seasonal & Trophies"
@@ -172,6 +172,12 @@ def main():
     free_samples = [x for x in verified_items if x.get("free_stl_rel")]
 
     ARCHETYPE_LABELS = {
+        "fullbody_mythic": "Full-Body Sacred Deities (4-Arm Mudras, Fingers & Nails)",
+        "fullbody_warrior": "Full-Body Armored Collector Warriors (Hands & Nails)",
+        "micro_diorama": "World Heritage Micro-Architectural Dioramas",
+        "mechanical_art": "Kinetic Planetary Gears & Clockwork Astrolabes",
+        "artisan_lamp_vessel": "Mandala Lattice Shadow Lamps & Incense Towers",
+        "desk_organizer_pro": "Sculptural Pro Desk Stands & Tech Valets",
         "shadow_lamp": "Shadow-Projection LED Lamps",
         "epic_divine": "Indian Epics — Divine & Sage Collection",
         "epic_archer": "Indian Epics — Royal Archers (Ramayana & Mahabharata)",
