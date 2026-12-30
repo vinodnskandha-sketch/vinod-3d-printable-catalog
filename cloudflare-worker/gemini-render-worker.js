@@ -15,6 +15,33 @@ const ALLOWED_ORIGINS = [
   "http://localhost:8790",
 ];
 
+// STRICT FREE-TIER GUARDRAILS (Zero Paid Overages)
+const MAX_RENDERS_PER_IP_PER_HOUR = 3;
+const MAX_GLOBAL_RENDERS_PER_DAY = 40;
+const ipHits = new Map();
+let dayKey = "";
+let dayCount = 0;
+
+function checkFreeTierQuota(ip) {
+  const now = Date.now();
+  const today = new Date(now).toISOString().slice(0, 10);
+  if (dayKey !== today) {
+    dayKey = today;
+    dayCount = 0;
+  }
+  if (dayCount >= MAX_GLOBAL_RENDERS_PER_DAY) {
+    return { ok: false, reason: "Daily free-tier AI render limit reached. Using instant Studio Preview until tomorrow." };
+  }
+  const recent = (ipHits.get(ip) || []).filter((t) => now - t < 3600_000);
+  if (recent.length >= MAX_RENDERS_PER_IP_PER_HOUR) {
+    return { ok: false, reason: "Free-tier limit: max 3 AI renders per hour. Instant Studio Preview remains unlimited!" };
+  }
+  recent.push(now);
+  ipHits.set(ip, recent);
+  dayCount += 1;
+  return { ok: true, remainingToday: MAX_GLOBAL_RENDERS_PER_DAY - dayCount };
+}
+
 function corsHeaders(origin) {
   const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
@@ -38,6 +65,12 @@ export default {
     }
     if (!env.GEMINI_API_KEY) {
       return new Response(JSON.stringify({ error: "GEMINI_API_KEY secret not configured" }), { status: 500, headers });
+    }
+
+    const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+    const quota = checkFreeTierQuota(clientIp);
+    if (!quota.ok) {
+      return new Response(JSON.stringify({ error: quota.reason, free_tier_capped: true }), { status: 429, headers });
     }
 
     try {
