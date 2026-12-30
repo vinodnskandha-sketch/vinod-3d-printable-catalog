@@ -1519,6 +1519,205 @@ def build_desk_organizer_pro(spec):
     return parts
 
 
+def build_dragon_egg(spec):
+    """Viral threaded Dragon-Scale Mystery Egg with 6 staggered tiers of sculpted overlapping diamond scales & pedestal."""
+    mat_scale = make_material("EggScale", spec.get("primary_hex", "#047857"), roughness=0.28, metallic=0.45)
+    mat_gold = make_material("EggTrim", spec.get("accent_hex", "#F59E0B"), roughness=0.22, metallic=0.78)
+    mat_base = make_material("EggStand", spec.get("dark_hex", "#111827"), roughness=0.48, metallic=0.22)
+    parts = []
+    # Clawed display stand base
+    parts.append(add_cylinder("EggStandBase", (0, 0, 0.16), 1.12, 0.32, 24, mat_base, bevel_width=0.04))
+    parts.append(add_cylinder("EggStandRing", (0, 0, 0.34), 0.96, 0.10, 24, mat_gold, bevel_width=0.02))
+    # Ovoid egg core + threaded waist seam ring
+    parts.append(add_sphere("EggCore", (0, 0, 1.62), 1.06, mat_scale, 36, 24, scale=(0.94, 0.94, 1.32)))
+    parts.append(add_cylinder("EggThreadSeam", (0, 0, 1.48), 1.04, 0.10, 32, mat_gold, bevel_width=0.02))
+    # 6 staggered rings of 14 overlapping sculpted dragon scales
+    for tier, (zt, rt, tilt) in enumerate([(0.72, 0.78, 28), (1.06, 0.94, 16), (1.42, 1.02, 4), (1.80, 0.98, -10), (2.18, 0.84, -22), (2.54, 0.58, -34)]):
+        count = 14 if tier < 5 else 10
+        for i in range(count):
+            ang = (2.0 * math.pi * i) / count + (tier % 2) * (math.pi / count)
+            sx, sy = math.cos(ang) * rt, math.sin(ang) * rt
+            parts.append(add_sphere(f"Scale_{tier}_{i}", (sx, sy, zt), 0.22, mat_scale if (tier + i) % 3 else mat_gold, 12, 8, scale=(0.55, 0.95, 1.25), rotation=(math.radians(tilt) * math.sin(ang), -math.radians(tilt) * math.cos(ang), ang)))
+    parts.append(add_sphere("EggCrownTip", (0, 0, 2.94), 0.22, mat_gold, 16, 12, scale=(1.0, 1.0, 1.35)))
+    return parts
+
+
+def build_spiral_cone(spec):
+    """Viral Impossible Optical Illusion Spiral Cone Passthrough Fidget (nested helical ribs on bevelled base)."""
+    mat_outer = make_material("ConeOuter", spec.get("primary_hex", "#2563EB"), roughness=0.28, metallic=0.35)
+    mat_inner = make_material("ConeInner", spec.get("accent_hex", "#22D3EE"), roughness=0.24, metallic=0.45)
+    mat_base = make_material("ConeBase", spec.get("dark_hex", "#0F172A"), roughness=0.45, metallic=0.25)
+    parts = []
+    parts.append(add_cylinder("ConePlinth", (0, 0, 0.16), 1.32, 0.32, 32, mat_base, bevel_width=0.04))
+    # 22 stacked helical twisted star-profile slices creating the famous impossible spiral cone illusion
+    for i in range(22):
+        frac = i / 21.0
+        z = 0.38 + frac * 2.45
+        r_out = 1.18 * (1.0 - frac * 0.84)
+        rot_z = frac * math.pi * 2.4
+        parts.append(add_cylinder(f"HelixSlice_{i}", (0, 0, z), r_out, 0.16, 6, mat_outer if i % 2 == 0 else mat_inner, rotation=(0, 0, rot_z), bevel_width=0.02))
+        parts.append(add_cylinder(f"HelixRib_{i}", (0, 0, z), r_out * 0.88, 0.18, 6, mat_inner if i % 2 == 0 else mat_outer, rotation=(0, 0, rot_z + math.pi / 6.0), bevel_width=0.02))
+    parts.append(add_sphere("ConeApex", (0, 0, 2.94), 0.18, mat_inner, 16, 12))
+    return parts
+
+
+def build_book_nook(spec):
+    """Viral Fantasy Bookshelf Insert Book Nook with gothic carved archway, stepped stone alley, lantern & crest."""
+    mat_wall = make_material("NookStone", spec.get("primary_hex", "#334155"), roughness=0.52, metallic=0.14)
+    mat_gold = make_material("NookGold", spec.get("accent_hex", "#F59E0B"), roughness=0.26, metallic=0.72)
+    mat_dark = make_material("NookShadow", spec.get("dark_hex", "#0F172A"), roughness=0.58, metallic=0.12)
+    parts = []
+    # Bookshelf insert enclosure (tall narrow architectural box with open front)
+    parts.append(add_cube("NookFloor", (0, 0, 0.14), (1.85, 2.45, 0.28), mat_dark, 0.04, 2))
+    parts.append(add_cube("NookRoof", (0, 0, 3.16), (1.85, 2.45, 0.24), mat_wall, 0.04, 2))
+    parts.append(add_cube("NookBack", (0, 1.12, 1.65), (1.85, 0.22, 3.04), mat_dark, 0.04, 2))
+    for s in (-1, 1):
+        parts.append(add_cube(f"NookSide_{s}", (s * 0.82, 0, 1.65), (0.22, 2.45, 3.04), mat_wall, 0.04, 2))
+        # Carved gothic front columns
+        parts.append(add_cylinder(f"FrontCol_{s}", (s * 0.72, -1.16, 1.65), 0.16, 2.86, 16, mat_gold, bevel_width=0.02))
+        # Recessed interior side arches
+        for ay in (-0.45, 0.35):
+            parts.append(add_cylinder(f"InnerPil_{s}_{ay}", (s * 0.64, ay, 1.56), 0.11, 2.65, 12, mat_wall))
+    # Stepped cobblestone alley stairs inside book nook
+    for st in range(5):
+        parts.append(add_cube(f"AlleyStep_{st}", (0, -0.75 + st * 0.38, 0.32 + st * 0.14), (1.36, 0.42, 0.16), mat_wall, 0.02, 2))
+    # Central glowing fantasy archway crest & hanging lantern
+    parts.append(add_cube("ArchLintel", (0, -1.14, 2.94), (1.68, 0.28, 0.32), mat_gold, 0.04, 2))
+    parts.append(add_sphere("CrestMedallion", (0, -1.28, 2.94), 0.24, mat_gold, 18, 12, scale=(1.0, 0.45, 1.2)))
+    parts.append(add_cylinder("BackPortal", (0, 0.94, 1.68), 0.56, 0.18, 24, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.03))
+    parts.append(add_sphere("HangingLantern", (0, -0.58, 2.52), 0.20, mat_gold, 16, 12, scale=(0.85, 0.85, 1.25)))
+    parts.append(add_cylinder("LanternChain", (0, -0.58, 2.84), 0.045, 0.44, 10, mat_dark))
+    return parts
+
+
+def build_annoying_box(spec):
+    """Viral 'Annoying' Bolt-Lock Gift & Card Puzzle Box studded with 16 hex bolts & sculpted gift bow."""
+    mat_box = make_material("GiftBox", spec.get("primary_hex", "#DC2626"), roughness=0.36, metallic=0.18)
+    mat_bow = make_material("GiftBow", spec.get("accent_hex", "#FACC15"), roughness=0.26, metallic=0.68)
+    mat_bolt = make_material("GiftBolt", spec.get("dark_hex", "#1E293B"), roughness=0.34, metallic=0.62)
+    parts = []
+    # Main chamfered puzzle cube body + flanged lid seam
+    parts.append(add_cube("BoxBody", (0, 0, 1.02), (2.20, 2.20, 2.04), mat_box, 0.09, 3))
+    parts.append(add_cube("BoxLid", (0, 0, 2.14), (2.36, 2.36, 0.34), mat_box, 0.07, 3))
+    # Crossed gift ribbon bands
+    parts.append(add_cube("RibbonX", (0, 0, 1.18), (2.42, 0.42, 2.32), mat_bow, 0.03, 2))
+    parts.append(add_cube("RibbonY", (0, 0, 1.18), (0.42, 2.42, 2.32), mat_bow, 0.03, 2))
+    # 12 oversized perimeter hex-head locking bolts around the lid flange
+    for sx in (-0.84, 0.0, 0.84):
+        for sy in (-0.84, 0.84):
+            if sx == 0 and sy == 0:
+                continue
+            parts.append(add_cylinder(f"BoltTop_{sx}_{sy}", (sx, sy, 2.36), 0.14, 0.18, 6, mat_bolt, bevel_width=0.02))
+    for sy in (-0.42, 0.42):
+        for sx in (-0.84, 0.84):
+            parts.append(add_cylinder(f"BoltSide_{sx}_{sy}", (sx, sy, 2.36), 0.14, 0.18, 6, mat_bolt, bevel_width=0.02))
+    # Sculpted 4-loop ribbon bow on top
+    parts.append(add_sphere("BowKnot", (0, 0, 2.44), 0.24, mat_bow, 16, 12))
+    for i in range(4):
+        ang = (2.0 * math.pi * i) / 4.0 + math.pi / 4.0
+        parts.append(add_sphere(f"BowLoop_{i}", (math.cos(ang) * 0.42, math.sin(ang) * 0.42, 2.52), 0.26, mat_bow, 16, 12, scale=(1.25, 0.72, 0.85), rotation=(0, 0, ang)))
+    return parts
+
+
+def build_rugged_case(spec):
+    """Viral Parametric Rugged Ribbed Storage Toolbox with reinforced corner bumpers, dual latches & handle."""
+    mat_shell = make_material("RuggedShell", spec.get("primary_hex", "#1E293B"), roughness=0.44, metallic=0.16)
+    mat_latch = make_material("RuggedLatch", spec.get("accent_hex", "#F97316"), roughness=0.34, metallic=0.25)
+    mat_bumper = make_material("RuggedBumper", spec.get("dark_hex", "#0F172A"), roughness=0.58, metallic=0.12)
+    parts = []
+    # Main ribbed pelican-style shell + lid
+    parts.append(add_cube("CaseLower", (0, 0, 0.54), (2.90, 2.10, 1.08), mat_shell, 0.10, 3))
+    parts.append(add_cube("CaseUpper", (0, 0, 1.24), (2.96, 2.16, 0.42), mat_shell, 0.09, 3))
+    parts.append(add_cube("CaseGasket", (0, 0, 1.04), (2.98, 2.18, 0.10), mat_latch, 0.02, 2))
+    # 5 structural reinforcement ribs on lid & front
+    for rx in (-0.96, -0.48, 0.0, 0.48, 0.96):
+        parts.append(add_cube(f"LidRib_{rx}", (rx, 0, 1.48), (0.14, 1.88, 0.12), mat_bumper, 0.025, 2))
+    # 4 heavy-duty corner bumpers
+    for sx in (-1.38, 1.38):
+        for sy in (-0.98, 0.98):
+            parts.append(add_cube(f"Corner_{sx}_{sy}", (sx, sy, 0.78), (0.34, 0.34, 1.48), mat_bumper, 0.06, 2))
+    # Dual front snap-latches + ergonomic carry handle
+    for lx in (-0.76, 0.76):
+        parts.append(add_cube(f"Latch_{lx}", (lx, -1.12, 0.94), (0.34, 0.18, 0.56), mat_latch, 0.035, 2))
+    parts.append(add_cube("HandleBar", (0, -1.34, 0.72), (1.02, 0.14, 0.18), mat_bumper, 0.04, 2))
+    for hx in (-0.44, 0.44):
+        parts.append(add_cube(f"HandleArm_{hx}", (hx, -1.18, 0.72), (0.16, 0.32, 0.18), mat_bumper, 0.03, 2))
+    return parts
+
+
+def build_honeycomb_wall(spec):
+    """Viral Modular Honeycomb Storage Wall (HSW) desk/wall hex-grid tile with interlocking peg hooks."""
+    mat_hex = make_material("HSWGrid", spec.get("primary_hex", "#1E293B"), roughness=0.42, metallic=0.18)
+    mat_hook = make_material("HSWHook", spec.get("accent_hex", "#22D3EE"), roughness=0.30, metallic=0.32)
+    mat_base = make_material("HSWBase", spec.get("dark_hex", "#0F172A"), roughness=0.50, metallic=0.15)
+    parts = []
+    # Desk-standing angled base plinth
+    parts.append(add_cube("HSWFoot", (0, 0, 0.16), (3.15, 1.05, 0.32), mat_base, 0.05, 3))
+    # 3x3 staggered honeycomb hex cells standing upright
+    hex_coords = [
+        (-0.92, 0.88), (0.0, 0.88), (0.92, 0.88),
+        (-0.46, 1.66), (0.46, 1.66),
+        (-0.92, 2.44), (0.0, 2.44), (0.92, 2.44),
+    ]
+    for hi, (hx, hz) in enumerate(hex_coords):
+        parts.append(add_cylinder(f"HexOuter_{hi}", (hx, 0, hz), 0.50, 0.34, 6, mat_hex, rotation=(math.pi / 2, 0, 0), bevel_width=0.03))
+        parts.append(add_cylinder(f"HexRim_{hi}", (hx, -0.14, hz), 0.32, 0.14, 6, mat_hook if hi % 2 == 0 else mat_base, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+    # 3 snap-in tool pegs projecting forward
+    for px, pz in [(-0.92, 0.88), (0.0, 2.44), (0.92, 0.88)]:
+        parts.append(add_cylinder(f"ToolPeg_{px}", (px, -0.44, pz), 0.10, 0.58, 12, mat_hook, rotation=(math.pi / 2, 0, 0), bevel_width=0.015))
+        parts.append(add_sphere(f"PegTip_{px}", (px, -0.74, pz + 0.06), 0.12, mat_hook, 12, 10))
+    return parts
+
+
+def build_infinity_cube(spec):
+    """Viral Articulated Geometric Infinity Fidget Cube with 8 chamfered sub-cubes, recessed faces & hinge knuckles."""
+    mat_a = make_material("InfCubeA", spec.get("primary_hex", "#6D28D9"), roughness=0.32, metallic=0.35)
+    mat_b = make_material("InfCubeB", spec.get("accent_hex", "#22D3EE"), roughness=0.28, metallic=0.45)
+    mat_hinge = make_material("InfHinge", spec.get("dark_hex", "#0F172A"), roughness=0.42, metallic=0.55)
+    parts = []
+    # 2x2x2 folded infinity cube cluster with visible chamfered sub-cubes & hinge barrels
+    idx = 0
+    for ix in (-0.64, 0.64):
+        for iy in (-0.64, 0.64):
+            for iz in (0.62, 1.88):
+                parts.append(add_cube(f"SubCube_{idx}", (ix, iy, iz), (1.16, 1.16, 1.16), mat_a if idx % 2 == 0 else mat_b, 0.12, 3))
+                parts.append(add_cube(f"SubInlay_{idx}", (ix * 1.03, iy * 1.03, iz), (0.72, 0.72, 0.72), mat_b if idx % 2 == 0 else mat_a, 0.05, 2))
+                idx += 1
+    # 8 precision print-in-place hinge barrels linking sub-cubes
+    for hx in (-0.64, 0.64):
+        for hz in (0.62, 1.88):
+            parts.append(add_cylinder(f"HingeY_{hx}_{hz}", (hx, 0, hz), 0.14, 0.42, 16, mat_hinge, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+    for hy in (-0.64, 0.64):
+        parts.append(add_cylinder(f"HingeZ_{hy}", (0, hy, 1.25), 0.15, 0.48, 16, mat_hinge, rotation=(0, math.pi / 2, 0), bevel_width=0.02))
+    return parts
+
+
+def build_moon_lamp(spec):
+    """Evergreen Viral Cratered Lunar Globe & Celestial Moon LED Lamp on a 3-prong architectural display cradle."""
+    mat_moon = make_material("MoonSurface", spec.get("primary_hex", "#E7E5E4"), roughness=0.58, metallic=0.04)
+    mat_crater = make_material("MoonCrater", spec.get("accent_hex", "#D6B26E"), roughness=0.62, metallic=0.10)
+    mat_stand = make_material("MoonStand", spec.get("dark_hex", "#3E2723"), roughness=0.52, metallic=0.12)
+    parts = []
+    # 3-prong crossed minimalist cradle stand
+    parts.append(add_cylinder("MoonStandRing", (0, 0, 0.22), 0.88, 0.16, 24, mat_stand, bevel_width=0.03))
+    for i in range(3):
+        ang = (2.0 * math.pi * i) / 3.0
+        parts.append(add_cube(f"MoonProng_{i}", (math.cos(ang) * 0.72, math.sin(ang) * 0.72, 0.56), (0.16, 0.22, 0.88), mat_stand, 0.03, 2, rotation=(math.sin(ang) * 0.28, -math.cos(ang) * 0.28, ang)))
+    # Sculpted lunar globe with 24 embossed impact crater rims across the surface
+    mz = 1.66
+    parts.append(add_sphere("LunarGlobe", (0, 0, mz), 1.18, mat_moon, 48, 32))
+    golden_angle = math.pi * (3.0 - math.sqrt(5.0))
+    for ci in range(24):
+        y_u = 1.0 - (ci / 23.0) * 1.65 - 0.15
+        y_u = max(-0.85, min(0.85, y_u))
+        rad_at = math.sqrt(max(0.0, 1.0 - y_u * y_u))
+        theta = golden_angle * ci
+        cx, cy, cz_c = math.cos(theta) * rad_at * 1.14, math.sin(theta) * rad_at * 1.14, mz + y_u * 1.14
+        cr = 0.12 + (ci % 4) * 0.045
+        parts.append(add_sphere(f"Crater_{ci}", (cx, cy, cz_c), cr, mat_crater if ci % 3 == 0 else mat_moon, 14, 10, scale=(1.0, 1.0, 0.45)))
+    return parts
+
+
 def build_holiday_sleigh(spec):
     """Stylized holiday sleigh diorama with curved runners, gift crates & snow plinth."""
     mat_red = make_material("SleighRed", spec.get("primary_hex", "#B91C1C"), roughness=0.38, metallic=0.18)
@@ -1552,6 +1751,22 @@ def build_model(spec):
     arch = spec.get("archetype", "sentinel")
     if arch == "seasonal_holiday":
         return build_holiday_sleigh(spec)
+    if arch == "dragon_egg":
+        return build_dragon_egg(spec)
+    if arch == "spiral_cone":
+        return build_spiral_cone(spec)
+    if arch == "book_nook":
+        return build_book_nook(spec)
+    if arch == "annoying_box":
+        return build_annoying_box(spec)
+    if arch == "rugged_case":
+        return build_rugged_case(spec)
+    if arch == "honeycomb_wall":
+        return build_honeycomb_wall(spec)
+    if arch == "infinity_cube":
+        return build_infinity_cube(spec)
+    if arch == "moon_lamp":
+        return build_moon_lamp(spec)
     if arch == "fullbody_mythic":
         return build_fullbody_mythic(spec)
     if arch == "fullbody_warrior":

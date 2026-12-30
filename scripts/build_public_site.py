@@ -52,6 +52,8 @@ def category_of(item: dict) -> str:
         return "Bundles"
     if arch in ("organic_vase", "organic_lotus"):
         return "Organic & Nature"
+    if arch in ("dragon_egg", "spiral_cone", "book_nook", "annoying_box", "rugged_case", "honeycomb_wall", "infinity_cube", "moon_lamp"):
+        return "Global Viral Bestsellers"
     if arch in ("epic_archer", "epic_mace", "epic_divine", "epic_artifact", "fullbody_mythic"):
         return "Ramayana & Mahabharata Miniatures"
     if arch in ("cinematic_legend", "flexi_dragon", "fullbody_warrior"):
@@ -172,6 +174,14 @@ def main():
     free_samples = [x for x in verified_items if x.get("free_stl_rel")]
 
     ARCHETYPE_LABELS = {
+        "dragon_egg": "🔥 Viral Threaded Dragon-Scale Mystery Eggs",
+        "spiral_cone": "🔥 Viral Impossible Optical Illusion Spiral Cones",
+        "book_nook": "🔥 Viral Fantasy Bookshelf Insert Book Nooks",
+        "annoying_box": "🔥 Viral Annoying Bolt-Lock Gift Puzzle Boxes",
+        "rugged_case": "🔥 Viral Rugged Ribbed Storage Toolboxes",
+        "honeycomb_wall": "🔥 Viral Modular Honeycomb Storage Walls (HSW)",
+        "infinity_cube": "🔥 Viral Articulated Infinity Fidget Cubes",
+        "moon_lamp": "🔥 Viral Cratered Lunar Moon LED Lamps",
         "fullbody_mythic": "Full-Body Sacred Deities (4-Arm Mudras, Fingers & Nails)",
         "fullbody_warrior": "Full-Body Armored Collector Warriors (Hands & Nails)",
         "micro_diorama": "World Heritage Micro-Architectural Dioramas",
