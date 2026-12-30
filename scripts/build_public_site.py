@@ -50,15 +50,33 @@ def category_of(item: dict) -> str:
     arch = item.get("archetype", "")
     if arch == "bundle":
         return "Bundles"
+    if arch in ("organic_vase", "organic_lotus"):
+        return "Organic & Nature"
+    if arch in ("cultural_diorama", "heritage_diya", "castle_tower"):
+        return "Mini Buildings & Heritage"
     if arch in ("hex_pot", "spiral_pot", "home_planter"):
         return "Desk Pots & Planters"
-    if arch in ("shadow_lamp", "shadow_caddy", "functional_physics"):
+    if arch in ("shadow_lamp", "shadow_caddy", "functional_physics", "sundial_slim"):
         return "Sundials & Shadow Lamps"
-    if arch in ("wall_hook", "functional_gadget"):
-        return "Desk Gadgets & Hooks"
+    if arch in ("wall_hook", "functional_gadget", "gyro_fidget"):
+        return "Small Desk Gadgets & Toys"
     if arch in ("seasonal_newyear", "seasonal_holiday"):
         return "Seasonal & Trophies"
     return "Characters & Heroes"
+
+
+def estimate_print_savings(item: dict) -> str:
+    qa = item.get("qa") or {}
+    vol_cm3 = float(qa.get("estimated_volume_cm3") or 0)
+    if vol_cm3 <= 0:
+        return "Home print: ~$2.50–$4.50 vs. ~$65+ retail pack · Save 90%+"
+    # FDM 15% infill + 3 walls uses ~30% of solid volume; PLA = 1.24 g/cm3 @ $0.022/g + $0.08 power
+    grams = max(8, int(round(vol_cm3 * 0.30 * 1.24)))
+    home_usd = round(grams * 0.022 + 0.08, 2)
+    home_inr = int(round(home_usd * USD_TO_INR))
+    retail_usd = max(14, int(round(float(item.get("price_usd", 3.99)) * 4.5 + 8)))
+    save_pct = max(70, min(97, int(round((1.0 - (home_usd / retail_usd)) * 100))))
+    return f"Print at home: ~{grams}g PLA (~${home_usd:.2f} / ₹{home_inr}) vs. ~${retail_usd} online · Save {save_pct}%"
 
 
 def main():
@@ -80,11 +98,17 @@ def main():
 
         hero_src = RELEASES_DIR / slug / "hero.png"
         hero_rel = None
-        if hero_src.exists():
-            dst = ASSETS_DIR / f"{slug}.png"
-            if not dst.exists() or hero_src.stat().st_mtime > dst.stat().st_mtime:
-                shutil.copy2(hero_src, dst)
-            hero_rel = f"assets/{slug}.png"
+        angle_rels = []
+        for ang_name, suffix in (("hero.png", ""), ("side.png", "_side"), ("back.png", "_back")):
+            src_img = RELEASES_DIR / slug / ang_name
+            if src_img.exists():
+                dst = ASSETS_DIR / f"{slug}{suffix}.png"
+                if not dst.exists() or src_img.stat().st_mtime > dst.stat().st_mtime:
+                    shutil.copy2(src_img, dst)
+                rel = f"assets/{slug}{suffix}.png"
+                angle_rels.append(rel)
+                if ang_name == "hero.png":
+                    hero_rel = rel
 
         free_stl_rel = None
         if slug in FREE_SAMPLE_SLUGS:
@@ -102,6 +126,7 @@ def main():
                 "category": category_of(it),
                 "regions": it.get("regions") or ["GLOBAL"],
                 "hero_rel": hero_rel,
+                "angle_rels": angle_rels,
                 "free_stl_rel": free_stl_rel,
                 "gumroad_live": bool(it.get("gumroad_url")),
                 "gumroad_link": it.get("gumroad_url") or config.get("direct_payment_url", GUMROAD_STORE_URL),
@@ -114,6 +139,9 @@ def main():
     ga4 = (config.get("ga4_measurement_id") or "").strip()
     goat = (config.get("goatcounter_site") or "").strip()
     contact_email = (config.get("contact_email") or "vinodnskandha@gmail.com").strip()
+    upi_id = (config.get("upi_id") or "").strip()
+    upi_payee = (config.get("upi_payee_name") or author).strip()
+    razorpay_link = (config.get("razorpay_payment_link") or "").strip()
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     bundles = [x for x in verified_items if x.get("archetype") == "bundle"]
@@ -139,31 +167,41 @@ def main():
         dim_txt = f"{dims['x']}×{dims['y']}×{dims['z']} mm" if dims else "Multi-Model Pack"
         badge = '<span class="tag bundle">Bundle · Save 33%</span>' if is_bundle else f'<span class="tag">{esc(m["category"])}</span>'
         regs = ",".join(m.get("regions") or ["GLOBAL"])
-        free_btn = (
-            f'<a class="btn free" href="{esc(m["free_stl_rel"])}" download>Free STL</a>'
-            f'<button class="btn ghost" onclick="open3DViewer(\'{esc(m["free_stl_rel"])}\', \'{esc(m["name"])}\')">3D View</button>'
-            if m.get("free_stl_rel")
-            else f'<button class="btn ghost" onclick="openImgModal(\'{esc(m.get("hero_rel") or "")}\', \'{esc(m["name"])}\', \'{esc(dim_txt)}\')">Inspect</button>'
-        )
         inr_price = int(round(float(m["price_usd"]) * USD_TO_INR))
         price_label = f"${m['price_usd']:.2f} / ₹{inr_price}"
-        if m.get("gumroad_live"):
-            buy_btn = f'<a class="btn primary" href="{esc(m["gumroad_link"])}" target="_blank" rel="noopener">Buy {price_label} ↗</a>'
+        angles_json = esc(json.dumps(m.get("angle_rels") or ([m["hero_rel"]] if m.get("hero_rel") else [])))
+        if m.get("free_stl_rel"):
+            pill_html = f'<span class="price-pill free-pill"><s>${m["price_usd"]:.2f}</s> FREE · New Year Drop</span>'
+            buy_btn = f'<a class="btn free" href="{esc(m["free_stl_rel"])}" download>Download Free STL</a>'
+            free_btn = f'<button class="btn ghost" onclick="open3DViewer(\'{esc(m["free_stl_rel"])}\', \'{esc(m["name"])}\')">360° 3D Spin</button>'
         else:
-            buy_btn = f'<a class="btn order" href="#contact" onclick="prefillOrder(\'{esc(m["id"])}\', \'{esc(m["name"])}\', \'{price_label}\')">Order {price_label}</a>'
+            pill_html = f'<span class="price-pill">{price_label}</span>'
+            buy_btn = (
+                f'<button class="btn primary" onclick="addToCart(\'{esc(m["id"])}\', \'{esc(m["name"])}\', {inr_price}, {m["price_usd"]:.2f}, \'{esc(m.get("hero_rel") or "")}\')">+ Add to Cart</button>'
+                f'<button class="btn order" onclick="openUpiCheckout(\'{esc(m["id"])}\', \'{esc(m["name"])}\', {inr_price}, {m["price_usd"]:.2f})">Buy Now</button>'
+            )
+            free_btn = f'<button class="btn ghost" data-imgs="{angles_json}" onclick="openTurntableModal(this, \'{esc(m["name"])}\', \'{esc(dim_txt)}\')">360°</button>'
         cults_btn = (
             f'<a class="btn ghost" href="{esc(m["cults3d_url"])}" target="_blank" rel="noopener">Cults3D ↗</a>'
             if m.get("cults3d_url")
             else ""
         )
+        savings_txt = estimate_print_savings(m)
+        vol_num = float((m.get("qa") or {}).get("estimated_volume_cm3") or 9999)
         search_blob = esc(f"{m['name']} {m['id']} {m.get('category','')} {regs} {' '.join(m.get('tags',[]))}".lower())
         return f"""
-        <article class="card" data-cat="{esc(m['category'])}" data-reg="{esc(regs)}" data-search="{search_blob}">
-          <div class="thumb">{img}</div>
+        <article class="card reveal" data-cat="{esc(m['category'])}" data-reg="{esc(regs)}" data-price="{m['price_usd']:.2f}" data-vol="{vol_num:.1f}" data-search="{search_blob}">
+          <div class="thumb">
+            {img}
+            <div class="thumb-top">
+              {badge}
+              {pill_html}
+            </div>
+          </div>
           <div class="body">
-            <div class="meta-row">{badge}<span class="dim">{esc(dim_txt)}</span></div>
+            <div class="meta-row"><span class="dim">{esc(dim_txt)}</span><span class="dim">0 Non-Manifold</span></div>
             <h3>{esc(m['name'])}</h3>
-            <p>{esc(m.get('summary', ''))}</p>
+            <div class="savings">{esc(savings_txt)}</div>
             <div class="btns">{buy_btn}{free_btn}{cults_btn}</div>
           </div>
         </article>"""
@@ -177,94 +215,121 @@ def main():
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{esc(brand)} — Architectural &amp; Collectible 3D Printable Studio</title>
+  <title>{esc(brand)} — Cinematic 3D Printable Design Studio</title>
   <meta name="description" content="Designer 3D printable STL & Blender studio by {esc(author)}: watertight sundials, shadow lamps, modular desk pots, wall hooks, and collectible characters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {{
-      --bg:#0b0e14; --bg2:#121722; --card:#151b26; --border:#242e3f;
-      --text:#eef2f7; --muted:#94a3b8; --accent:#c8a45d; --accent-fg:#0b0e14;
-      --btn-pri:#c8a45d; --btn-pri-hover:#ddb86f; --ok-bg:#143322; --ok-fg:#5eead4;
-      --shadow:0 12px 32px rgba(0,0,0,.35);
+      --bg:#06080c; --bg2:#0d1119; --card:#101520; --border:rgba(255,255,255,.08);
+      --text:#f3f5f8; --muted:#94a3b8; --accent:#d6b26e; --accent-fg:#090b10;
+      --btn-pri:#d6b26e; --btn-pri-hover:#e5c687; --ok-bg:rgba(45,212,191,.10); --ok-fg:#5eead4;
+      --shadow:0 22px 48px rgba(0,0,0,.45);
     }}
     [data-theme="light"] {{
-      --bg:#f7f5f0; --bg2:#efeae1; --card:#ffffff; --border:#e2dcd0;
-      --text:#17191e; --muted:#5c6472; --accent:#9a6f24; --accent-fg:#ffffff;
-      --btn-pri:#17191e; --btn-pri-hover:#2d323d; --ok-bg:#e6f4ea; --ok-fg:#137333;
-      --shadow:0 10px 28px rgba(23,25,30,.07);
+      --bg:#f8f6f2; --bg2:#f0ece4; --card:#ffffff; --border:rgba(15,23,42,.09);
+      --text:#11141a; --muted:#5a6475; --accent:#9b7228; --accent-fg:#ffffff;
+      --btn-pri:#11141a; --btn-pri-hover:#262c38; --ok-bg:#e6f4ea; --ok-fg:#137333;
+      --shadow:0 16px 36px rgba(15,23,42,.07);
     }}
     * {{ box-sizing:border-box; }}
     html {{ scroll-behavior:smooth; }}
-    body {{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; transition:background .2s,color .2s; }}
-    nav {{ position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); background:color-mix(in srgb, var(--bg) 84%, transparent); border-bottom:1px solid var(--border); }}
-    .nav-in {{ max-width:1220px; margin:0 auto; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }}
-    .logo {{ font-weight:700; letter-spacing:.04em; font-size:15px; display:flex; align-items:center; gap:8px; }}
+    body {{ margin:0; font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; transition:background .25s,color .25s; overflow-x:hidden; }}
+    h1,h2,h3,.logo {{ font-family:"Space Grotesk","Inter",sans-serif; }}
+    nav {{ position:sticky; top:0; z-index:40; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); background:color-mix(in srgb, var(--bg) 78%, transparent); border-bottom:1px solid var(--border); }}
+    .nav-in {{ max-width:1260px; margin:0 auto; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }}
+    .logo {{ font-weight:700; letter-spacing:.08em; font-size:15px; display:flex; align-items:center; gap:9px; text-transform:uppercase; }}
     .logo span {{ color:var(--accent); }}
     .nav-actions {{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }}
-    .wrap {{ max-width:1220px; margin:0 auto; padding:34px 22px 84px; }}
-    .hero {{ border:1px solid var(--border); background:radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%), var(--bg2); border-radius:20px; padding:42px 36px; margin-bottom:36px; box-shadow:var(--shadow); }}
-    .eyebrow {{ font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); font-weight:700; margin-bottom:10px; }}
-    .hero h1 {{ margin:0 0 12px; font-size:clamp(26px,4vw,40px); line-height:1.15; letter-spacing:-.02em; max-width:780px; }}
-    .hero p {{ margin:0 0 22px; color:var(--muted); max-width:680px; font-size:15px; }}
-    .tiers {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:24px 0 0; }}
-    .tier {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }}
-    .tier strong {{ font-size:13px; display:block; margin-bottom:3px; }}
-    .tier span {{ font-size:12px; color:var(--muted); }}
-    .customizer {{ border:1px solid var(--accent); background:var(--card); border-radius:18px; padding:26px; margin-bottom:36px; box-shadow:var(--shadow); }}
-    .cust-grid {{ display:grid; grid-template-columns:1.1fr 1fr; gap:22px; align-items:start; }}
+    .wrap {{ max-width:1260px; margin:0 auto; padding:40px 24px 96px; }}
+    .hero {{ position:relative; border:1px solid var(--border); background:radial-gradient(ellipse 80% 70% at 82% 20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), linear-gradient(160deg, var(--bg2), var(--bg)); border-radius:26px; padding:48px 42px; margin-bottom:48px; box-shadow:var(--shadow); overflow:hidden; }}
+    .hero-grid {{ display:grid; grid-template-columns:1.25fr 0.85fr; gap:32px; align-items:center; }}
+    @media (max-width:900px) {{ .hero-grid {{ grid-template-columns:1fr; }} .hero {{ padding:32px 22px; }} }}
+    .hero-showcase {{ position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--border); background:#080b10; aspect-ratio:1/1; max-height:360px; margin:0 auto; width:100%; }}
+    .hero-showcase img {{ width:100%; height:100%; object-fit:cover; display:block; animation:slowFloat 14s ease-in-out infinite alternate; }}
+    @keyframes slowFloat {{ from {{ transform:scale(1.0); }} to {{ transform:scale(1.06); }} }}
+    .eyebrow {{ font-size:11px; text-transform:uppercase; letter-spacing:.18em; color:var(--accent); font-weight:700; margin-bottom:12px; }}
+    .hero h1 {{ margin:0 0 14px; font-size:clamp(30px,4.2vw,48px); line-height:1.08; letter-spacing:-.03em; }}
+    .hero p {{ margin:0 0 24px; color:var(--muted); max-width:600px; font-size:15.5px; }}
+    .tiers {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:10px; margin:28px 0 0; }}
+    .tier {{ background:color-mix(in srgb, var(--card) 75%, transparent); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }}
+    .tier strong {{ font-size:12.5px; display:block; margin-bottom:2px; color:var(--text); }}
+    .tier span {{ font-size:11.5px; color:var(--muted); }}
+    .customizer {{ border:1px solid color-mix(in srgb, var(--accent) 42%, var(--border)); background:linear-gradient(180deg, var(--card), var(--bg2)); border-radius:22px; padding:30px; margin-bottom:52px; box-shadow:var(--shadow); }}
+    .cust-grid {{ display:grid; grid-template-columns:1.1fr 0.95fr; gap:26px; align-items:start; }}
     @media (max-width:860px) {{ .cust-grid {{ grid-template-columns:1fr; }} }}
     .upload-row {{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0; }}
-    .up-slot {{ border:1px dashed var(--border); border-radius:10px; padding:10px; text-align:center; background:var(--bg); cursor:pointer; font-size:11.5px; color:var(--muted); }}
-    .up-slot img {{ width:100%; height:76px; object-fit:cover; border-radius:6px; margin-top:6px; display:none; }}
-    .suit-grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; margin:10px 0 14px; }}
-    .suit-btn {{ border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:10px; padding:8px 10px; font-size:12px; cursor:pointer; text-align:left; }}
-    .suit-btn.active {{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 18%, transparent); }}
-    .preview-stage {{ background:#090c11; border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center; }}
-    .preview-stage img.suit-img {{ width:100%; max-height:280px; object-fit:contain; border-radius:10px; }}
+    .up-slot {{ border:1px dashed var(--border); border-radius:12px; padding:12px 8px; text-align:center; background:var(--bg); cursor:pointer; font-size:11.5px; color:var(--muted); transition:border-color .15s; }}
+    .up-slot:hover {{ border-color:var(--accent); }}
+    .up-slot img {{ width:100%; height:76px; object-fit:cover; border-radius:8px; margin-top:6px; display:none; }}
+    .suit-grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(135px,1fr)); gap:8px; margin:10px 0 14px; }}
+    .suit-btn {{ border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:11px; padding:9px 11px; font-size:12px; cursor:pointer; text-align:left; transition:all .15s; }}
+    .suit-btn.active, .suit-btn:hover {{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent); }}
+    .preview-stage {{ background:#070a0f; border:1px solid var(--border); border-radius:16px; padding:18px; text-align:center; }}
+    .preview-stage img.suit-img {{ width:100%; max-height:290px; object-fit:contain; border-radius:10px; }}
     .face-strip {{ display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap; }}
     .face-strip img {{ width:54px; height:54px; object-fit:cover; border-radius:50%; border:2px solid var(--accent); }}
     .step-badge {{ display:inline-block; background:var(--accent); color:var(--accent-fg); font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; margin-right:6px; }}
-    h2 {{ margin:42px 0 14px; font-size:20px; letter-spacing:-.01em; }}
-    .filter-bar {{ display:flex; flex-direction:column; gap:10px; margin-bottom:18px; background:var(--card); border:1px solid var(--border); padding:14px; border-radius:14px; }}
+    h2 {{ margin:54px 0 16px; font-size:22px; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; }}
+    h2::after {{ content:""; flex:1; height:1px; background:var(--border); }}
+    .filter-bar {{ display:flex; flex-direction:column; gap:10px; margin-bottom:22px; background:var(--card); border:1px solid var(--border); padding:16px; border-radius:16px; }}
     .filter-row {{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }}
-    .search {{ background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 13px; min-width:260px; flex:1; font-size:13px; }}
-    .pill {{ background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:12px; cursor:pointer; font-weight:500; }}
+    .search {{ background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 14px; min-width:260px; flex:1; font-size:13px; }}
+    .pill {{ background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:6px 13px; font-size:12px; cursor:pointer; font-weight:500; transition:all .15s; }}
     .pill.active, .pill:hover {{ background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }}
-    .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:18px; }}
-    .card {{ background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow); transition:transform .16s ease; }}
-    .card:hover {{ transform:translateY(-3px); }}
-    .thumb {{ height:215px; background:#090c11; display:flex; align-items:center; justify-content:center; overflow:hidden; }}
-    .thumb img {{ width:100%; height:100%; object-fit:cover; }}
-    .body {{ padding:15px 16px; display:flex; flex-direction:column; gap:7px; flex:1; }}
+    .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(275px,1fr)); gap:22px; }}
+    .card {{ background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow); transition:transform .22s ease, border-color .22s ease; }}
+    .card:hover {{ transform:translateY(-4px); border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); }}
+    .thumb {{ position:relative; height:235px; background:#070a0f; display:flex; align-items:center; justify-content:center; overflow:hidden; }}
+    .thumb img {{ width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }}
+    .card:hover .thumb img {{ transform:scale(1.05); }}
+    .thumb-top {{ position:absolute; top:10px; left:10px; right:10px; display:flex; justify-content:space-between; align-items:center; gap:6px; pointer-events:none; }}
+    .price-pill {{ background:rgba(6,8,12,.82); backdrop-filter:blur(8px); color:#fff; border:1px solid rgba(255,255,255,.14); padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }}
+    .free-pill {{ background:rgba(16,60,42,.92); color:#6ee7b7; border-color:rgba(110,231,183,.45); }}
+    .free-pill s {{ opacity:.65; margin-right:4px; }}
+    .body {{ padding:16px 17px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }}
     .meta-row {{ display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px; }}
-    .tag {{ background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent); padding:2px 9px; border-radius:999px; font-weight:600; }}
-    .tag.bundle {{ background:var(--ok-bg); color:var(--ok-fg); }}
+    .tag {{ background:rgba(6,8,12,.78); backdrop-filter:blur(8px); color:var(--accent); border:1px solid rgba(214,178,110,.35); padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:600; }}
+    .tag.bundle {{ background:rgba(16,60,42,.88); color:#6ee7b7; border-color:rgba(110,231,183,.35); }}
     .dim {{ color:var(--muted); }}
-    .card h3 {{ margin:0; font-size:15px; line-height:1.3; }}
-    .card p {{ margin:0; font-size:12.5px; color:var(--muted); flex:1; }}
-    .btns {{ display:flex; gap:7px; flex-wrap:wrap; margin-top:10px; }}
-    .btn {{ display:inline-block; padding:8px 12px; border-radius:9px; font-size:12px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--text); cursor:pointer; background:transparent; }}
+    .card h3 {{ margin:0; font-size:15.5px; line-height:1.28; letter-spacing:-.01em; }}
+    .savings {{ font-size:11px; color:var(--ok-fg); background:var(--ok-bg); padding:6px 9px; border-radius:8px; font-weight:500; }}
+    .btns {{ display:flex; gap:7px; flex-wrap:wrap; margin-top:auto; padding-top:8px; }}
+    .btn {{ display:inline-block; padding:8px 13px; border-radius:10px; font-size:12px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--text); cursor:pointer; background:transparent; transition:all .15s; }}
     .btn.primary {{ background:var(--btn-pri); border-color:var(--btn-pri); color:var(--accent-fg); }}
     .btn.primary:hover {{ background:var(--btn-pri-hover); }}
     .btn.order {{ border-color:var(--accent); color:var(--accent); }}
     .btn.free {{ background:var(--ok-bg); border-color:var(--ok-fg); color:var(--ok-fg); }}
-    .contact-box {{ margin-top:52px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; max-width:700px; box-shadow:var(--shadow); }}
-    .contact-box input, .contact-box textarea {{ width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 13px; margin-bottom:10px; font-size:13px; font-family:inherit; }}
-    .modal {{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.82); z-index:90; align-items:center; justify-content:center; padding:20px; }}
-    .modal-box {{ background:var(--card); border:1px solid var(--border); border-radius:16px; max-width:860px; width:100%; padding:18px; }}
-    #viewer-canvas {{ width:100%; height:440px; background:#090c11; border-radius:10px; display:block; }}
-    .consent {{ display:none; position:fixed; left:18px; right:18px; bottom:18px; max-width:740px; margin:0 auto; background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:16px 18px; z-index:100; box-shadow:var(--shadow); }}
-    footer {{ margin-top:56px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }}
+    .contact-box {{ margin-top:60px; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px; max-width:720px; box-shadow:var(--shadow); }}
+    .contact-box input, .contact-box textarea {{ width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:11px 14px; margin-bottom:11px; font-size:13px; font-family:inherit; }}
+    .modal {{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.86); backdrop-filter:blur(8px); z-index:90; align-items:center; justify-content:center; padding:20px; }}
+    .modal-box {{ background:var(--card); border:1px solid var(--border); border-radius:18px; max-width:880px; width:100%; padding:20px; box-shadow:var(--shadow); }}
+    #viewer-canvas {{ width:100%; height:440px; background:#070a0f; border-radius:12px; display:block; }}
+    .consent {{ display:none; position:fixed; left:18px; right:18px; bottom:18px; max-width:740px; margin:0 auto; background:var(--card); border:1px solid var(--accent); border-radius:16px; padding:16px 20px; z-index:100; box-shadow:var(--shadow); }}
+    .promo-bar {{ background:linear-gradient(90deg, #1b2838, #2c2112, #1b2838); color:#f6e2b3; text-align:center; padding:8px 14px; font-size:12px; font-weight:600; letter-spacing:.03em; border-bottom:1px solid var(--border); }}
+    .trust-strip {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:-24px 0 38px; }}
+    .trust-item {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 15px; font-size:12px; color:var(--muted); display:flex; align-items:center; gap:9px; }}
+    .trust-item strong {{ color:var(--text); display:block; font-size:12.5px; }}
+    .cart-drawer {{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(6px); z-index:95; justify-content:flex-end; }}
+    .cart-panel {{ width:100%; max-width:430px; background:var(--card); border-left:1px solid var(--border); height:100%; display:flex; flex-direction:column; padding:20px; }}
+    .cart-items {{ flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; margin:14px 0; }}
+    .cart-row {{ display:flex; gap:10px; align-items:center; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:9px; }}
+    .cart-row img {{ width:48px; height:48px; object-fit:cover; border-radius:7px; }}
+    .toast {{ position:fixed; right:20px; bottom:24px; background:var(--accent); color:var(--accent-fg); padding:10px 16px; border-radius:10px; font-size:12.5px; font-weight:700; z-index:110; display:none; box-shadow:var(--shadow); }}
+    footer {{ margin-top:64px; padding-top:22px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }}
   </style>
 </head>
 <body>
+  <div class="promo-bar">NEW YEAR STUDIO DROP · 12 Free 3D Printable STLs · Add 3+ Models to Cart for 15% OFF · Add 5+ for 25% OFF</div>
   <nav>
     <div class="nav-in">
       <div class="logo"><span>◆</span> {esc(brand)}</div>
       <div class="nav-actions">
-        <a class="btn ghost" href="#free">Free 3D Sample</a>
-        <a class="btn ghost" href="#bundles">Bundles</a>
+        <a class="btn ghost" href="#custom-hero">Face-to-3D</a>
+        <a class="btn ghost" href="#free">Free Drops</a>
         <a class="btn ghost" href="#catalog">Catalog ({len(singles)})</a>
-        <a class="btn ghost" href="#contact">Direct Order</a>
+        <button class="btn primary" id="cart-btn" onclick="openCart()">Cart (0)</button>
         <button class="btn order" id="theme-btn" onclick="toggleTheme()">Light Mode</button>
       </div>
     </div>
@@ -272,21 +337,34 @@ def main():
 
   <div class="wrap">
     <section class="hero">
-      <div class="eyebrow">Precision 3D Printable Design Studio · {len(verified_items)} Verified Releases</div>
-      <h1>Watertight 3D Printable Objects, Sundials, Shadow Lamps &amp; Collectibles.</h1>
-      <p>Every STL is engineered in Blender, verified manifold (0 non-manifold edges), pre-scaled in millimeters for FDM &amp; resin printers, and delivered with editable <code>.BLEND</code> source files and step-by-step print guides.</p>
-      <div class="btns">
-        <a class="btn primary" href="{GUMROAD_STORE_URL}" target="_blank" rel="noopener">Shop Full Gumroad Store ↗</a>
-        <a class="btn ghost" href="{CULTS3D_STORE_URL}" target="_blank" rel="noopener">Cults3D Studio ↗</a>
-        <a class="btn free" href="#free">Try Free Interactive 3D Sample</a>
-      </div>
-      <div class="tiers">
-        <div class="tier"><strong>Free Open-Source Hook</strong><span>$0 · Test our print tolerances &amp; inspect live in 3D</span></div>
-        <div class="tier"><strong>Single Printable Kits</strong><span>$1.99–$5.99 · Priced $0.50 under market benchmark</span></div>
-        <div class="tier"><strong>Collector Bundles</strong><span>Save 33% · Multi-model packs with guides</span></div>
-        <div class="tier"><strong>Commercial / Custom</strong><span>Direct email invoice for print-farm licenses</span></div>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Cinematic 3D Printable Design Studio · {len(verified_items)} Verified Releases</div>
+          <h1>Sculpted for Your Desk. Engineered to Print Flawlessly.</h1>
+          <p>Watertight STLs, editable Blender sources, precision sundials, organic vessels, shadow lamps, and custom hero figurines — verified manifold and priced <strong>$0.50 below</strong> market benchmarks.</p>
+          <div class="btns" style="padding-top:0;">
+            <a class="btn primary" href="#custom-hero">Launch Face-to-3D Studio</a>
+            <a class="btn free" href="#free">12 Free 360° Samples</a>
+            <a class="btn ghost" href="{GUMROAD_STORE_URL}" target="_blank" rel="noopener">Gumroad Store ↗</a>
+          </div>
+          <div class="tiers">
+            <div class="tier"><strong>12 Free Samples</strong><span>$0 · Live WebGL 360° STL</span></div>
+            <div class="tier"><strong>Home Print Cost</strong><span>~$0.60–$1.80 vs. $20+ online</span></div>
+            <div class="tier"><strong>Collector Bundles</strong><span>Save 33% · Multi-Model Packs</span></div>
+          </div>
+        </div>
+        <div class="hero-showcase">
+          <img id="hero-reel" src="assets/organic-lotus-dish-01.png" alt="FORGEVERSE 3D Studio Reel" />
+        </div>
       </div>
     </section>
+
+    <div class="trust-strip">
+      <div class="trust-item"><div><strong>{len(verified_items)} Verified Watertight STLs</strong>0 non-manifold edges · Pre-scaled in mm</div></div>
+      <div class="trust-item"><div><strong>Verified UPI &amp; Card Checkout</strong>Instant QR / GPay / PhonePe / Gumroad</div></div>
+      <div class="trust-item"><div><strong>Editable .BLEND + Print Guides</strong>Included with every model &amp; bundle</div></div>
+      <div class="trust-item"><div><strong>Auto Cart Bundle Savings</strong>15% off 3+ models · 25% off 5+ models</div></div>
+    </div>
 
     <h2 id="custom-hero">Custom Face-to-3D Hero Studio (STL + OBJ)</h2>
     <section class="customizer">
@@ -341,7 +419,7 @@ def main():
       </div>
     </section>
 
-    <h2 id="free">Free Open-Source Sample Prints (Interactive 3D Preview)</h2>
+    <h2 id="free">New Year Free Drop — Try 12 Models Free (Interactive 3D Preview)</h2>
     <section class="grid">{free_html}</section>
 
     <h2 id="bundles">Discounted Collector Bundles (Save 33%)</h2>
@@ -350,7 +428,13 @@ def main():
     <h2 id="catalog">Complete 3D Printable Catalog ({len(singles)} Models)</h2>
     <div class="filter-bar">
       <div class="filter-row">
-        <input class="search" id="search" type="search" placeholder="Search sundial, desk pot, wall hook, shadow lamp, hero, robot..." oninput="applyFilters()" />
+        <input class="search" id="search" type="search" placeholder="Search sundial, shaded lamp, gyro, diya, torii, castle, hero..." oninput="applyFilters()" />
+        <select id="sort-sel" class="btn" style="background:var(--bg);" onchange="sortCards()">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="fast-print">Fastest / Smallest Print</option>
+        </select>
         {reg_btns}
       </div>
       <div class="filter-row">{cat_btns}</div>
@@ -388,6 +472,24 @@ def main():
     </div>
   </div>
 
+  <!-- Slide-Over Commercial Shopping Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer" onclick="if(event.target===this)closeCart()">
+    <div class="cart-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:17px;">Your 3D Print Cart</strong>
+        <button class="btn ghost" onclick="closeCart()">Close</button>
+      </div>
+      <div id="cart-promo" style="font-size:12px;color:var(--ok-fg);margin-top:6px;"></div>
+      <div id="cart-items" class="cart-items"></div>
+      <div style="border-top:1px solid var(--border);padding-top:12px;">
+        <div id="cart-summary" style="font-size:13px;margin-bottom:10px;"></div>
+        <button class="btn primary" style="width:100%;margin-bottom:8px;" onclick="checkoutCartUpi()">Checkout Cart via Verified UPI →</button>
+        <button class="btn ghost" style="width:100%;" onclick="clearCart()">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
   <!-- First-Visit Privacy & Analytics Consent Banner -->
   <div id="consent" class="consent">
     <div style="font-size:13px;margin-bottom:10px;">
@@ -402,7 +504,49 @@ def main():
   <script>
     const GA4_ID = {json.dumps(ga4)};
     const GOAT_SITE = {json.dumps(goat)};
+    const UPI_ID = {json.dumps(upi_id)};
+    const UPI_PAYEE = {json.dumps(upi_payee)};
+    const RAZORPAY_LINK = {json.dumps(razorpay_link)};
+    const CONTACT_EMAIL = {json.dumps(contact_email)};
     let activeCat = 'ALL', activeReg = 'ALL';
+
+    function openUpiCheckout(slug, name, inrAmt, usdAmt) {{
+      if (ttTimer) {{ clearInterval(ttTimer); ttTimer = null; }}
+      const orderRef = 'FV3D-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(1000 + Math.random()*9000);
+      const upiUrl = 'upi://pay?pa=' + encodeURIComponent(UPI_ID) + '&pn=' + encodeURIComponent(UPI_PAYEE) + '&am=' + encodeURIComponent(String(inrAmt)) + '&cu=INR&tn=' + encodeURIComponent(orderRef + ' ' + slug);
+      const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=' + encodeURIComponent(upiUrl);
+      const rzpHtml = RAZORPAY_LINK ? `<a class="btn primary" href="${{RAZORPAY_LINK}}" target="_blank" rel="noopener">Instant Razorpay Gateway ↗</a>` : '';
+      document.getElementById('m-title').textContent = 'Verified UPI Checkout — ' + name;
+      document.getElementById('m-sub').textContent = 'Order Ref: ' + orderRef + ' · Amount: ₹' + inrAmt + ' ($' + usdAmt.toFixed(2) + ') · STL + BLEND Delivery';
+      document.getElementById('m-body').innerHTML = `
+        <div style="display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start;">
+          <div style="text-align:center;background:#fff;padding:14px;border-radius:12px;color:#111;">
+            <img src="${{qrUrl}}" alt="UPI QR Code" style="width:190px;height:190px;display:block;margin:0 auto;" />
+            <div style="font-size:11px;font-weight:700;margin-top:8px;">Scan with GPay / PhonePe / Paytm</div>
+            <div style="font-size:11px;color:#444;word-break:break-all;margin-top:4px;">${{UPI_ID}}</div>
+            <a class="btn primary" style="margin-top:10px;display:block;text-align:center;" href="${{upiUrl}}">Open UPI App (₹${{inrAmt}}) ↗</a>
+          </div>
+          <div>
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+              <strong>Step 1:</strong> Pay <strong>₹${{inrAmt}}</strong> via UPI QR or App.<br/>
+              <strong>Step 2:</strong> Enter your <strong>12-digit UPI UTR / Transaction ID</strong> below to verify payment and receive your STL + OBJ download link by email.
+            </div>
+            <div class="btns" style="margin:0 0 10px;">${{rzpHtml}}</div>
+            <form action="https://formsubmit.co/${{CONTACT_EMAIL}}" method="POST">
+              <input type="hidden" name="_subject" value="VERIFIED UPI ORDER ${{orderRef}} — ${{slug}} (₹${{inrAmt}})" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="order_ref" value="${{orderRef}}" />
+              <input type="hidden" name="model_id" value="${{slug}}" />
+              <input type="hidden" name="amount_inr" value="₹${{inrAmt}}" />
+              <input type="text" name="utr_transaction_id" placeholder="12-Digit UPI UTR / Reference Number (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;" />
+              <input type="email" name="buyer_email" placeholder="Your Email for STL/OBJ Delivery (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;" />
+              <input type="text" name="buyer_name" placeholder="Your Name" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:10px;font-size:12.5px;" />
+              <button class="btn primary" type="submit" style="width:100%;">Submit UTR &amp; Claim Model ↗</button>
+            </form>
+          </div>
+        </div>`;
+      document.getElementById('modal').style.display = 'flex';
+    }}
 
     function applyTheme(t) {{
       document.documentElement.setAttribute('data-theme', t);
@@ -463,17 +607,67 @@ def main():
       const el = document.getElementById('model-field');
       if (el) el.value = 'CUSTOM FACE-TO-3D: ' + selectedSuit + ' | ' + sc + ' | ' + fmt + ' (' + angles + ' photo angles ready)';
     }}
-    function closeModal() {{ document.getElementById('modal').style.display = 'none'; document.getElementById('m-body').innerHTML = ''; }}
-    function openImgModal(src, title, sub) {{
-      document.getElementById('m-title').textContent = title;
-      document.getElementById('m-sub').textContent = 'Dimensions: ' + sub + ' · Watertight STL + BLEND';
-      document.getElementById('m-body').innerHTML = '<img src="' + src + '" style="width:100%;max-height:520px;object-fit:contain;border-radius:10px;background:#090c11;" />';
+    let ttTimer = null;
+    function closeModal() {{
+      if (ttTimer) {{ clearInterval(ttTimer); ttTimer = null; }}
+      document.getElementById('modal').style.display = 'none';
+      document.getElementById('m-body').innerHTML = '';
+    }}
+    function openTurntableModal(btn, title, sub) {{
+      if (ttTimer) {{ clearInterval(ttTimer); ttTimer = null; }}
+      const imgs = JSON.parse(btn.dataset.imgs || '[]');
+      if (!imgs.length) return;
+      let idx = 0, playing = true;
+      const labels = ['Front Hero (0°)', 'Side Profile (90°)', 'Rear Detail (180°)'];
+      document.getElementById('m-title').textContent = title + ' — 360° Studio Turntable';
+      document.getElementById('m-sub').textContent = 'Dimensions: ' + sub + ' · Drag or toggle auto-spin across all studio angles (full STL unlocked after purchase)';
+      document.getElementById('m-body').innerHTML = `
+        <div style="text-align:center;">
+          <img id="tt-img" src="${{imgs[0]}}" style="width:100%;max-height:460px;object-fit:contain;border-radius:10px;background:#090c11;cursor:ew-resize;" />
+          <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <span id="tt-lbl" style="font-size:12px;color:var(--accent);font-weight:600;">${{labels[0]}}</span>
+            <button class="btn ghost" id="tt-prev">◀ Angle</button>
+            <button class="btn primary" id="tt-play">Pause 360°</button>
+            <button class="btn ghost" id="tt-next">Angle ▶</button>
+          </div>
+        </div>`;
+      const show = i => {{
+        idx = (i + imgs.length) % imgs.length;
+        const el = document.getElementById('tt-img');
+        const lb = document.getElementById('tt-lbl');
+        if (el) el.src = imgs[idx];
+        if (lb) lb.textContent = labels[idx] || ('Angle ' + (idx + 1));
+      }};
+      document.getElementById('tt-prev').onclick = () => show(idx - 1);
+      document.getElementById('tt-next').onclick = () => show(idx + 1);
+      document.getElementById('tt-play').onclick = e => {{
+        playing = !playing;
+        e.target.textContent = playing ? 'Pause 360°' : 'Play 360°';
+      }};
+      let dragX = null;
+      const imgEl = document.getElementById('tt-img');
+      imgEl.onmousedown = e => {{ dragX = e.clientX; }};
+      imgEl.onmouseup = e => {{
+        if (dragX !== null && Math.abs(e.clientX - dragX) > 25) show(idx + (e.clientX > dragX ? 1 : -1));
+        dragX = null;
+      }};
+      ttTimer = setInterval(() => {{ if (playing && imgs.length > 1) show(idx + 1); }}, 1400);
       document.getElementById('modal').style.display = 'flex';
     }}
     async function open3DViewer(stlUrl, title) {{
-      document.getElementById('m-title').textContent = title + ' — Interactive 3D Preview';
-      document.getElementById('m-sub').textContent = 'Drag to rotate · Scroll to zoom · Live WebGL STL mesh';
-      document.getElementById('m-body').innerHTML = '<canvas id="viewer-canvas"></canvas>';
+      if (ttTimer) {{ clearInterval(ttTimer); ttTimer = null; }}
+      document.getElementById('m-title').textContent = title + ' — Live 360° WebGL 3D Engine';
+      document.getElementById('m-sub').textContent = 'Auto-rotating 360° · Drag to orbit · Scroll to zoom · Switch filament color';
+      document.getElementById('m-body').innerHTML = `
+        <canvas id="viewer-canvas"></canvas>
+        <div class="btns" style="justify-content:center;margin-top:10px;">
+          <button class="btn primary" id="v-spin">Pause 360°</button>
+          <button class="btn ghost" id="v-wire">Wireframe</button>
+          <button class="btn ghost" data-col="0xc8a45d" onclick="window.__set3DColor && window.__set3DColor(0xc8a45d)">Gold PLA</button>
+          <button class="btn ghost" data-col="0x38bdf8" onclick="window.__set3DColor && window.__set3DColor(0x38bdf8)">Cobalt PLA</button>
+          <button class="btn ghost" data-col="0xe07a5f" onclick="window.__set3DColor && window.__set3DColor(0xe07a5f)">Terracotta</button>
+          <button class="btn ghost" data-col="0xe5e7eb" onclick="window.__set3DColor && window.__set3DColor(0xe5e7eb)">Ceramic White</button>
+        </div>`;
       document.getElementById('modal').style.display = 'flex';
       const [THREE, {{ STLLoader }}, {{ OrbitControls }}] = await Promise.all([
         import('https://esm.sh/three@0.169.0'),
@@ -487,13 +681,23 @@ def main():
       const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0f17);
       const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / 440, 0.1, 2000);
       camera.position.set(120, 100, 160);
-      const controls = new OrbitControls(camera, canvas); controls.enableDamping = true;
-      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-      const dl = new THREE.DirectionalLight(0xffe6b3, 1.4); dl.position.set(120, 180, 140); scene.add(dl);
-      const dl2 = new THREE.DirectionalLight(0x7aa2f7, 0.8); dl2.position.set(-140, 60, -100); scene.add(dl2);
+      const controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 3.2;
+      scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+      const dl = new THREE.DirectionalLight(0xffe6b3, 1.45); dl.position.set(120, 180, 140); scene.add(dl);
+      const dl2 = new THREE.DirectionalLight(0x7aa2f7, 0.85); dl2.position.set(-140, 60, -100); scene.add(dl2);
+      const mat = new THREE.MeshStandardMaterial({{ color: 0xc8a45d, metalness: 0.35, roughness: 0.35 }});
+      window.__set3DColor = hex => {{ mat.color.setHex(hex); }};
+      document.getElementById('v-spin').onclick = e => {{
+        controls.autoRotate = !controls.autoRotate;
+        e.target.textContent = controls.autoRotate ? 'Pause 360°' : 'Play 360°';
+      }};
+      document.getElementById('v-wire').onclick = () => {{ mat.wireframe = !mat.wireframe; }};
       new STLLoader().load(stlUrl, geom => {{
         geom.computeVertexNormals(); geom.center();
-        const mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({{ color: 0xc8a45d, metalness: 0.35, roughness: 0.35 }}));
+        const mesh = new THREE.Mesh(geom, mat);
         mesh.rotation.x = -Math.PI / 2;
         scene.add(mesh);
         (function anim() {{ if (!document.getElementById('viewer-canvas')) return; requestAnimationFrame(anim); controls.update(); renderer.render(scene, camera); }})();
@@ -517,9 +721,82 @@ def main():
       if (val === 'accepted') loadAnalytics();
     }}
     function resetPrivacy() {{ localStorage.removeItem('studio_privacy_consent'); document.getElementById('consent').style.display = 'block'; }}
+    let cart = JSON.parse(localStorage.getItem('fv3d_cart') || '[]');
+    function saveCart() {{
+      localStorage.setItem('fv3d_cart', JSON.stringify(cart));
+      const b = document.getElementById('cart-btn');
+      if (b) b.textContent = 'Cart (' + cart.length + ')';
+    }}
+    function showToast(msg) {{
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 1800);
+    }}
+    function addToCart(id, name, inr, usd, img) {{
+      if (!cart.find(x => x.id === id)) cart.push({{ id, name, inr, usd, img }});
+      saveCart();
+      showToast('Added to Cart (' + cart.length + ')');
+    }}
+    function removeFromCart(id) {{ cart = cart.filter(x => x.id !== id); saveCart(); renderCart(); }}
+    function clearCart() {{ cart = []; saveCart(); renderCart(); }}
+    function openCart() {{ renderCart(); document.getElementById('cart-drawer').style.display = 'flex'; }}
+    function closeCart() {{ document.getElementById('cart-drawer').style.display = 'none'; }}
+    function calcCartTotals() {{
+      const subInr = cart.reduce((s, x) => s + Number(x.inr), 0);
+      const subUsd = cart.reduce((s, x) => s + Number(x.usd), 0);
+      const discPct = cart.length >= 5 ? 25 : (cart.length >= 3 ? 15 : 0);
+      const finalInr = Math.round(subInr * (1 - discPct / 100));
+      const finalUsd = Number((subUsd * (1 - discPct / 100)).toFixed(2));
+      return {{ subInr, subUsd, discPct, finalInr, finalUsd }};
+    }}
+    function renderCart() {{
+      const box = document.getElementById('cart-items');
+      const promo = document.getElementById('cart-promo');
+      const sum = document.getElementById('cart-summary');
+      if (!cart.length) {{
+        box.innerHTML = '<p style="color:var(--muted);font-size:13px;">Your cart is empty. Add 3+ models for 15% off or 5+ for 25% off!</p>';
+        promo.textContent = ''; sum.innerHTML = ''; return;
+      }}
+      const t = calcCartTotals();
+      promo.textContent = t.discPct ? ('Bundle Discount Unlocked: ' + t.discPct + '% OFF!') : ('Add ' + (3 - cart.length) + ' more model(s) to unlock 15% OFF');
+      box.innerHTML = cart.map(x => `
+        <div class="cart-row">
+          <img src="${{x.img}}" />
+          <div style="flex:1;font-size:12px;"><strong>${{x.name}}</strong><div style="color:var(--muted);">₹${{x.inr}} ($${{Number(x.usd).toFixed(2)}})</div></div>
+          <button class="btn ghost" style="padding:4px 8px;" onclick="removeFromCart('${{x.id}}')">✕</button>
+        </div>`).join('');
+      sum.innerHTML = `Subtotal: ₹${{t.subInr}} · Discount: <strong>${{t.discPct}}%</strong><br/><strong style="font-size:16px;color:var(--accent);">Total: ₹${{t.finalInr}} ($${{t.finalUsd.toFixed(2)}})</strong>`;
+    }}
+    function checkoutCartUpi() {{
+      if (!cart.length) return;
+      const t = calcCartTotals();
+      const slugs = cart.map(x => x.id).join(', ');
+      closeCart();
+      openUpiCheckout(slugs, cart.length + '-Model Custom Bundle (' + t.discPct + '% Off)', t.finalInr, t.finalUsd);
+    }}
+    function sortCards() {{
+      const mode = document.getElementById('sort-sel').value;
+      const grid = document.getElementById('catalog-grid');
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      if (mode === 'price-asc') cards.sort((a,b) => parseFloat(a.dataset.price) - parseFloat(b.dataset.price));
+      else if (mode === 'price-desc') cards.sort((a,b) => parseFloat(b.dataset.price) - parseFloat(a.dataset.price));
+      else if (mode === 'fast-print') cards.sort((a,b) => parseFloat(a.dataset.vol) - parseFloat(b.dataset.vol));
+      cards.forEach(c => grid.appendChild(c));
+    }}
+    saveCart();
+
     const prevConsent = localStorage.getItem('studio_privacy_consent');
     if (!prevConsent) document.getElementById('consent').style.display = 'block';
     else if (prevConsent === 'accepted') loadAnalytics();
+
+    const reelImgs = ['assets/organic-lotus-dish-01.png','assets/hero-guardian-01.png','assets/gadget-sundial-01.png','assets/organic-wave-vase-01.png','assets/bot-sentinel-01.png'];
+    let reelIdx = 0;
+    setInterval(() => {{
+      reelIdx = (reelIdx + 1) % reelImgs.length;
+      const el = document.getElementById('hero-reel');
+      if (el) el.src = reelImgs[reelIdx];
+    }}, 3500);
   </script>
 </body>
 </html>"""

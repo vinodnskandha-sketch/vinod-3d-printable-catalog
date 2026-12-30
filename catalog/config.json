@@ -12,5 +12,8 @@
   "ga4_measurement_id": "",
   "goatcounter_site": "vinod3dstudio",
   "contact_email": "vinodnskandha@gmail.com",
-  "direct_payment_url": "https://vinodskandha.gumroad.com"
+  "direct_payment_url": "https://vinodskandha.gumroad.com",
+  "upi_id": "REPLACE_WITH_YOUR_UPI_ID@upi",
+  "upi_payee_name": "Vinod N",
+  "razorpay_payment_link": ""
 }

@@ -3709,5 +3709,1681 @@
       "checks_passed": 15,
       "checks_total": 15
     }
+  },
+  {
+    "id": "sundial-slim-pocket-01",
+    "name": "LiteDial Ultra-Thin Pocket Sundial",
+    "archetype": "sundial_slim",
+    "series": "Optical & Shadow Engineering Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 68.0,
+    "benchmark_price_usd": 2.99,
+    "price_usd": 2.49,
+    "primary_hex": "#2A3647",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#1B2028",
+    "tags": [
+      "3dprintable",
+      "sundial_slim",
+      "stl",
+      "blender",
+      "organic",
+      "fastprint",
+      "original",
+      "copyrightfree"
+    ],
+    "summary": "LiteDial Ultra-Thin Pocket Sundial \u2014 copyright-free watertight STL + BLEND pre-scaled to 68 mm with low-filament home print cost guide.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:01:04.099379+00:00",
+    "qa": {
+      "target_height_mm": 68.0,
+      "dimensions_mm": {
+        "x": 112.88,
+        "y": 112.88,
+        "z": 68.0
+      },
+      "vertices": 1016,
+      "triangles": 1976,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 61.83,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "sundial-slim-zen-02",
+    "name": "LiteDial Minimalist Desk Sundial (Fast Print)",
+    "archetype": "sundial_slim",
+    "series": "Optical & Shadow Engineering Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 75.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#2F3E46",
+    "accent_hex": "#DDA15E",
+    "dark_hex": "#1A2226",
+    "tags": [
+      "3dprintable",
+      "sundial_slim",
+      "stl",
+      "blender",
+      "organic",
+      "fastprint",
+      "original",
+      "copyrightfree"
+    ],
+    "summary": "LiteDial Minimalist Desk Sundial (Fast Print) \u2014 copyright-free watertight STL + BLEND pre-scaled to 75 mm with low-filament home print cost guide.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:01:08.243898+00:00",
+    "qa": {
+      "target_height_mm": 75.0,
+      "dimensions_mm": {
+        "x": 124.5,
+        "y": 124.5,
+        "z": 75.0
+      },
+      "vertices": 1016,
+      "triangles": 1976,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 82.96,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "sundial-slim-garden-03",
+    "name": "LiteDial Slim Terrace Solar Clock",
+    "archetype": "sundial_slim",
+    "series": "Optical & Shadow Engineering Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 88.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#3B4252",
+    "accent_hex": "#EBCB8B",
+    "dark_hex": "#2E3440",
+    "tags": [
+      "3dprintable",
+      "sundial_slim",
+      "stl",
+      "blender",
+      "organic",
+      "fastprint",
+      "original",
+      "copyrightfree"
+    ],
+    "summary": "LiteDial Slim Terrace Solar Clock \u2014 copyright-free watertight STL + BLEND pre-scaled to 88 mm with low-filament home print cost guide.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:01:12.525830+00:00",
+    "qa": {
+      "target_height_mm": 88.0,
+      "dimensions_mm": {
+        "x": 146.08,
+        "y": 146.08,
+        "z": 88.0
+      },
+      "vertices": 1016,
+      "triangles": 1976,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 134.01,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "organic-wave-vase-01",
+    "name": "DuneWave Organic Sculptural Desk Vase",
+    "archetype": "organic_vase",
+    "series": "Organic & Nature Studio Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "height_mm": 120.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#D9C5B2",
+    "accent_hex": "#B07D62",
+    "dark_hex": "#2E2A27",
+    "tags": [
+      "3dprintable",
+      "organic_vase",
+      "stl",
+      "blender",
+      "organic",
+      "fastprint",
+      "original",
+      "copyrightfree"
+    ],
+    "summary": "DuneWave Organic Sculptural Desk Vase \u2014 copyright-free watertight STL + BLEND pre-scaled to 120 mm with low-filament home print cost guide.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:01:18.204134+00:00",
+    "qa": {
+      "target_height_mm": 120.0,
+      "dimensions_mm": {
+        "x": 106.2,
+        "y": 106.2,
+        "z": 120.0
+      },
+      "vertices": 2520,
+      "triangles": 4972,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 1112.92,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "organic-coral-vase-02",
+    "name": "CoralFlow Organic Ribbed Planter Vase",
+    "archetype": "organic_vase",
+    "series": "Organic & Nature Studio Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "height_mm": 115.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#52796F",
+    "accent_hex": "#E9C46A",
+    "dark_hex": "#2F3E46",
+    "tags": [
+      "3dprintable",
+      "organic_vase",
+      "stl",
+      "blender",
+      "organic",
+      "fastprint",
+      "original",
+      "copyrightfree"
+    ],
+    "summary": "CoralFlow Organic Ribbed Planter Vase \u2014 copyright-free watertight STL + BLEND pre-scaled to 115 mm with low-filament home print cost guide.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:01:24.156906+00:00",
+    "qa": {
+      "target_height_mm": 115.0,
+      "dimensions_mm": {
+        "x": 101.77,
+        "y": 101.77,
+        "z": 115.0
+      },
+      "vertices": 2520,
+      "triangles": 4972,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 979.52,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "organic-lotus-dish-01",
+    "name": "BloomLotus Organic Tea-Light & Ring Dish",
+    "archetype": "organic_lotus",
+    "series": "Organic & Nature Studio Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "IN",
+      "JP",
+      "US"
+    ],
+    "height_mm": 65.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#E8B4B8",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#2B2427",
+    "tags": [
+      "3dprintable",
+      "organic_lotus",
+      "stl",
+      "blender",
+      "organic",
+      "fastprint",
+      "original",
+      "copyrightfree"
+    ],
+    "summary": "BloomLotus Organic Tea-Light & Ring Dish \u2014 copyright-free watertight STL + BLEND pre-scaled to 65 mm with low-filament home print cost guide.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:01:29.457597+00:00",
+    "qa": {
+      "target_height_mm": 65.0,
+      "dimensions_mm": {
+        "x": 198.0,
+        "y": 198.0,
+        "z": 65.0
+      },
+      "vertices": 3358,
+      "triangles": 6628,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 614.38,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "cricket-batter-blue-01",
+    "name": "Striker-01 Original Cricket Batter Figurine",
+    "archetype": "cricket_collectible",
+    "series": "Sports Collectibles Vol. 1 (Copyright-Free)",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 100.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#1D4ED8",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#1E293B",
+    "tags": [
+      "3dprintable",
+      "cricket_collectible",
+      "stl",
+      "blender",
+      "organic",
+      "fastprint",
+      "original",
+      "copyrightfree"
+    ],
+    "summary": "Striker-01 Original Cricket Batter Figurine \u2014 copyright-free watertight STL + BLEND pre-scaled to 100 mm with low-filament home print cost guide.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:01:33.780596+00:00",
+    "qa": {
+      "target_height_mm": 100.0,
+      "dimensions_mm": {
+        "x": 60.88,
+        "y": 69.78,
+        "z": 100.0
+      },
+      "vertices": 2490,
+      "triangles": 4888,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 76.11,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "cricket-batter-emerald-02",
+    "name": "AllRounder-02 Original Cricket Champion",
+    "archetype": "cricket_collectible",
+    "series": "Sports Collectibles Vol. 1 (Copyright-Free)",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 102.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#15803D",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#14261C",
+    "tags": [
+      "3dprintable",
+      "cricket_collectible",
+      "stl",
+      "blender",
+      "organic",
+      "fastprint",
+      "original",
+      "copyrightfree"
+    ],
+    "summary": "AllRounder-02 Original Cricket Champion \u2014 copyright-free watertight STL + BLEND pre-scaled to 102 mm with low-filament home print cost guide.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:01:38.142911+00:00",
+    "qa": {
+      "target_height_mm": 102.0,
+      "dimensions_mm": {
+        "x": 62.1,
+        "y": 71.18,
+        "z": 102.0
+      },
+      "vertices": 2490,
+      "triangles": 4888,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 80.77,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-mini-amber-04",
+    "name": "AmberGlow Compact Shaded Tea-Light Lamp",
+    "archetype": "shadow_lamp",
+    "series": "Small Shaded Lamps Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 88.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#252B36",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#161920",
+    "tags": [
+      "3dprintable",
+      "shadow_lamp",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "AmberGlow Compact Shaded Tea-Light Lamp \u2014 compact, fast-printing watertight STL + BLEND (88 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:19:49.889851+00:00",
+    "qa": {
+      "target_height_mm": 88.0,
+      "dimensions_mm": {
+        "x": 75.48,
+        "y": 75.48,
+        "z": 88.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 114.55,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-mini-jade-05",
+    "name": "JadeLattice Pocket Shaded LED Lantern",
+    "archetype": "shadow_lamp",
+    "series": "Small Shaded Lamps Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "JP",
+      "US",
+      "IN"
+    ],
+    "height_mm": 85.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#1E3A34",
+    "accent_hex": "#DDA15E",
+    "dark_hex": "#12211E",
+    "tags": [
+      "3dprintable",
+      "shadow_lamp",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "JadeLattice Pocket Shaded LED Lantern \u2014 compact, fast-printing watertight STL + BLEND (85 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:19:55.015556+00:00",
+    "qa": {
+      "target_height_mm": 85.0,
+      "dimensions_mm": {
+        "x": 72.91,
+        "y": 72.91,
+        "z": 85.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 103.23,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-mini-rose-06",
+    "name": "RoseGold Mini Bedside Shadow Lamp",
+    "archetype": "shadow_lamp",
+    "series": "Small Shaded Lamps Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#3D262D",
+    "accent_hex": "#E8B4B8",
+    "dark_hex": "#1E1417",
+    "tags": [
+      "3dprintable",
+      "shadow_lamp",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "RoseGold Mini Bedside Shadow Lamp \u2014 compact, fast-printing watertight STL + BLEND (90 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:00.196141+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 77.2,
+        "y": 77.2,
+        "z": 90.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 122.54,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-mini-ivory-07",
+    "name": "IvoryMinimal Nordic Tea-Light Shade",
+    "archetype": "shadow_lamp",
+    "series": "Small Shaded Lamps Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP"
+    ],
+    "height_mm": 82.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#E5E7EB",
+    "accent_hex": "#D9A441",
+    "dark_hex": "#374151",
+    "tags": [
+      "3dprintable",
+      "shadow_lamp",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "IvoryMinimal Nordic Tea-Light Shade \u2014 compact, fast-printing watertight STL + BLEND (82 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:05.695916+00:00",
+    "qa": {
+      "target_height_mm": 82.0,
+      "dimensions_mm": {
+        "x": 70.34,
+        "y": 70.34,
+        "z": 82.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 92.68,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-mini-cobalt-08",
+    "name": "CobaltStar Mini Nightlight Cage",
+    "archetype": "shadow_lamp",
+    "series": "Small Shaded Lamps Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "height_mm": 86.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#1E3A5F",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#0F1D30",
+    "tags": [
+      "3dprintable",
+      "shadow_lamp",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "CobaltStar Mini Nightlight Cage \u2014 compact, fast-printing watertight STL + BLEND (86 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:10.999641+00:00",
+    "qa": {
+      "target_height_mm": 86.0,
+      "dimensions_mm": {
+        "x": 73.77,
+        "y": 73.77,
+        "z": 86.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 106.92,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-mini-bronze-09",
+    "name": "AntiqueBronze Heritage Tea-Light Lantern",
+    "archetype": "shadow_lamp",
+    "series": "Small Shaded Lamps Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#3B281E",
+    "accent_hex": "#D4A373",
+    "dark_hex": "#1F1611",
+    "tags": [
+      "3dprintable",
+      "shadow_lamp",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "AntiqueBronze Heritage Tea-Light Lantern \u2014 compact, fast-printing watertight STL + BLEND (92 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:16.293932+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 78.91,
+        "y": 78.91,
+        "z": 92.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 130.89,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "toy-gyro-gold-01",
+    "name": "OrbitSpin Gyroscopic Fidget Ring (Gold)",
+    "archetype": "gyro_fidget",
+    "series": "Pocket Fidgets & Toys Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 22.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#1F2937",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#111827",
+    "tags": [
+      "3dprintable",
+      "gyro_fidget",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "OrbitSpin Gyroscopic Fidget Ring (Gold) \u2014 compact, fast-printing watertight STL + BLEND (22 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:20.486199+00:00",
+    "qa": {
+      "target_height_mm": 22.0,
+      "dimensions_mm": {
+        "x": 133.38,
+        "y": 133.38,
+        "z": 22.0
+      },
+      "vertices": 3434,
+      "triangles": 6864,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 125.39,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "toy-gyro-neon-02",
+    "name": "CyberSpin Concentric Gyro Toy (Cyan)",
+    "archetype": "gyro_fidget",
+    "series": "Pocket Fidgets & Toys Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP"
+    ],
+    "height_mm": 22.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#1D3557",
+    "accent_hex": "#00B4D8",
+    "dark_hex": "#0F172A",
+    "tags": [
+      "3dprintable",
+      "gyro_fidget",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "CyberSpin Concentric Gyro Toy (Cyan) \u2014 compact, fast-printing watertight STL + BLEND (22 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:24.682754+00:00",
+    "qa": {
+      "target_height_mm": 22.0,
+      "dimensions_mm": {
+        "x": 133.38,
+        "y": 133.38,
+        "z": 22.0
+      },
+      "vertices": 3434,
+      "triangles": 6864,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 125.39,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "toy-gyro-coral-03",
+    "name": "SolarSpin Desk Gyro Fidget (Coral)",
+    "archetype": "gyro_fidget",
+    "series": "Pocket Fidgets & Toys Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "height_mm": 24.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#3D2C2E",
+    "accent_hex": "#E07A5F",
+    "dark_hex": "#1F1A1C",
+    "tags": [
+      "3dprintable",
+      "gyro_fidget",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "SolarSpin Desk Gyro Fidget (Coral) \u2014 compact, fast-printing watertight STL + BLEND (24 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:28.873578+00:00",
+    "qa": {
+      "target_height_mm": 24.0,
+      "dimensions_mm": {
+        "x": 145.5,
+        "y": 145.5,
+        "z": 24.0
+      },
+      "vertices": 3434,
+      "triangles": 6864,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 162.79,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "toy-gyro-emerald-04",
+    "name": "ZenSpin Pocket Gyro Ring (Emerald)",
+    "archetype": "gyro_fidget",
+    "series": "Pocket Fidgets & Toys Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "JP",
+      "IN",
+      "US"
+    ],
+    "height_mm": 20.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#2D6A4F",
+    "accent_hex": "#F4A261",
+    "dark_hex": "#1B262C",
+    "tags": [
+      "3dprintable",
+      "gyro_fidget",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "ZenSpin Pocket Gyro Ring (Emerald) \u2014 compact, fast-printing watertight STL + BLEND (20 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:33.086612+00:00",
+    "qa": {
+      "target_height_mm": 20.0,
+      "dimensions_mm": {
+        "x": 121.25,
+        "y": 121.25,
+        "z": 20.0
+      },
+      "vertices": 3434,
+      "triangles": 6864,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 94.21,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "toy-gyro-crimson-05",
+    "name": "PulseSpin Mini Gyro Fidget (Crimson)",
+    "archetype": "gyro_fidget",
+    "series": "Pocket Fidgets & Toys Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "height_mm": 22.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#7F1D1D",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#1C1917",
+    "tags": [
+      "3dprintable",
+      "gyro_fidget",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "PulseSpin Mini Gyro Fidget (Crimson) \u2014 compact, fast-printing watertight STL + BLEND (22 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:37.319873+00:00",
+    "qa": {
+      "target_height_mm": 22.0,
+      "dimensions_mm": {
+        "x": 133.38,
+        "y": 133.38,
+        "z": 22.0
+      },
+      "vertices": 3434,
+      "triangles": 6864,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 125.39,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "india-diya-lotus-01",
+    "name": "Festive Lotus Pedestal Tea-Light Diya",
+    "archetype": "heritage_diya",
+    "series": "Indian Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 62.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#B55D3C",
+    "accent_hex": "#D9A441",
+    "dark_hex": "#2B2420",
+    "tags": [
+      "3dprintable",
+      "heritage_diya",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "Festive Lotus Pedestal Tea-Light Diya \u2014 compact, fast-printing watertight STL + BLEND (62 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:41.938229+00:00",
+    "qa": {
+      "target_height_mm": 62.0,
+      "dimensions_mm": {
+        "x": 142.53,
+        "y": 161.1,
+        "z": 62.0
+      },
+      "vertices": 2240,
+      "triangles": 4412,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 662.15,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "india-diya-brass-02",
+    "name": "Royal Brass-Style Mandir Diya Stand",
+    "archetype": "heritage_diya",
+    "series": "Indian Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "height_mm": 68.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#8C3B2B",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#261815",
+    "tags": [
+      "3dprintable",
+      "heritage_diya",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "Royal Brass-Style Mandir Diya Stand \u2014 compact, fast-printing watertight STL + BLEND (68 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:46.537818+00:00",
+    "qa": {
+      "target_height_mm": 68.0,
+      "dimensions_mm": {
+        "x": 156.32,
+        "y": 176.69,
+        "z": 68.0
+      },
+      "vertices": 2240,
+      "triangles": 4412,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 873.59,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "india-diya-ivory-03",
+    "name": "IvoryGold Diwali Lotus Tea-Light Cup",
+    "archetype": "heritage_diya",
+    "series": "Indian Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 58.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#E5E0D8",
+    "accent_hex": "#DDA15E",
+    "dark_hex": "#2E2A27",
+    "tags": [
+      "3dprintable",
+      "heritage_diya",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "IvoryGold Diwali Lotus Tea-Light Cup \u2014 compact, fast-printing watertight STL + BLEND (58 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:51.172707+00:00",
+    "qa": {
+      "target_height_mm": 58.0,
+      "dimensions_mm": {
+        "x": 133.34,
+        "y": 150.71,
+        "z": 58.0
+      },
+      "vertices": 2240,
+      "triangles": 4412,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 542.08,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "india-diya-emerald-04",
+    "name": "EmeraldLotus Festive Table Diya",
+    "archetype": "heritage_diya",
+    "series": "Indian Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL"
+    ],
+    "height_mm": 64.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#2D6A4F",
+    "accent_hex": "#E9C46A",
+    "dark_hex": "#1B262C",
+    "tags": [
+      "3dprintable",
+      "heritage_diya",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "EmeraldLotus Festive Table Diya \u2014 compact, fast-printing watertight STL + BLEND (64 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:55.787663+00:00",
+    "qa": {
+      "target_height_mm": 64.0,
+      "dimensions_mm": {
+        "x": 147.13,
+        "y": 166.3,
+        "z": 64.0
+      },
+      "vertices": 2240,
+      "triangles": 4412,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 728.31,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "japan-torii-vermilion-02",
+    "name": "Kyoto Vermilion Mini Bonsai Torii Gate",
+    "archetype": "cultural_diorama",
+    "series": "Japan Bonsai Miniatures Vol. 1",
+    "regions": [
+      "JP",
+      "US",
+      "GLOBAL"
+    ],
+    "height_mm": 85.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#C13B2A",
+    "accent_hex": "#1F242D",
+    "dark_hex": "#4A525A",
+    "tags": [
+      "3dprintable",
+      "cultural_diorama",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "Kyoto Vermilion Mini Bonsai Torii Gate \u2014 compact, fast-printing watertight STL + BLEND (85 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:20:59.901291+00:00",
+    "qa": {
+      "target_height_mm": 85.0,
+      "dimensions_mm": {
+        "x": 97.1,
+        "y": 38.0,
+        "z": 85.0
+      },
+      "vertices": 752,
+      "triangles": 1468,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 53.31,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "japan-torii-obsidian-03",
+    "name": "Obsidian Gold Zen Desk Torii Gate",
+    "archetype": "cultural_diorama",
+    "series": "Japan Bonsai Miniatures Vol. 1",
+    "regions": [
+      "JP",
+      "US",
+      "GLOBAL"
+    ],
+    "height_mm": 82.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#22272E",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#161B22",
+    "tags": [
+      "3dprintable",
+      "cultural_diorama",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "Obsidian Gold Zen Desk Torii Gate \u2014 compact, fast-printing watertight STL + BLEND (82 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:21:04.203653+00:00",
+    "qa": {
+      "target_height_mm": 82.0,
+      "dimensions_mm": {
+        "x": 93.68,
+        "y": 36.66,
+        "z": 82.0
+      },
+      "vertices": 752,
+      "triangles": 1468,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 47.86,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "japan-torii-sakura-04",
+    "name": "Sakura Blush Mini Shrine Gate",
+    "archetype": "cultural_diorama",
+    "series": "Japan Bonsai Miniatures Vol. 1",
+    "regions": [
+      "JP",
+      "US",
+      "GLOBAL"
+    ],
+    "height_mm": 80.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#E8B4B8",
+    "accent_hex": "#3B2C35",
+    "dark_hex": "#4A4448",
+    "tags": [
+      "3dprintable",
+      "cultural_diorama",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "Sakura Blush Mini Shrine Gate \u2014 compact, fast-printing watertight STL + BLEND (80 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:21:08.311893+00:00",
+    "qa": {
+      "target_height_mm": 80.0,
+      "dimensions_mm": {
+        "x": 91.39,
+        "y": 35.76,
+        "z": 80.0
+      },
+      "vertices": 752,
+      "triangles": 1468,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 44.44,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "japan-torii-moss-05",
+    "name": "Forest Moss Tabletop Torii Arch",
+    "archetype": "cultural_diorama",
+    "series": "Japan Bonsai Miniatures Vol. 1",
+    "regions": [
+      "JP",
+      "US",
+      "GLOBAL"
+    ],
+    "height_mm": 88.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#3D6B59",
+    "accent_hex": "#DDA15E",
+    "dark_hex": "#262B31",
+    "tags": [
+      "3dprintable",
+      "cultural_diorama",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "Forest Moss Tabletop Torii Arch \u2014 compact, fast-printing watertight STL + BLEND (88 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:21:12.414417+00:00",
+    "qa": {
+      "target_height_mm": 88.0,
+      "dimensions_mm": {
+        "x": 100.53,
+        "y": 39.34,
+        "z": 88.0
+      },
+      "vertices": 752,
+      "triangles": 1468,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 59.16,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "mini-castle-tower-01",
+    "name": "Citadel Stone Watchtower (Tabletop Mini)",
+    "archetype": "castle_tower",
+    "series": "Modular Tabletop Buildings Vol. 1",
+    "regions": [
+      "US",
+      "GLOBAL",
+      "JP"
+    ],
+    "height_mm": 95.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#6B7280",
+    "accent_hex": "#2B4C7E",
+    "dark_hex": "#374151",
+    "tags": [
+      "3dprintable",
+      "castle_tower",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "Citadel Stone Watchtower (Tabletop Mini) \u2014 compact, fast-printing watertight STL + BLEND (95 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:21:17.472663+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 84.19,
+        "y": 84.19,
+        "z": 95.0
+      },
+      "vertices": 864,
+      "triangles": 1676,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 364.7,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "mini-castle-sand-02",
+    "name": "Desert Fortress Mini Watchtower",
+    "archetype": "castle_tower",
+    "series": "Modular Tabletop Buildings Vol. 1",
+    "regions": [
+      "US",
+      "GLOBAL",
+      "IN"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#D5C3AA",
+    "accent_hex": "#B55D3C",
+    "dark_hex": "#4A3F35",
+    "tags": [
+      "3dprintable",
+      "castle_tower",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "Desert Fortress Mini Watchtower \u2014 compact, fast-printing watertight STL + BLEND (92 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:21:22.540927+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 81.53,
+        "y": 81.53,
+        "z": 92.0
+      },
+      "vertices": 864,
+      "triangles": 1676,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 331.23,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "mini-castle-frost-03",
+    "name": "Frostkeep Winter Mini Battlement Tower",
+    "archetype": "castle_tower",
+    "series": "Modular Tabletop Buildings Vol. 1",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "height_mm": 96.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#CBD5E1",
+    "accent_hex": "#1E3A8A",
+    "dark_hex": "#475569",
+    "tags": [
+      "3dprintable",
+      "castle_tower",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "Frostkeep Winter Mini Battlement Tower \u2014 compact, fast-printing watertight STL + BLEND (96 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:21:27.625688+00:00",
+    "qa": {
+      "target_height_mm": 96.0,
+      "dimensions_mm": {
+        "x": 85.08,
+        "y": 85.08,
+        "z": 96.0
+      },
+      "vertices": 864,
+      "triangles": 1676,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 376.34,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "mini-castle-obsidian-04",
+    "name": "ShadowKeep Dark Citadel Mini Tower",
+    "archetype": "castle_tower",
+    "series": "Modular Tabletop Buildings Vol. 1",
+    "regions": [
+      "US",
+      "GLOBAL",
+      "JP"
+    ],
+    "height_mm": 98.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#27272A",
+    "accent_hex": "#991B1B",
+    "dark_hex": "#18181B",
+    "tags": [
+      "3dprintable",
+      "castle_tower",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "ShadowKeep Dark Citadel Mini Tower \u2014 compact, fast-printing watertight STL + BLEND (98 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:21:32.636401+00:00",
+    "qa": {
+      "target_height_mm": 98.0,
+      "dimensions_mm": {
+        "x": 86.85,
+        "y": 86.85,
+        "z": 98.0
+      },
+      "vertices": 864,
+      "triangles": 1676,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 400.35,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "organic-lotus-jade-02",
+    "name": "JadeLotus Small Ring & Key Dish",
+    "archetype": "organic_lotus",
+    "series": "Organic & Nature Studio Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "JP",
+      "IN",
+      "US"
+    ],
+    "height_mm": 52.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#52796F",
+    "accent_hex": "#E9C46A",
+    "dark_hex": "#2F3E46",
+    "tags": [
+      "3dprintable",
+      "organic_lotus",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "JadeLotus Small Ring & Key Dish \u2014 compact, fast-printing watertight STL + BLEND (52 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:21:37.831963+00:00",
+    "qa": {
+      "target_height_mm": 52.0,
+      "dimensions_mm": {
+        "x": 158.4,
+        "y": 158.4,
+        "z": 52.0
+      },
+      "vertices": 3358,
+      "triangles": 6628,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 314.56,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "organic-lotus-ivory-03",
+    "name": "PearlLotus Minimal Desk Trinket Dish",
+    "archetype": "organic_lotus",
+    "series": "Organic & Nature Studio Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP"
+    ],
+    "height_mm": 50.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#EAE4DC",
+    "accent_hex": "#D4A373",
+    "dark_hex": "#3B3632",
+    "tags": [
+      "3dprintable",
+      "organic_lotus",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "PearlLotus Minimal Desk Trinket Dish \u2014 compact, fast-printing watertight STL + BLEND (50 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:21:43.141872+00:00",
+    "qa": {
+      "target_height_mm": 50.0,
+      "dimensions_mm": {
+        "x": 152.31,
+        "y": 152.31,
+        "z": 50.0
+      },
+      "vertices": 3358,
+      "triangles": 6628,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 279.65,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "organic-mini-budvase-03",
+    "name": "MiniWave Pocket Bud Vase (85mm)",
+    "archetype": "organic_vase",
+    "series": "Organic & Nature Studio Vol. 1",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "height_mm": 85.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#C86D51",
+    "accent_hex": "#F2CC8F",
+    "dark_hex": "#2B2D42",
+    "tags": [
+      "3dprintable",
+      "organic_vase",
+      "smallprint",
+      "fastprint",
+      "deskdecor",
+      "gift",
+      "watertight",
+      "original"
+    ],
+    "summary": "MiniWave Pocket Bud Vase (85mm) \u2014 compact, fast-printing watertight STL + BLEND (85 mm) with home print cost savings.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:21:48.964103+00:00",
+    "qa": {
+      "target_height_mm": 85.0,
+      "dimensions_mm": {
+        "x": 75.22,
+        "y": 75.22,
+        "z": 85.0
+      },
+      "vertices": 2520,
+      "triangles": 4972,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 395.53,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   }
 ]
