@@ -218,37 +218,43 @@
       <div class="trust-item"><div><strong>Auto Cart Bundle Savings</strong>15% off 3+ models · 25% off 5+ models</div></div>
     </div>
 
-    <h2 id="custom-hero">Custom Face-to-3D Hero Studio (STL + OBJ)</h2>
+    <h2 id="custom-hero">Custom Photo-to-3D Studio (AI Render Preview + STL &amp; OBJ)</h2>
     <section class="customizer">
       <div class="cust-grid">
         <div>
-          <div class="eyebrow">Flagship Experience · Custom 3D Figurine Checkout</div>
-          <h3 style="margin:0 0 8px;font-size:20px;">Turn Your Multi-Angle Photos into a 3D Printable Hero</h3>
-          <p style="margin:0 0 14px;color:var(--muted);font-size:13px;">Upload front, left, and right side photos, blend them with your favorite original comic-style armor or collector suit, pick STL + OBJ format, and submit for custom sculpting &amp; print-ready delivery.</p>
+          <div class="eyebrow">Flagship Experience · AI-Rendered 3D Figurine Checkout</div>
+          <h3 style="margin:0 0 8px;font-size:20px;">Turn Your Multi-Angle Photos into a 3D Printable Figurine</h3>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:13px;">Upload front, left profile, and right profile photos. <strong>No hero suit required</strong> — keep your exact natural look &amp; outfit, or optionally pick a collector suit. Render a studio preview and check out directly.</p>
 
-          <div style="font-size:12px;font-weight:700;"><span class="step-badge">1</span>Upload Multi-Angle Face Photos (Local Browser Preview)</div>
+          <div style="font-size:12px;font-weight:700;"><span class="step-badge">1</span>Upload Multi-Angle Photos (Front + Left + Right)</div>
           <div class="upload-row">
             <label class="up-slot">Front View<input type="file" accept="image/*" hidden onchange="previewFace(this,'f-front')" /><img id="f-front" /></label>
             <label class="up-slot">Left Profile<input type="file" accept="image/*" hidden onchange="previewFace(this,'f-left')" /><img id="f-left" /></label>
             <label class="up-slot">Right Profile<input type="file" accept="image/*" hidden onchange="previewFace(this,'f-right')" /><img id="f-right" /></label>
           </div>
 
-          <div style="font-size:12px;font-weight:700;margin-top:12px;"><span class="step-badge">2</span>Choose Character Suit &amp; Blending Style</div>
+          <div style="font-size:12px;font-weight:700;margin-top:12px;"><span class="step-badge">2</span>Style / Suit <span style="font-weight:400;color:var(--muted);">(Optional — defaults to your original look)</span></div>
           <div class="suit-grid">
-            <button class="suit-btn active" data-suit="Vanguard Shield Hero" data-img="assets/hero-guardian-01.png" data-stl="free/hero-guardian-01.stl" onclick="pickSuit(this)"><strong>Shield Hero</strong><br/><span style="font-size:11px;color:var(--muted);">Armored w/ Shield</span></button>
+            <button class="suit-btn active" data-suit="Natural 3D Figurine (Original Outfit)" data-img="assets/hero-guardian-01.png" data-stl="free/hero-guardian-01.stl" onclick="pickSuit(this)"><strong>Keep Original Look</strong><br/><span style="font-size:11px;color:var(--muted);">No Suit · Natural Bust</span></button>
+            <button class="suit-btn" data-suit="Vanguard Shield Hero" data-img="assets/hero-guardian-01.png" data-stl="free/hero-guardian-01.stl" onclick="pickSuit(this)"><strong>Shield Hero</strong><br/><span style="font-size:11px;color:var(--muted);">Optional Armor</span></button>
             <button class="suit-btn" data-suit="Ironcrest Tech Armor" data-img="assets/hero-aegis-02.png" data-stl="free/bot-sentinel-01.stl" onclick="pickSuit(this)"><strong>Tech Armor</strong><br/><span style="font-size:11px;color:var(--muted);">Reactor Chest Suit</span></button>
             <button class="suit-btn" data-suit="Solaris Golden Knight" data-img="assets/hero-solar-03.png" data-stl="free/bot-sentinel-01.stl" onclick="pickSuit(this)"><strong>Golden Knight</strong><br/><span style="font-size:11px;color:var(--muted);">Crowned Armor</span></button>
             <button class="suit-btn" data-suit="Nightwatch Stealth Suit" data-img="assets/hero-shadow-04.png" data-stl="free/bot-sentinel-01.stl" onclick="pickSuit(this)"><strong>Stealth Suit</strong><br/><span style="font-size:11px;color:var(--muted);">Tactical Matte</span></button>
-            <button class="suit-btn" data-suit="Crimson Vanguard Suit" data-img="assets/hero-crimson-05.png" data-stl="free/hero-guardian-01.stl" onclick="pickSuit(this)"><strong>Crimson Suit</strong><br/><span style="font-size:11px;color:var(--muted);">Red &amp; Gold Crest</span></button>
             <button class="suit-btn" data-suit="Mecha Shogun Armor" data-img="assets/bot-shogun-07.png" data-stl="free/bot-sentinel-01.stl" onclick="pickSuit(this)"><strong>Mecha Shogun</strong><br/><span style="font-size:11px;color:var(--muted);">Samurai Mech</span></button>
           </div>
 
-          <div style="font-size:12px;font-weight:700;margin-top:8px;"><span class="step-badge">3</span>Format &amp; Scale</div>
+          <div style="font-size:12px;font-weight:700;margin-top:8px;"><span class="step-badge">3</span>Finish, Format &amp; Scale</div>
           <div class="btns" style="margin-top:8px;">
+            <select id="cust-finish" class="btn" style="background:var(--bg);" onchange="if(Object.keys(uploadedAngles).length) renderPhotoPreview(false)">
+              <option value="Matte Clay">Finish: Matte Clay</option>
+              <option value="Silk Gold PLA">Finish: Silk Gold PLA</option>
+              <option value="Resin Gray">Finish: Resin Gray</option>
+              <option value="Full-Color Studio">Finish: Full-Color Studio</option>
+            </select>
             <select id="cust-format" class="btn" style="background:var(--bg);">
-              <option value="STL + OBJ + BLEND ($9.99 / ₹849)">STL + OBJ + BLEND ($9.99 / ₹849)</option>
-              <option value="STL Only ($7.99 / ₹679)">STL Only ($7.99 / ₹679)</option>
-              <option value="Commercial Pack STL + OBJ ($19.99 / ₹1,699)">Commercial Pack STL + OBJ ($19.99 / ₹1,699)</option>
+              <option value="STL + OBJ + BLEND ($9.99 / ₹849)" data-inr="849" data-usd="9.99">STL + OBJ + BLEND ($9.99 / ₹849)</option>
+              <option value="STL Only ($7.99 / ₹679)" data-inr="679" data-usd="7.99">STL Only ($7.99 / ₹679)</option>
+              <option value="Commercial Pack STL + OBJ ($19.99 / ₹1,699)" data-inr="1699" data-usd="19.99">Commercial Pack STL + OBJ ($19.99 / ₹1,699)</option>
             </select>
             <select id="cust-scale" class="btn" style="background:var(--bg);">
               <option value="100 mm Desk Scale">100 mm Desk Scale</option>
@@ -257,16 +263,21 @@
             </select>
           </div>
           <div class="btns" style="margin-top:14px;">
-            <a class="btn primary" href="#contact" onclick="sendCustomToCheckout()">Proceed to Simple Checkout →</a>
-            <button class="btn ghost" onclick="openSelected3D()">Spin Base Suit in 3D</button>
+            <button class="btn primary" id="render-preview-btn" onclick="renderPhotoPreview(true)">✦ Render AI 3D Preview</button>
+            <button class="btn order" onclick="checkoutCustomModel()">Checkout with Preview →</button>
+            <button class="btn ghost" onclick="addCustomToCart()">+ Cart</button>
           </div>
         </div>
 
         <div class="preview-stage">
-          <div style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:8px;" id="stage-label">Selected Suit: Vanguard Shield Hero</div>
-          <img id="stage-img" class="suit-img" src="assets/hero-guardian-01.png" alt="Selected 3D Suit Preview" />
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <div style="font-size:12px;color:var(--accent);font-weight:700;" id="stage-label">Style: Natural 3D Figurine (Original Outfit)</div>
+            <span id="render-badge" style="font-size:10.5px;padding:3px 8px;border-radius:99px;background:rgba(125,211,252,.12);color:var(--accent2);border:1px solid var(--border);font-weight:600;">Ready to Render</span>
+          </div>
+          <img id="stage-img" class="suit-img" src="assets/hero-guardian-01.png" alt="3D Figurine Render Preview" />
+          <div id="render-status" style="font-size:11.5px;color:var(--accent);margin-top:8px;min-height:16px;"></div>
           <div id="face-strip" class="face-strip"></div>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">Photos preview locally in your browser. Once payment is confirmed, your custom blended <strong>.STL + .OBJ</strong> is sculpted &amp; delivered to your email.</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">Upload 1–3 angles to preview your 3D figurine in the chosen material finish. Your rendered preview carries straight into checkout for <strong>.STL + .OBJ</strong> delivery.</div>
         </div>
       </div>
     </section>
@@ -3080,15 +3091,17 @@
     const UPI_ID = "8050239240@ybl";
     const UPI_PAYEE = "Vinod N";
     const RAZORPAY_LINK = "";
+    const GEMINI_RENDER_ENDPOINT = "";
     const CONTACT_EMAIL = "vinodnskandha@gmail.com";
     let activeCat = 'ALL', activeReg = 'ALL';
 
-    function openUpiCheckout(slug, name, inrAmt, usdAmt) {
+    function openUpiCheckout(slug, name, inrAmt, usdAmt, previewImg) {
       if (ttTimer) { clearInterval(ttTimer); ttTimer = null; }
       const orderRef = 'FV3D-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(1000 + Math.random()*9000);
       const upiUrl = 'upi://pay?pa=' + encodeURIComponent(UPI_ID) + '&pn=' + encodeURIComponent(UPI_PAYEE) + '&am=' + encodeURIComponent(String(inrAmt)) + '&cu=INR&tn=' + encodeURIComponent(orderRef + ' ' + slug);
       const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=' + encodeURIComponent(upiUrl);
       const rzpHtml = RAZORPAY_LINK ? `<a class="btn primary" href="${RAZORPAY_LINK}" target="_blank" rel="noopener">Instant Razorpay Gateway ↗</a>` : '';
+      const previewHtml = previewImg ? `<div style="display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:12px;"><img src="${previewImg}" style="width:68px;height:68px;object-fit:cover;border-radius:8px;border:1px solid var(--accent);" /><div style="font-size:12px;"><strong style="color:var(--accent);">Rendered 3D Preview Attached</strong><div style="color:var(--muted);margin-top:2px;">${name}</div></div></div>` : '';
       document.getElementById('m-title').textContent = 'Verified UPI Checkout — ' + name;
       document.getElementById('m-sub').textContent = 'Order Ref: ' + orderRef + ' · Amount: ₹' + inrAmt + ' ($' + usdAmt.toFixed(2) + ') · STL + BLEND Delivery';
       document.getElementById('m-body').innerHTML = `
@@ -3097,6 +3110,7 @@
           <div class="step-pill active">2. Pay ₹${inrAmt} via UPI</div>
           <div class="step-pill active">3. Enter UTR &amp; Receive Files</div>
         </div>
+        ${previewHtml}
         <div style="display:grid;grid-template-columns:235px 1fr;gap:22px;align-items:start;">
           <div style="text-align:center;background:#fff;padding:15px;border-radius:14px;color:#111;">
             <img src="${qrUrl}" alt="UPI QR Code" style="width:190px;height:190px;display:block;margin:0 auto;" />
@@ -3186,34 +3200,183 @@
       const el = document.getElementById('model-field');
       if (el) el.value = name + ' (' + id + ') — ' + price;
     }
-    let selectedSuit = 'Vanguard Shield Hero';
+    let selectedSuit = 'Natural 3D Figurine (Original Outfit)';
     let selectedStl = 'free/hero-guardian-01.stl';
+    let lastRenderedPreview = '';
     const uploadedAngles = {};
+    const uploadedBase64 = {};
     function pickSuit(btn) {
       document.querySelectorAll('.suit-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       selectedSuit = btn.dataset.suit;
       selectedStl = btn.dataset.stl;
-      document.getElementById('stage-label').textContent = 'Selected Suit: ' + selectedSuit;
-      document.getElementById('stage-img').src = btn.dataset.img;
+      document.getElementById('stage-label').textContent = 'Style: ' + selectedSuit;
+      if (Object.keys(uploadedAngles).length) {
+        renderPhotoPreview(false);
+      } else {
+        document.getElementById('stage-img').src = btn.dataset.img;
+      }
     }
-    function previewFace(input, imgId) {
+    function fileToResizedJpeg(file, maxDim) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const s = Math.min(1, maxDim / Math.max(im.width, im.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+            c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+            const dataUrl = c.toDataURL('image/jpeg', 0.85);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1], mime_type: 'image/jpeg', img: im });
+          };
+          im.onerror = reject;
+          im.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+    async function previewFace(input, imgId) {
       const file = input.files && input.files[0];
       if (!file) return;
-      const url = URL.createObjectURL(file);
+      const res = await fileToResizedJpeg(file, 768);
       const img = document.getElementById(imgId);
-      img.src = url; img.style.display = 'block';
-      uploadedAngles[imgId] = url;
+      img.src = res.dataUrl; img.style.display = 'block';
+      uploadedAngles[imgId] = res.dataUrl;
+      uploadedBase64[imgId] = { data: res.base64, mime_type: res.mime_type };
       document.getElementById('face-strip').innerHTML = Object.values(uploadedAngles).map(u => '<img src="' + u + '" />').join('');
+      const count = Object.keys(uploadedAngles).length;
+      renderPhotoPreview(count === 3 && Boolean(GEMINI_RENDER_ENDPOINT));
+    }
+    async function buildLocalStudioPreview() {
+      const c = document.createElement('canvas');
+      c.width = 768; c.height = 768;
+      const ctx = c.getContext('2d');
+      const finish = (document.getElementById('cust-finish') || {}).value || 'Matte Clay';
+      const scale = (document.getElementById('cust-scale') || {}).value || '100 mm Desk Scale';
+      // Studio obsidian backdrop with 3-point glow
+      const bg = ctx.createRadialGradient(384, 310, 40, 384, 384, 460);
+      bg.addColorStop(0, '#1f2937'); bg.addColorStop(0.55, '#0c1018'); bg.addColorStop(1, '#05070b');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 768, 768);
+      // Turntable pedestal
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(384, 645, 220, 46, 0, 0, Math.PI * 2);
+      const ped = ctx.createLinearGradient(164, 600, 604, 690);
+      ped.addColorStop(0, '#2a3342'); ped.addColorStop(0.5, '#475569'); ped.addColorStop(1, '#111827');
+      ctx.fillStyle = ped; ctx.fill();
+      ctx.strokeStyle = 'rgba(200,164,93,0.65)'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.restore();
+      const loadImg = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
+      const frontSrc = uploadedAngles['f-front'] || Object.values(uploadedAngles)[0];
+      const leftSrc = uploadedAngles['f-left'];
+      const rightSrc = uploadedAngles['f-right'];
+      const filterMap = {
+        'Matte Clay': 'grayscale(85%) sepia(24%) contrast(116%) brightness(105%)',
+        'Silk Gold PLA': 'grayscale(90%) sepia(75%) saturate(185%) contrast(118%) brightness(104%)',
+        'Resin Gray': 'grayscale(100%) contrast(122%) brightness(104%)',
+        'Full-Color Studio': 'contrast(108%) saturate(112%)'
+      };
+      const fCss = filterMap[finish] || filterMap['Matte Clay'];
+      const drawPort = (im, cx, cy, rad, alpha) => {
+        if (!im) return;
+        ctx.save(); ctx.globalAlpha = alpha; ctx.filter = fCss;
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.clip();
+        const aspect = im.width / im.height;
+        const dw = aspect > 1 ? rad * 2 * aspect : rad * 2;
+        const dh = aspect > 1 ? rad * 2 : (rad * 2) / aspect;
+        ctx.drawImage(im, cx - dw / 2, cy - dh / 2, dw, dh);
+        ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(200,164,93,0.55)'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+      };
+      const [imF, imL, imR] = await Promise.all([
+        frontSrc ? loadImg(frontSrc) : null,
+        leftSrc ? loadImg(leftSrc) : null,
+        rightSrc ? loadImg(rightSrc) : null
+      ]);
+      drawPort(imL, 175, 360, 108, 0.88);
+      drawPort(imR, 593, 360, 108, 0.88);
+      drawPort(imF, 384, 345, 190, 1.0);
+      // Studio caption footer
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = 'bold 20px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(selectedSuit + ' · ' + finish, 384, 725);
+      ctx.fillStyle = 'rgba(148,163,184,0.9)'; ctx.font = '14px Inter, sans-serif';
+      ctx.fillText('FORGEVERSE 3D Studio Preview · ' + scale + ' · ' + Object.keys(uploadedAngles).length + '/3 Angles Loaded', 384, 748);
+      return c.toDataURL('image/jpeg', 0.92);
+    }
+    async function renderPhotoPreview(preferGemini) {
+      const keys = Object.keys(uploadedBase64);
+      const badge = document.getElementById('render-badge');
+      const status = document.getElementById('render-status');
+      const btn = document.getElementById('render-preview-btn');
+      if (!keys.length) {
+        showToast('Upload at least your Front View photo first!');
+        return;
+      }
+      const finish = document.getElementById('cust-finish').value;
+      const scale = document.getElementById('cust-scale').value;
+      if (preferGemini && GEMINI_RENDER_ENDPOINT) {
+        try {
+          btn.disabled = true; btn.textContent = 'Rendering with Gemini AI...';
+          badge.textContent = 'Gemini AI Rendering…';
+          status.textContent = 'Sending ' + keys.length + ' photo angle(s) to Gemini Nano Banana 3D Render Engine...';
+          const resp = await fetch(GEMINI_RENDER_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              photos: ['f-front', 'f-left', 'f-right'].map(k => uploadedBase64[k]).filter(Boolean),
+              suit: selectedSuit,
+              finish,
+              scale
+            })
+          });
+          const data = await resp.json();
+          if (resp.ok && data.image_data_url) {
+            lastRenderedPreview = data.image_data_url;
+            document.getElementById('stage-img').src = data.image_data_url;
+            badge.textContent = 'Gemini AI Rendered ✓';
+            status.textContent = 'AI studio preview ready — click "Checkout with Preview →" to order your STL + OBJ.';
+            showToast('Gemini AI 3D Preview Ready!');
+            btn.disabled = false; btn.textContent = '✦ Re-Render AI Preview';
+            return;
+          }
+          throw new Error(data.error || 'Gemini endpoint returned an error');
+        } catch (err) {
+          status.textContent = 'Gemini proxy offline (' + err.message + ') — showing instant Studio 3D Preview.';
+          btn.disabled = false; btn.textContent = '✦ Render AI 3D Preview';
+        }
+      }
+      badge.textContent = 'Studio Preview ✓';
+      const localUrl = await buildLocalStudioPreview();
+      lastRenderedPreview = localUrl;
+      document.getElementById('stage-img').src = localUrl;
+      if (!GEMINI_RENDER_ENDPOINT) {
+        status.textContent = 'Instant Studio Preview (' + finish + ') ready for checkout. Connect your Gemini Worker URL in config.json for cloud AI renders.';
+      } else {
+        status.textContent = 'Instant Studio Preview ready — click "✦ Render AI 3D Preview" for Gemini cloud sculpt render.';
+      }
+    }
+    function getCustomSpec() {
+      const fmtSel = document.getElementById('cust-format');
+      const opt = fmtSel.options[fmtSel.selectedIndex];
+      const inr = parseInt(opt.dataset.inr || '849', 10);
+      const usd = parseFloat(opt.dataset.usd || '9.99');
+      const finish = document.getElementById('cust-finish').value;
+      const scale = document.getElementById('cust-scale').value;
+      const angles = Object.keys(uploadedAngles).length;
+      const title = 'Custom 3D: ' + selectedSuit + ' (' + finish + ', ' + scale + ', ' + angles + ' angles)';
+      return { slug: 'custom-photo-3d', title, inr, usd, preview: lastRenderedPreview || document.getElementById('stage-img').src };
+    }
+    function checkoutCustomModel() {
+      const spec = getCustomSpec();
+      openUpiCheckout(spec.slug, spec.title, spec.inr, spec.usd, spec.preview);
+    }
+    function addCustomToCart() {
+      const spec = getCustomSpec();
+      addToCart(spec.slug + '-' + Date.now().toString().slice(-4), spec.title, spec.inr, spec.usd, spec.preview);
     }
     function openSelected3D() { open3DViewer(selectedStl, selectedSuit); }
-    function sendCustomToCheckout() {
-      const fmt = document.getElementById('cust-format').value;
-      const sc = document.getElementById('cust-scale').value;
-      const angles = Object.keys(uploadedAngles).length;
-      const el = document.getElementById('model-field');
-      if (el) el.value = 'CUSTOM FACE-TO-3D: ' + selectedSuit + ' | ' + sc + ' | ' + fmt + ' (' + angles + ' photo angles ready)';
-    }
     let ttTimer = null;
     function closeModal() {
       if (ttTimer) { clearInterval(ttTimer); ttTimer = null; }
