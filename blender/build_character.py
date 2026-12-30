@@ -718,8 +718,110 @@ def build_kalimba_body(spec):
     return parts
 
 
+def build_flexi_dragon(spec):
+    """Complex micro-detailed articulated-style Mech-Dragon printable toy (12 spine segments, wings & horned head)."""
+    mat_primary = make_material("DragonArmor", spec.get("primary_hex", "#8B1E24"), roughness=0.36, metallic=0.28)
+    mat_accent = make_material("DragonGold", spec.get("accent_hex", "#E6A13C"), roughness=0.26, metallic=0.72)
+    mat_dark = make_material("DragonUnder", spec.get("dark_hex", "#1C2028"), roughness=0.48, metallic=0.30)
+    parts = []
+
+    # 12 curved S-shaped articulated body segments tapering toward tail
+    num_segs = 12
+    for i in range(num_segs):
+        t = i / (num_segs - 1)
+        y = -2.2 + i * 0.62
+        x = math.sin(t * math.pi * 1.45) * 0.68
+        scale_w = 0.78 * (1.0 - 0.62 * t)
+        scale_h = 0.62 * (1.0 - 0.58 * t)
+        z = scale_h * 0.52 + 0.06
+        # Armored dorsal scale block + interlocking hinge pin + twin dorsal spines
+        parts.append(add_cube(f"SegBody_{i}", (x, y, z), (scale_w, 0.52, scale_h), mat_primary, 0.08 * (1 - 0.4 * t), 3))
+        parts.append(add_cube(f"SegBelly_{i}", (x, y, z * 0.42), (scale_w * 0.86, 0.46, scale_h * 0.36), mat_dark, 0.04, 2))
+        parts.append(add_cube(f"SegSpine_{i}", (x, y, z + scale_h * 0.58), (0.12 * (1 - 0.3 * t), 0.30, 0.38 * (1 - 0.5 * t)), mat_accent, 0.02, 2, rotation=(math.radians(-22), 0, 0)))
+        if i < num_segs - 1:
+            parts.append(add_cylinder(f"HingePin_{i}", (x, y + 0.31, z * 0.85), 0.14 * (1 - 0.4 * t), scale_w * 0.72, 16, mat_dark, rotation=(0, math.pi / 2, 0), bevel_width=0.015))
+        # Side armor rivets on chest/torso segments
+        if i < 6:
+            for side in (-1, 1):
+                parts.append(add_sphere(f"SegRivet_{i}_{side}", (x + side * (scale_w * 0.48), y, z + 0.04), 0.055, mat_accent, 12, 8))
+
+    # Tail blade tip
+    tx = math.sin(1.45 * math.pi) * 0.68
+    parts.append(add_cube("TailBlade", (tx, -2.2 + num_segs * 0.62, 0.24), (0.48, 0.62, 0.14), mat_accent, 0.03, 2, rotation=(0, 0, math.radians(45))))
+
+    # 4 Clawed legs anchored firmly to build plate
+    for idx, (ly, sx_off) in enumerate([(-1.25, 0.62), (0.65, 0.52)]):
+        for side in (-1, 1):
+            lx = side * sx_off
+            parts.append(add_cube(f"LegUpper_{idx}_{side}", (lx, ly, 0.32), (0.28, 0.36, 0.42), mat_dark, 0.05, 2))
+            parts.append(add_cube(f"Foot_{idx}_{side}", (lx + side * 0.12, ly - 0.08, 0.12), (0.36, 0.48, 0.22), mat_primary, 0.04, 2))
+            for claw in (-0.11, 0.0, 0.11):
+                parts.append(add_cube(f"Claw_{idx}_{side}_{claw}", (lx + side * 0.12 + claw, ly - 0.34, 0.09), (0.07, 0.18, 0.12), mat_accent, 0.015, 1))
+
+    # Swept mechanical layered wings (left & right)
+    for side in (-1, 1):
+        parts.append(add_cube(f"WingRoot_{side}", (side * 0.55, -0.95, 0.72), (0.32, 0.42, 0.28), mat_dark, 0.04, 2))
+        for w in range(4):
+            wx = side * (0.95 + w * 0.44)
+            wy = -0.82 + w * 0.28
+            wz = 0.88 + w * 0.18
+            parts.append(add_cube(f"WingFeather_{side}_{w}", (wx, wy, wz), (0.58, 0.28, 0.12), mat_primary if w % 2 == 0 else mat_accent, 0.025, 2, rotation=(math.radians(12), side * math.radians(-18), side * math.radians(-22))))
+
+    # Sculpted horned dragon head (snout, jaw, twin horns, glowing eyes, cheek fins)
+    hx, hy, hz = 0.0, -2.82, 0.62
+    parts.append(add_cube("DragonSkull", (hx, hy, hz), (0.86, 0.88, 0.64), mat_primary, 0.12, 3))
+    parts.append(add_cube("DragonSnout", (hx, hy - 0.56, hz - 0.06), (0.56, 0.58, 0.40), mat_primary, 0.08, 3))
+    parts.append(add_cube("DragonJaw", (hx, hy - 0.48, hz - 0.28), (0.48, 0.54, 0.18), mat_dark, 0.04, 2))
+    parts.append(add_cube("SnoutCrest", (hx, hy - 0.58, hz + 0.16), (0.16, 0.48, 0.14), mat_accent, 0.025, 2))
+    for side in (-1, 1):
+        parts.append(add_sphere(f"DragonEye_{side}", (side * 0.34, hy - 0.32, hz + 0.10), 0.11, mat_accent, 16, 12))
+        parts.append(add_cylinder(f"DragonHorn_{side}", (side * 0.34, hy + 0.24, hz + 0.48), 0.09, 0.82, 16, mat_accent, rotation=(math.radians(-42), side * math.radians(18), 0), bevel_width=0.02))
+        parts.append(add_cube(f"CheekFin_{side}", (side * 0.46, hy + 0.08, hz - 0.06), (0.14, 0.44, 0.18), mat_accent, 0.025, 2))
+    return parts
+
+
+def build_cinematic_legend(spec):
+    """Ultra-detailed cinematic collector figurine with layered cape plates, dual shoulder cannons, energy blade & rune plinth."""
+    # Start with full high-detail character core
+    parts = build_character(spec)
+    mat_primary = make_material("LegendArmor", spec.get("primary_hex", "#1E293B"), roughness=0.34, metallic=0.35)
+    mat_accent = make_material("LegendGold", spec.get("accent_hex", "#E6A13C"), roughness=0.22, metallic=0.78)
+    mat_dark = make_material("LegendCape", spec.get("dark_hex", "#11161F"), roughness=0.52, metallic=0.22)
+    top_z = 0.42
+
+    # 1. Flowing 5-panel sculpted armored cape behind shoulders
+    for i in range(-2, 3):
+        cx = i * 0.34
+        cz = top_z + 1.48 - abs(i) * 0.06
+        cy = 0.86 + abs(i) * 0.06
+        parts.append(add_cube(f"CapePanel_{i}", (cx, cy, cz), (0.36, 0.14, 2.15), mat_dark if i % 2 == 0 else mat_primary, 0.035, 2, rotation=(math.radians(14), 0, math.radians(i * -6))))
+        parts.append(add_cube(f"CapeTrim_{i}", (cx, cy + 0.16, top_z + 0.46), (0.34, 0.10, 0.18), mat_accent, 0.02, 2, rotation=(math.radians(14), 0, math.radians(i * -6))))
+
+    # 2. Twin over-shoulder tactical wing-fins + vents
+    for side in (-1, 1):
+        parts.append(add_cube(f"ShoulderWing_{side}", (side * 1.15, 0.38, top_z + 3.02), (0.18, 0.62, 1.18), mat_accent, 0.03, 2, rotation=(math.radians(-18), side * math.radians(-24), 0)))
+        parts.append(add_cylinder(f"ShoulderPod_{side}", (side * 0.96, 0.14, top_z + 2.86), 0.16, 0.48, 18, mat_dark, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+
+    # 3. Heroic right-hand energy broadblade + left-hand crest buckler
+    parts.append(add_cylinder("BladeHilt", (0.98, -0.32, top_z + 1.24), 0.08, 0.48, 14, mat_dark, rotation=(math.radians(78), 0, 0), bevel_width=0.015))
+    parts.append(add_cube("BladeGuard", (0.98, -0.52, top_z + 1.28), (0.44, 0.12, 0.16), mat_accent, 0.025, 2))
+    parts.append(add_cube("BladeEdge", (0.98, -1.24, top_z + 1.44), (0.10, 1.38, 0.28), mat_accent, 0.025, 2, rotation=(math.radians(-12), 0, 0)))
+    parts.append(add_cylinder("BucklerPlate", (-1.18, -0.18, top_z + 1.72), 0.62, 0.12, 8, mat_primary, rotation=(0, math.pi / 2, 0), bevel_width=0.03))
+    parts.append(add_cylinder("BucklerCrest", (-1.25, -0.18, top_z + 1.72), 0.34, 0.09, 6, mat_accent, rotation=(0, math.pi / 2, 0), bevel_width=0.02))
+
+    # 4. Extra tiered rune plinth ring around base
+    for i in range(12):
+        ang = (2.0 * math.pi * i) / 12.0
+        parts.append(add_cube(f"RuneBlock_{i}", (math.cos(ang) * 1.34, math.sin(ang) * 1.34, 0.16), (0.18, 0.12, 0.24), mat_accent, 0.02, 2, rotation=(0, 0, ang)))
+    return parts
+
+
 def build_model(spec):
     arch = spec.get("archetype", "sentinel")
+    if arch == "flexi_dragon":
+        return build_flexi_dragon(spec)
+    if arch == "cinematic_legend":
+        return build_cinematic_legend(spec)
     if arch == "pan_flute":
         return build_pan_flute(spec)
     if arch == "acoustic_horn":

@@ -5612,7 +5612,27 @@
       "fastprint"
     ],
     "summary": "RetroBrass Smartphone Gramophone Horn \u2014 compact watertight 3D-printable micro musical instrument (110 mm) with STL, BLEND source & print guide.",
-    "status": "pending"
+    "status": "verified",
+    "built_at": "2026-12-30T07:35:41.429065+00:00",
+    "qa": {
+      "target_height_mm": 110.0,
+      "dimensions_mm": {
+        "x": 111.13,
+        "y": 142.94,
+        "z": 110.0
+      },
+      "vertices": 1272,
+      "triangles": 2512,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 760.66,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   },
   {
     "id": "music-horn-nordic-03",
@@ -5641,7 +5661,27 @@
       "fastprint"
     ],
     "summary": "Nordic Slate Acoustic Desk Phone Horn \u2014 compact watertight 3D-printable micro musical instrument (102 mm) with STL, BLEND source & print guide.",
-    "status": "pending"
+    "status": "verified",
+    "built_at": "2026-12-30T07:35:46.613071+00:00",
+    "qa": {
+      "target_height_mm": 102.0,
+      "dimensions_mm": {
+        "x": 103.05,
+        "y": 132.54,
+        "z": 102.0
+      },
+      "vertices": 1272,
+      "triangles": 2512,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 606.48,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   },
   {
     "id": "music-kalimba-walnut-01",
@@ -5671,7 +5711,27 @@
       "fastprint"
     ],
     "summary": "PalmKalimba 7-Key Mini Resonator Body \u2014 compact watertight 3D-printable micro musical instrument (88 mm) with STL, BLEND source & print guide.",
-    "status": "pending"
+    "status": "verified",
+    "built_at": "2026-12-30T07:35:51.247493+00:00",
+    "qa": {
+      "target_height_mm": 88.0,
+      "dimensions_mm": {
+        "x": 198.31,
+        "y": 243.76,
+        "z": 88.0
+      },
+      "vertices": 888,
+      "triangles": 1724,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 3807.41,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   },
   {
     "id": "music-kalimba-indigo-02",
@@ -5701,7 +5761,27 @@
       "fastprint"
     ],
     "summary": "IndigoBrass Pocket Thumb-Kalimba Box \u2014 compact watertight 3D-printable micro musical instrument (85 mm) with STL, BLEND source & print guide.",
-    "status": "pending"
+    "status": "verified",
+    "built_at": "2026-12-30T07:35:55.965954+00:00",
+    "qa": {
+      "target_height_mm": 85.0,
+      "dimensions_mm": {
+        "x": 191.55,
+        "y": 235.45,
+        "z": 85.0
+      },
+      "vertices": 888,
+      "triangles": 1724,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 3431.14,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   },
   {
     "id": "music-kalimba-sage-03",
@@ -5730,6 +5810,343 @@
       "fastprint"
     ],
     "summary": "SageWood Mini Acoustic Kalimba Shell \u2014 compact watertight 3D-printable micro musical instrument (86 mm) with STL, BLEND source & print guide.",
-    "status": "pending"
+    "status": "verified",
+    "built_at": "2026-12-30T07:36:00.638445+00:00",
+    "qa": {
+      "target_height_mm": 86.0,
+      "dimensions_mm": {
+        "x": 193.8,
+        "y": 238.22,
+        "z": 86.0
+      },
+      "vertices": 888,
+      "triangles": 1724,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 3553.67,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "dragon-crimson-wyrm-01",
+    "name": "CrimsonWyrm Articulated Mech-Dragon (12-Segment)",
+    "archetype": "flexi_dragon",
+    "series": "Flagship Micro-Detail Toys",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "height_mm": 68.0,
+    "benchmark_price_usd": 6.99,
+    "price_usd": 6.49,
+    "primary_hex": "#8B1E24",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#1C2028",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "hex_pedestal",
+    "tags": [
+      "3dprintable",
+      "microdetail",
+      "cinematic",
+      "collector",
+      "flexi_dragon",
+      "dragon",
+      "hero",
+      "flagship"
+    ],
+    "summary": "CrimsonWyrm Articulated Mech-Dragon (12-Segment) \u2014 flagship micro-detailed watertight STL + BLEND collector piece (68 mm) with layered armor, wings/cape, and rune plinth.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:44:52.387037+00:00",
+    "qa": {
+      "target_height_mm": 68.0,
+      "dimensions_mm": {
+        "x": 222.89,
+        "y": 402.1,
+        "z": 68.0
+      },
+      "vertices": 6900,
+      "triangles": 13400,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 284.93,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "dragon-jade-emperor-02",
+    "name": "JadeEmperor Articulated Celestial Dragon",
+    "archetype": "flexi_dragon",
+    "series": "Flagship Micro-Detail Toys",
+    "regions": [
+      "GLOBAL",
+      "JP",
+      "IN",
+      "US"
+    ],
+    "height_mm": 70.0,
+    "benchmark_price_usd": 6.99,
+    "price_usd": 6.49,
+    "primary_hex": "#1E5631",
+    "accent_hex": "#F4D03F",
+    "dark_hex": "#14211A",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "hex_pedestal",
+    "tags": [
+      "3dprintable",
+      "microdetail",
+      "cinematic",
+      "collector",
+      "flexi_dragon",
+      "dragon",
+      "hero",
+      "flagship"
+    ],
+    "summary": "JadeEmperor Articulated Celestial Dragon \u2014 flagship micro-detailed watertight STL + BLEND collector piece (70 mm) with layered armor, wings/cape, and rune plinth.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:44:56.079789+00:00",
+    "qa": {
+      "target_height_mm": 70.0,
+      "dimensions_mm": {
+        "x": 229.45,
+        "y": 413.93,
+        "z": 70.0
+      },
+      "vertices": 6900,
+      "triangles": 13400,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 310.82,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "dragon-obsidian-frost-03",
+    "name": "ObsidianFrost Articulated Cyber-Dragon",
+    "archetype": "flexi_dragon",
+    "series": "Flagship Micro-Detail Toys",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "JP"
+    ],
+    "height_mm": 72.0,
+    "benchmark_price_usd": 7.49,
+    "price_usd": 6.99,
+    "primary_hex": "#1E293B",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#0F172A",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "hex_pedestal",
+    "tags": [
+      "3dprintable",
+      "microdetail",
+      "cinematic",
+      "collector",
+      "flexi_dragon",
+      "dragon",
+      "hero",
+      "flagship"
+    ],
+    "summary": "ObsidianFrost Articulated Cyber-Dragon \u2014 flagship micro-detailed watertight STL + BLEND collector piece (72 mm) with layered armor, wings/cape, and rune plinth.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:45:00.012450+00:00",
+    "qa": {
+      "target_height_mm": 72.0,
+      "dimensions_mm": {
+        "x": 236.0,
+        "y": 425.76,
+        "z": 72.0
+      },
+      "vertices": 6900,
+      "triangles": 13400,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 338.23,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "legend-valkyr-knight-01",
+    "name": "Aetheris Prime \u2014 Cinematic Armored Legend (Cape + Blade + Buckler)",
+    "archetype": "cinematic_legend",
+    "series": "Flagship Cinematic Legends",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 125.0,
+    "benchmark_price_usd": 7.99,
+    "price_usd": 7.49,
+    "primary_hex": "#1E3A5F",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#11161F",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "oct_pedestal",
+    "tags": [
+      "3dprintable",
+      "microdetail",
+      "cinematic",
+      "collector",
+      "cinematic_legend",
+      "dragon",
+      "hero",
+      "flagship"
+    ],
+    "summary": "Aetheris Prime \u2014 Cinematic Armored Legend (Cape + Blade + Buckler) \u2014 flagship micro-detailed watertight STL + BLEND collector piece (125 mm) with layered armor, wings/cape, and rune plinth.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:45:05.062338+00:00",
+    "qa": {
+      "target_height_mm": 125.0,
+      "dimensions_mm": {
+        "x": 77.95,
+        "y": 88.47,
+        "z": 125.0
+      },
+      "vertices": 11772,
+      "triangles": 23056,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 171.49,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "legend-crimson-ronin-02",
+    "name": "Akira Shogun \u2014 Cinematic Cyber-Ronin Collector Edition",
+    "archetype": "cinematic_legend",
+    "series": "Flagship Cinematic Legends",
+    "regions": [
+      "GLOBAL",
+      "JP",
+      "US",
+      "IN"
+    ],
+    "height_mm": 128.0,
+    "benchmark_price_usd": 8.49,
+    "price_usd": 7.99,
+    "primary_hex": "#7F1D1D",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#18181B",
+    "visor_style": "slit",
+    "crest_style": "fin",
+    "base_style": "hex_pedestal",
+    "tags": [
+      "3dprintable",
+      "microdetail",
+      "cinematic",
+      "collector",
+      "cinematic_legend",
+      "dragon",
+      "hero",
+      "flagship"
+    ],
+    "summary": "Akira Shogun \u2014 Cinematic Cyber-Ronin Collector Edition \u2014 flagship micro-detailed watertight STL + BLEND collector piece (128 mm) with layered armor, wings/cape, and rune plinth.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:45:10.013303+00:00",
+    "qa": {
+      "target_height_mm": 128.0,
+      "dimensions_mm": {
+        "x": 79.49,
+        "y": 90.21,
+        "z": 128.0
+      },
+      "vertices": 11496,
+      "triangles": 22512,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 178.62,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "legend-obsidian-warden-03",
+    "name": "Noctis Warden \u2014 Cinematic Stealth Paladin (Winged Armor)",
+    "archetype": "cinematic_legend",
+    "series": "Flagship Cinematic Legends",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 130.0,
+    "benchmark_price_usd": 8.49,
+    "price_usd": 7.99,
+    "primary_hex": "#1F2937",
+    "accent_hex": "#10B981",
+    "dark_hex": "#0D1117",
+    "visor_style": "goggles",
+    "crest_style": "twin_antenna",
+    "base_style": "oct_pedestal",
+    "tags": [
+      "3dprintable",
+      "microdetail",
+      "cinematic",
+      "collector",
+      "cinematic_legend",
+      "dragon",
+      "hero",
+      "flagship"
+    ],
+    "summary": "Noctis Warden \u2014 Cinematic Stealth Paladin (Winged Armor) \u2014 flagship micro-detailed watertight STL + BLEND collector piece (130 mm) with layered armor, wings/cape, and rune plinth.",
+    "status": "verified",
+    "built_at": "2026-12-30T07:45:15.143289+00:00",
+    "qa": {
+      "target_height_mm": 130.0,
+      "dimensions_mm": {
+        "x": 80.99,
+        "y": 91.91,
+        "z": 130.0
+      },
+      "vertices": 12456,
+      "triangles": 24408,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 192.73,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   }
 ]
