@@ -155,6 +155,55 @@ def _voxel_sculpt_fuse(objs, name, mat, voxel_size=0.017, smooth_iters=3):
     return sculpt
 
 
+def _add_sculpted_hand(skin_parts, prefix, wrist_pos, side, mat_skin, scale=1.0, pose="grip"):
+    """Sculpt an anatomical hand with palm, wrist metacarpals, opposable thumb, and 4 articulated fingers (index, middle, ring, pinky)."""
+    wx, wy, wz = wrist_pos
+    s = scale
+    # Palm volume
+    if pose == "blessing":
+        # Open Abhaya Mudra palm facing forward (-Y) with raised fingers
+        skin_parts.append(add_sphere(f"{prefix}_Palm", (wx, wy - 0.04 * s, wz + 0.06 * s), 0.105 * s, mat_skin, 18, 12, scale=(1.05, 0.48, 1.18)))
+        # 4 distinct raised fingers (index, middle, ring, pinky)
+        finger_specs = [
+            (-0.072, 0.17, 0.115, 0.025),
+            (-0.024, 0.19, 0.128, 0.026),
+            (0.024, 0.18, 0.120, 0.024),
+            (0.068, 0.15, 0.098, 0.021),
+        ]
+        for fi, (fx, fz, flen, frad) in enumerate(finger_specs):
+            px = wx + side * fx * s
+            skin_parts.append(add_cylinder(f"{prefix}_F{fi}_P", (px, wy - 0.045 * s, wz + fz * s), frad * s, flen * s, 12, mat_skin, rotation=(math.radians(-6), 0, 0), bevel_width=0.005))
+            skin_parts.append(add_sphere(f"{prefix}_F{fi}_Tip", (px, wy - 0.052 * s, wz + (fz + flen * 0.5) * s), frad * 0.95 * s, mat_skin, 10, 8))
+        # Opposable thumb angled inward
+        skin_parts.append(add_cylinder(f"{prefix}_Thumb", (wx - side * 0.11 * s, wy - 0.05 * s, wz + 0.06 * s), 0.028 * s, 0.105 * s, 12, mat_skin, rotation=(0, side * math.radians(32), 0), bevel_width=0.005))
+        skin_parts.append(add_sphere(f"{prefix}_ThumbTip", (wx - side * 0.14 * s, wy - 0.055 * s, wz + 0.105 * s), 0.027 * s, mat_skin, 10, 8))
+    else:
+        # Heroic weapon-grip hand: palm + 4 curled articulated fingers + opposing thumb
+        skin_parts.append(add_sphere(f"{prefix}_Palm", (wx, wy - 0.03 * s, wz - 0.03 * s), 0.105 * s, mat_skin, 18, 12, scale=(0.95, 0.78, 1.05)))
+        finger_z = [0.038, 0.006, -0.026, -0.056]
+        finger_r = [0.024, 0.026, 0.024, 0.021]
+        for fi, (fz, fr) in enumerate(zip(finger_z, finger_r)):
+            # Proximal phalanx curving forward
+            skin_parts.append(add_cylinder(f"{prefix}_F{fi}_P", (wx + side * 0.03 * s, wy - 0.085 * s, wz + fz * s), fr * s, 0.095 * s, 12, mat_skin, rotation=(math.radians(82), 0, side * math.radians(16)), bevel_width=0.004))
+            # Knuckle + distal curled tip
+            skin_parts.append(add_sphere(f"{prefix}_F{fi}_K", (wx + side * 0.015 * s, wy - 0.125 * s, wz + fz * s), fr * 1.05 * s, mat_skin, 10, 8))
+            skin_parts.append(add_cylinder(f"{prefix}_F{fi}_D", (wx - side * 0.02 * s, wy - 0.115 * s, wz + fz * s), fr * 0.90 * s, 0.075 * s, 10, mat_skin, rotation=(0, math.pi / 2, math.radians(-18)), bevel_width=0.004))
+        # Opposing thumb wrapping top of grip
+        skin_parts.append(add_cylinder(f"{prefix}_Thumb", (wx - side * 0.055 * s, wy - 0.065 * s, wz + 0.055 * s), 0.028 * s, 0.095 * s, 12, mat_skin, rotation=(math.radians(65), side * math.radians(-28), 0), bevel_width=0.005))
+        skin_parts.append(add_sphere(f"{prefix}_ThumbTip", (wx - side * 0.025 * s, wy - 0.105 * s, wz + 0.065 * s), 0.026 * s, mat_skin, 10, 8))
+
+
+def _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold, foot_y=-0.74):
+    """Add sculpted bare feet with 5 distinct toes + ornate gold Nupura anklets peeking gracefully in front of the pleated dhoti."""
+    for s in (-1, 1):
+        fx = s * 0.24
+        skin_parts.append(add_sphere(f"FootArch_{s}", (fx, foot_y, tz + 0.068), 0.155, mat_skin, 18, 12, scale=(0.82, 1.38, 0.48)))
+        # 5 distinct sculpted toes (big toe inward to pinky outward)
+        for ti, (tx_off, ty_off, tr) in enumerate([(-0.075, foot_y - 0.18, 0.038), (-0.032, foot_y - 0.185, 0.030), (0.008, foot_y - 0.175, 0.027), (0.045, foot_y - 0.16, 0.024), (0.078, foot_y - 0.14, 0.021)]):
+            skin_parts.append(add_sphere(f"Toe_{s}_{ti}", (fx + s * tx_off, ty_off, tz + 0.044), tr, mat_skin, 10, 8, scale=(0.9, 1.25, 0.85)))
+        detail_parts.append(add_cylinder(f"Anklet_{s}", (fx, foot_y + 0.10, tz + 0.125), 0.138, 0.058, 20, mat_gold, bevel_width=0.01))
+
+
 def _add_sculpted_human_anatomy(
     skin_parts,
     detail_parts,
@@ -221,13 +270,18 @@ def _add_sculpted_human_anatomy(
             if arm_pose == "divine":
                 skin_parts.append(add_cylinder(f"UpperArm_{s}", (ax, -0.05, tz + 1.78), 0.135 * athletic_build, 0.52, 18, mat_skin, rotation=(math.radians(20), s * math.radians(10), 0), bevel_width=0.01))
                 skin_parts.append(add_sphere(f"Elbow_{s}", (ax * 0.96, -0.14, tz + 1.56), 0.135 * athletic_build, mat_skin, 16, 12))
-                skin_parts.append(add_cylinder(f"Forearm_{s}", (ax * 0.84, -0.28, tz + 1.48), 0.118 * athletic_build, 0.46, 18, mat_skin, rotation=(math.radians(64), s * math.radians(-18), 0), bevel_width=0.01))
-                skin_parts.append(add_sphere(f"Hand_{s}", (ax * 0.68, -0.44, tz + 1.42), 0.125 * athletic_build, mat_skin, 16, 12, scale=(0.85, 1.15, 0.80)))
+                if s == 1:
+                    # Right hand raised clearly forward/outward in graceful Abhaya (blessing) Mudra with 5 articulated fingers!
+                    skin_parts.append(add_cylinder(f"Forearm_{s}", (ax * 1.12, -0.26, tz + 1.78), 0.115 * athletic_build, 0.46, 18, mat_skin, rotation=(math.radians(-26), s * math.radians(12), 0), bevel_width=0.01))
+                    _add_sculpted_hand(skin_parts, f"Hand_{s}", (ax * 1.18, -0.40, tz + 1.98), s, mat_skin, scale=athletic_build * 1.08, pose="blessing")
+                else:
+                    skin_parts.append(add_cylinder(f"Forearm_{s}", (ax * 0.84, -0.28, tz + 1.48), 0.118 * athletic_build, 0.46, 18, mat_skin, rotation=(math.radians(64), s * math.radians(-18), 0), bevel_width=0.01))
+                    _add_sculpted_hand(skin_parts, f"Hand_{s}", (ax * 0.68, -0.44, tz + 1.42), s, mat_skin, scale=athletic_build, pose="grip")
             else:
                 skin_parts.append(add_cylinder(f"UpperArm_{s}", (ax, -0.04, tz + 1.76), 0.155 * athletic_build, 0.54, 18, mat_skin, rotation=(math.radians(10), s * math.radians(8), 0), bevel_width=0.01))
                 skin_parts.append(add_sphere(f"Elbow_{s}", (ax * 1.02, -0.09, tz + 1.52), 0.15 * athletic_build, mat_skin, 16, 12))
                 skin_parts.append(add_cylinder(f"Forearm_{s}", (ax * 1.02, -0.15, tz + 1.32), 0.132 * athletic_build, 0.46, 18, mat_skin, rotation=(math.radians(22), s * math.radians(-4), 0), bevel_width=0.01))
-                skin_parts.append(add_sphere(f"Hand_{s}", (ax * 1.00, -0.24, tz + 1.10), 0.135 * athletic_build, mat_skin, 16, 12, scale=(0.82, 1.08, 0.92)))
+                _add_sculpted_hand(skin_parts, f"Hand_{s}", (ax * 1.00, -0.24, tz + 1.12), s, mat_skin, scale=athletic_build, pose="grip")
         skin_parts.append(add_sphere("TorsoUpper", (0, 0.0, tz + 1.84), 0.50 * athletic_build, mat_skin, 24, 16, scale=(1.06, 0.64, 1.02)))
         skin_parts.append(add_sphere("TorsoMid", (0, -0.02, tz + 1.44), 0.42 * athletic_build, mat_skin, 24, 16, scale=(0.96, 0.62, 0.95)))
 
@@ -263,11 +317,17 @@ def _add_pleated_dhoti(parts, tz, radius_bot, height, mat_robe, mat_gold, flutes
 
 
 def _add_ornate_mukuta_and_halo(parts, hz, r, mat_gold, halo_r=0.96, crest_mat=None):
-    """Multi-tiered carved Kirita Mukuta crown with micro-beads, lotus petals & 24-ray Prabhamandala halo."""
-    parts.append(add_cylinder("CrownBand1", (0, 0, hz + 0.62 * r), r * 0.86, r * 0.26, 28, mat_gold, bevel_width=0.025))
-    build_rivet_ring("CrownBead1", (0, 0), r * 0.88, hz + 0.62 * r, 18, r * 0.065, mat_gold, parts)
+    """Multi-tiered carved Kirita Mukuta crown with forehead diadem jewel, lotus petals, micro-beads & 24-ray Prabhamandala halo."""
+    parts.append(add_cylinder("CrownBand1", (0, 0, hz + 0.60 * r), r * 0.86, r * 0.24, 28, mat_gold, bevel_width=0.025))
+    # Central forehead diadem crest jewel
+    parts.append(add_sphere("CrownDiadem", (0, -0.88 * r, hz + 0.64 * r), r * 0.16, mat_gold, 16, 12, scale=(0.85, 0.55, 1.35)))
+    # 12 scalloped lotus petals around the crown brow
+    for i in range(12):
+        ang = (2.0 * math.pi * i) / 12.0
+        parts.append(add_sphere(f"CrownPetal_{i}", (math.cos(ang) * r * 0.85, math.sin(ang) * r * 0.85, hz + 0.74 * r), r * 0.11, mat_gold, 10, 8, scale=(0.85, 0.85, 1.45)))
+    build_rivet_ring("CrownBead1", (0, 0), r * 0.88, hz + 0.54 * r, 20, r * 0.055, mat_gold, parts)
     parts.append(add_cylinder("CrownTier2", (0, 0, hz + 0.96 * r), r * 0.66, r * 0.36, 24, mat_gold, bevel_width=0.025))
-    build_rivet_ring("CrownBead2", (0, 0), r * 0.68, hz + 0.96 * r, 14, r * 0.055, mat_gold, parts)
+    build_rivet_ring("CrownBead2", (0, 0), r * 0.68, hz + 0.96 * r, 16, r * 0.050, mat_gold, parts)
     parts.append(add_cylinder("CrownTier3", (0, 0, hz + 1.30 * r), r * 0.44, r * 0.34, 20, mat_gold, bevel_width=0.02))
     parts.append(add_sphere("CrownKalasha", (0, 0, hz + 1.56 * r), r * 0.20, mat_gold, 20, 14, scale=(1.0, 1.0, 1.35)))
     if crest_mat:
@@ -1027,12 +1087,14 @@ def build_cinematic_legend(spec):
 
 
 def _add_lotus_plinth(parts, mat_base, mat_gold):
-    """Shared stepped lotus pedestal base for Indian heritage figurines."""
-    parts.append(add_cylinder("LotusBaseBot", (0, 0, 0.16), 1.46, 0.32, 12, mat_base, bevel_width=0.04))
-    parts.append(add_cylinder("LotusBaseTop", (0, 0, 0.36), 1.24, 0.16, 24, mat_gold, bevel_width=0.025))
-    for i in range(12):
-        ang = (2.0 * math.pi * i) / 12.0
-        parts.append(add_sphere(f"PlinthPetal_{i}", (math.cos(ang) * 1.22, math.sin(ang) * 1.22, 0.32), 0.22, mat_gold, 12, 8, scale=(0.75, 1.15, 0.55)))
+    """Shared double-tier carved Padma (lotus) pedestal base for Indian heritage figurines."""
+    parts.append(add_cylinder("LotusBaseBot", (0, 0, 0.16), 1.48, 0.32, 16, mat_base, bevel_width=0.04))
+    parts.append(add_cylinder("LotusBaseTop", (0, 0, 0.36), 1.26, 0.16, 32, mat_gold, bevel_width=0.025))
+    for i in range(16):
+        ang = (2.0 * math.pi * i) / 16.0
+        parts.append(add_sphere(f"PlinthPetalL_{i}", (math.cos(ang) * 1.26, math.sin(ang) * 1.26, 0.30), 0.21, mat_gold, 12, 8, scale=(0.72, 1.15, 0.50)))
+        ang2 = ang + (math.pi / 16.0)
+        parts.append(add_sphere(f"PlinthPetalU_{i}", (math.cos(ang2) * 1.08, math.sin(ang2) * 1.08, 0.40), 0.16, mat_gold, 10, 8, scale=(0.72, 1.05, 0.45)))
     return 0.44
 
 
@@ -1072,12 +1134,15 @@ def build_epic_archer(spec):
         athletic_build=1.04,
         arm_pose="heroic",
     )
-    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicArcherAnatomy", mat_skin, voxel_size=0.015, smooth_iters=3))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicArcherAnatomy", mat_skin, voxel_size=0.0135, smooth_iters=2))
     parts.extend(detail_parts)
 
-    # Diagonal Angavastram shawl + beaded Hara necklace + Keyura armlets
-    parts.append(add_cube("Angavastram", (0, -0.36, tz + 1.78), (0.30, 0.10, 1.24), mat_robe, 0.035, 3, rotation=(0, math.radians(34), 0)))
-    build_rivet_ring("HaraBeads", (0, -0.04), 0.42, tz + 2.22, 18, 0.055, mat_gold, parts)
+    # Diagonal Angavastram shawl + Kaustubha chest medallion + Yajnopavita sacred thread + beaded Hara necklace
+    parts.append(add_cube("Angavastram", (0, -0.36, tz + 1.78), (0.28, 0.09, 1.24), mat_robe, 0.035, 3, rotation=(0, math.radians(34), 0)))
+    parts.append(add_cylinder("SacredThread", (-0.04, -0.34, tz + 1.76), 0.028, 1.18, 12, mat_gold, rotation=(0, math.radians(-30), 0)))
+    parts.append(add_sphere("KaustubhaJewel", (0, -0.40, tz + 2.02), 0.095, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
+    build_rivet_ring("HaraBeads", (0, -0.04), 0.42, tz + 2.22, 20, 0.052, mat_gold, parts)
     for side in (-1, 1):
         parts.append(add_cylinder(f"Keyura_{side}", (side * 0.74, -0.04, tz + 1.92), 0.19, 0.12, 20, mat_gold, bevel_width=0.02))
         parts.append(add_cylinder(f"Kankana_{side}", (side * 0.76, -0.18, tz + 1.26), 0.17, 0.10, 20, mat_gold, bevel_width=0.02))
@@ -1133,11 +1198,14 @@ def build_epic_mace(spec):
         athletic_build=1.14,
         arm_pose="heroic",
     )
-    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicMaceAnatomy", mat_skin, voxel_size=0.015, smooth_iters=3))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicMaceAnatomy", mat_skin, voxel_size=0.0135, smooth_iters=2))
     parts.extend(detail_parts)
 
-    # Ceremonial chest garland & armlets
-    build_rivet_ring("MaceGarland", (0, -0.06), 0.48, tz + 2.20, 20, 0.06, mat_gold, parts)
+    # Ceremonial chest garland + sacred thread + medallion & armlets
+    parts.append(add_cylinder("SacredThread", (-0.04, -0.38, tz + 1.78), 0.030, 1.20, 12, mat_gold, rotation=(0, math.radians(-30), 0)))
+    parts.append(add_sphere("MaceMedallion", (0, -0.44, tz + 2.04), 0.105, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
+    build_rivet_ring("MaceGarland", (0, -0.06), 0.48, tz + 2.20, 22, 0.058, mat_gold, parts)
     for side in (-1, 1):
         parts.append(add_cylinder(f"Keyura_{side}", (side * 0.82, -0.04, tz + 1.94), 0.21, 0.13, 20, mat_gold, bevel_width=0.02))
         parts.append(add_cylinder(f"Wrist_{side}", (side * 0.84, -0.18, tz + 1.24), 0.19, 0.12, 20, mat_gold, bevel_width=0.02))
@@ -1191,12 +1259,14 @@ def build_epic_divine(spec):
         athletic_build=0.96,
         arm_pose="divine",
     )
-    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicDivineAnatomy", mat_skin, voxel_size=0.015, smooth_iters=3))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicDivineAnatomy", mat_skin, voxel_size=0.0135, smooth_iters=2))
     parts.extend(detail_parts)
 
-    # Flowing ceremonial shawl + pearl Hara necklace + wrist bangles + Bansuri flute
-    parts.append(add_cube("DrapeShawl", (0, -0.34, tz + 1.82), (0.34, 0.10, 1.18), mat_robe, 0.04, 3, rotation=(0, math.radians(-26), 0)))
-    build_rivet_ring("DivNecklace", (0, -0.04), 0.40, tz + 2.22, 18, 0.052, mat_gold, parts)
+    # Flowing ceremonial shawl + Kaustubha medallion + pearl Hara necklace + wrist bangles + Bansuri flute
+    parts.append(add_cube("DrapeShawl", (0, -0.34, tz + 1.82), (0.32, 0.09, 1.18), mat_robe, 0.04, 3, rotation=(0, math.radians(-26), 0)))
+    parts.append(add_sphere("DivMedallion", (0, -0.38, tz + 2.02), 0.095, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
+    build_rivet_ring("DivNecklace", (0, -0.04), 0.40, tz + 2.22, 20, 0.050, mat_gold, parts)
     for side in (-1, 1):
         parts.append(add_cylinder(f"Bangle_{side}", (side * 0.56, -0.36, tz + 1.46), 0.15, 0.10, 18, mat_gold, bevel_width=0.015))
     parts.append(add_cylinder("CeremonialFlute", (0.10, -0.46, tz + 1.48), 0.055, 1.56, 18, mat_gold, rotation=(0, math.radians(78), math.radians(-8)), bevel_width=0.015))
@@ -1393,7 +1463,7 @@ def setup_studio_and_render(outdir: Path, joined_obj, render_parts):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
-    scene.cycles.samples = 16
+    scene.cycles.samples = 28
     scene.cycles.use_denoising = False
     scene.render.resolution_x = 768
     scene.render.resolution_y = 768
