@@ -469,8 +469,197 @@ def build_shadow_caddy(spec):
     return parts
 
 
+def build_sundial_slim(spec):
+    """Simplified ultra-thin, low-filament sundial (prints fast & cheaply at home)."""
+    mat_primary = make_material("SlimDial", spec.get("primary_hex", "#2A3647"), roughness=0.45, metallic=0.22)
+    mat_accent = make_material("SlimBrass", spec.get("accent_hex", "#E6A13C"), roughness=0.28, metallic=0.65)
+    parts = []
+    # Ultra-thin flat dial disc (low filament usage!)
+    parts.append(add_cylinder("SlimPlate", (0, 0, 0.08), 1.65, 0.16, 48, mat_primary, bevel_width=0.02))
+    for i in range(12):
+        ang = (2.0 * math.pi * i) / 12.0
+        parts.append(add_cube(f"SlimTick_{i}", (math.cos(ang) * 1.32, math.sin(ang) * 1.32, 0.18), (0.08, 0.24, 0.06), mat_accent, 0.01, 2, rotation=(0, 0, ang + math.pi / 2)))
+    # Minimalist thin gnomon fin
+    parts.append(add_cube("SlimGnomon", (0, 0.12, 0.95), (0.09, 1.15, 1.65), mat_accent, 0.02, 2, rotation=(math.radians(30), 0, 0)))
+    return parts
+
+
+def build_organic_vase(spec):
+    """Fluid organic wave-ribbed sculptural vase / desk pot."""
+    mat_primary = make_material("OrgCeramic", spec.get("primary_hex", "#D9C5B2"), roughness=0.52, metallic=0.06)
+    mat_accent = make_material("OrgRim", spec.get("accent_hex", "#B07D62"), roughness=0.42, metallic=0.18)
+    parts = []
+    # Smooth organic stacked undulating rings with gentle sinusoidal swell
+    for i in range(16):
+        t = i / 15.0
+        z = 0.14 + i * 0.19
+        r = 1.05 + 0.42 * math.sin(t * math.pi) + 0.12 * math.sin(t * math.pi * 3.0)
+        rot_z = math.radians(i * 9.0)
+        parts.append(add_cylinder(f"WaveRing_{i}", (0, 0, z), r, 0.24, 24, mat_primary, rotation=(0, 0, rot_z), bevel_width=0.04))
+    parts.append(add_cylinder("OrganicLip", (0, 0, 3.16), 1.08, 0.16, 36, mat_accent, bevel_width=0.04))
+    return parts
+
+
+def build_organic_lotus(spec):
+    """Organic blooming lotus bowl / jewelry & tea-light dish."""
+    mat_primary = make_material("LotusPetal", spec.get("primary_hex", "#E8B4B8"), roughness=0.48, metallic=0.08)
+    mat_accent = make_material("LotusCore", spec.get("accent_hex", "#E6A13C"), roughness=0.30, metallic=0.55)
+    parts = []
+    parts.append(add_cylinder("LotusBase", (0, 0, 0.14), 1.05, 0.28, 36, mat_accent, bevel_width=0.04))
+    # Outer ring of 12 curved lotus petals + inner ring of 8 petals
+    for ring, (count, rad, tilt, scale_p, z_off) in enumerate([(12, 1.15, 52, (0.48, 0.95, 0.18), 0.56), (8, 0.78, 36, (0.38, 0.74, 0.16), 0.72)]):
+        for i in range(count):
+            ang = (2.0 * math.pi * i) / count + (ring * math.pi / count)
+            x = math.cos(ang) * rad
+            y = math.sin(ang) * rad
+            parts.append(
+                add_sphere(
+                    f"Petal_{ring}_{i}",
+                    (x, y, z_off),
+                    0.55,
+                    mat_primary,
+                    segments=16,
+                    rings=10,
+                    scale=scale_p,
+                )
+            )
+            parts[-1].rotation_euler = Euler((math.radians(tilt), 0, ang - math.pi / 2), "XYZ")
+            bpy.context.view_layer.objects.active = parts[-1]
+            bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
+    parts.append(add_sphere("LotusCenter", (0, 0, 0.42), 0.45, mat_accent, 20, 12, scale=(1, 1, 0.55)))
+    return parts
+
+
+def build_cricket_player(spec):
+    """Original, copyright-free stylized cricket batter figurine with helmet grill, pads & willow bat."""
+    mat_jersey = make_material("Jersey", spec.get("primary_hex", "#1D4ED8"), roughness=0.45, metallic=0.08)
+    mat_accent = make_material("JerseyTrim", spec.get("accent_hex", "#FACC15"), roughness=0.35, metallic=0.25)
+    mat_pad = make_material("PadsWhite", "#E5E7EB", roughness=0.52, metallic=0.05)
+    mat_bat = make_material("WillowBat", "#D4A373", roughness=0.58, metallic=0.05)
+    mat_base = make_material("PitchBase", spec.get("dark_hex", "#223326"), roughness=0.65, metallic=0.05)
+    parts = []
+    # Pitch pedestal
+    parts.append(add_cylinder("PitchBase", (0, 0, 0.16), 1.42, 0.32, 6, mat_base, bevel_width=0.04))
+    parts.append(add_cylinder("PitchTrim", (0, 0, 0.34), 1.24, 0.08, 6, mat_accent, bevel_width=0.015))
+    top_z = 0.38
+    # Legs with batting pads & boots
+    for side in (-1, 1):
+        sx = side * 0.36
+        parts.append(add_cube(f"Boot_{side}", (sx, -0.10, top_z + 0.14), (0.44, 0.72, 0.28), mat_pad, 0.05))
+        parts.append(add_cube(f"Pad_{side}", (sx, -0.06, top_z + 0.68), (0.44, 0.44, 0.88), mat_pad, 0.07))
+        parts.append(add_cube(f"PadKnee_{side}", (sx, -0.26, top_z + 1.02), (0.38, 0.14, 0.22), mat_accent, 0.03))
+    # Torso jersey + collar
+    parts.append(add_cube("JerseyTorso", (0, 0, top_z + 1.78), (1.16, 0.76, 1.12), mat_jersey, 0.10, 3))
+    parts.append(add_cube("JerseyStripe", (0, -0.39, top_z + 1.88), (0.94, 0.08, 0.20), mat_accent, 0.02))
+    parts.append(add_cylinder("JerseyCollar", (0, 0, top_z + 2.38), 0.38, 0.18, 20, mat_accent, bevel_width=0.02))
+    # Arms & batting gloves
+    for side in (-1, 1):
+        parts.append(add_cylinder(f"Arm_{side}", (side * 0.74, -0.06, top_z + 1.82), 0.18, 0.88, 16, mat_jersey, rotation=(math.radians(16), side * math.radians(14), 0)))
+        parts.append(add_sphere(f"Glove_{side}", (side * 0.78, -0.22, top_z + 1.32), 0.22, mat_pad, 18, 12))
+    # Iconic willow cricket bat resting upright in front-right hand
+    parts.append(add_cylinder("BatHandle", (0.78, -0.36, top_z + 1.62), 0.07, 0.62, 14, mat_base, bevel_width=0.01))
+    parts.append(add_cube("BatBlade", (0.78, -0.36, top_z + 0.78), (0.34, 0.14, 1.24), mat_bat, 0.03, 2))
+    parts.append(add_cube("BatSpine", (0.78, -0.28, top_z + 0.78), (0.14, 0.10, 1.10), mat_bat, 0.02, 2))
+    # Stylized helmet + visor peak + face grill bars
+    hz = top_z + 3.02
+    parts.append(add_sphere("HeadDome", (0, 0, hz), 0.64, mat_jersey, 28, 18))
+    parts.append(add_cube("HelmetPeak", (0, -0.56, hz + 0.18), (0.84, 0.42, 0.10), mat_accent, 0.03))
+    for g_off in (-0.16, 0.0, 0.16):
+        parts.append(add_cube(f"GrillH_{g_off}", (0, -0.62, hz - 0.18 + g_off * 0.45), (0.72, 0.06, 0.05), mat_pad, 0.01, 1))
+    return parts
+
+
+def build_torii_lantern(spec):
+    """Miniature Japanese Torii Gate & Zen bonsai tray plinth."""
+    mat_vermilion = make_material("ToriiRed", spec.get("primary_hex", "#C13B2A"), roughness=0.42, metallic=0.10)
+    mat_accent = make_material("ToriiDark", spec.get("accent_hex", "#1F242D"), roughness=0.48, metallic=0.18)
+    mat_base = make_material("StoneBase", spec.get("dark_hex", "#4A525A"), roughness=0.68, metallic=0.05)
+    parts = []
+    parts.append(add_cube("ZenBase", (0, 0, 0.16), (3.1, 1.35, 0.32), mat_base, 0.06, 3))
+    # Twin Torii pillars + stone plinth collars
+    for side in (-1, 1):
+        parts.append(add_cylinder(f"PillarFoot_{side}", (side * 0.92, 0, 0.48), 0.24, 0.36, 16, mat_accent, bevel_width=0.03))
+        parts.append(add_cylinder(f"Pillar_{side}", (side * 0.92, 0, 1.65), 0.16, 2.35, 20, mat_vermilion, bevel_width=0.02))
+    # Lower tie beam (Nuki) + Upper lintel (Kasagi) + center plaque
+    parts.append(add_cube("NukiBeam", (0, 0, 2.28), (2.65, 0.22, 0.20), mat_vermilion, 0.03, 2))
+    parts.append(add_cube("CenterPlaque", (0, 0, 2.52), (0.34, 0.18, 0.44), mat_accent, 0.02, 2))
+    parts.append(add_cube("KasagiLower", (0, 0, 2.76), (3.15, 0.34, 0.20), mat_vermilion, 0.04, 2))
+    parts.append(add_cube("KasagiCap", (0, 0, 2.94), (3.45, 0.42, 0.16), mat_accent, 0.04, 2))
+    return parts
+
+
+def build_gyro_fidget(spec):
+    """Print-in-place style concentric gyroscopic fidget rings with radial clearance."""
+    mat_primary = make_material("GyroRingA", spec.get("primary_hex", "#2B4C7E"), roughness=0.35, metallic=0.30)
+    mat_accent = make_material("GyroRingB", spec.get("accent_hex", "#E6A13C"), roughness=0.28, metallic=0.65)
+    parts = []
+    # 4 concentric chamfered rings + center spinner core
+    radii = [1.80, 1.38, 0.98, 0.60]
+    for idx, r in enumerate(radii):
+        mat = mat_primary if idx % 2 == 0 else mat_accent
+        bpy.ops.mesh.primitive_torus_add(
+            major_radius=r, minor_radius=0.14, major_segments=48, minor_segments=16, location=(0, 0, 0.24)
+        )
+        obj = bpy.context.active_object
+        obj.name = f"GyroRing_{idx}"
+        obj.scale = (1.0, 1.0, 1.65)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        assign_mat(obj, mat)
+        set_smooth(obj, True)
+        parts.append(obj)
+    parts.append(add_sphere("GyroCore", (0, 0, 0.24), 0.32, mat_accent, 24, 16))
+    return parts
+
+
+def build_temple_diya(spec):
+    """Indian Heritage Lotus Pedestal & Festive Tea-Light Diya Lamp."""
+    mat_brass = make_material("HeritageBrass", spec.get("accent_hex", "#D9A441"), roughness=0.26, metallic=0.72)
+    mat_terracotta = make_material("HeritageClay", spec.get("primary_hex", "#B55D3C"), roughness=0.48, metallic=0.12)
+    mat_base = make_material("HeritagePlinth", spec.get("dark_hex", "#2B2420"), roughness=0.52, metallic=0.15)
+    parts = []
+    # Stepped lotus pedestal base
+    parts.append(add_cylinder("DiyaFoot", (0, 0, 0.16), 1.45, 0.32, 12, mat_base, bevel_width=0.04))
+    parts.append(add_cylinder("DiyaStem", (0, 0, 0.56), 0.55, 0.56, 24, mat_brass, bevel_width=0.03))
+    parts.append(add_cylinder("DiyaBowl", (0, 0, 1.02), 1.28, 0.44, 36, mat_terracotta, bevel_width=0.06))
+    parts.append(add_cylinder("DiyaWell", (0, 0, 1.18), 0.96, 0.22, 36, mat_brass, bevel_width=0.02))
+    # 12 decorative scalloped lotus petals around rim + pointed diya spout
+    for i in range(12):
+        ang = (2.0 * math.pi * i) / 12.0
+        parts.append(add_sphere(f"DiyaPetal_{i}", (math.cos(ang) * 1.28, math.sin(ang) * 1.28, 1.06), 0.26, mat_brass, 14, 10, scale=(0.8, 1.2, 0.6)))
+    parts.append(add_cube("DiyaSpout", (0, -1.42, 1.10), (0.48, 0.68, 0.26), mat_brass, 0.05, 2))
+    return parts
+
+
+def build_castle_tower(spec):
+    """Modular tabletop castle watchtower with battlements & arched doorway."""
+    mat_stone = make_material("CastleStone", spec.get("primary_hex", "#6B7280"), roughness=0.68, metallic=0.05)
+    mat_roof = make_material("CastleRoof", spec.get("accent_hex", "#2B4C7E"), roughness=0.45, metallic=0.12)
+    mat_trim = make_material("CastleTrim", spec.get("dark_hex", "#374151"), roughness=0.62, metallic=0.08)
+    parts = []
+    parts.append(add_cylinder("TowerPlinth", (0, 0, 0.22), 1.48, 0.44, 12, mat_trim, bevel_width=0.04))
+    parts.append(add_cylinder("TowerShaft", (0, 0, 1.55), 1.18, 2.35, 16, mat_stone, bevel_width=0.04))
+    parts.append(add_cube("TowerDoor", (0, -1.14, 0.85), (0.58, 0.22, 0.88), mat_trim, 0.05, 2))
+    parts.append(add_cylinder("ParapetRing", (0, 0, 2.84), 1.36, 0.34, 16, mat_stone, bevel_width=0.04))
+    # 8 crenellation merlons around top battlement
+    for i in range(8):
+        ang = (2.0 * math.pi * i) / 8.0
+        parts.append(add_cube(f"Merlon_{i}", (math.cos(ang) * 1.18, math.sin(ang) * 1.18, 3.16), (0.38, 0.34, 0.36), mat_stone, 0.03, 2, rotation=(0, 0, ang)))
+    parts.append(add_cylinder("InnerRoof", (0, 0, 3.12), 0.92, 0.22, 16, mat_roof, bevel_width=0.03))
+    return parts
+
+
 def build_model(spec):
     arch = spec.get("archetype", "sentinel")
+    if arch == "cricket_collectible":
+        return build_cricket_player(spec)
+    if arch == "cultural_diorama":
+        return build_torii_lantern(spec)
+    if arch == "gyro_fidget":
+        return build_gyro_fidget(spec)
+    if arch == "heritage_diya":
+        return build_temple_diya(spec)
+    if arch == "castle_tower":
+        return build_castle_tower(spec)
     if arch == "functional_gadget":
         if "clip" in spec.get("id", ""):
             return build_cable_clip(spec)
@@ -487,6 +676,12 @@ def build_model(spec):
         return build_shadow_caddy(spec)
     if arch == "functional_physics":
         return build_sundial(spec)
+    if arch == "sundial_slim":
+        return build_sundial_slim(spec)
+    if arch == "organic_vase":
+        return build_organic_vase(spec)
+    if arch == "organic_lotus":
+        return build_organic_lotus(spec)
     if arch == "shadow_lamp":
         return build_shadow_lamp(spec)
     if arch == "seasonal_newyear":
