@@ -658,6 +658,14 @@ def main():
       <div class="trust-item"><div><strong>Auto Cart Bundle Savings</strong>15% off 3+ models · 25% off 5+ models</div></div>
     </div>
 
+    <section class="customizer" style="margin:26px 0 38px;padding:28px 32px;background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--card)), var(--bg2));">
+      <div class="eyebrow">The ForgeVerse Philosophy · Made On Demand, Never Mass-Wasted</div>
+      <h3 class="grad-text" style="margin:0 0 10px;font-size:clamp(20px,2.4vw,27px);letter-spacing:-.02em;">Crafted Locally. Printed Purposefully. Built Beyond Throwaway Plastic.</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.75;max-width:960px;">
+        We are stepping into a quieter, smarter era of making—where overproduction and disposable factories give way to <strong style="color:var(--text);">precision, on-demand 3D creation</strong>. Every blueprint in <strong>FORGEVERSE 3D</strong> is engineered for adaptable utility, intricate geometry, and a dramatically lighter carbon footprint—shipping pure digital craftsmanship to your printer instead of plastic across oceans.
+      </p>
+    </section>
+
     <h2 id="custom-hero">Custom Photo-to-3D Studio (AI Render Preview + STL &amp; OBJ)</h2>
     <section class="customizer">
       <div class="cust-grid">
