@@ -912,7 +912,7 @@
     "summary": "Save 33% with all 4 Desk Guardians in one pack: Aegis-01 Sentinel, Vesper-02 Scout, Solis-03 Paladin, and Orbit-04 Cosmonaut \u2014 watertight STLs, BLEND sources, renders, and print guides.",
     "archetype": "bundle",
     "status": "verified",
-    "built_at": "2026-12-29T07:27:49.050141+00:00",
+    "built_at": "2026-12-30T08:47:36.007477+00:00",
     "verification": {
       "passed": true,
       "score": 100.0,
@@ -952,7 +952,7 @@
     "summary": "Save 33% with our 5 best-selling functional & optical desk designs: SolarTime Sundial, Octagonal Shadow LED Lamp, HexaBloom Self-Watering Pot, HelixTwist Pot, and Eclipse Shadow Caddy.",
     "archetype": "bundle",
     "status": "verified",
-    "built_at": "2026-12-29T07:27:49.304334+00:00",
+    "built_at": "2026-12-30T08:47:36.247753+00:00",
     "verification": {
       "passed": true,
       "score": 100.0,
@@ -4089,18 +4089,18 @@
     ],
     "summary": "Striker-01 Original Cricket Batter Figurine \u2014 copyright-free watertight STL + BLEND pre-scaled to 100 mm with low-filament home print cost guide.",
     "status": "verified",
-    "built_at": "2026-12-30T07:01:33.780596+00:00",
+    "built_at": "2026-12-30T08:45:10.876250+00:00",
     "qa": {
       "target_height_mm": 100.0,
       "dimensions_mm": {
-        "x": 60.88,
-        "y": 69.78,
+        "x": 69.84,
+        "y": 69.84,
         "z": 100.0
       },
-      "vertices": 2490,
-      "triangles": 4888,
+      "vertices": 58014,
+      "triangles": 115828,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 76.11,
+      "estimated_volume_cm3": 77.21,
       "watertight_pass": true
     },
     "verification": {
@@ -6229,18 +6229,18 @@
     ],
     "summary": "Shri Ram \u2014 Kodanda Archer Mini Figurine \u2014 public-domain Indian heritage stylized 3D-printable miniature (95 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:19:17.721776+00:00",
+    "built_at": "2026-12-30T08:44:20.076733+00:00",
     "qa": {
       "target_height_mm": 95.0,
       "dimensions_mm": {
-        "x": 63.48,
-        "y": 64.04,
+        "x": 61.24,
+        "y": 61.78,
         "z": 95.0
       },
-      "vertices": 4208,
-      "triangles": 8264,
+      "vertices": 72564,
+      "triangles": 144480,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 72.37,
+      "estimated_volume_cm3": 70.11,
       "watertight_pass": true
     },
     "verification": {
@@ -6329,18 +6329,18 @@
     ],
     "summary": "Maa Sita \u2014 Mithila Lotus Grace Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:05:19.820400+00:00",
+    "built_at": "2026-12-30T08:45:29.753876+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.7,
-        "y": 60.23,
+        "x": 58.27,
+        "y": 58.79,
         "z": 92.0
       },
-      "vertices": 3464,
-      "triangles": 6812,
+      "vertices": 66960,
+      "triangles": 133308,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.43,
+      "estimated_volume_cm3": 65.01,
       "watertight_pass": true
     },
     "verification": {
@@ -6479,18 +6479,18 @@
     ],
     "summary": "Shatrughna \u2014 Warrior Prince Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:19:26.925057+00:00",
+    "built_at": "2026-12-30T08:45:48.865126+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 61.47,
-        "y": 62.02,
+        "x": 59.3,
+        "y": 59.83,
         "z": 92.0
       },
-      "vertices": 4208,
-      "triangles": 8264,
+      "vertices": 72564,
+      "triangles": 144480,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.73,
+      "estimated_volume_cm3": 63.67,
       "watertight_pass": true
     },
     "verification": {
@@ -6679,18 +6679,18 @@
     ],
     "summary": "Jambavan \u2014 Wise Elder Guardian Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:05:50.938966+00:00",
+    "built_at": "2026-12-30T08:46:07.934836+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.96,
-        "y": 60.5,
+        "x": 58.27,
+        "y": 58.79,
         "z": 92.0
       },
-      "vertices": 4290,
-      "triangles": 8448,
+      "vertices": 80962,
+      "triangles": 161240,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 71.38,
+      "estimated_volume_cm3": 68.03,
       "watertight_pass": true
     },
     "verification": {
@@ -7179,18 +7179,18 @@
     ],
     "summary": "Arjuna \u2014 Gandiva Master Archer Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (96 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:19:48.907810+00:00",
+    "built_at": "2026-12-30T08:46:27.657768+00:00",
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 64.15,
-        "y": 64.72,
+        "x": 61.88,
+        "y": 62.43,
         "z": 96.0
       },
-      "vertices": 4208,
-      "triangles": 8264,
+      "vertices": 72564,
+      "triangles": 144480,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 74.68,
+      "estimated_volume_cm3": 72.34,
       "watertight_pass": true
     },
     "verification": {
@@ -7379,18 +7379,18 @@
     ],
     "summary": "Draupadi \u2014 Panchali Royal Grace Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:06:55.519829+00:00",
+    "built_at": "2026-12-30T08:46:47.276185+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.7,
-        "y": 60.23,
+        "x": 58.27,
+        "y": 58.79,
         "z": 92.0
       },
-      "vertices": 3464,
-      "triangles": 6812,
+      "vertices": 66960,
+      "triangles": 133308,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.43,
+      "estimated_volume_cm3": 65.01,
       "watertight_pass": true
     },
     "verification": {
@@ -7529,18 +7529,18 @@
     ],
     "summary": "Abhimanyu \u2014 Chakravyuha Young Hero Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:20:07.264433+00:00",
+    "built_at": "2026-12-30T08:47:07.455532+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 61.47,
-        "y": 62.02,
+        "x": 59.3,
+        "y": 59.83,
         "z": 92.0
       },
-      "vertices": 4208,
-      "triangles": 8264,
+      "vertices": 72564,
+      "triangles": 144480,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.73,
+      "estimated_volume_cm3": 63.67,
       "watertight_pass": true
     },
     "verification": {
@@ -7679,18 +7679,18 @@
     ],
     "summary": "Nakula \u2014 Pandava Charioteer Prince Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:20:16.503847+00:00",
+    "built_at": "2026-12-30T08:47:27.687185+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 61.47,
-        "y": 62.02,
+        "x": 59.3,
+        "y": 59.83,
         "z": 92.0
       },
-      "vertices": 4208,
-      "triangles": 8264,
+      "vertices": 72564,
+      "triangles": 144480,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.73,
+      "estimated_volume_cm3": 63.67,
       "watertight_pass": true
     },
     "verification": {
@@ -7879,18 +7879,18 @@
     ],
     "summary": "Maharishi Ved Vyasa \u2014 Sacred Chronicler \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:07:44.105249+00:00",
+    "built_at": "2026-12-30T08:47:35.660324+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.7,
-        "y": 60.23,
+        "x": 58.27,
+        "y": 58.79,
         "z": 92.0
       },
-      "vertices": 3464,
-      "triangles": 6812,
+      "vertices": 67540,
+      "triangles": 134456,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.43,
+      "estimated_volume_cm3": 65.16,
       "watertight_pass": true
     },
     "verification": {
