@@ -8,5 +8,9 @@
   "default_currency": "USD",
   "pricing_strategy": "benchmark_minus_0.50_usd",
   "pricing_undercut_usd": 0.50,
-  "min_price_usd": 1.99
+  "min_price_usd": 1.99,
+  "ga4_measurement_id": "",
+  "goatcounter_site": "vinod3dstudio",
+  "contact_email": "vinodnskandha@gmail.com",
+  "direct_payment_url": "https://vinodskandha.gumroad.com"
 }

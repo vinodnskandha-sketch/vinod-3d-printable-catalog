@@ -1,233 +1,976 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vinod N 3D Studio — Open 3D Printable STL Catalog</title>
-  <meta name="description" content="Watertight, print-ready 3D printable STL & Blender models by Vinod N: desk gadgets, precision sundials, shadow lamps, planters, and collectible figurines." />
+  <title>Vinod N 3D Studio — Architectural &amp; Collectible 3D Printable Studio</title>
+  <meta name="description" content="Designer 3D printable STL & Blender studio by Vinod N: watertight sundials, shadow lamps, modular desk pots, wall hooks, and collectible characters." />
   <style>
-    :root { --bg:#0d1117; --card:#161b22; --border:#2a313c; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --ok:#2ea043; --gold:#d29922; }
+    :root {
+      --bg:#0b0e14; --bg2:#121722; --card:#151b26; --border:#242e3f;
+      --text:#eef2f7; --muted:#94a3b8; --accent:#c8a45d; --accent-fg:#0b0e14;
+      --btn-pri:#c8a45d; --btn-pri-hover:#ddb86f; --ok-bg:#143322; --ok-fg:#5eead4;
+      --shadow:0 12px 32px rgba(0,0,0,.35);
+    }
+    [data-theme="light"] {
+      --bg:#f7f5f0; --bg2:#efeae1; --card:#ffffff; --border:#e2dcd0;
+      --text:#17191e; --muted:#5c6472; --accent:#9a6f24; --accent-fg:#ffffff;
+      --btn-pri:#17191e; --btn-pri-hover:#2d323d; --ok-bg:#e6f4ea; --ok-fg:#137333;
+      --shadow:0 10px 28px rgba(23,25,30,.07);
+    }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-    .wrap { max-width:1160px; margin:0 auto; padding:32px 20px 72px; }
-    .hero { border:1px solid var(--border); background:linear-gradient(135deg,#131b26,#182230); border-radius:16px; padding:32px; margin-bottom:32px; }
-    .hero h1 { margin:0 0 8px; font-size:28px; }
-    .hero p { margin:0 0 18px; color:var(--muted); max-width:700px; }
-    .hero-links { display:flex; gap:10px; flex-wrap:wrap; }
-    h2 { margin:36px 0 14px; font-size:19px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
-    .thumb { height:210px; background:#0b0f14; display:flex; align-items:center; justify-content:center; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; transition:background .2s,color .2s; }
+    nav { position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); background:color-mix(in srgb, var(--bg) 84%, transparent); border-bottom:1px solid var(--border); }
+    .nav-in { max-width:1220px; margin:0 auto; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .logo { font-weight:700; letter-spacing:.04em; font-size:15px; display:flex; align-items:center; gap:8px; }
+    .logo span { color:var(--accent); }
+    .nav-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .wrap { max-width:1220px; margin:0 auto; padding:34px 22px 84px; }
+    .hero { border:1px solid var(--border); background:radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%), var(--bg2); border-radius:20px; padding:42px 36px; margin-bottom:36px; box-shadow:var(--shadow); }
+    .eyebrow { font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); font-weight:700; margin-bottom:10px; }
+    .hero h1 { margin:0 0 12px; font-size:clamp(26px,4vw,40px); line-height:1.15; letter-spacing:-.02em; max-width:780px; }
+    .hero p { margin:0 0 22px; color:var(--muted); max-width:680px; font-size:15px; }
+    .tiers { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:24px 0 0; }
+    .tier { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .tier strong { font-size:13px; display:block; margin-bottom:3px; }
+    .tier span { font-size:12px; color:var(--muted); }
+    h2 { margin:42px 0 14px; font-size:20px; letter-spacing:-.01em; }
+    .filter-bar { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; background:var(--card); border:1px solid var(--border); padding:14px; border-radius:14px; }
+    .filter-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .search { background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px 13px; min-width:260px; flex:1; font-size:13px; }
+    .pill { background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:12px; cursor:pointer; font-weight:500; }
+    .pill.active, .pill:hover { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow); transition:transform .16s ease; }
+    .card:hover { transform:translateY(-3px); }
+    .thumb { height:215px; background:#090c11; display:flex; align-items:center; justify-content:center; overflow:hidden; }
     .thumb img { width:100%; height:100%; object-fit:cover; }
-    .body { padding:14px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
-    .meta-row { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11px; }
-    .tag { background:#1d2836; color:#79c0ff; padding:2px 8px; border-radius:999px; font-weight:600; }
-    .tag.bundle { background:#3b2a0d; color:#f2cc60; }
+    .body { padding:15px 16px; display:flex; flex-direction:column; gap:7px; flex:1; }
+    .meta-row { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px; }
+    .tag { background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent); padding:2px 9px; border-radius:999px; font-weight:600; }
+    .tag.bundle { background:var(--ok-bg); color:var(--ok-fg); }
     .dim { color:var(--muted); }
-    .card h3 { margin:0; font-size:15px; }
+    .card h3 { margin:0; font-size:15px; line-height:1.3; }
     .card p { margin:0; font-size:12.5px; color:var(--muted); flex:1; }
-    .btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
-    .btn { display:inline-block; padding:7px 11px; border-radius:8px; font-size:12px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--text); }
-    .btn.primary { background:#1f6feb; border-color:#388bfd; color:#fff; }
-    .btn.free { background:#1b4721; border-color:#2ea043; color:#7ee787; }
-    .btn.ghost { background:transparent; }
-    footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; }
+    .btns { display:flex; gap:7px; flex-wrap:wrap; margin-top:10px; }
+    .btn { display:inline-block; padding:8px 12px; border-radius:9px; font-size:12px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--text); cursor:pointer; background:transparent; }
+    .btn.primary { background:var(--btn-pri); border-color:var(--btn-pri); color:var(--accent-fg); }
+    .btn.primary:hover { background:var(--btn-pri-hover); }
+    .btn.order { border-color:var(--accent); color:var(--accent); }
+    .btn.free { background:var(--ok-bg); border-color:var(--ok-fg); color:var(--ok-fg); }
+    .contact-box { margin-top:52px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; max-width:700px; box-shadow:var(--shadow); }
+    .contact-box input, .contact-box textarea { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 13px; margin-bottom:10px; font-size:13px; font-family:inherit; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.82); z-index:90; align-items:center; justify-content:center; padding:20px; }
+    .modal-box { background:var(--card); border:1px solid var(--border); border-radius:16px; max-width:860px; width:100%; padding:18px; }
+    #viewer-canvas { width:100%; height:440px; background:#090c11; border-radius:10px; display:block; }
+    .consent { display:none; position:fixed; left:18px; right:18px; bottom:18px; max-width:740px; margin:0 auto; background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:16px 18px; z-index:100; box-shadow:var(--shadow); }
+    footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
   </style>
 </head>
 <body>
+  <nav>
+    <div class="nav-in">
+      <div class="logo"><span>◆</span> Vinod N 3D Studio</div>
+      <div class="nav-actions">
+        <a class="btn ghost" href="#free">Free 3D Sample</a>
+        <a class="btn ghost" href="#bundles">Bundles</a>
+        <a class="btn ghost" href="#catalog">Catalog (66)</a>
+        <a class="btn ghost" href="#contact">Direct Order</a>
+        <button class="btn order" id="theme-btn" onclick="toggleTheme()">Light Mode</button>
+      </div>
+    </div>
+  </nav>
+
   <div class="wrap">
     <section class="hero">
-      <h1>Vinod N 3D Studio — 3D Printable Catalog</h1>
-      <p>Every model is verified watertight (0 non-manifold edges), pre-scaled in millimeters for FDM &amp; resin printers, and shipped with Blender source files and assembly/print guides.</p>
-      <div class="hero-links">
-        <a class="btn primary" href="https://vinodskandha.gumroad.com" target="_blank" rel="noopener">Full Gumroad Store ↗</a>
-        <a class="btn ghost" href="https://cults3d.com/en/users/vinodnskandha/3d-models" target="_blank" rel="noopener">Cults3D Profile ↗</a>
+      <div class="eyebrow">Precision 3D Printable Design Studio · 68 Verified Releases</div>
+      <h1>Watertight 3D Printable Objects, Sundials, Shadow Lamps &amp; Collectibles.</h1>
+      <p>Every STL is engineered in Blender, verified manifold (0 non-manifold edges), pre-scaled in millimeters for FDM &amp; resin printers, and delivered with editable <code>.BLEND</code> source files and step-by-step print guides.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://vinodskandha.gumroad.com" target="_blank" rel="noopener">Shop Full Gumroad Store ↗</a>
+        <a class="btn ghost" href="https://cults3d.com/en/users/vinodnskandha/3d-models" target="_blank" rel="noopener">Cults3D Studio ↗</a>
+        <a class="btn free" href="#free">Try Free Interactive 3D Sample</a>
+      </div>
+      <div class="tiers">
+        <div class="tier"><strong>Free Open-Source Hook</strong><span>$0 · Test our print tolerances &amp; inspect live in 3D</span></div>
+        <div class="tier"><strong>Single Printable Kits</strong><span>$1.99–$5.99 · Priced $0.50 under market benchmark</span></div>
+        <div class="tier"><strong>Collector Bundles</strong><span>Save 33% · Multi-model packs with guides</span></div>
+        <div class="tier"><strong>Commercial / Custom</strong><span>Direct email invoice for print-farm licenses</span></div>
       </div>
     </section>
 
-    <h2>Free Open-Source Sample Print</h2>
+    <h2 id="free">Free Open-Source Sample Print (Interactive 3D Preview)</h2>
     <section class="grid">
-        <article class="card">
-          <div class="thumb"><img src="assets/gadget-wall-hook-01.png" alt="ApexMount Heavy-Duty Wall &amp; Key Hook (Free Funnel Hook)" loading="lazy" /></div>
-          <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">44.44×65.58×95.0 mm</span></div>
-            <h3>ApexMount Heavy-Duty Wall &amp; Key Hook (Free Funnel Hook)</h3>
-            <p>Heavy-duty chamfered wall hook with twin screw bosses and lower key peg. Ideal as a FREE teaser on MakerWorld/Printables linking buyers to your full paid Desk &amp; Organizer Bundles on Gumroad.</p>
-            <div class="btns"><a class="btn free" href="free/gadget-wall-hook-01.stl" download>Download Free STL</a><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-wall-hook-01" target="_blank" rel="noopener">Get on Gumroad ($1.99) ↗</a></div>
-          </div>
-        </article></section>
-
-    <h2>Discounted Collector Bundles (Save 33%)</h2>
-    <section class="grid">
-        <article class="card">
-          <div class="thumb"><img src="assets/bundle-desk-guardians-v1.png" alt="Desk Guardians Vol. 1 — 4-Character Collector Bundle" loading="lazy" /></div>
-          <div class="body">
-            <div class="meta-row"><span class="tag bundle">Bundle · Save 33%</span><span class="dim">Multi-model pack</span></div>
-            <h3>Desk Guardians Vol. 1 — 4-Character Collector Bundle</h3>
-            <p>Save 33% with all 4 Desk Guardians in one pack: Aegis-01 Sentinel, Vesper-02 Scout, Solis-03 Paladin, and Orbit-04 Cosmonaut — watertight STLs, BLEND sources, renders, and print guides.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bundle-desk-guardians-v1" target="_blank" rel="noopener">Get on Gumroad ($12.99) ↗</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="thumb"><img src="assets/bundle-optical-shadow-desk-v1.png" alt="Optical Shadow &amp; Modern Desk Studio — 5-Model Bundle" loading="lazy" /></div>
-          <div class="body">
-            <div class="meta-row"><span class="tag bundle">Bundle · Save 33%</span><span class="dim">Multi-model pack</span></div>
-            <h3>Optical Shadow &amp; Modern Desk Studio — 5-Model Bundle</h3>
-            <p>Save 33% with our 5 best-selling functional &amp; optical desk designs: SolarTime Sundial, Octagonal Shadow LED Lamp, HexaBloom Self-Watering Pot, HelixTwist Pot, and Eclipse Shadow Caddy.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bundle-optical-shadow-desk-v1" target="_blank" rel="noopener">Get on Gumroad ($13.99) ↗</a></div>
-          </div>
-        </article></section>
-
-    <h2>All Verified 3D Printable Models (16)</h2>
-    <section class="grid">
-        <article class="card">
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="JP,US,GLOBAL" data-search="aegis-01 chibi sentinel bot-sentinel-01 characters &amp; heroes jp,us,global 3dprintable robot chibi sentinel desktoy figurine miniature scifi">
           <div class="thumb"><img src="assets/bot-sentinel-01.png" alt="Aegis-01 Chibi Sentinel" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">45.15×51.83×90.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">45.15×51.83×90.0 mm</span></div>
             <h3>Aegis-01 Chibi Sentinel</h3>
             <p>A compact armored chibi sentinel guardian featuring riveted shoulder pauldrons, chest core emblem, twin telemetry antennae, articulated-look joints, and a chamfered hex display base.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bot-sentinel-01" target="_blank" rel="noopener">Get on Gumroad ($4.99) ↗</a></div>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bot-sentinel-01" target="_blank" rel="noopener">Buy $4.99 / ₹424 ↗</a><a class="btn free" href="free/bot-sentinel-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/bot-sentinel-01.stl', 'Aegis-01 Chibi Sentinel')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
-          <div class="thumb"><img src="assets/bot-scout-02.png" alt="Vesper-02 Recon Scout" loading="lazy" /></div>
-          <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">54.85×54.85×95.0 mm</span></div>
-            <h3>Vesper-02 Recon Scout</h3>
-            <p>An agile recon mech miniature with dual optical goggles, dorsal sensor fin, armored belt pouches, utility pack, and a beveled circular display base.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bot-scout-02" target="_blank" rel="noopener">Get on Gumroad ($4.49) ↗</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="thumb"><img src="assets/bot-paladin-03.png" alt="Solis-03 Clockwork Paladin" loading="lazy" /></div>
-          <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">57.7×57.7×100.0 mm</span></div>
-            <h3>Solis-03 Clockwork Paladin</h3>
-            <p>A heroic clockwork paladin figurine with a crowned helm, recessed visor slit, layered pauldron plates, dorsal power cylinder, and an octagonal stone-style pedestal.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bot-paladin-03" target="_blank" rel="noopener">Get on Gumroad ($5.49) ↗</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="thumb"><img src="assets/bot-astronaut-04.png" alt="Orbit-04 Pocket Cosmonaut" loading="lazy" /></div>
-          <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">49.63×49.63×88.0 mm</span></div>
-            <h3>Orbit-04 Pocket Cosmonaut</h3>
-            <p>A chunky retro-futuristic pocket cosmonaut featuring a wide panoramic visor dome, comms dish pack, ribbed suit collar, reinforced boots, and a sleek orbital pedestal.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bot-astronaut-04" target="_blank" rel="noopener">Get on Gumroad ($4.49) ↗</a></div>
-          </div>
-        </article>
-        <article class="card">
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN" data-search="ergofold dual-angle phone stand gadget-phone-stand-01 desk gadgets &amp; hooks global,us,in 3dprintable phonestand desk gadget functional cablepass office">
           <div class="thumb"><img src="assets/gadget-phone-stand-01.png" alt="ErgoFold Dual-Angle Phone Stand" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">61.28×71.49×85.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">61.28×71.49×85.0 mm</span></div>
             <h3>ErgoFold Dual-Angle Phone Stand</h3>
             <p>Support-free dual-angle smartphone stand with charging cable pass-through channel, rounded contact lips, and anti-tip weighted base.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-phone-stand-01" target="_blank" rel="noopener">Get on Gumroad ($2.49) ↗</a></div>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-phone-stand-01" target="_blank" rel="noopener">Buy $2.49 / ₹212 ↗</a><a class="btn free" href="free/gadget-phone-stand-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/gadget-phone-stand-01.stl', 'ErgoFold Dual-Angle Phone Stand')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN" data-search="snaplock desk cable organizer (4-slot) gadget-cable-clip-01 desk gadgets &amp; hooks global,us,in 3dprintable cableclip organizer desk functional usb minimal">
           <div class="thumb"><img src="assets/gadget-cable-clip-01.png" alt="SnapLock Desk Cable Organizer (4-Slot)" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">50.29×14.82×18.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">50.29×14.82×18.0 mm</span></div>
             <h3>SnapLock Desk Cable Organizer (4-Slot)</h3>
             <p>Print-in-place chamfered 4-slot desk cable clip sized for USB-C, Lightning, and braided charging cords.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-cable-clip-01" target="_blank" rel="noopener">Get on Gumroad ($1.99) ↗</a></div>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-cable-clip-01" target="_blank" rel="noopener">Buy $1.99 / ₹169 ↗</a><a class="btn free" href="free/gadget-cable-clip-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/gadget-cable-clip-01.stl', 'SnapLock Desk Cable Organizer (4-Slot)')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="US,IN,GLOBAL" data-search="vanguard prime — original armored hero hero-guardian-01 characters &amp; heroes us,in,global 3dprintable superhero armored comic figurine miniature original">
           <div class="thumb"><img src="assets/hero-guardian-01.png" alt="Vanguard Prime — Original Armored Hero" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">57.46×57.46×100.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">57.46×57.46×100.0 mm</span></div>
             <h3>Vanguard Prime — Original Armored Hero</h3>
             <p>Original comic-inspired armored hero bust/figurine with layered chest plating, recessed visor, shoulder pauldrons, and chamfered display plinth (DMCA-safe original design).</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/hero-guardian-01" target="_blank" rel="noopener">Get on Gumroad ($5.99) ↗</a></div>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/hero-guardian-01" target="_blank" rel="noopener">Buy $5.99 / ₹509 ↗</a><a class="btn free" href="free/hero-guardian-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/hero-guardian-01.stl', 'Vanguard Prime — Original Armored Hero')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="Seasonal &amp; Trophies" data-reg="GLOBAL,US,IN" data-search="2027 geometric desk trophy &amp; countdown stand seasonal-newyear-2027-01 seasonal &amp; trophies global,us,in 3dprintable newyear 2027 seasonal trophy deskdecor gift">
           <div class="thumb"><img src="assets/seasonal-newyear-2027-01.png" alt="2027 Geometric Desk Trophy &amp; Countdown Stand" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">69.64×44.08×90.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Seasonal &amp; Trophies</span><span class="dim">69.64×44.08×90.0 mm</span></div>
             <h3>2027 Geometric Desk Trophy &amp; Countdown Stand</h3>
             <p>Celebratory 2027 faceted star-and-plinth tabletop centerpiece designed for dual-color filament swaps and support-free printing.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/seasonal-newyear-2027-01" target="_blank" rel="noopener">Get on Gumroad ($3.49) ↗</a></div>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/seasonal-newyear-2027-01" target="_blank" rel="noopener">Buy $3.49 / ₹297 ↗</a><a class="btn free" href="free/seasonal-newyear-2027-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/seasonal-newyear-2027-01.stl', '2027 Geometric Desk Trophy &amp; Countdown Stand')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,JP" data-search="ribbed ceramic-style succulent planter planter-geometric-01 desk pots &amp; planters global,us,jp 3dprintable planter succulent pot homedecor functional drainage">
           <div class="thumb"><img src="assets/planter-geometric-01.png" alt="Ribbed Ceramic-Style Succulent Planter" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">93.24×93.24×80.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">93.24×93.24×80.0 mm</span></div>
             <h3>Ribbed Ceramic-Style Succulent Planter</h3>
             <p>Watertight ribbed desk planter with integrated drainage hole and matching clip-in drip tray.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/planter-geometric-01" target="_blank" rel="noopener">Get on Gumroad ($2.99) ↗</a></div>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/planter-geometric-01" target="_blank" rel="noopener">Buy $2.99 / ₹254 ↗</a><a class="btn free" href="free/planter-geometric-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/planter-geometric-01.stl', 'Ribbed Ceramic-Style Succulent Planter')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="solartime precision desk &amp; garden sundial gadget-sundial-01 sundials &amp; shadow lamps global,us,in,jp 3dprintable sundial shadowclock stem garden science functional multipart">
           <div class="thumb"><img src="assets/gadget-sundial-01.png" alt="SolarTime Precision Desk &amp; Garden Sundial" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">151.11×151.11×115.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">151.11×151.11×115.0 mm</span></div>
             <h3>SolarTime Precision Desk &amp; Garden Sundial</h3>
             <p>Multi-part equatorial sundial that projects sun shadow onto engraved hour markers to tell accurate solar time; includes north-alignment and tilt setup guide in ASSEMBLY_GUIDE.md.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-sundial-01" target="_blank" rel="noopener">Get on Gumroad ($5.49) ↗</a></div>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-sundial-01" target="_blank" rel="noopener">Buy $5.49 / ₹467 ↗</a><a class="btn free" href="free/gadget-sundial-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/gadget-sundial-01.stl', 'SolarTime Precision Desk &amp; Garden Sundial')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="howling wolf shadow-projection led lamp shade lamp-shadow-wolf-01 sundials &amp; shadow lamps global,us,in,jp 3dprintable shadowlamp wolf projector nightlight decor led multipart">
           <div class="thumb"><img src="assets/lamp-shadow-wolf-01.png" alt="Howling Wolf Shadow-Projection LED Lamp Shade" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">120.08×120.08×140.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">120.08×120.08×140.0 mm</span></div>
             <h3>Howling Wolf Shadow-Projection LED Lamp Shade</h3>
             <p>Hollow LED tea-light lamp shade with precision silhouette cutouts that project a dramatic howling wolf and pine forest shadow onto surrounding walls (LED only — no real flame).</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/lamp-shadow-wolf-01" target="_blank" rel="noopener">Get on Gumroad ($4.49) ↗</a></div>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('lamp-shadow-wolf-01', 'Howling Wolf Shadow-Projection LED Lamp Shade', '$4.49 / ₹382')">Order $4.49 / ₹382</a><a class="btn free" href="free/lamp-shadow-wolf-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/lamp-shadow-wolf-01.stl', 'Howling Wolf Shadow-Projection LED Lamp Shade')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,JP,IN" data-search="hexabloom self-watering modular desk pot pot-hex-selfwater-01 desk pots &amp; planters global,us,jp,in 3dprintable planter selfwatering deskpot hexagonal succulent functional homedecor">
           <div class="thumb"><img src="assets/pot-hex-selfwater-01.png" alt="HexaBloom Self-Watering Modular Desk Pot" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">104.45×103.75×90.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">104.45×103.75×90.0 mm</span></div>
             <h3>HexaBloom Self-Watering Modular Desk Pot</h3>
             <p>Hexagonal self-watering modular desk pot with integrated side water-fill spout, brass-style accent band, and chamfered reservoir saucer.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/pot-hex-selfwater-01" target="_blank" rel="noopener">Get on Gumroad ($3.99) ↗</a></div>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-hex-selfwater-01', 'HexaBloom Self-Watering Modular Desk Pot', '$3.99 / ₹339')">Order $3.99 / ₹339</a><a class="btn free" href="free/pot-hex-selfwater-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/pot-hex-selfwater-01.stl', 'HexaBloom Self-Watering Modular Desk Pot')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,JP,IN" data-search="helixtwist ribbed desk pen &amp; plant pot pot-spiral-twist-01 desk pots &amp; planters global,us,jp,in 3dprintable planter penholder spiral deskpot twist homedecor functional">
           <div class="thumb"><img src="assets/pot-spiral-twist-01.png" alt="HelixTwist Ribbed Desk Pen &amp; Plant Pot" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">92.04×91.09×100.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">92.04×91.09×100.0 mm</span></div>
             <h3>HelixTwist Ribbed Desk Pen &amp; Plant Pot</h3>
             <p>Helical-twisted 10-sided geometric desk pot designed to double as a succulent planter or desktop pen organizer with clean support-free layers.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/pot-spiral-twist-01" target="_blank" rel="noopener">Get on Gumroad ($3.49) ↗</a></div>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-spiral-twist-01', 'HelixTwist Ribbed Desk Pen &amp; Plant Pot', '$3.49 / ₹297')">Order $3.49 / ₹297</a><a class="btn free" href="free/pot-spiral-twist-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/pot-spiral-twist-01.stl', 'HelixTwist Ribbed Desk Pen &amp; Plant Pot')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,JP,IN" data-search="eclipse shadow-dial desk coaster &amp; pen caddy shadow-moon-coaster-01 sundials &amp; shadow lamps global,us,jp,in 3dprintable shadow deskcaddy penholder coaster optical modern functional">
           <div class="thumb"><img src="assets/shadow-moon-coaster-01.png" alt="Eclipse Shadow-Dial Desk Coaster &amp; Pen Caddy" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">135.84×135.84×95.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">135.84×135.84×95.0 mm</span></div>
             <h3>Eclipse Shadow-Dial Desk Coaster &amp; Pen Caddy</h3>
             <p>Architectural radial shadow-fin desk caddy with a front pen/tea-light cup that casts dramatic striped shadows across your desk under sunlight or desk lamps.</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/shadow-moon-coaster-01" target="_blank" rel="noopener">Get on Gumroad ($4.49) ↗</a></div>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('shadow-moon-coaster-01', 'Eclipse Shadow-Dial Desk Coaster &amp; Pen Caddy', '$4.49 / ₹382')">Order $4.49 / ₹382</a><a class="btn free" href="free/shadow-moon-coaster-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/shadow-moon-coaster-01.stl', 'Eclipse Shadow-Dial Desk Coaster &amp; Pen Caddy')">3D View</button></div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="apexmount heavy-duty wall &amp; key hook (free funnel hook) gadget-wall-hook-01 desk gadgets &amp; hooks global,us,in,jp 3dprintable wallhook coathook keyholder organizer functional freehook homedecor">
           <div class="thumb"><img src="assets/gadget-wall-hook-01.png" alt="ApexMount Heavy-Duty Wall &amp; Key Hook (Free Funnel Hook)" loading="lazy" /></div>
           <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">44.44×65.58×95.0 mm</span></div>
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">44.44×65.58×95.0 mm</span></div>
             <h3>ApexMount Heavy-Duty Wall &amp; Key Hook (Free Funnel Hook)</h3>
             <p>Heavy-duty chamfered wall hook with twin screw bosses and lower key peg. Ideal as a FREE teaser on MakerWorld/Printables linking buyers to your full paid Desk &amp; Organizer Bundles on Gumroad.</p>
-            <div class="btns"><a class="btn free" href="free/gadget-wall-hook-01.stl" download>Download Free STL</a><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-wall-hook-01" target="_blank" rel="noopener">Get on Gumroad ($1.99) ↗</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="thumb"><img src="assets/lamp-bulb-holder-01.png" alt="PrismGlow Architectural LED Bulb Holder" loading="lazy" /></div>
-          <div class="body">
-            <div class="meta-row"><span class="tag">Watertight STL + BLEND</span><span class="dim">115.8×115.8×135.0 mm</span></div>
-            <h3>PrismGlow Architectural LED Bulb Holder</h3>
-            <p>Architectural octagonal LED bulb holder and geometric light-diffuser cage designed for cool E26/E27 LED Edison bulbs (LED only — never hot incandescent).</p>
-            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/lamp-bulb-holder-01" target="_blank" rel="noopener">Get on Gumroad ($4.49) ↗</a></div>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('gadget-wall-hook-01', 'ApexMount Heavy-Duty Wall &amp; Key Hook (Free Funnel Hook)', '$1.99 / ₹169')">Order $1.99 / ₹169</a><a class="btn free" href="free/gadget-wall-hook-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/gadget-wall-hook-01.stl', 'ApexMount Heavy-Duty Wall &amp; Key Hook (Free Funnel Hook)')">3D View</button></div>
           </div>
         </article></section>
 
+    <h2 id="bundles">Discounted Collector Bundles (Save 33%)</h2>
+    <section class="grid">
+        <article class="card" data-cat="Bundles" data-reg="GLOBAL,US,JP,IN" data-search="desk guardians vol. 1 — 4-character collector bundle bundle-desk-guardians-v1 bundles global,us,jp,in 3dprintable bundle robots chibi figurines miniatures desktoy stlpack">
+          <div class="thumb"><img src="assets/bundle-desk-guardians-v1.png" alt="Desk Guardians Vol. 1 — 4-Character Collector Bundle" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag bundle">Bundle · Save 33%</span><span class="dim">Multi-Model Pack</span></div>
+            <h3>Desk Guardians Vol. 1 — 4-Character Collector Bundle</h3>
+            <p>Save 33% with all 4 Desk Guardians in one pack: Aegis-01 Sentinel, Vesper-02 Scout, Solis-03 Paladin, and Orbit-04 Cosmonaut — watertight STLs, BLEND sources, renders, and print guides.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('bundle-desk-guardians-v1', 'Desk Guardians Vol. 1 — 4-Character Collector Bundle', '$12.99 / ₹1104')">Order $12.99 / ₹1104</a><button class="btn ghost" onclick="openImgModal('assets/bundle-desk-guardians-v1.png', 'Desk Guardians Vol. 1 — 4-Character Collector Bundle', 'Multi-Model Pack')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Bundles" data-reg="GLOBAL,US,IN,JP" data-search="optical shadow &amp; modern desk studio — 5-model bundle bundle-optical-shadow-desk-v1 bundles global,us,in,jp 3dprintable bundle sundial planter shadowlamp deskdecor functional stlpack">
+          <div class="thumb"><img src="assets/bundle-optical-shadow-desk-v1.png" alt="Optical Shadow &amp; Modern Desk Studio — 5-Model Bundle" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag bundle">Bundle · Save 33%</span><span class="dim">Multi-Model Pack</span></div>
+            <h3>Optical Shadow &amp; Modern Desk Studio — 5-Model Bundle</h3>
+            <p>Save 33% with our 5 best-selling functional &amp; optical desk designs: SolarTime Sundial, Octagonal Shadow LED Lamp, HexaBloom Self-Watering Pot, HelixTwist Pot, and Eclipse Shadow Caddy.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('bundle-optical-shadow-desk-v1', 'Optical Shadow &amp; Modern Desk Studio — 5-Model Bundle', '$13.99 / ₹1189')">Order $13.99 / ₹1189</a><button class="btn ghost" onclick="openImgModal('assets/bundle-optical-shadow-desk-v1.png', 'Optical Shadow &amp; Modern Desk Studio — 5-Model Bundle', 'Multi-Model Pack')">Inspect</button></div>
+          </div>
+        </article></section>
+
+    <h2 id="catalog">Complete 3D Printable Catalog (66 Models)</h2>
+    <div class="filter-bar">
+      <div class="filter-row">
+        <input class="search" id="search" type="search" placeholder="Search sundial, desk pot, wall hook, shadow lamp, hero, robot..." oninput="applyFilters()" />
+        <button class="pill active" data-reg="ALL" onclick="setReg(this)">All Regions</button><button class="pill " data-reg="US" onclick="setReg(this)">US</button><button class="pill " data-reg="IN" onclick="setReg(this)">India</button><button class="pill " data-reg="JP" onclick="setReg(this)">Japan</button><button class="pill " data-reg="GLOBAL" onclick="setReg(this)">Global</button>
+      </div>
+      <div class="filter-row"><button class="pill active" data-cat="ALL" onclick="setCat(this)">All (66)</button><button class="pill" data-cat="Characters &amp; Heroes" onclick="setCat(this)">Characters &amp; Heroes (17)</button><button class="pill" data-cat="Desk Gadgets &amp; Hooks" onclick="setCat(this)">Desk Gadgets &amp; Hooks (13)</button><button class="pill" data-cat="Desk Pots &amp; Planters" onclick="setCat(this)">Desk Pots &amp; Planters (13)</button><button class="pill" data-cat="Seasonal &amp; Trophies" onclick="setCat(this)">Seasonal &amp; Trophies (9)</button><button class="pill" data-cat="Sundials &amp; Shadow Lamps" onclick="setCat(this)">Sundials &amp; Shadow Lamps (14)</button></div>
+    </div>
+    <section class="grid" id="catalog-grid">
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="JP,US,GLOBAL" data-search="aegis-01 chibi sentinel bot-sentinel-01 characters &amp; heroes jp,us,global 3dprintable robot chibi sentinel desktoy figurine miniature scifi">
+          <div class="thumb"><img src="assets/bot-sentinel-01.png" alt="Aegis-01 Chibi Sentinel" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">45.15×51.83×90.0 mm</span></div>
+            <h3>Aegis-01 Chibi Sentinel</h3>
+            <p>A compact armored chibi sentinel guardian featuring riveted shoulder pauldrons, chest core emblem, twin telemetry antennae, articulated-look joints, and a chamfered hex display base.</p>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bot-sentinel-01" target="_blank" rel="noopener">Buy $4.99 / ₹424 ↗</a><a class="btn free" href="free/bot-sentinel-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/bot-sentinel-01.stl', 'Aegis-01 Chibi Sentinel')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="JP,US,GLOBAL" data-search="vesper-02 recon scout bot-scout-02 characters &amp; heroes jp,us,global 3dprintable scout mecha chibi figurine scifi miniature tabletop">
+          <div class="thumb"><img src="assets/bot-scout-02.png" alt="Vesper-02 Recon Scout" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">54.85×54.85×95.0 mm</span></div>
+            <h3>Vesper-02 Recon Scout</h3>
+            <p>An agile recon mech miniature with dual optical goggles, dorsal sensor fin, armored belt pouches, utility pack, and a beveled circular display base.</p>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bot-scout-02" target="_blank" rel="noopener">Buy $4.49 / ₹382 ↗</a><button class="btn ghost" onclick="openImgModal('assets/bot-scout-02.png', 'Vesper-02 Recon Scout', '54.85×54.85×95.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="US,JP,GLOBAL" data-search="solis-03 clockwork paladin bot-paladin-03 characters &amp; heroes us,jp,global 3dprintable paladin knight clockwork fantasy miniature figurine rpg">
+          <div class="thumb"><img src="assets/bot-paladin-03.png" alt="Solis-03 Clockwork Paladin" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">57.7×57.7×100.0 mm</span></div>
+            <h3>Solis-03 Clockwork Paladin</h3>
+            <p>A heroic clockwork paladin figurine with a crowned helm, recessed visor slit, layered pauldron plates, dorsal power cylinder, and an octagonal stone-style pedestal.</p>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bot-paladin-03" target="_blank" rel="noopener">Buy $5.49 / ₹467 ↗</a><button class="btn ghost" onclick="openImgModal('assets/bot-paladin-03.png', 'Solis-03 Clockwork Paladin', '57.7×57.7×100.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="US,GLOBAL" data-search="orbit-04 pocket cosmonaut bot-astronaut-04 characters &amp; heroes us,global 3dprintable astronaut cosmonaut space chibi desktoy gift scifi">
+          <div class="thumb"><img src="assets/bot-astronaut-04.png" alt="Orbit-04 Pocket Cosmonaut" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">49.63×49.63×88.0 mm</span></div>
+            <h3>Orbit-04 Pocket Cosmonaut</h3>
+            <p>A chunky retro-futuristic pocket cosmonaut featuring a wide panoramic visor dome, comms dish pack, ribbed suit collar, reinforced boots, and a sleek orbital pedestal.</p>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/bot-astronaut-04" target="_blank" rel="noopener">Buy $4.49 / ₹382 ↗</a><button class="btn ghost" onclick="openImgModal('assets/bot-astronaut-04.png', 'Orbit-04 Pocket Cosmonaut', '49.63×49.63×88.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN" data-search="ergofold dual-angle phone stand gadget-phone-stand-01 desk gadgets &amp; hooks global,us,in 3dprintable phonestand desk gadget functional cablepass office">
+          <div class="thumb"><img src="assets/gadget-phone-stand-01.png" alt="ErgoFold Dual-Angle Phone Stand" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">61.28×71.49×85.0 mm</span></div>
+            <h3>ErgoFold Dual-Angle Phone Stand</h3>
+            <p>Support-free dual-angle smartphone stand with charging cable pass-through channel, rounded contact lips, and anti-tip weighted base.</p>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-phone-stand-01" target="_blank" rel="noopener">Buy $2.49 / ₹212 ↗</a><a class="btn free" href="free/gadget-phone-stand-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/gadget-phone-stand-01.stl', 'ErgoFold Dual-Angle Phone Stand')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN" data-search="snaplock desk cable organizer (4-slot) gadget-cable-clip-01 desk gadgets &amp; hooks global,us,in 3dprintable cableclip organizer desk functional usb minimal">
+          <div class="thumb"><img src="assets/gadget-cable-clip-01.png" alt="SnapLock Desk Cable Organizer (4-Slot)" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">50.29×14.82×18.0 mm</span></div>
+            <h3>SnapLock Desk Cable Organizer (4-Slot)</h3>
+            <p>Print-in-place chamfered 4-slot desk cable clip sized for USB-C, Lightning, and braided charging cords.</p>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-cable-clip-01" target="_blank" rel="noopener">Buy $1.99 / ₹169 ↗</a><a class="btn free" href="free/gadget-cable-clip-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/gadget-cable-clip-01.stl', 'SnapLock Desk Cable Organizer (4-Slot)')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="US,IN,GLOBAL" data-search="vanguard prime — original armored hero hero-guardian-01 characters &amp; heroes us,in,global 3dprintable superhero armored comic figurine miniature original">
+          <div class="thumb"><img src="assets/hero-guardian-01.png" alt="Vanguard Prime — Original Armored Hero" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">57.46×57.46×100.0 mm</span></div>
+            <h3>Vanguard Prime — Original Armored Hero</h3>
+            <p>Original comic-inspired armored hero bust/figurine with layered chest plating, recessed visor, shoulder pauldrons, and chamfered display plinth (DMCA-safe original design).</p>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/hero-guardian-01" target="_blank" rel="noopener">Buy $5.99 / ₹509 ↗</a><a class="btn free" href="free/hero-guardian-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/hero-guardian-01.stl', 'Vanguard Prime — Original Armored Hero')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Seasonal &amp; Trophies" data-reg="GLOBAL,US,IN" data-search="2027 geometric desk trophy &amp; countdown stand seasonal-newyear-2027-01 seasonal &amp; trophies global,us,in 3dprintable newyear 2027 seasonal trophy deskdecor gift">
+          <div class="thumb"><img src="assets/seasonal-newyear-2027-01.png" alt="2027 Geometric Desk Trophy &amp; Countdown Stand" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Seasonal &amp; Trophies</span><span class="dim">69.64×44.08×90.0 mm</span></div>
+            <h3>2027 Geometric Desk Trophy &amp; Countdown Stand</h3>
+            <p>Celebratory 2027 faceted star-and-plinth tabletop centerpiece designed for dual-color filament swaps and support-free printing.</p>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/seasonal-newyear-2027-01" target="_blank" rel="noopener">Buy $3.49 / ₹297 ↗</a><a class="btn free" href="free/seasonal-newyear-2027-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/seasonal-newyear-2027-01.stl', '2027 Geometric Desk Trophy &amp; Countdown Stand')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,JP" data-search="ribbed ceramic-style succulent planter planter-geometric-01 desk pots &amp; planters global,us,jp 3dprintable planter succulent pot homedecor functional drainage">
+          <div class="thumb"><img src="assets/planter-geometric-01.png" alt="Ribbed Ceramic-Style Succulent Planter" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">93.24×93.24×80.0 mm</span></div>
+            <h3>Ribbed Ceramic-Style Succulent Planter</h3>
+            <p>Watertight ribbed desk planter with integrated drainage hole and matching clip-in drip tray.</p>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/planter-geometric-01" target="_blank" rel="noopener">Buy $2.99 / ₹254 ↗</a><a class="btn free" href="free/planter-geometric-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/planter-geometric-01.stl', 'Ribbed Ceramic-Style Succulent Planter')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="solartime precision desk &amp; garden sundial gadget-sundial-01 sundials &amp; shadow lamps global,us,in,jp 3dprintable sundial shadowclock stem garden science functional multipart">
+          <div class="thumb"><img src="assets/gadget-sundial-01.png" alt="SolarTime Precision Desk &amp; Garden Sundial" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">151.11×151.11×115.0 mm</span></div>
+            <h3>SolarTime Precision Desk &amp; Garden Sundial</h3>
+            <p>Multi-part equatorial sundial that projects sun shadow onto engraved hour markers to tell accurate solar time; includes north-alignment and tilt setup guide in ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn primary" href="https://vinodskandha.gumroad.com/l/gadget-sundial-01" target="_blank" rel="noopener">Buy $5.49 / ₹467 ↗</a><a class="btn free" href="free/gadget-sundial-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/gadget-sundial-01.stl', 'SolarTime Precision Desk &amp; Garden Sundial')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="howling wolf shadow-projection led lamp shade lamp-shadow-wolf-01 sundials &amp; shadow lamps global,us,in,jp 3dprintable shadowlamp wolf projector nightlight decor led multipart">
+          <div class="thumb"><img src="assets/lamp-shadow-wolf-01.png" alt="Howling Wolf Shadow-Projection LED Lamp Shade" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">120.08×120.08×140.0 mm</span></div>
+            <h3>Howling Wolf Shadow-Projection LED Lamp Shade</h3>
+            <p>Hollow LED tea-light lamp shade with precision silhouette cutouts that project a dramatic howling wolf and pine forest shadow onto surrounding walls (LED only — no real flame).</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('lamp-shadow-wolf-01', 'Howling Wolf Shadow-Projection LED Lamp Shade', '$4.49 / ₹382')">Order $4.49 / ₹382</a><a class="btn free" href="free/lamp-shadow-wolf-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/lamp-shadow-wolf-01.stl', 'Howling Wolf Shadow-Projection LED Lamp Shade')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,JP,IN" data-search="hexabloom self-watering modular desk pot pot-hex-selfwater-01 desk pots &amp; planters global,us,jp,in 3dprintable planter selfwatering deskpot hexagonal succulent functional homedecor">
+          <div class="thumb"><img src="assets/pot-hex-selfwater-01.png" alt="HexaBloom Self-Watering Modular Desk Pot" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">104.45×103.75×90.0 mm</span></div>
+            <h3>HexaBloom Self-Watering Modular Desk Pot</h3>
+            <p>Hexagonal self-watering modular desk pot with integrated side water-fill spout, brass-style accent band, and chamfered reservoir saucer.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-hex-selfwater-01', 'HexaBloom Self-Watering Modular Desk Pot', '$3.99 / ₹339')">Order $3.99 / ₹339</a><a class="btn free" href="free/pot-hex-selfwater-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/pot-hex-selfwater-01.stl', 'HexaBloom Self-Watering Modular Desk Pot')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,JP,IN" data-search="helixtwist ribbed desk pen &amp; plant pot pot-spiral-twist-01 desk pots &amp; planters global,us,jp,in 3dprintable planter penholder spiral deskpot twist homedecor functional">
+          <div class="thumb"><img src="assets/pot-spiral-twist-01.png" alt="HelixTwist Ribbed Desk Pen &amp; Plant Pot" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">92.04×91.09×100.0 mm</span></div>
+            <h3>HelixTwist Ribbed Desk Pen &amp; Plant Pot</h3>
+            <p>Helical-twisted 10-sided geometric desk pot designed to double as a succulent planter or desktop pen organizer with clean support-free layers.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-spiral-twist-01', 'HelixTwist Ribbed Desk Pen &amp; Plant Pot', '$3.49 / ₹297')">Order $3.49 / ₹297</a><a class="btn free" href="free/pot-spiral-twist-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/pot-spiral-twist-01.stl', 'HelixTwist Ribbed Desk Pen &amp; Plant Pot')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,JP,IN" data-search="eclipse shadow-dial desk coaster &amp; pen caddy shadow-moon-coaster-01 sundials &amp; shadow lamps global,us,jp,in 3dprintable shadow deskcaddy penholder coaster optical modern functional">
+          <div class="thumb"><img src="assets/shadow-moon-coaster-01.png" alt="Eclipse Shadow-Dial Desk Coaster &amp; Pen Caddy" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">135.84×135.84×95.0 mm</span></div>
+            <h3>Eclipse Shadow-Dial Desk Coaster &amp; Pen Caddy</h3>
+            <p>Architectural radial shadow-fin desk caddy with a front pen/tea-light cup that casts dramatic striped shadows across your desk under sunlight or desk lamps.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('shadow-moon-coaster-01', 'Eclipse Shadow-Dial Desk Coaster &amp; Pen Caddy', '$4.49 / ₹382')">Order $4.49 / ₹382</a><a class="btn free" href="free/shadow-moon-coaster-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/shadow-moon-coaster-01.stl', 'Eclipse Shadow-Dial Desk Coaster &amp; Pen Caddy')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="apexmount heavy-duty wall &amp; key hook (free funnel hook) gadget-wall-hook-01 desk gadgets &amp; hooks global,us,in,jp 3dprintable wallhook coathook keyholder organizer functional freehook homedecor">
+          <div class="thumb"><img src="assets/gadget-wall-hook-01.png" alt="ApexMount Heavy-Duty Wall &amp; Key Hook (Free Funnel Hook)" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">44.44×65.58×95.0 mm</span></div>
+            <h3>ApexMount Heavy-Duty Wall &amp; Key Hook (Free Funnel Hook)</h3>
+            <p>Heavy-duty chamfered wall hook with twin screw bosses and lower key peg. Ideal as a FREE teaser on MakerWorld/Printables linking buyers to your full paid Desk &amp; Organizer Bundles on Gumroad.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('gadget-wall-hook-01', 'ApexMount Heavy-Duty Wall &amp; Key Hook (Free Funnel Hook)', '$1.99 / ₹169')">Order $1.99 / ₹169</a><a class="btn free" href="free/gadget-wall-hook-01.stl" download>Free STL</a><button class="btn ghost" onclick="open3DViewer('free/gadget-wall-hook-01.stl', 'ApexMount Heavy-Duty Wall &amp; Key Hook (Free Funnel Hook)')">3D View</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="prismglow architectural led bulb holder lamp-bulb-holder-01 sundials &amp; shadow lamps global,us,in,jp 3dprintable bulbholder ledlamp desklamp lighting homedecor modern shadow">
+          <div class="thumb"><img src="assets/lamp-bulb-holder-01.png" alt="PrismGlow Architectural LED Bulb Holder" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">115.8×115.8×135.0 mm</span></div>
+            <h3>PrismGlow Architectural LED Bulb Holder</h3>
+            <p>Architectural octagonal LED bulb holder and geometric light-diffuser cage designed for cool E26/E27 LED Edison bulbs (LED only — never hot incandescent).</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('lamp-bulb-holder-01', 'PrismGlow Architectural LED Bulb Holder', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/lamp-bulb-holder-01.png', 'PrismGlow Architectural LED Bulb Holder', '115.8×115.8×135.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,IN,JP" data-search="emerald hexabloom self-watering planter pot-hex-emerald-02 desk pots &amp; planters global,us,in,jp 3dprintable hex_pot stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/pot-hex-emerald-02.png" alt="Emerald HexaBloom Self-Watering Planter" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">106.77×106.06×92.0 mm</span></div>
+            <h3>Emerald HexaBloom Self-Watering Planter</h3>
+            <p>Emerald HexaBloom Self-Watering Planter — watertight 3D-printable STL + editable BLEND source pre-scaled to 92 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-hex-emerald-02', 'Emerald HexaBloom Self-Watering Planter', '$3.99 / ₹339')">Order $3.99 / ₹339</a><button class="btn ghost" onclick="openImgModal('assets/pot-hex-emerald-02.png', 'Emerald HexaBloom Self-Watering Planter', '106.77×106.06×92.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,IN,JP" data-search="terracotta hexabloom desk pot pot-hex-terracotta-03 desk pots &amp; planters global,us,in,jp 3dprintable hex_pot stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/pot-hex-terracotta-03.png" alt="Terracotta HexaBloom Desk Pot" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">102.13×101.45×88.0 mm</span></div>
+            <h3>Terracotta HexaBloom Desk Pot</h3>
+            <p>Terracotta HexaBloom Desk Pot — watertight 3D-printable STL + editable BLEND source pre-scaled to 88 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-hex-terracotta-03', 'Terracotta HexaBloom Desk Pot', '$3.99 / ₹339')">Order $3.99 / ₹339</a><button class="btn ghost" onclick="openImgModal('assets/pot-hex-terracotta-03.png', 'Terracotta HexaBloom Desk Pot', '102.13×101.45×88.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,IN,JP" data-search="obsidian gold hex desk planter pot-hex-obsidian-04 desk pots &amp; planters global,us,in,jp 3dprintable hex_pot stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/pot-hex-obsidian-04.png" alt="Obsidian Gold Hex Desk Planter" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">110.25×109.51×95.0 mm</span></div>
+            <h3>Obsidian Gold Hex Desk Planter</h3>
+            <p>Obsidian Gold Hex Desk Planter — watertight 3D-printable STL + editable BLEND source pre-scaled to 95 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-hex-obsidian-04', 'Obsidian Gold Hex Desk Planter', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/pot-hex-obsidian-04.png', 'Obsidian Gold Hex Desk Planter', '110.25×109.51×95.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,IN,JP" data-search="arctic white hex succulent pot pot-hex-arctic-05 desk pots &amp; planters global,us,in,jp 3dprintable hex_pot stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/pot-hex-arctic-05.png" alt="Arctic White Hex Succulent Pot" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">98.65×97.99×85.0 mm</span></div>
+            <h3>Arctic White Hex Succulent Pot</h3>
+            <p>Arctic White Hex Succulent Pot — watertight 3D-printable STL + editable BLEND source pre-scaled to 85 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-hex-arctic-05', 'Arctic White Hex Succulent Pot', '$3.49 / ₹297')">Order $3.49 / ₹297</a><button class="btn ghost" onclick="openImgModal('assets/pot-hex-arctic-05.png', 'Arctic White Hex Succulent Pot', '98.65×97.99×85.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,IN,JP" data-search="coral helixtwist pen &amp; plant pot pot-spiral-coral-02 desk pots &amp; planters global,us,in,jp 3dprintable spiral_pot stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/pot-spiral-coral-02.png" alt="Coral HelixTwist Pen &amp; Plant Pot" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">96.64×95.64×105.0 mm</span></div>
+            <h3>Coral HelixTwist Pen &amp; Plant Pot</h3>
+            <p>Coral HelixTwist Pen &amp; Plant Pot — watertight 3D-printable STL + editable BLEND source pre-scaled to 105 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-spiral-coral-02', 'Coral HelixTwist Pen &amp; Plant Pot', '$3.49 / ₹297')">Order $3.49 / ₹297</a><button class="btn ghost" onclick="openImgModal('assets/pot-spiral-coral-02.png', 'Coral HelixTwist Pen &amp; Plant Pot', '96.64×95.64×105.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,IN,JP" data-search="sage zen helixtwist desk pot pot-spiral-sage-03 desk pots &amp; planters global,us,in,jp 3dprintable spiral_pot stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/pot-spiral-sage-03.png" alt="Sage Zen HelixTwist Desk Pot" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">90.2×89.27×98.0 mm</span></div>
+            <h3>Sage Zen HelixTwist Desk Pot</h3>
+            <p>Sage Zen HelixTwist Desk Pot — watertight 3D-printable STL + editable BLEND source pre-scaled to 98 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-spiral-sage-03', 'Sage Zen HelixTwist Desk Pot', '$3.49 / ₹297')">Order $3.49 / ₹297</a><button class="btn ghost" onclick="openImgModal('assets/pot-spiral-sage-03.png', 'Sage Zen HelixTwist Desk Pot', '90.2×89.27×98.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,IN,JP" data-search="cobalt helixtwist ribbed cup pot-spiral-cobalt-04 desk pots &amp; planters global,us,in,jp 3dprintable spiral_pot stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/pot-spiral-cobalt-04.png" alt="Cobalt HelixTwist Ribbed Cup" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">93.88×92.91×102.0 mm</span></div>
+            <h3>Cobalt HelixTwist Ribbed Cup</h3>
+            <p>Cobalt HelixTwist Ribbed Cup — watertight 3D-printable STL + editable BLEND source pre-scaled to 102 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-spiral-cobalt-04', 'Cobalt HelixTwist Ribbed Cup', '$3.49 / ₹297')">Order $3.49 / ₹297</a><button class="btn ghost" onclick="openImgModal('assets/pot-spiral-cobalt-04.png', 'Cobalt HelixTwist Ribbed Cup', '93.88×92.91×102.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,IN,JP" data-search="charcoal brass helixtwist planter pot-spiral-charcoal-05 desk pots &amp; planters global,us,in,jp 3dprintable spiral_pot stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/pot-spiral-charcoal-05.png" alt="Charcoal Brass HelixTwist Planter" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">101.24×100.2×110.0 mm</span></div>
+            <h3>Charcoal Brass HelixTwist Planter</h3>
+            <p>Charcoal Brass HelixTwist Planter — watertight 3D-printable STL + editable BLEND source pre-scaled to 110 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('pot-spiral-charcoal-05', 'Charcoal Brass HelixTwist Planter', '$3.99 / ₹339')">Order $3.99 / ₹339</a><button class="btn ghost" onclick="openImgModal('assets/pot-spiral-charcoal-05.png', 'Charcoal Brass HelixTwist Planter', '101.24×100.2×110.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,IN,JP" data-search="sandstone fluted desk planter planter-fluted-sand-02 desk pots &amp; planters global,us,in,jp 3dprintable home_planter stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/planter-fluted-sand-02.png" alt="Sandstone Fluted Desk Planter" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">97.9×97.9×84.0 mm</span></div>
+            <h3>Sandstone Fluted Desk Planter</h3>
+            <p>Sandstone Fluted Desk Planter — watertight 3D-printable STL + editable BLEND source pre-scaled to 84 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('planter-fluted-sand-02', 'Sandstone Fluted Desk Planter', '$2.99 / ₹254')">Order $2.99 / ₹254</a><button class="btn ghost" onclick="openImgModal('assets/planter-fluted-sand-02.png', 'Sandstone Fluted Desk Planter', '97.9×97.9×84.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Pots &amp; Planters" data-reg="GLOBAL,US,IN,JP" data-search="slate minimal fluted succulent pot planter-fluted-slate-03 desk pots &amp; planters global,us,in,jp 3dprintable home_planter stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/planter-fluted-slate-03.png" alt="Slate Minimal Fluted Succulent Pot" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Pots &amp; Planters</span><span class="dim">100.23×100.23×86.0 mm</span></div>
+            <h3>Slate Minimal Fluted Succulent Pot</h3>
+            <p>Slate Minimal Fluted Succulent Pot — watertight 3D-printable STL + editable BLEND source pre-scaled to 86 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('planter-fluted-slate-03', 'Slate Minimal Fluted Succulent Pot', '$2.99 / ₹254')">Order $2.99 / ₹254</a><button class="btn ghost" onclick="openImgModal('assets/planter-fluted-slate-03.png', 'Slate Minimal Fluted Succulent Pot', '100.23×100.23×86.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="meridian brass-style garden sundial sundial-brass-garden-02 sundials &amp; shadow lamps global,us,in,jp 3dprintable functional_physics stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/sundial-brass-garden-02.png" alt="Meridian Brass-Style Garden Sundial" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">157.68×157.68×120.0 mm</span></div>
+            <h3>Meridian Brass-Style Garden Sundial</h3>
+            <p>Meridian Brass-Style Garden Sundial — watertight 3D-printable STL + editable BLEND source pre-scaled to 120 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('sundial-brass-garden-02', 'Meridian Brass-Style Garden Sundial', '$5.49 / ₹467')">Order $5.49 / ₹467</a><button class="btn ghost" onclick="openImgModal('assets/sundial-brass-garden-02.png', 'Meridian Brass-Style Garden Sundial', '157.68×157.68×120.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="celestial horizon desk sundial sundial-celestial-03 sundials &amp; shadow lamps global,us,in,jp 3dprintable functional_physics stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/sundial-celestial-03.png" alt="Celestial Horizon Desk Sundial" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">144.54×144.54×110.0 mm</span></div>
+            <h3>Celestial Horizon Desk Sundial</h3>
+            <p>Celestial Horizon Desk Sundial — watertight 3D-printable STL + editable BLEND source pre-scaled to 110 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('sundial-celestial-03', 'Celestial Horizon Desk Sundial', '$4.99 / ₹424')">Order $4.99 / ₹424</a><button class="btn ghost" onclick="openImgModal('assets/sundial-celestial-03.png', 'Celestial Horizon Desk Sundial', '144.54×144.54×110.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="zen slate equatorial sundial sundial-zen-stone-04 sundials &amp; shadow lamps global,us,in,jp 3dprintable functional_physics stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/sundial-zen-stone-04.png" alt="Zen Slate Equatorial Sundial" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">151.11×151.11×115.0 mm</span></div>
+            <h3>Zen Slate Equatorial Sundial</h3>
+            <p>Zen Slate Equatorial Sundial — watertight 3D-printable STL + editable BLEND source pre-scaled to 115 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('sundial-zen-stone-04', 'Zen Slate Equatorial Sundial', '$4.99 / ₹424')">Order $4.99 / ₹424</a><button class="btn ghost" onclick="openImgModal('assets/sundial-zen-stone-04.png', 'Zen Slate Equatorial Sundial', '151.11×151.11×115.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="pocket windowsill solar clock sundial-mini-window-05 sundials &amp; shadow lamps global,us,in,jp 3dprintable functional_physics stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/sundial-mini-window-05.png" alt="Pocket Windowsill Solar Clock" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">111.69×111.69×85.0 mm</span></div>
+            <h3>Pocket Windowsill Solar Clock</h3>
+            <p>Pocket Windowsill Solar Clock — watertight 3D-printable STL + editable BLEND source pre-scaled to 85 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('sundial-mini-window-05', 'Pocket Windowsill Solar Clock', '$3.99 / ₹339')">Order $3.99 / ₹339</a><button class="btn ghost" onclick="openImgModal('assets/sundial-mini-window-05.png', 'Pocket Windowsill Solar Clock', '111.69×111.69×85.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="nordic lantern shadow led shade lamp-shadow-forest-02 sundials &amp; shadow lamps global,us,in,jp 3dprintable shadow_lamp stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/lamp-shadow-forest-02.png" alt="Nordic Lantern Shadow LED Shade" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">124.37×124.37×145.0 mm</span></div>
+            <h3>Nordic Lantern Shadow LED Shade</h3>
+            <p>Nordic Lantern Shadow LED Shade — watertight 3D-printable STL + editable BLEND source pre-scaled to 145 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('lamp-shadow-forest-02', 'Nordic Lantern Shadow LED Shade', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/lamp-shadow-forest-02.png', 'Nordic Lantern Shadow LED Shade', '124.37×124.37×145.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="copper fretwork tea-light lantern lamp-shadow-copper-03 sundials &amp; shadow lamps global,us,in,jp 3dprintable shadow_lamp stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/lamp-shadow-copper-03.png" alt="Copper Fretwork Tea-Light Lantern" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">118.37×118.37×138.0 mm</span></div>
+            <h3>Copper Fretwork Tea-Light Lantern</h3>
+            <p>Copper Fretwork Tea-Light Lantern — watertight 3D-printable STL + editable BLEND source pre-scaled to 138 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('lamp-shadow-copper-03', 'Copper Fretwork Tea-Light Lantern', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/lamp-shadow-copper-03.png', 'Copper Fretwork Tea-Light Lantern', '118.37×118.37×138.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="edison cage architectural bulb stand lamp-bulb-edison-02 sundials &amp; shadow lamps global,us,in,jp 3dprintable shadow_lamp stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/lamp-bulb-edison-02.png" alt="Edison Cage Architectural Bulb Stand" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">120.08×120.08×140.0 mm</span></div>
+            <h3>Edison Cage Architectural Bulb Stand</h3>
+            <p>Edison Cage Architectural Bulb Stand — watertight 3D-printable STL + editable BLEND source pre-scaled to 140 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('lamp-bulb-edison-02', 'Edison Cage Architectural Bulb Stand', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/lamp-bulb-edison-02.png', 'Edison Cage Architectural Bulb Stand', '120.08×120.08×140.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="zen lattice cool-led bulb holder lamp-bulb-zen-03 sundials &amp; shadow lamps global,us,in,jp 3dprintable shadow_lamp stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/lamp-bulb-zen-03.png" alt="Zen Lattice Cool-LED Bulb Holder" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">113.22×113.22×132.0 mm</span></div>
+            <h3>Zen Lattice Cool-LED Bulb Holder</h3>
+            <p>Zen Lattice Cool-LED Bulb Holder — watertight 3D-printable STL + editable BLEND source pre-scaled to 132 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('lamp-bulb-zen-03', 'Zen Lattice Cool-LED Bulb Holder', '$3.99 / ₹339')">Order $3.99 / ₹339</a><button class="btn ghost" onclick="openImgModal('assets/lamp-bulb-zen-03.png', 'Zen Lattice Cool-LED Bulb Holder', '113.22×113.22×132.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="lunar eclipse shadow pen caddy shadow-caddy-eclipse-02 sundials &amp; shadow lamps global,us,in,jp 3dprintable shadow_caddy stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/shadow-caddy-eclipse-02.png" alt="Lunar Eclipse Shadow Pen Caddy" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">137.27×137.27×96.0 mm</span></div>
+            <h3>Lunar Eclipse Shadow Pen Caddy</h3>
+            <p>Lunar Eclipse Shadow Pen Caddy — watertight 3D-printable STL + editable BLEND source pre-scaled to 96 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('shadow-caddy-eclipse-02', 'Lunar Eclipse Shadow Pen Caddy', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/shadow-caddy-eclipse-02.png', 'Lunar Eclipse Shadow Pen Caddy', '137.27×137.27×96.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Sundials &amp; Shadow Lamps" data-reg="GLOBAL,US,IN,JP" data-search="bronze sunburst shadow desk caddy shadow-caddy-bronze-03 sundials &amp; shadow lamps global,us,in,jp 3dprintable shadow_caddy stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/shadow-caddy-bronze-03.png" alt="Bronze Sunburst Shadow Desk Caddy" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Sundials &amp; Shadow Lamps</span><span class="dim">140.13×140.13×98.0 mm</span></div>
+            <h3>Bronze Sunburst Shadow Desk Caddy</h3>
+            <p>Bronze Sunburst Shadow Desk Caddy — watertight 3D-printable STL + editable BLEND source pre-scaled to 98 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('shadow-caddy-bronze-03', 'Bronze Sunburst Shadow Desk Caddy', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/shadow-caddy-bronze-03.png', 'Bronze Sunburst Shadow Desk Caddy', '140.13×140.13×98.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="matte black heavy-duty coat hook hook-apex-matte-02 desk gadgets &amp; hooks global,us,in,jp 3dprintable wall_hook stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/hook-apex-matte-02.png" alt="Matte Black Heavy-Duty Coat Hook" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">45.84×67.65×98.0 mm</span></div>
+            <h3>Matte Black Heavy-Duty Coat Hook</h3>
+            <p>Matte Black Heavy-Duty Coat Hook — watertight 3D-printable STL + editable BLEND source pre-scaled to 98 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('hook-apex-matte-02', 'Matte Black Heavy-Duty Coat Hook', '$1.99 / ₹169')">Order $1.99 / ₹169</a><button class="btn ghost" onclick="openImgModal('assets/hook-apex-matte-02.png', 'Matte Black Heavy-Duty Coat Hook', '45.84×67.65×98.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="forest brass entryway key hook hook-apex-forest-03 desk gadgets &amp; hooks global,us,in,jp 3dprintable wall_hook stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/hook-apex-forest-03.png" alt="Forest Brass Entryway Key Hook" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">43.03×63.51×92.0 mm</span></div>
+            <h3>Forest Brass Entryway Key Hook</h3>
+            <p>Forest Brass Entryway Key Hook — watertight 3D-printable STL + editable BLEND source pre-scaled to 92 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('hook-apex-forest-03', 'Forest Brass Entryway Key Hook', '$1.99 / ₹169')">Order $1.99 / ₹169</a><button class="btn ghost" onclick="openImgModal('assets/hook-apex-forest-03.png', 'Forest Brass Entryway Key Hook', '43.03×63.51×92.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="nordic slate backpack wall hook hook-apex-nordic-04 desk gadgets &amp; hooks global,us,in,jp 3dprintable wall_hook stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/hook-apex-nordic-04.png" alt="Nordic Slate Backpack Wall Hook" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">49.11×72.48×105.0 mm</span></div>
+            <h3>Nordic Slate Backpack Wall Hook</h3>
+            <p>Nordic Slate Backpack Wall Hook — watertight 3D-printable STL + editable BLEND source pre-scaled to 105 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('hook-apex-nordic-04', 'Nordic Slate Backpack Wall Hook', '$2.49 / ₹212')">Order $2.49 / ₹212</a><button class="btn ghost" onclick="openImgModal('assets/hook-apex-nordic-04.png', 'Nordic Slate Backpack Wall Hook', '49.11×72.48×105.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="desk edge headphone &amp; cable hook hook-apex-headphone-05 desk gadgets &amp; hooks global,us,in,jp 3dprintable wall_hook stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/hook-apex-headphone-05.png" alt="Desk Edge Headphone &amp; Cable Hook" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">44.9×66.27×96.0 mm</span></div>
+            <h3>Desk Edge Headphone &amp; Cable Hook</h3>
+            <p>Desk Edge Headphone &amp; Cable Hook — watertight 3D-printable STL + editable BLEND source pre-scaled to 96 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('hook-apex-headphone-05', 'Desk Edge Headphone &amp; Cable Hook', '$2.49 / ₹212')">Order $2.49 / ₹212</a><button class="btn ghost" onclick="openImgModal('assets/hook-apex-headphone-05.png', 'Desk Edge Headphone &amp; Cable Hook', '44.9×66.27×96.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="ergopro vertical charging phone stand stand-ergo-pro-02 desk gadgets &amp; hooks global,us,in,jp 3dprintable functional_gadget stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/stand-ergo-pro-02.png" alt="ErgoPro Vertical Charging Phone Stand" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">64.88×75.7×90.0 mm</span></div>
+            <h3>ErgoPro Vertical Charging Phone Stand</h3>
+            <p>ErgoPro Vertical Charging Phone Stand — watertight 3D-printable STL + editable BLEND source pre-scaled to 90 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('stand-ergo-pro-02', 'ErgoPro Vertical Charging Phone Stand', '$2.49 / ₹212')">Order $2.49 / ₹212</a><button class="btn ghost" onclick="openImgModal('assets/stand-ergo-pro-02.png', 'ErgoPro Vertical Charging Phone Stand', '64.88×75.7×90.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="ergowide tablet &amp; ipad desk stand stand-ergo-tablet-03 desk gadgets &amp; hooks global,us,in,jp 3dprintable functional_gadget stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/stand-ergo-tablet-03.png" alt="ErgoWide Tablet &amp; iPad Desk Stand" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">75.7×88.31×105.0 mm</span></div>
+            <h3>ErgoWide Tablet &amp; iPad Desk Stand</h3>
+            <p>ErgoWide Tablet &amp; iPad Desk Stand — watertight 3D-printable STL + editable BLEND source pre-scaled to 105 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('stand-ergo-tablet-03', 'ErgoWide Tablet &amp; iPad Desk Stand', '$2.99 / ₹254')">Order $2.99 / ₹254</a><button class="btn ghost" onclick="openImgModal('assets/stand-ergo-tablet-03.png', 'ErgoWide Tablet &amp; iPad Desk Stand', '75.7×88.31×105.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="minimal slate bedside phone dock stand-ergo-minimal-04 desk gadgets &amp; hooks global,us,in,jp 3dprintable functional_gadget stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/stand-ergo-minimal-04.png" alt="Minimal Slate Bedside Phone Dock" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">59.12×68.97×82.0 mm</span></div>
+            <h3>Minimal Slate Bedside Phone Dock</h3>
+            <p>Minimal Slate Bedside Phone Dock — watertight 3D-printable STL + editable BLEND source pre-scaled to 82 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('stand-ergo-minimal-04', 'Minimal Slate Bedside Phone Dock', '$1.99 / ₹169')">Order $1.99 / ₹169</a><button class="btn ghost" onclick="openImgModal('assets/stand-ergo-minimal-04.png', 'Minimal Slate Bedside Phone Dock', '59.12×68.97×82.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="stealth 4-slot usb-c cable comb clip-desk-4slot-02 desk gadgets &amp; hooks global,us,in,jp 3dprintable functional_gadget stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/clip-desk-4slot-02.png" alt="Stealth 4-Slot USB-C Cable Comb" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">55.88×16.47×20.0 mm</span></div>
+            <h3>Stealth 4-Slot USB-C Cable Comb</h3>
+            <p>Stealth 4-Slot USB-C Cable Comb — watertight 3D-printable STL + editable BLEND source pre-scaled to 20 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('clip-desk-4slot-02', 'Stealth 4-Slot USB-C Cable Comb', '$1.99 / ₹169')">Order $1.99 / ₹169</a><button class="btn ghost" onclick="openImgModal('assets/clip-desk-4slot-02.png', 'Stealth 4-Slot USB-C Cable Comb', '55.88×16.47×20.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="studio orange 4-channel cord clip clip-desk-studio-03 desk gadgets &amp; hooks global,us,in,jp 3dprintable functional_gadget stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/clip-desk-studio-03.png" alt="Studio Orange 4-Channel Cord Clip" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">61.47×18.12×22.0 mm</span></div>
+            <h3>Studio Orange 4-Channel Cord Clip</h3>
+            <p>Studio Orange 4-Channel Cord Clip — watertight 3D-printable STL + editable BLEND source pre-scaled to 22 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('clip-desk-studio-03', 'Studio Orange 4-Channel Cord Clip', '$1.99 / ₹169')">Order $1.99 / ₹169</a><button class="btn ghost" onclick="openImgModal('assets/clip-desk-studio-03.png', 'Studio Orange 4-Channel Cord Clip', '61.47×18.12×22.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Desk Gadgets &amp; Hooks" data-reg="GLOBAL,US,IN,JP" data-search="pro desk 4-slot braided cable anchor clip-desk-pro-04 desk gadgets &amp; hooks global,us,in,jp 3dprintable functional_gadget stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/clip-desk-pro-04.png" alt="Pro Desk 4-Slot Braided Cable Anchor" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Desk Gadgets &amp; Hooks</span><span class="dim">67.06×19.76×24.0 mm</span></div>
+            <h3>Pro Desk 4-Slot Braided Cable Anchor</h3>
+            <p>Pro Desk 4-Slot Braided Cable Anchor — watertight 3D-printable STL + editable BLEND source pre-scaled to 24 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('clip-desk-pro-04', 'Pro Desk 4-Slot Braided Cable Anchor', '$1.99 / ₹169')">Order $1.99 / ₹169</a><button class="btn ghost" onclick="openImgModal('assets/clip-desk-pro-04.png', 'Pro Desk 4-Slot Braided Cable Anchor', '67.06×19.76×24.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="titan-05 heavy mech guardian bot-titan-05 characters &amp; heroes global,us,in,jp 3dprintable sentinel stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/bot-titan-05.png" alt="Titan-05 Heavy Mech Guardian" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">49.21×56.5×98.0 mm</span></div>
+            <h3>Titan-05 Heavy Mech Guardian</h3>
+            <p>Titan-05 Heavy Mech Guardian — watertight 3D-printable STL + editable BLEND source pre-scaled to 98 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('bot-titan-05', 'Titan-05 Heavy Mech Guardian', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/bot-titan-05.png', 'Titan-05 Heavy Mech Guardian', '49.21×56.5×98.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="cyber-06 neon recon droid bot-cyber-06 characters &amp; heroes global,us,in,jp 3dprintable scout stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/bot-cyber-06.png" alt="Cyber-06 Neon Recon Droid" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">51.89×51.89×92.0 mm</span></div>
+            <h3>Cyber-06 Neon Recon Droid</h3>
+            <p>Cyber-06 Neon Recon Droid — watertight 3D-printable STL + editable BLEND source pre-scaled to 92 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('bot-cyber-06', 'Cyber-06 Neon Recon Droid', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/bot-cyber-06.png', 'Cyber-06 Neon Recon Droid', '51.89×51.89×92.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="kuro-07 mecha shogun chibi bot-shogun-07 characters &amp; heroes global,us,in,jp 3dprintable paladin stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/bot-shogun-07.png" alt="Kuro-07 Mecha Shogun Chibi" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">58.79×58.79×102.0 mm</span></div>
+            <h3>Kuro-07 Mecha Shogun Chibi</h3>
+            <p>Kuro-07 Mecha Shogun Chibi — watertight 3D-printable STL + editable BLEND source pre-scaled to 102 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('bot-shogun-07', 'Kuro-07 Mecha Shogun Chibi', '$5.49 / ₹467')">Order $5.49 / ₹467</a><button class="btn ghost" onclick="openImgModal('assets/bot-shogun-07.png', 'Kuro-07 Mecha Shogun Chibi', '58.79×58.79×102.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="luna-08 deep space explorer bot-lunar-08 characters &amp; heroes global,us,in,jp 3dprintable cosmonaut stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/bot-lunar-08.png" alt="Luna-08 Deep Space Explorer" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">45.0×51.67×90.0 mm</span></div>
+            <h3>Luna-08 Deep Space Explorer</h3>
+            <p>Luna-08 Deep Space Explorer — watertight 3D-printable STL + editable BLEND source pre-scaled to 90 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('bot-lunar-08', 'Luna-08 Deep Space Explorer', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/bot-lunar-08.png', 'Luna-08 Deep Space Explorer', '45.0×51.67×90.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="jade-09 forest sentinel bot bot-emerald-09 characters &amp; heroes global,us,in,jp 3dprintable sentinel stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/bot-emerald-09.png" alt="Jade-09 Forest Sentinel Bot" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">54.5×54.5×94.0 mm</span></div>
+            <h3>Jade-09 Forest Sentinel Bot</h3>
+            <p>Jade-09 Forest Sentinel Bot — watertight 3D-printable STL + editable BLEND source pre-scaled to 94 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('bot-emerald-09', 'Jade-09 Forest Sentinel Bot', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/bot-emerald-09.png', 'Jade-09 Forest Sentinel Bot', '54.5×54.5×94.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="nova-10 sky wing guardian bot-valkyrie-10 characters &amp; heroes global,us,in,jp 3dprintable paladin stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/bot-valkyrie-10.png" alt="Nova-10 Sky Wing Guardian" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">53.88×53.88×96.0 mm</span></div>
+            <h3>Nova-10 Sky Wing Guardian</h3>
+            <p>Nova-10 Sky Wing Guardian — watertight 3D-printable STL + editable BLEND source pre-scaled to 96 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('bot-valkyrie-10', 'Nova-10 Sky Wing Guardian', '$4.99 / ₹424')">Order $4.99 / ₹424</a><button class="btn ghost" onclick="openImgModal('assets/bot-valkyrie-10.png', 'Nova-10 Sky Wing Guardian', '53.88×53.88×96.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="ironcrest — original shield defender hero-aegis-02 characters &amp; heroes global,us,in,jp 3dprintable superhero_original stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/hero-aegis-02.png" alt="Ironcrest — Original Shield Defender" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">54.7×58.75×102.0 mm</span></div>
+            <h3>Ironcrest — Original Shield Defender</h3>
+            <p>Ironcrest — Original Shield Defender — watertight 3D-printable STL + editable BLEND source pre-scaled to 102 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('hero-aegis-02', 'Ironcrest — Original Shield Defender', '$5.49 / ₹467')">Order $5.49 / ₹467</a><button class="btn ghost" onclick="openImgModal('assets/hero-aegis-02.png', 'Ironcrest — Original Shield Defender', '54.7×58.75×102.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="solaris — original golden shield hero hero-solar-03 characters &amp; heroes global,us,in,jp 3dprintable superhero_original stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/hero-solar-03.png" alt="Solaris — Original Golden Shield Hero" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">60.05×60.05×104.0 mm</span></div>
+            <h3>Solaris — Original Golden Shield Hero</h3>
+            <p>Solaris — Original Golden Shield Hero — watertight 3D-printable STL + editable BLEND source pre-scaled to 104 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('hero-solar-03', 'Solaris — Original Golden Shield Hero', '$5.49 / ₹467')">Order $5.49 / ₹467</a><button class="btn ghost" onclick="openImgModal('assets/hero-solar-03.png', 'Solaris — Original Golden Shield Hero', '60.05×60.05×104.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="nightwatch — original stealth hero hero-shadow-04 characters &amp; heroes global,us,in,jp 3dprintable superhero_original stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/hero-shadow-04.png" alt="Nightwatch — Original Stealth Hero" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">57.7×57.7×100.0 mm</span></div>
+            <h3>Nightwatch — Original Stealth Hero</h3>
+            <p>Nightwatch — Original Stealth Hero — watertight 3D-printable STL + editable BLEND source pre-scaled to 100 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('hero-shadow-04', 'Nightwatch — Original Stealth Hero', '$5.49 / ₹467')">Order $5.49 / ₹467</a><button class="btn ghost" onclick="openImgModal('assets/hero-shadow-04.png', 'Nightwatch — Original Stealth Hero', '57.7×57.7×100.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="crimson vanguard — armored hero hero-crimson-05 characters &amp; heroes global,us,in,jp 3dprintable superhero_original stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/hero-crimson-05.png" alt="Crimson Vanguard — Armored Hero" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">53.26×57.2×102.0 mm</span></div>
+            <h3>Crimson Vanguard — Armored Hero</h3>
+            <p>Crimson Vanguard — Armored Hero — watertight 3D-printable STL + editable BLEND source pre-scaled to 102 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('hero-crimson-05', 'Crimson Vanguard — Armored Hero', '$5.49 / ₹467')">Order $5.49 / ₹467</a><button class="btn ghost" onclick="openImgModal('assets/hero-crimson-05.png', 'Crimson Vanguard — Armored Hero', '53.26×57.2×102.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="brasswork-11 clockwork automaton bot-steampunk-11 characters &amp; heroes global,us,in,jp 3dprintable paladin stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/bot-steampunk-11.png" alt="Brasswork-11 Clockwork Automaton" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">55.03×55.03×95.0 mm</span></div>
+            <h3>Brasswork-11 Clockwork Automaton</h3>
+            <p>Brasswork-11 Clockwork Automaton — watertight 3D-printable STL + editable BLEND source pre-scaled to 95 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('bot-steampunk-11', 'Brasswork-11 Clockwork Automaton', '$4.99 / ₹424')">Order $4.99 / ₹424</a><button class="btn ghost" onclick="openImgModal('assets/bot-steampunk-11.png', 'Brasswork-11 Clockwork Automaton', '55.03×55.03×95.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Characters &amp; Heroes" data-reg="GLOBAL,US,IN,JP" data-search="frost-12 polar research droid bot-arctic-12 characters &amp; heroes global,us,in,jp 3dprintable cosmonaut stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/bot-arctic-12.png" alt="Frost-12 Polar Research Droid" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Characters &amp; Heroes</span><span class="dim">52.86×52.86×92.0 mm</span></div>
+            <h3>Frost-12 Polar Research Droid</h3>
+            <p>Frost-12 Polar Research Droid — watertight 3D-printable STL + editable BLEND source pre-scaled to 92 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('bot-arctic-12', 'Frost-12 Polar Research Droid', '$4.49 / ₹382')">Order $4.49 / ₹382</a><button class="btn ghost" onclick="openImgModal('assets/bot-arctic-12.png', 'Frost-12 Polar Research Droid', '52.86×52.86×92.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Seasonal &amp; Trophies" data-reg="GLOBAL,US,IN,JP" data-search="champion star faceted desk trophy trophy-star-gold-02 seasonal &amp; trophies global,us,in,jp 3dprintable seasonal_newyear stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/trophy-star-gold-02.png" alt="Champion Star Faceted Desk Trophy" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Seasonal &amp; Trophies</span><span class="dim">73.51×46.53×95.0 mm</span></div>
+            <h3>Champion Star Faceted Desk Trophy</h3>
+            <p>Champion Star Faceted Desk Trophy — watertight 3D-printable STL + editable BLEND source pre-scaled to 95 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('trophy-star-gold-02', 'Champion Star Faceted Desk Trophy', '$3.49 / ₹297')">Order $3.49 / ₹297</a><button class="btn ghost" onclick="openImgModal('assets/trophy-star-gold-02.png', 'Champion Star Faceted Desk Trophy', '73.51×46.53×95.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Seasonal &amp; Trophies" data-reg="GLOBAL,US,IN,JP" data-search="creator milestone geometric award trophy-creator-03 seasonal &amp; trophies global,us,in,jp 3dprintable seasonal_newyear stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/trophy-creator-03.png" alt="Creator Milestone Geometric Award" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Seasonal &amp; Trophies</span><span class="dim">77.38×48.98×100.0 mm</span></div>
+            <h3>Creator Milestone Geometric Award</h3>
+            <p>Creator Milestone Geometric Award — watertight 3D-printable STL + editable BLEND source pre-scaled to 100 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('trophy-creator-03', 'Creator Milestone Geometric Award', '$3.99 / ₹339')">Order $3.99 / ₹339</a><button class="btn ghost" onclick="openImgModal('assets/trophy-creator-03.png', 'Creator Milestone Geometric Award', '77.38×48.98×100.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Seasonal &amp; Trophies" data-reg="GLOBAL,US,IN,JP" data-search="mvp esports geometric desk trophy trophy-gamer-04 seasonal &amp; trophies global,us,in,jp 3dprintable seasonal_newyear stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/trophy-gamer-04.png" alt="MVP Esports Geometric Desk Trophy" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Seasonal &amp; Trophies</span><span class="dim">74.29×47.02×96.0 mm</span></div>
+            <h3>MVP Esports Geometric Desk Trophy</h3>
+            <p>MVP Esports Geometric Desk Trophy — watertight 3D-printable STL + editable BLEND source pre-scaled to 96 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('trophy-gamer-04', 'MVP Esports Geometric Desk Trophy', '$3.49 / ₹297')">Order $3.49 / ₹297</a><button class="btn ghost" onclick="openImgModal('assets/trophy-gamer-04.png', 'MVP Esports Geometric Desk Trophy', '74.29×47.02×96.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Seasonal &amp; Trophies" data-reg="GLOBAL,US,IN,JP" data-search="cricket fan star championship plinth trophy-cricket-cup-05 seasonal &amp; trophies global,us,in,jp 3dprintable seasonal_newyear stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/trophy-cricket-cup-05.png" alt="Cricket Fan Star Championship Plinth" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Seasonal &amp; Trophies</span><span class="dim">78.93×49.96×102.0 mm</span></div>
+            <h3>Cricket Fan Star Championship Plinth</h3>
+            <p>Cricket Fan Star Championship Plinth — watertight 3D-printable STL + editable BLEND source pre-scaled to 102 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('trophy-cricket-cup-05', 'Cricket Fan Star Championship Plinth', '$3.99 / ₹339')">Order $3.99 / ₹339</a><button class="btn ghost" onclick="openImgModal('assets/trophy-cricket-cup-05.png', 'Cricket Fan Star Championship Plinth', '78.93×49.96×102.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Seasonal &amp; Trophies" data-reg="GLOBAL,US,IN,JP" data-search="festive gold star tabletop centerpiece trophy-diwali-star-06 seasonal &amp; trophies global,us,in,jp 3dprintable seasonal_newyear stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/trophy-diwali-star-06.png" alt="Festive Gold Star Tabletop Centerpiece" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Seasonal &amp; Trophies</span><span class="dim">71.19×45.06×92.0 mm</span></div>
+            <h3>Festive Gold Star Tabletop Centerpiece</h3>
+            <p>Festive Gold Star Tabletop Centerpiece — watertight 3D-printable STL + editable BLEND source pre-scaled to 92 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('trophy-diwali-star-06', 'Festive Gold Star Tabletop Centerpiece', '$3.49 / ₹297')">Order $3.49 / ₹297</a><button class="btn ghost" onclick="openImgModal('assets/trophy-diwali-star-06.png', 'Festive Gold Star Tabletop Centerpiece', '71.19×45.06×92.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Seasonal &amp; Trophies" data-reg="GLOBAL,US,IN,JP" data-search="2027 obsidian &amp; gold desk emblem trophy-2027-obsidian-07 seasonal &amp; trophies global,us,in,jp 3dprintable seasonal_newyear stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/trophy-2027-obsidian-07.png" alt="2027 Obsidian &amp; Gold Desk Emblem" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Seasonal &amp; Trophies</span><span class="dim">72.74×46.04×94.0 mm</span></div>
+            <h3>2027 Obsidian &amp; Gold Desk Emblem</h3>
+            <p>2027 Obsidian &amp; Gold Desk Emblem — watertight 3D-printable STL + editable BLEND source pre-scaled to 94 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('trophy-2027-obsidian-07', '2027 Obsidian &amp; Gold Desk Emblem', '$3.49 / ₹297')">Order $3.49 / ₹297</a><button class="btn ghost" onclick="openImgModal('assets/trophy-2027-obsidian-07.png', '2027 Obsidian &amp; Gold Desk Emblem', '72.74×46.04×94.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Seasonal &amp; Trophies" data-reg="GLOBAL,US,IN,JP" data-search="best teammate minimal desk award trophy-office-star-08 seasonal &amp; trophies global,us,in,jp 3dprintable seasonal_newyear stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/trophy-office-star-08.png" alt="Best Teammate Minimal Desk Award" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Seasonal &amp; Trophies</span><span class="dim">68.1×43.1×88.0 mm</span></div>
+            <h3>Best Teammate Minimal Desk Award</h3>
+            <p>Best Teammate Minimal Desk Award — watertight 3D-printable STL + editable BLEND source pre-scaled to 88 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('trophy-office-star-08', 'Best Teammate Minimal Desk Award', '$2.99 / ₹254')">Order $2.99 / ₹254</a><button class="btn ghost" onclick="openImgModal('assets/trophy-office-star-08.png', 'Best Teammate Minimal Desk Award', '68.1×43.1×88.0 mm')">Inspect</button></div>
+          </div>
+        </article>
+        <article class="card" data-cat="Seasonal &amp; Trophies" data-reg="GLOBAL,US,IN,JP" data-search="sakura gold geometric desk crest trophy-sakura-star-09 seasonal &amp; trophies global,us,in,jp 3dprintable seasonal_newyear stl blender deskdecor functional gift viral">
+          <div class="thumb"><img src="assets/trophy-sakura-star-09.png" alt="Sakura Gold Geometric Desk Crest" loading="lazy" /></div>
+          <div class="body">
+            <div class="meta-row"><span class="tag">Seasonal &amp; Trophies</span><span class="dim">69.64×44.08×90.0 mm</span></div>
+            <h3>Sakura Gold Geometric Desk Crest</h3>
+            <p>Sakura Gold Geometric Desk Crest — watertight 3D-printable STL + editable BLEND source pre-scaled to 90 mm with studio renders and ASSEMBLY_GUIDE.md.</p>
+            <div class="btns"><a class="btn order" href="#contact" onclick="prefillOrder('trophy-sakura-star-09', 'Sakura Gold Geometric Desk Crest', '$3.49 / ₹297')">Order $3.49 / ₹297</a><button class="btn ghost" onclick="openImgModal('assets/trophy-sakura-star-09.png', 'Sakura Gold Geometric Desk Crest', '69.64×44.08×90.0 mm')">Inspect</button></div>
+          </div>
+        </article></section>
+
+    <section class="contact-box" id="contact">
+      <h2 style="margin-top:0;">Direct Checkout Request &amp; Commercial Licensing</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:0;">Need an instant direct payment link (Gumroad / UPI / PayPal / custom multi-pack) or commercial 3D-print-farm rights? Message <strong>vinodnskandha@gmail.com</strong> directly:</p>
+      <form action="https://formsubmit.co/vinodnskandha@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New 3D Model Order / Lead — Vinod N 3D Studio" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email (for instant STL delivery)" required />
+        <input type="text" id="model-field" name="model" placeholder="Model ID, Bundle, or Custom Request" />
+        <textarea name="message" rows="3" placeholder="Tell us which models, print scale, or commercial license you need..."></textarea>
+        <button class="btn primary" type="submit">Send Direct Request ↗</button>
+      </form>
+    </section>
+
     <footer>
-      Designed by Vinod N (Vinod N 3D Studio) · Catalog updated 2026-12-30 · All STL meshes verified manifold before release.
+      <span>Designed by Vinod N (Vinod N 3D Studio) · Updated 2026-12-30</span>
+      <span><a href="#" onclick="resetPrivacy();return false;" style="color:var(--accent);">Privacy Preferences</a> · All meshes verified 0 non-manifold edges</span>
     </footer>
   </div>
+
+  <!-- Lightbox & Interactive 3D STL Viewer Modal -->
+  <div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div><strong id="m-title" style="font-size:15px;"></strong><div id="m-sub" style="font-size:12px;color:var(--muted);"></div></div>
+        <button class="btn ghost" onclick="closeModal()">Close</button>
+      </div>
+      <div id="m-body"></div>
+    </div>
+  </div>
+
+  <!-- First-Visit Privacy & Analytics Consent Banner -->
+  <div id="consent" class="consent">
+    <div style="font-size:13px;margin-bottom:10px;">
+      <strong>Privacy Notice:</strong> We use privacy-friendly analytics (GoatCounter / optional Google Analytics) to understand which 3D printable designs makers enjoy most. No personal data is sold.
+    </div>
+    <div class="btns" style="margin-top:0;">
+      <button class="btn primary" onclick="saveConsent('accepted')">Accept Analytics</button>
+      <button class="btn ghost" onclick="saveConsent('declined')">Essential Only</button>
+    </div>
+  </div>
+
+  <script>
+    const GA4_ID = "";
+    const GOAT_SITE = "vinod3dstudio";
+    let activeCat = 'ALL', activeReg = 'ALL';
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('theme-btn').textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+      localStorage.setItem('studio_theme', t);
+    }
+    function toggleTheme() {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+    applyTheme(localStorage.getItem('studio_theme') || 'dark');
+
+    function setCat(btn) {
+      btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); activeCat = btn.dataset.cat; applyFilters();
+    }
+    function setReg(btn) {
+      btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); activeReg = btn.dataset.reg; applyFilters();
+    }
+    function applyFilters() {
+      const q = (document.getElementById('search').value || '').toLowerCase().trim();
+      document.querySelectorAll('#catalog-grid .card').forEach(card => {
+        const okCat = activeCat === 'ALL' || card.dataset.cat === activeCat;
+        const okReg = activeReg === 'ALL' || (card.dataset.reg || '').split(',').includes(activeReg);
+        const okQ = !q || (card.dataset.search || '').includes(q);
+        card.style.display = (okCat && okReg && okQ) ? 'flex' : 'none';
+      });
+    }
+    function prefillOrder(id, name, price) {
+      const el = document.getElementById('model-field');
+      if (el) el.value = name + ' (' + id + ') — $' + price;
+    }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; document.getElementById('m-body').innerHTML = ''; }
+    function openImgModal(src, title, sub) {
+      document.getElementById('m-title').textContent = title;
+      document.getElementById('m-sub').textContent = 'Dimensions: ' + sub + ' · Watertight STL + BLEND';
+      document.getElementById('m-body').innerHTML = '<img src="' + src + '" style="width:100%;max-height:520px;object-fit:contain;border-radius:10px;background:#090c11;" />';
+      document.getElementById('modal').style.display = 'flex';
+    }
+    async function open3DViewer(stlUrl, title) {
+      document.getElementById('m-title').textContent = title + ' — Interactive 3D Preview';
+      document.getElementById('m-sub').textContent = 'Drag to rotate · Scroll to zoom · Live WebGL STL mesh';
+      document.getElementById('m-body').innerHTML = '<canvas id="viewer-canvas"></canvas>';
+      document.getElementById('modal').style.display = 'flex';
+      const [THREE, { STLLoader }, { OrbitControls }] = await Promise.all([
+        import('https://esm.sh/three@0.169.0'),
+        import('https://esm.sh/three@0.169.0/examples/jsm/loaders/STLLoader.js'),
+        import('https://esm.sh/three@0.169.0/examples/jsm/controls/OrbitControls.js')
+      ]);
+      const canvas = document.getElementById('viewer-canvas');
+      if (!canvas) return;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setSize(canvas.clientWidth, 440, false);
+      const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0f17);
+      const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / 440, 0.1, 2000);
+      camera.position.set(120, 100, 160);
+      const controls = new OrbitControls(camera, canvas); controls.enableDamping = true;
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      const dl = new THREE.DirectionalLight(0xffe6b3, 1.4); dl.position.set(120, 180, 140); scene.add(dl);
+      const dl2 = new THREE.DirectionalLight(0x7aa2f7, 0.8); dl2.position.set(-140, 60, -100); scene.add(dl2);
+      new STLLoader().load(stlUrl, geom => {
+        geom.computeVertexNormals(); geom.center();
+        const mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ color: 0xc8a45d, metalness: 0.35, roughness: 0.35 }));
+        mesh.rotation.x = -Math.PI / 2;
+        scene.add(mesh);
+        (function anim() { if (!document.getElementById('viewer-canvas')) return; requestAnimationFrame(anim); controls.update(); renderer.render(scene, camera); })();
+      });
+    }
+
+    function loadAnalytics() {
+      if (GA4_ID && !window.__gaLoaded) {
+        window.__gaLoaded = true;
+        const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID; document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', GA4_ID);
+      }
+      if (GOAT_SITE && !window.__goatLoaded) {
+        window.__goatLoaded = true;
+        const g = document.createElement('script'); g.async = true; g.src = '//gc.zgo.at/count.js'; g.setAttribute('data-goatcounter', 'https://' + GOAT_SITE + '.goatcounter.com/count'); document.head.appendChild(g);
+      }
+    }
+    function saveConsent(val) {
+      localStorage.setItem('studio_privacy_consent', val);
+      document.getElementById('consent').style.display = 'none';
+      if (val === 'accepted') loadAnalytics();
+    }
+    function resetPrivacy() { localStorage.removeItem('studio_privacy_consent'); document.getElementById('consent').style.display = 'block'; }
+    const prevConsent = localStorage.getItem('studio_privacy_consent');
+    if (!prevConsent) document.getElementById('consent').style.display = 'block';
+    else if (prevConsent === 'accepted') loadAnalytics();
+  </script>
 </body>
 </html>

@@ -1009,5 +1009,2705 @@
       "checks_passed": 15,
       "checks_total": 15
     }
+  },
+  {
+    "id": "pot-hex-emerald-02",
+    "name": "Emerald HexaBloom Self-Watering Planter",
+    "archetype": "hex_pot",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#2D6A4F",
+    "accent_hex": "#D4A373",
+    "dark_hex": "#1B262C",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "hex_pedestal",
+    "seed": 500,
+    "tags": [
+      "3dprintable",
+      "hex_pot",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Emerald HexaBloom Self-Watering Planter \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 92 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:43:05.082801+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 106.77,
+        "y": 106.06,
+        "z": 92.0
+      },
+      "vertices": 1008,
+      "triangles": 1968,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 611.97,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "pot-hex-terracotta-03",
+    "name": "Terracotta HexaBloom Desk Pot",
+    "archetype": "hex_pot",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 88.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#B55D3C",
+    "accent_hex": "#E9C46A",
+    "dark_hex": "#2B2D42",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "round_pedestal",
+    "seed": 501,
+    "tags": [
+      "3dprintable",
+      "hex_pot",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Terracotta HexaBloom Desk Pot \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 88 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:43:10.493106+00:00",
+    "qa": {
+      "target_height_mm": 88.0,
+      "dimensions_mm": {
+        "x": 102.13,
+        "y": 101.45,
+        "z": 88.0
+      },
+      "vertices": 1008,
+      "triangles": 1968,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 535.57,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "pot-hex-obsidian-04",
+    "name": "Obsidian Gold Hex Desk Planter",
+    "archetype": "hex_pot",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 95.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#222831",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#16191F",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "oct_pedestal",
+    "seed": 502,
+    "tags": [
+      "3dprintable",
+      "hex_pot",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Obsidian Gold Hex Desk Planter \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 95 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:43:15.916306+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 110.25,
+        "y": 109.51,
+        "z": 95.0
+      },
+      "vertices": 1008,
+      "triangles": 1968,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 673.81,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "pot-hex-arctic-05",
+    "name": "Arctic White Hex Succulent Pot",
+    "archetype": "hex_pot",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 85.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#E5E9F0",
+    "accent_hex": "#5E81AC",
+    "dark_hex": "#2E3440",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "hex_pedestal",
+    "seed": 503,
+    "tags": [
+      "3dprintable",
+      "hex_pot",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Arctic White Hex Succulent Pot \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 85 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:43:21.661212+00:00",
+    "qa": {
+      "target_height_mm": 85.0,
+      "dimensions_mm": {
+        "x": 98.65,
+        "y": 97.99,
+        "z": 85.0
+      },
+      "vertices": 1008,
+      "triangles": 1968,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 482.64,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "pot-spiral-coral-02",
+    "name": "Coral HelixTwist Pen & Plant Pot",
+    "archetype": "spiral_pot",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 105.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#E07A5F",
+    "accent_hex": "#F2CC8F",
+    "dark_hex": "#2B2D42",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "round_pedestal",
+    "seed": 504,
+    "tags": [
+      "3dprintable",
+      "spiral_pot",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Coral HelixTwist Pen & Plant Pot \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 105 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:43:27.844859+00:00",
+    "qa": {
+      "target_height_mm": 105.0,
+      "dimensions_mm": {
+        "x": 96.64,
+        "y": 95.64,
+        "z": 105.0
+      },
+      "vertices": 2116,
+      "triangles": 4176,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 779.42,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "pot-spiral-sage-03",
+    "name": "Sage Zen HelixTwist Desk Pot",
+    "archetype": "spiral_pot",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 98.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#52796F",
+    "accent_hex": "#CAD2C5",
+    "dark_hex": "#2F3E46",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "oct_pedestal",
+    "seed": 505,
+    "tags": [
+      "3dprintable",
+      "spiral_pot",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Sage Zen HelixTwist Desk Pot \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 98 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:43:34.028003+00:00",
+    "qa": {
+      "target_height_mm": 98.0,
+      "dimensions_mm": {
+        "x": 90.2,
+        "y": 89.27,
+        "z": 98.0
+      },
+      "vertices": 2116,
+      "triangles": 4176,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 633.7,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "pot-spiral-cobalt-04",
+    "name": "Cobalt HelixTwist Ribbed Cup",
+    "archetype": "spiral_pot",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 102.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#2B4C7E",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#1C2331",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "hex_pedestal",
+    "seed": 506,
+    "tags": [
+      "3dprintable",
+      "spiral_pot",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Cobalt HelixTwist Ribbed Cup \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 102 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:43:40.286616+00:00",
+    "qa": {
+      "target_height_mm": 102.0,
+      "dimensions_mm": {
+        "x": 93.88,
+        "y": 92.91,
+        "z": 102.0
+      },
+      "vertices": 2116,
+      "triangles": 4176,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 714.51,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "pot-spiral-charcoal-05",
+    "name": "Charcoal Brass HelixTwist Planter",
+    "archetype": "spiral_pot",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 110.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#2F3542",
+    "accent_hex": "#DDA15E",
+    "dark_hex": "#1E222B",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "round_pedestal",
+    "seed": 507,
+    "tags": [
+      "3dprintable",
+      "spiral_pot",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Charcoal Brass HelixTwist Planter \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 110 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:43:46.567063+00:00",
+    "qa": {
+      "target_height_mm": 110.0,
+      "dimensions_mm": {
+        "x": 101.24,
+        "y": 100.2,
+        "z": 110.0
+      },
+      "vertices": 2116,
+      "triangles": 4176,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 896.16,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "planter-fluted-sand-02",
+    "name": "Sandstone Fluted Desk Planter",
+    "archetype": "home_planter",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 84.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#D5C3AA",
+    "accent_hex": "#8C5E3C",
+    "dark_hex": "#2E2A27",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "oct_pedestal",
+    "seed": 508,
+    "tags": [
+      "3dprintable",
+      "home_planter",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Sandstone Fluted Desk Planter \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 84 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:43:52.738525+00:00",
+    "qa": {
+      "target_height_mm": 84.0,
+      "dimensions_mm": {
+        "x": 97.9,
+        "y": 97.9,
+        "z": 84.0
+      },
+      "vertices": 3024,
+      "triangles": 5956,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 636.61,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "planter-fluted-slate-03",
+    "name": "Slate Minimal Fluted Succulent Pot",
+    "archetype": "home_planter",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 86.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#4A5568",
+    "accent_hex": "#ECC94B",
+    "dark_hex": "#1A202C",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "hex_pedestal",
+    "seed": 509,
+    "tags": [
+      "3dprintable",
+      "home_planter",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Slate Minimal Fluted Succulent Pot \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 86 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:43:58.746869+00:00",
+    "qa": {
+      "target_height_mm": 86.0,
+      "dimensions_mm": {
+        "x": 100.23,
+        "y": 100.23,
+        "z": 86.0
+      },
+      "vertices": 3024,
+      "triangles": 5956,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 683.18,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "sundial-brass-garden-02",
+    "name": "Meridian Brass-Style Garden Sundial",
+    "archetype": "functional_physics",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 120.0,
+    "benchmark_price_usd": 5.99,
+    "price_usd": 5.49,
+    "primary_hex": "#2C3E50",
+    "accent_hex": "#F1C40F",
+    "dark_hex": "#1A252F",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "round_pedestal",
+    "seed": 510,
+    "tags": [
+      "3dprintable",
+      "functional_physics",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Meridian Brass-Style Garden Sundial \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 120 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:03.708710+00:00",
+    "qa": {
+      "target_height_mm": 120.0,
+      "dimensions_mm": {
+        "x": 157.68,
+        "y": 157.68,
+        "z": 120.0
+      },
+      "vertices": 1576,
+      "triangles": 3080,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 558.05,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "sundial-celestial-03",
+    "name": "Celestial Horizon Desk Sundial",
+    "archetype": "functional_physics",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 110.0,
+    "benchmark_price_usd": 5.49,
+    "price_usd": 4.99,
+    "primary_hex": "#1F3A5F",
+    "accent_hex": "#E8B931",
+    "dark_hex": "#141B24",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "oct_pedestal",
+    "seed": 511,
+    "tags": [
+      "3dprintable",
+      "functional_physics",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Celestial Horizon Desk Sundial \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 110 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:08.735056+00:00",
+    "qa": {
+      "target_height_mm": 110.0,
+      "dimensions_mm": {
+        "x": 144.54,
+        "y": 144.54,
+        "z": 110.0
+      },
+      "vertices": 1576,
+      "triangles": 3080,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 429.84,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "sundial-zen-stone-04",
+    "name": "Zen Slate Equatorial Sundial",
+    "archetype": "functional_physics",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 115.0,
+    "benchmark_price_usd": 5.49,
+    "price_usd": 4.99,
+    "primary_hex": "#3E4C59",
+    "accent_hex": "#D9A441",
+    "dark_hex": "#1F2933",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "hex_pedestal",
+    "seed": 512,
+    "tags": [
+      "3dprintable",
+      "functional_physics",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Zen Slate Equatorial Sundial \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 115 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:13.794855+00:00",
+    "qa": {
+      "target_height_mm": 115.0,
+      "dimensions_mm": {
+        "x": 151.11,
+        "y": 151.11,
+        "z": 115.0
+      },
+      "vertices": 1576,
+      "triangles": 3080,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 491.16,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "sundial-mini-window-05",
+    "name": "Pocket Windowsill Solar Clock",
+    "archetype": "functional_physics",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 85.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#354F52",
+    "accent_hex": "#E9C46A",
+    "dark_hex": "#1B262C",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "round_pedestal",
+    "seed": 513,
+    "tags": [
+      "3dprintable",
+      "functional_physics",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Pocket Windowsill Solar Clock \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 85 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:18.607863+00:00",
+    "qa": {
+      "target_height_mm": 85.0,
+      "dimensions_mm": {
+        "x": 111.69,
+        "y": 111.69,
+        "z": 85.0
+      },
+      "vertices": 1576,
+      "triangles": 3080,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 198.33,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-shadow-forest-02",
+    "name": "Nordic Lantern Shadow LED Shade",
+    "archetype": "shadow_lamp",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 145.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#1B263B",
+    "accent_hex": "#F4A261",
+    "dark_hex": "#0D1B2A",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "oct_pedestal",
+    "seed": 514,
+    "tags": [
+      "3dprintable",
+      "shadow_lamp",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Nordic Lantern Shadow LED Shade \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 145 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:24.295692+00:00",
+    "qa": {
+      "target_height_mm": 145.0,
+      "dimensions_mm": {
+        "x": 124.37,
+        "y": 124.37,
+        "z": 145.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 512.46,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-shadow-copper-03",
+    "name": "Copper Fretwork Tea-Light Lantern",
+    "archetype": "shadow_lamp",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 138.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#3D2C2E",
+    "accent_hex": "#E09F3E",
+    "dark_hex": "#1D1A1C",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "hex_pedestal",
+    "seed": 515,
+    "tags": [
+      "3dprintable",
+      "shadow_lamp",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Copper Fretwork Tea-Light Lantern \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 138 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:30.051069+00:00",
+    "qa": {
+      "target_height_mm": 138.0,
+      "dimensions_mm": {
+        "x": 118.37,
+        "y": 118.37,
+        "z": 138.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 441.77,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-bulb-edison-02",
+    "name": "Edison Cage Architectural Bulb Stand",
+    "archetype": "shadow_lamp",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 140.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#22272E",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#161B22",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "round_pedestal",
+    "seed": 516,
+    "tags": [
+      "3dprintable",
+      "shadow_lamp",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Edison Cage Architectural Bulb Stand \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 140 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:36.073525+00:00",
+    "qa": {
+      "target_height_mm": 140.0,
+      "dimensions_mm": {
+        "x": 120.08,
+        "y": 120.08,
+        "z": 140.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 461.26,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "lamp-bulb-zen-03",
+    "name": "Zen Lattice Cool-LED Bulb Holder",
+    "archetype": "shadow_lamp",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 132.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#2F3E46",
+    "accent_hex": "#DDA15E",
+    "dark_hex": "#1B2428",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "oct_pedestal",
+    "seed": 517,
+    "tags": [
+      "3dprintable",
+      "shadow_lamp",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Zen Lattice Cool-LED Bulb Holder \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 132 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:43.255906+00:00",
+    "qa": {
+      "target_height_mm": 132.0,
+      "dimensions_mm": {
+        "x": 113.22,
+        "y": 113.22,
+        "z": 132.0
+      },
+      "vertices": 1936,
+      "triangles": 3756,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 386.62,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "shadow-caddy-eclipse-02",
+    "name": "Lunar Eclipse Shadow Pen Caddy",
+    "archetype": "shadow_caddy",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 96.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#1E293B",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#0F172A",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "hex_pedestal",
+    "seed": 518,
+    "tags": [
+      "3dprintable",
+      "shadow_caddy",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Lunar Eclipse Shadow Pen Caddy \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 96 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:48.608465+00:00",
+    "qa": {
+      "target_height_mm": 96.0,
+      "dimensions_mm": {
+        "x": 137.27,
+        "y": 137.27,
+        "z": 96.0
+      },
+      "vertices": 1424,
+      "triangles": 2788,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 448.72,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "shadow-caddy-bronze-03",
+    "name": "Bronze Sunburst Shadow Desk Caddy",
+    "archetype": "shadow_caddy",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 98.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#3B2F2F",
+    "accent_hex": "#D99B26",
+    "dark_hex": "#1F1A1A",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "round_pedestal",
+    "seed": 519,
+    "tags": [
+      "3dprintable",
+      "shadow_caddy",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Bronze Sunburst Shadow Desk Caddy \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 98 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:54.033233+00:00",
+    "qa": {
+      "target_height_mm": 98.0,
+      "dimensions_mm": {
+        "x": 140.13,
+        "y": 140.13,
+        "z": 98.0
+      },
+      "vertices": 1424,
+      "triangles": 2788,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 477.35,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "hook-apex-matte-02",
+    "name": "Matte Black Heavy-Duty Coat Hook",
+    "archetype": "wall_hook",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 98.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#20252C",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#121519",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "oct_pedestal",
+    "seed": 520,
+    "tags": [
+      "3dprintable",
+      "wall_hook",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Matte Black Heavy-Duty Coat Hook \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 98 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:44:59.025817+00:00",
+    "qa": {
+      "target_height_mm": 98.0,
+      "dimensions_mm": {
+        "x": 45.84,
+        "y": 67.65,
+        "z": 98.0
+      },
+      "vertices": 994,
+      "triangles": 1956,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 90.18,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "hook-apex-forest-03",
+    "name": "Forest Brass Entryway Key Hook",
+    "archetype": "wall_hook",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#2F5249",
+    "accent_hex": "#DDA15E",
+    "dark_hex": "#1A2B26",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "hex_pedestal",
+    "seed": 521,
+    "tags": [
+      "3dprintable",
+      "wall_hook",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Forest Brass Entryway Key Hook \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 92 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:04.122792+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 43.03,
+        "y": 63.51,
+        "z": 92.0
+      },
+      "vertices": 994,
+      "triangles": 1956,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 74.61,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "hook-apex-nordic-04",
+    "name": "Nordic Slate Backpack Wall Hook",
+    "archetype": "wall_hook",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 105.0,
+    "benchmark_price_usd": 2.99,
+    "price_usd": 2.49,
+    "primary_hex": "#475569",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1E293B",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "round_pedestal",
+    "seed": 522,
+    "tags": [
+      "3dprintable",
+      "wall_hook",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Nordic Slate Backpack Wall Hook \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 105 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:09.400279+00:00",
+    "qa": {
+      "target_height_mm": 105.0,
+      "dimensions_mm": {
+        "x": 49.11,
+        "y": 72.48,
+        "z": 105.0
+      },
+      "vertices": 994,
+      "triangles": 1956,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 110.91,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "hook-apex-headphone-05",
+    "name": "Desk Edge Headphone & Cable Hook",
+    "archetype": "wall_hook",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 96.0,
+    "benchmark_price_usd": 2.99,
+    "price_usd": 2.49,
+    "primary_hex": "#2B3A4A",
+    "accent_hex": "#E05A47",
+    "dark_hex": "#161E27",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "oct_pedestal",
+    "seed": 523,
+    "tags": [
+      "3dprintable",
+      "wall_hook",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Desk Edge Headphone & Cable Hook \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 96 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:14.312238+00:00",
+    "qa": {
+      "target_height_mm": 96.0,
+      "dimensions_mm": {
+        "x": 44.9,
+        "y": 66.27,
+        "z": 96.0
+      },
+      "vertices": 994,
+      "triangles": 1956,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 84.77,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "stand-ergo-pro-02",
+    "name": "ErgoPro Vertical Charging Phone Stand",
+    "archetype": "functional_gadget",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 2.99,
+    "price_usd": 2.49,
+    "primary_hex": "#1F2937",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#111827",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "hex_pedestal",
+    "seed": 524,
+    "tags": [
+      "3dprintable",
+      "functional_gadget",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "ErgoPro Vertical Charging Phone Stand \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 90 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:19.852836+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 64.88,
+        "y": 75.7,
+        "z": 90.0
+      },
+      "vertices": 744,
+      "triangles": 1452,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 143.6,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "stand-ergo-tablet-03",
+    "name": "ErgoWide Tablet & iPad Desk Stand",
+    "archetype": "functional_gadget",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 105.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#2E3440",
+    "accent_hex": "#E6A13C",
+    "dark_hex": "#1A1E26",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "round_pedestal",
+    "seed": 525,
+    "tags": [
+      "3dprintable",
+      "functional_gadget",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "ErgoWide Tablet & iPad Desk Stand \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 105 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:25.105849+00:00",
+    "qa": {
+      "target_height_mm": 105.0,
+      "dimensions_mm": {
+        "x": 75.7,
+        "y": 88.31,
+        "z": 105.0
+      },
+      "vertices": 744,
+      "triangles": 1452,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 228.03,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "stand-ergo-minimal-04",
+    "name": "Minimal Slate Bedside Phone Dock",
+    "archetype": "functional_gadget",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 82.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#334155",
+    "accent_hex": "#F97316",
+    "dark_hex": "#0F172A",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "oct_pedestal",
+    "seed": 526,
+    "tags": [
+      "3dprintable",
+      "functional_gadget",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Minimal Slate Bedside Phone Dock \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 82 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:30.839098+00:00",
+    "qa": {
+      "target_height_mm": 82.0,
+      "dimensions_mm": {
+        "x": 59.12,
+        "y": 68.97,
+        "z": 82.0
+      },
+      "vertices": 744,
+      "triangles": 1452,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 108.61,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "clip-desk-4slot-02",
+    "name": "Stealth 4-Slot USB-C Cable Comb",
+    "archetype": "functional_gadget",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 20.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#1E222B",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#111318",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "hex_pedestal",
+    "seed": 527,
+    "tags": [
+      "3dprintable",
+      "functional_gadget",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Stealth 4-Slot USB-C Cable Comb \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 20 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:35.825457+00:00",
+    "qa": {
+      "target_height_mm": 20.0,
+      "dimensions_mm": {
+        "x": 55.88,
+        "y": 16.47,
+        "z": 20.0
+      },
+      "vertices": 1112,
+      "triangles": 2176,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 12.39,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "clip-desk-studio-03",
+    "name": "Studio Orange 4-Channel Cord Clip",
+    "archetype": "functional_gadget",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 22.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#2B2D42",
+    "accent_hex": "#EF6C35",
+    "dark_hex": "#1A1B26",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "round_pedestal",
+    "seed": 528,
+    "tags": [
+      "3dprintable",
+      "functional_gadget",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Studio Orange 4-Channel Cord Clip \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 22 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:41.442131+00:00",
+    "qa": {
+      "target_height_mm": 22.0,
+      "dimensions_mm": {
+        "x": 61.47,
+        "y": 18.12,
+        "z": 22.0
+      },
+      "vertices": 1112,
+      "triangles": 2176,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 16.48,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "clip-desk-pro-04",
+    "name": "Pro Desk 4-Slot Braided Cable Anchor",
+    "archetype": "functional_gadget",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 24.0,
+    "benchmark_price_usd": 2.49,
+    "price_usd": 1.99,
+    "primary_hex": "#2D3748",
+    "accent_hex": "#48BB78",
+    "dark_hex": "#1A202C",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "oct_pedestal",
+    "seed": 529,
+    "tags": [
+      "3dprintable",
+      "functional_gadget",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Pro Desk 4-Slot Braided Cable Anchor \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 24 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:46.914022+00:00",
+    "qa": {
+      "target_height_mm": 24.0,
+      "dimensions_mm": {
+        "x": 67.06,
+        "y": 19.76,
+        "z": 24.0
+      },
+      "vertices": 1112,
+      "triangles": 2176,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 21.4,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bot-titan-05",
+    "name": "Titan-05 Heavy Mech Guardian",
+    "archetype": "sentinel",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 98.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#3A4F66",
+    "accent_hex": "#E05A47",
+    "dark_hex": "#1E232A",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "hex_pedestal",
+    "seed": 530,
+    "tags": [
+      "3dprintable",
+      "sentinel",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Titan-05 Heavy Mech Guardian \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 98 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:52.317576+00:00",
+    "qa": {
+      "target_height_mm": 98.0,
+      "dimensions_mm": {
+        "x": 49.21,
+        "y": 56.5,
+        "z": 98.0
+      },
+      "vertices": 9736,
+      "triangles": 19108,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 70.88,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bot-cyber-06",
+    "name": "Cyber-06 Neon Recon Droid",
+    "archetype": "scout",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#1D3557",
+    "accent_hex": "#00B4D8",
+    "dark_hex": "#141B24",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "round_pedestal",
+    "seed": 531,
+    "tags": [
+      "3dprintable",
+      "scout",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Cyber-06 Neon Recon Droid \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 92 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:45:57.751315+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 51.89,
+        "y": 51.89,
+        "z": 92.0
+      },
+      "vertices": 11014,
+      "triangles": 21652,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 57.77,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bot-shogun-07",
+    "name": "Kuro-07 Mecha Shogun Chibi",
+    "archetype": "paladin",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 102.0,
+    "benchmark_price_usd": 5.99,
+    "price_usd": 5.49,
+    "primary_hex": "#7F1D1D",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#1C1917",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "oct_pedestal",
+    "seed": 532,
+    "tags": [
+      "3dprintable",
+      "paladin",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Kuro-07 Mecha Shogun Chibi \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 102 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:46:03.533438+00:00",
+    "qa": {
+      "target_height_mm": 102.0,
+      "dimensions_mm": {
+        "x": 58.79,
+        "y": 58.79,
+        "z": 102.0
+      },
+      "vertices": 10182,
+      "triangles": 19992,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 81.48,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bot-lunar-08",
+    "name": "Luna-08 Deep Space Explorer",
+    "archetype": "cosmonaut",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#CBD5E1",
+    "accent_hex": "#2563EB",
+    "dark_hex": "#1E293B",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "hex_pedestal",
+    "seed": 533,
+    "tags": [
+      "3dprintable",
+      "cosmonaut",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Luna-08 Deep Space Explorer \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 90 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:46:08.932698+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 45.0,
+        "y": 51.67,
+        "z": 90.0
+      },
+      "vertices": 10092,
+      "triangles": 19816,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 54.61,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bot-emerald-09",
+    "name": "Jade-09 Forest Sentinel Bot",
+    "archetype": "sentinel",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 94.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#2D6A4F",
+    "accent_hex": "#F4A261",
+    "dark_hex": "#1B262C",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "round_pedestal",
+    "seed": 534,
+    "tags": [
+      "3dprintable",
+      "sentinel",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Jade-09 Forest Sentinel Bot \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 94 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:46:14.490190+00:00",
+    "qa": {
+      "target_height_mm": 94.0,
+      "dimensions_mm": {
+        "x": 54.5,
+        "y": 54.5,
+        "z": 94.0
+      },
+      "vertices": 10692,
+      "triangles": 21004,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.98,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bot-valkyrie-10",
+    "name": "Nova-10 Sky Wing Guardian",
+    "archetype": "paladin",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 96.0,
+    "benchmark_price_usd": 5.49,
+    "price_usd": 4.99,
+    "primary_hex": "#4338CA",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#1E1B4B",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "oct_pedestal",
+    "seed": 535,
+    "tags": [
+      "3dprintable",
+      "paladin",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Nova-10 Sky Wing Guardian \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 96 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:46:19.899442+00:00",
+    "qa": {
+      "target_height_mm": 96.0,
+      "dimensions_mm": {
+        "x": 53.88,
+        "y": 53.88,
+        "z": 96.0
+      },
+      "vertices": 10142,
+      "triangles": 19924,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 63.72,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "hero-aegis-02",
+    "name": "Ironcrest \u2014 Original Shield Defender",
+    "archetype": "superhero_original",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 102.0,
+    "benchmark_price_usd": 5.99,
+    "price_usd": 5.49,
+    "primary_hex": "#1E3A8A",
+    "accent_hex": "#DC2626",
+    "dark_hex": "#172554",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "hex_pedestal",
+    "seed": 536,
+    "tags": [
+      "3dprintable",
+      "superhero_original",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Ironcrest \u2014 Original Shield Defender \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 102 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:46:25.642247+00:00",
+    "qa": {
+      "target_height_mm": 102.0,
+      "dimensions_mm": {
+        "x": 54.7,
+        "y": 58.75,
+        "z": 102.0
+      },
+      "vertices": 10744,
+      "triangles": 21100,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 82.25,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "hero-solar-03",
+    "name": "Solaris \u2014 Original Golden Shield Hero",
+    "archetype": "superhero_original",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 104.0,
+    "benchmark_price_usd": 5.99,
+    "price_usd": 5.49,
+    "primary_hex": "#92400E",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#292524",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "round_pedestal",
+    "seed": 537,
+    "tags": [
+      "3dprintable",
+      "superhero_original",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Solaris \u2014 Original Golden Shield Hero \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 104 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:46:31.371643+00:00",
+    "qa": {
+      "target_height_mm": 104.0,
+      "dimensions_mm": {
+        "x": 60.05,
+        "y": 60.05,
+        "z": 104.0
+      },
+      "vertices": 11694,
+      "triangles": 22988,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 91.65,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "hero-shadow-04",
+    "name": "Nightwatch \u2014 Original Stealth Hero",
+    "archetype": "superhero_original",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 100.0,
+    "benchmark_price_usd": 5.99,
+    "price_usd": 5.49,
+    "primary_hex": "#1F2937",
+    "accent_hex": "#10B981",
+    "dark_hex": "#111827",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "oct_pedestal",
+    "seed": 538,
+    "tags": [
+      "3dprintable",
+      "superhero_original",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Nightwatch \u2014 Original Stealth Hero \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 100 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:46:37.057037+00:00",
+    "qa": {
+      "target_height_mm": 100.0,
+      "dimensions_mm": {
+        "x": 57.7,
+        "y": 57.7,
+        "z": 100.0
+      },
+      "vertices": 10466,
+      "triangles": 20552,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 79.6,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "hero-crimson-05",
+    "name": "Crimson Vanguard \u2014 Armored Hero",
+    "archetype": "superhero_original",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 102.0,
+    "benchmark_price_usd": 5.99,
+    "price_usd": 5.49,
+    "primary_hex": "#991B1B",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1F242D",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "hex_pedestal",
+    "seed": 539,
+    "tags": [
+      "3dprintable",
+      "superhero_original",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Crimson Vanguard \u2014 Armored Hero \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 102 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:46:42.967363+00:00",
+    "qa": {
+      "target_height_mm": 102.0,
+      "dimensions_mm": {
+        "x": 53.26,
+        "y": 57.2,
+        "z": 102.0
+      },
+      "vertices": 10704,
+      "triangles": 21032,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 77.14,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bot-steampunk-11",
+    "name": "Brasswork-11 Clockwork Automaton",
+    "archetype": "paladin",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 95.0,
+    "benchmark_price_usd": 5.49,
+    "price_usd": 4.99,
+    "primary_hex": "#6B4226",
+    "accent_hex": "#D4A373",
+    "dark_hex": "#2B1E16",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "round_pedestal",
+    "seed": 540,
+    "tags": [
+      "3dprintable",
+      "paladin",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Brasswork-11 Clockwork Automaton \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 95 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:46:48.683737+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 55.03,
+        "y": 55.03,
+        "z": 95.0
+      },
+      "vertices": 11054,
+      "triangles": 21720,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 67.84,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bot-arctic-12",
+    "name": "Frost-12 Polar Research Droid",
+    "archetype": "cosmonaut",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#E2E8F0",
+    "accent_hex": "#0EA5E9",
+    "dark_hex": "#1E293B",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "oct_pedestal",
+    "seed": 541,
+    "tags": [
+      "3dprintable",
+      "cosmonaut",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Frost-12 Polar Research Droid \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 92 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:46:54.126203+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 52.86,
+        "y": 52.86,
+        "z": 92.0
+      },
+      "vertices": 10176,
+      "triangles": 19984,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 59.7,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "trophy-star-gold-02",
+    "name": "Champion Star Faceted Desk Trophy",
+    "archetype": "seasonal_newyear",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 95.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#1E293B",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#0F172A",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "hex_pedestal",
+    "seed": 542,
+    "tags": [
+      "3dprintable",
+      "seasonal_newyear",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Champion Star Faceted Desk Trophy \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 95 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:47:00.077013+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 73.51,
+        "y": 46.53,
+        "z": 95.0
+      },
+      "vertices": 682,
+      "triangles": 1332,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 96.18,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "trophy-creator-03",
+    "name": "Creator Milestone Geometric Award",
+    "archetype": "seasonal_newyear",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 100.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#312E81",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#1E1B4B",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "round_pedestal",
+    "seed": 543,
+    "tags": [
+      "3dprintable",
+      "seasonal_newyear",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Creator Milestone Geometric Award \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 100 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:47:05.696231+00:00",
+    "qa": {
+      "target_height_mm": 100.0,
+      "dimensions_mm": {
+        "x": 77.38,
+        "y": 48.98,
+        "z": 100.0
+      },
+      "vertices": 682,
+      "triangles": 1332,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 112.18,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "trophy-gamer-04",
+    "name": "MVP Esports Geometric Desk Trophy",
+    "archetype": "seasonal_newyear",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 96.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#064E3B",
+    "accent_hex": "#34D399",
+    "dark_hex": "#022C22",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "oct_pedestal",
+    "seed": 544,
+    "tags": [
+      "3dprintable",
+      "seasonal_newyear",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "MVP Esports Geometric Desk Trophy \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 96 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:47:11.270875+00:00",
+    "qa": {
+      "target_height_mm": 96.0,
+      "dimensions_mm": {
+        "x": 74.29,
+        "y": 47.02,
+        "z": 96.0
+      },
+      "vertices": 682,
+      "triangles": 1332,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 99.25,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "trophy-cricket-cup-05",
+    "name": "Cricket Fan Star Championship Plinth",
+    "archetype": "seasonal_newyear",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 102.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#1D4ED8",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#172554",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "hex_pedestal",
+    "seed": 545,
+    "tags": [
+      "3dprintable",
+      "seasonal_newyear",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Cricket Fan Star Championship Plinth \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 102 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:47:16.833859+00:00",
+    "qa": {
+      "target_height_mm": 102.0,
+      "dimensions_mm": {
+        "x": 78.93,
+        "y": 49.96,
+        "z": 102.0
+      },
+      "vertices": 682,
+      "triangles": 1332,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 119.05,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "trophy-diwali-star-06",
+    "name": "Festive Gold Star Tabletop Centerpiece",
+    "archetype": "seasonal_newyear",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#7C2D12",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#29150E",
+    "visor_style": "slit",
+    "crest_style": "crown",
+    "base_style": "round_pedestal",
+    "seed": 546,
+    "tags": [
+      "3dprintable",
+      "seasonal_newyear",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Festive Gold Star Tabletop Centerpiece \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 92 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:47:22.428732+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 71.19,
+        "y": 45.06,
+        "z": 92.0
+      },
+      "vertices": 682,
+      "triangles": 1332,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 87.36,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "trophy-2027-obsidian-07",
+    "name": "2027 Obsidian & Gold Desk Emblem",
+    "archetype": "seasonal_newyear",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 94.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#18181B",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#09090B",
+    "visor_style": "dome",
+    "crest_style": "dish",
+    "base_style": "oct_pedestal",
+    "seed": 547,
+    "tags": [
+      "3dprintable",
+      "seasonal_newyear",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "2027 Obsidian & Gold Desk Emblem \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 94 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:47:28.034506+00:00",
+    "qa": {
+      "target_height_mm": 94.0,
+      "dimensions_mm": {
+        "x": 72.74,
+        "y": 46.04,
+        "z": 94.0
+      },
+      "vertices": 682,
+      "triangles": 1332,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 93.18,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "trophy-office-star-08",
+    "name": "Best Teammate Minimal Desk Award",
+    "archetype": "seasonal_newyear",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 88.0,
+    "benchmark_price_usd": 3.49,
+    "price_usd": 2.99,
+    "primary_hex": "#334155",
+    "accent_hex": "#38BDF8",
+    "dark_hex": "#0F172A",
+    "visor_style": "cyclops",
+    "crest_style": "twin_antenna",
+    "base_style": "hex_pedestal",
+    "seed": 548,
+    "tags": [
+      "3dprintable",
+      "seasonal_newyear",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Best Teammate Minimal Desk Award \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 88 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:47:33.613058+00:00",
+    "qa": {
+      "target_height_mm": 88.0,
+      "dimensions_mm": {
+        "x": 68.1,
+        "y": 43.1,
+        "z": 88.0
+      },
+      "vertices": 682,
+      "triangles": 1332,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 76.45,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "trophy-sakura-star-09",
+    "name": "Sakura Gold Geometric Desk Crest",
+    "archetype": "seasonal_newyear",
+    "series": "Viral 3D Studio Vol. 2",
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#831843",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#27101C",
+    "visor_style": "goggles",
+    "crest_style": "fin",
+    "base_style": "round_pedestal",
+    "seed": 549,
+    "tags": [
+      "3dprintable",
+      "seasonal_newyear",
+      "stl",
+      "blender",
+      "deskdecor",
+      "functional",
+      "gift",
+      "viral"
+    ],
+    "summary": "Sakura Gold Geometric Desk Crest \u2014 watertight 3D-printable STL + editable BLEND source pre-scaled to 90 mm with studio renders and ASSEMBLY_GUIDE.md.",
+    "status": "verified",
+    "built_at": "2026-12-30T06:47:39.269908+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 69.64,
+        "y": 44.08,
+        "z": 90.0
+      },
+      "vertices": 682,
+      "triangles": 1332,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 81.78,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   }
 ]
