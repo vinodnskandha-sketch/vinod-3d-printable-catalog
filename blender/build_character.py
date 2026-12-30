@@ -816,8 +816,177 @@ def build_cinematic_legend(spec):
     return parts
 
 
+def _add_lotus_plinth(parts, mat_base, mat_gold):
+    """Shared stepped lotus pedestal base for Indian heritage figurines."""
+    parts.append(add_cylinder("LotusBaseBot", (0, 0, 0.16), 1.46, 0.32, 12, mat_base, bevel_width=0.04))
+    parts.append(add_cylinder("LotusBaseTop", (0, 0, 0.36), 1.24, 0.16, 24, mat_gold, bevel_width=0.025))
+    for i in range(12):
+        ang = (2.0 * math.pi * i) / 12.0
+        parts.append(add_sphere(f"PlinthPetal_{i}", (math.cos(ang) * 1.22, math.sin(ang) * 1.22, 0.32), 0.22, mat_gold, 12, 8, scale=(0.75, 1.15, 0.55)))
+    return 0.44
+
+
+def build_epic_archer(spec):
+    """Stylized Ramayana/Mahabharata Archer miniature with mukut crown, angavastram sash, quiver & curved bow."""
+    mat_robe = make_material("EpicRobe", spec.get("primary_hex", "#D97706"), roughness=0.46, metallic=0.10)
+    mat_gold = make_material("EpicGold", spec.get("accent_hex", "#EAB308"), roughness=0.25, metallic=0.72)
+    mat_dark = make_material("EpicBase", spec.get("dark_hex", "#2B2118"), roughness=0.52, metallic=0.15)
+    mat_skin = make_material("EpicBronze", spec.get("skin_hex", "#C68B59"), roughness=0.48, metallic=0.12)
+    parts = []
+    tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
+
+    # Lower dhoti robe + feet
+    parts.append(add_cylinder("DhotiLower", (0, 0, tz + 0.56), 0.62, 1.08, 16, mat_robe, bevel_width=0.05))
+    parts.append(add_cylinder("WaistSash", (0, 0, tz + 1.12), 0.66, 0.22, 20, mat_gold, bevel_width=0.03))
+    # Heroic torso + diagonal angavastram shawl
+    parts.append(add_cube("EpicTorso", (0, 0, tz + 1.72), (1.08, 0.68, 1.04), mat_skin, 0.14, 3))
+    parts.append(add_cube("Angavastram", (0, -0.34, tz + 1.76), (0.34, 0.12, 1.18), mat_robe, 0.04, 2, rotation=(0, math.radians(32), 0)))
+    parts.append(add_cylinder("NeckGarland", (0, 0, tz + 2.26), 0.44, 0.16, 20, mat_gold, bevel_width=0.02))
+    # Back quiver with arrow fletchings
+    parts.append(add_cylinder("Quiver", (0.28, 0.46, tz + 1.88), 0.18, 1.05, 16, mat_dark, rotation=(math.radians(12), math.radians(-18), 0), bevel_width=0.02))
+    for a in (-0.06, 0.0, 0.06):
+        parts.append(add_cylinder(f"Arrow_{a}", (0.36 + a, 0.52, tz + 2.48), 0.035, 0.34, 10, mat_gold))
+    # Arms
+    for side in (-1, 1):
+        parts.append(add_cylinder(f"Arm_{side}", (side * 0.72, -0.05, tz + 1.78), 0.17, 0.88, 16, mat_skin, rotation=(math.radians(14), side * math.radians(14), 0)))
+        parts.append(add_cylinder(f"ArmBand_{side}", (side * 0.72, -0.05, tz + 1.98), 0.20, 0.12, 16, mat_gold))
+    # Continuous solid Kodanda / Gandiva Bow fused cleanly to left arm
+    for seg_i, (dz, dy, rot_x) in enumerate([(-0.88, -0.14, -28), (-0.44, -0.32, -14), (0.0, -0.38, 0), (0.44, -0.32, 14), (0.88, -0.14, 28)]):
+        parts.append(add_cylinder(f"BowSeg_{seg_i}", (-0.80, dy, tz + 1.62 + dz), 0.08, 0.64, 14, mat_gold, rotation=(math.radians(rot_x), 0, 0), bevel_width=0.015))
+    parts.append(add_cube("BowGripBridge", (-0.76, -0.22, tz + 1.62), (0.24, 0.34, 0.22), mat_gold, 0.03, 2))
+    # Head + tiered Mukut Crown + Prabhamandala halo
+    hz = tz + 2.86
+    parts.append(add_sphere("Head", (0, 0, hz), 0.56, mat_skin, 28, 18))
+    parts.append(add_cylinder("CrownBase", (0, 0, hz + 0.42), 0.48, 0.24, 20, mat_gold, bevel_width=0.03))
+    parts.append(add_cylinder("CrownMid", (0, 0, hz + 0.68), 0.34, 0.30, 16, mat_gold, bevel_width=0.03))
+    parts.append(add_sphere("CrownTip", (0, 0, hz + 0.92), 0.15, mat_gold, 16, 10))
+    parts.append(add_cylinder("HaloDisc", (0, 0.42, hz + 0.16), 0.88, 0.09, 32, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+    return parts
+
+
+def build_epic_mace(spec):
+    """Stylized Ramayana/Mahabharata Gada Warrior miniature (Hanuman / Bhima / Balarama) with sculpted mace & halo."""
+    mat_robe = make_material("MaceRobe", spec.get("primary_hex", "#EA580C"), roughness=0.45, metallic=0.10)
+    mat_gold = make_material("MaceGold", spec.get("accent_hex", "#F59E0B"), roughness=0.24, metallic=0.75)
+    mat_dark = make_material("MaceBase", spec.get("dark_hex", "#291810"), roughness=0.52, metallic=0.15)
+    mat_skin = make_material("MaceBronze", spec.get("skin_hex", "#D97736"), roughness=0.46, metallic=0.14)
+    parts = []
+    tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
+
+    # Strong stance + dhoti + broad heroic chest
+    parts.append(add_cylinder("Dhoti", (0, 0, tz + 0.56), 0.68, 1.08, 16, mat_robe, bevel_width=0.05))
+    parts.append(add_cylinder("BeltGold", (0, 0, tz + 1.12), 0.72, 0.24, 20, mat_gold, bevel_width=0.03))
+    parts.append(add_cube("HeroChest", (0, 0, tz + 1.76), (1.26, 0.78, 1.12), mat_skin, 0.18, 3))
+    parts.append(add_cylinder("ChestGarland", (0, -0.10, tz + 2.18), 0.52, 0.18, 24, mat_gold, bevel_width=0.025))
+    for side in (-1, 1):
+        parts.append(add_sphere(f"Shoulder_{side}", (side * 0.76, 0, tz + 2.12), 0.26, mat_skin, 18, 12))
+        parts.append(add_cylinder(f"Arm_{side}", (side * 0.80, -0.06, tz + 1.68), 0.19, 0.86, 16, mat_skin))
+        parts.append(add_cylinder(f"Wrist_{side}", (side * 0.80, -0.06, tz + 1.32), 0.22, 0.14, 16, mat_gold))
+    # Iconic Sculpted Gada (Mace) with fluted gold sphere head
+    parts.append(add_cylinder("GadaShaft", (0.94, -0.18, tz + 1.38), 0.085, 1.65, 16, mat_gold, bevel_width=0.015))
+    parts.append(add_sphere("GadaHead", (0.94, -0.18, tz + 0.54), 0.42, mat_gold, 24, 16))
+    parts.append(add_cylinder("GadaCollar", (0.94, -0.18, tz + 0.94), 0.22, 0.16, 16, mat_robe, bevel_width=0.02))
+    parts.append(add_sphere("GadaPommel", (0.94, -0.18, tz + 2.24), 0.14, mat_gold, 14, 10))
+    # Head + Mukut Crown + Sacred Halo
+    hz = tz + 2.90
+    parts.append(add_sphere("Head", (0, 0, hz), 0.58, mat_skin, 28, 18))
+    parts.append(add_cylinder("Crown1", (0, 0, hz + 0.44), 0.50, 0.24, 20, mat_gold, bevel_width=0.03))
+    parts.append(add_cylinder("Crown2", (0, 0, hz + 0.72), 0.34, 0.32, 16, mat_gold, bevel_width=0.03))
+    parts.append(add_sphere("CrownTip", (0, 0, hz + 0.96), 0.15, mat_gold, 16, 10))
+    parts.append(add_cylinder("SacredHalo", (0, 0.44, hz + 0.18), 0.96, 0.10, 36, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+    return parts
+
+
+def build_epic_divine(spec):
+    """Stylized ceremonial heritage figurine (Krishna / Sita / Draupadi / Bhishma / Sages) with ornate halo & lotus plinth."""
+    mat_robe = make_material("DivRobe", spec.get("primary_hex", "#1D4ED8"), roughness=0.44, metallic=0.12)
+    mat_gold = make_material("DivGold", spec.get("accent_hex", "#FACC15"), roughness=0.24, metallic=0.74)
+    mat_dark = make_material("DivBase", spec.get("dark_hex", "#1E293B"), roughness=0.50, metallic=0.15)
+    mat_skin = make_material("DivTone", spec.get("skin_hex", "#60A5FA"), roughness=0.45, metallic=0.12)
+    parts = []
+    tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
+
+    # Flowing ceremonial robes + waist girdle
+    parts.append(add_cylinder("RobeSkirt", (0, 0, tz + 0.62), 0.74, 1.22, 24, mat_robe, bevel_width=0.06))
+    parts.append(add_cylinder("RobeTrim", (0, 0, tz + 0.14), 0.80, 0.16, 24, mat_gold, bevel_width=0.03))
+    parts.append(add_cylinder("WaistGirdle", (0, 0, tz + 1.24), 0.62, 0.22, 24, mat_gold, bevel_width=0.03))
+    parts.append(add_cube("UpperRobe", (0, 0, tz + 1.82), (0.98, 0.64, 1.02), mat_skin, 0.16, 3))
+    parts.append(add_cube("DrapeShawl", (0, -0.32, tz + 1.82), (0.36, 0.12, 1.15), mat_robe, 0.04, 2, rotation=(0, math.radians(-26), 0)))
+    # Graceful arms + ceremonial flute / staff across front
+    for side in (-1, 1):
+        parts.append(add_cylinder(f"Arm_{side}", (side * 0.66, -0.14, tz + 1.78), 0.15, 0.82, 16, mat_skin, rotation=(math.radians(24), side * math.radians(16), 0)))
+        parts.append(add_cylinder(f"Bangle_{side}", (side * 0.62, -0.26, tz + 1.46), 0.18, 0.10, 16, mat_gold))
+    parts.append(add_cylinder("CeremonialFlute", (0.12, -0.44, tz + 2.24), 0.06, 1.55, 16, mat_gold, rotation=(0, math.radians(78), math.radians(-10)), bevel_width=0.015))
+    # Head + Ornate Mukut + Crest + Radiant Halo Arch
+    hz = tz + 2.86
+    parts.append(add_sphere("Head", (0, 0, hz), 0.54, mat_skin, 28, 18))
+    parts.append(add_cylinder("Crown1", (0, 0, hz + 0.42), 0.46, 0.22, 20, mat_gold, bevel_width=0.03))
+    parts.append(add_cylinder("Crown2", (0, 0, hz + 0.68), 0.30, 0.30, 16, mat_gold, bevel_width=0.03))
+    parts.append(add_sphere("PeacockCrest", (0.24, -0.06, hz + 0.92), 0.22, mat_robe, 16, 12, scale=(0.65, 0.35, 1.25)))
+    parts.append(add_cylinder("Prabhamandala", (0, 0.44, hz + 0.18), 1.02, 0.10, 36, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.025))
+    return parts
+
+
+def build_epic_artifact(spec):
+    """Sacred Ramayana & Mahabharata desk artifact miniature (Chakra / Gada / Temple Shikhara on Lotus Plinth)."""
+    mat_primary = make_material("ArtBody", spec.get("primary_hex", "#B45309"), roughness=0.38, metallic=0.25)
+    mat_gold = make_material("ArtGold", spec.get("accent_hex", "#F59E0B"), roughness=0.22, metallic=0.78)
+    mat_dark = make_material("ArtBase", spec.get("dark_hex", "#231914"), roughness=0.52, metallic=0.15)
+    parts = []
+    tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
+    # Stepped Nagara Temple Shikhara / Sacred Crest Spire
+    for tier in range(6):
+        s = 1.15 - tier * 0.15
+        z = tz + 0.24 + tier * 0.42
+        parts.append(add_cube(f"ShikharaTier_{tier}", (0, 0, z), (s * 1.4, s * 1.4, 0.44), mat_primary if tier % 2 == 0 else mat_gold, 0.05, 2))
+    # Amalaka ribbed crown disc + Kalash finial seated flush into top tier
+    parts.append(add_cylinder("Amalaka", (0, 0, tz + 2.60), 0.48, 0.28, 16, mat_gold, bevel_width=0.04))
+    parts.append(add_sphere("KalashUrn", (0, 0, tz + 2.88), 0.26, mat_gold, 20, 14))
+    parts.append(add_cylinder("KalashSpire", (0, 0, tz + 3.18), 0.08, 0.34, 12, mat_gold, bevel_width=0.015))
+    return parts
+
+
+def build_holiday_sleigh(spec):
+    """Stylized holiday sleigh diorama with curved runners, gift crates & snow plinth."""
+    mat_red = make_material("SleighRed", spec.get("primary_hex", "#B91C1C"), roughness=0.38, metallic=0.18)
+    mat_gold = make_material("SleighGold", spec.get("accent_hex", "#EAB308"), roughness=0.25, metallic=0.72)
+    mat_snow = make_material("SnowBase", spec.get("dark_hex", "#E5E7EB"), roughness=0.65, metallic=0.04)
+    parts = []
+    # Snow plinth
+    parts.append(add_cube("SnowPlinth", (0, 0, 0.16), (2.4, 3.4, 0.32), mat_snow, 0.10, 3))
+    # Twin golden sleigh runners + vertical struts
+    for side in (-1, 1):
+        sx = side * 0.72
+        parts.append(add_cube(f"Runner_{side}", (sx, 0, 0.42), (0.14, 2.75, 0.14), mat_gold, 0.03, 2))
+        parts.append(add_cube(f"RunnerCurl_{side}", (sx, -1.42, 0.62), (0.14, 0.42, 0.42), mat_gold, 0.04, 2, rotation=(math.radians(35), 0, 0)))
+        for sy in (-0.75, 0.75):
+            parts.append(add_cylinder(f"Strut_{side}_{sy}", (sx, sy, 0.68), 0.07, 0.42, 12, mat_gold))
+    # Sleigh body + high backrest + side rails
+    parts.append(add_cube("SleighFloor", (0, 0.05, 0.96), (1.58, 2.15, 0.24), mat_red, 0.06, 3))
+    parts.append(add_cube("SleighBack", (0, 1.02, 1.56), (1.58, 0.24, 1.08), mat_red, 0.06, 3, rotation=(math.radians(14), 0, 0)))
+    parts.append(add_cube("SleighDash", (0, -0.96, 1.32), (1.52, 0.22, 0.62), mat_red, 0.06, 3, rotation=(math.radians(-18), 0, 0)))
+    for side in (-1, 1):
+        parts.append(add_cube(f"SleighWall_{side}", (side * 0.74, 0.05, 1.28), (0.16, 1.95, 0.56), mat_red, 0.04, 2))
+        parts.append(add_cube(f"SleighTrim_{side}", (side * 0.76, 0.05, 1.56), (0.18, 1.98, 0.10), mat_gold, 0.02, 2))
+    # Stacked festive gift crates inside sleigh
+    parts.append(add_cube("GiftBoxA", (-0.28, 0.25, 1.42), (0.58, 0.58, 0.58), mat_gold, 0.04, 2))
+    parts.append(add_cube("GiftBoxB", (0.32, 0.18, 1.36), (0.52, 0.52, 0.48), mat_snow, 0.04, 2))
+    parts.append(add_cube("GiftBoxC", (0.02, 0.42, 1.78), (0.44, 0.44, 0.44), mat_red, 0.04, 2))
+    return parts
+
+
 def build_model(spec):
     arch = spec.get("archetype", "sentinel")
+    if arch == "seasonal_holiday":
+        return build_holiday_sleigh(spec)
+    if arch == "epic_archer":
+        return build_epic_archer(spec)
+    if arch == "epic_mace":
+        return build_epic_mace(spec)
+    if arch == "epic_divine":
+        return build_epic_divine(spec)
+    if arch == "epic_artifact":
+        return build_epic_artifact(spec)
     if arch == "flexi_dragon":
         return build_flexi_dragon(spec)
     if arch == "cinematic_legend":

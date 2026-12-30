@@ -249,8 +249,33 @@
       "figurine"
     ],
     "summary": "Original generic cricket batter silhouette with helmet grill detail, willow bat, pads, and hexagonal pitch pedestal (IP-safe, no real-player likeness).",
-    "status": "backlog",
-    "benchmark_price_usd": 5.99
+    "status": "verified",
+    "benchmark_price_usd": 5.99,
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "built_at": "2026-12-30T08:24:29.081884+00:00",
+    "qa": {
+      "target_height_mm": 110.0,
+      "dimensions_mm": {
+        "x": 66.97,
+        "y": 76.76,
+        "z": 110.0
+      },
+      "vertices": 2490,
+      "triangles": 4888,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 101.3,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   },
   {
     "id": "gadget-phone-stand-01",
@@ -473,8 +498,34 @@
       "decoration"
     ],
     "summary": "Multi-part stylized holiday sleigh diorama with curved runners, detachable gift crates, and snow-banked display plinth (includes step-by-step assembly guide).",
-    "status": "backlog",
-    "benchmark_price_usd": 5.99
+    "status": "verified",
+    "benchmark_price_usd": 5.99,
+    "regions": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "built_at": "2026-12-30T08:24:33.703406+00:00",
+    "qa": {
+      "target_height_mm": 85.0,
+      "dimensions_mm": {
+        "x": 97.21,
+        "y": 137.72,
+        "z": 85.0
+      },
+      "vertices": 1288,
+      "triangles": 2500,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 327.94,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
   },
   {
     "id": "planter-geometric-01",
@@ -6147,6 +6198,1914 @@
       "score": 100.0,
       "checks_passed": 15,
       "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-ram-kodanda-01",
+    "name": "Shri Ram \u2014 Kodanda Archer Mini Figurine",
+    "archetype": "epic_archer",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 95.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#EA580C",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#291810",
+    "skin_hex": "#3B82F6",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Shri Ram \u2014 Kodanda Archer Mini Figurine \u2014 public-domain Indian heritage stylized 3D-printable miniature (95 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:19:17.721776+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 63.48,
+        "y": 64.04,
+        "z": 95.0
+      },
+      "vertices": 4208,
+      "triangles": 8264,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 72.37,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-hanuman-gada-02",
+    "name": "Shri Hanuman \u2014 Bajrangbali Gada Protector",
+    "archetype": "epic_mace",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 96.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#DC2626",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#26140E",
+    "skin_hex": "#EA580C",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Shri Hanuman \u2014 Bajrangbali Gada Protector \u2014 public-domain Indian heritage stylized 3D-printable miniature (96 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:05:15.345057+00:00",
+    "qa": {
+      "target_height_mm": 96.0,
+      "dimensions_mm": {
+        "x": 62.57,
+        "y": 63.13,
+        "z": 96.0
+      },
+      "vertices": 4290,
+      "triangles": 8448,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 81.1,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-sita-devi-03",
+    "name": "Maa Sita \u2014 Mithila Lotus Grace Mini",
+    "archetype": "epic_divine",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#B91C1C",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#2A1515",
+    "skin_hex": "#D4A373",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Maa Sita \u2014 Mithila Lotus Grace Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:05:19.820400+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 59.7,
+        "y": 60.23,
+        "z": 92.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.43,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-lakshmana-04",
+    "name": "Lakshmana \u2014 Royal Bow Guardian Mini",
+    "archetype": "epic_archer",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 94.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#D97706",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#271A10",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Lakshmana \u2014 Royal Bow Guardian Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (94 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:19:22.170674+00:00",
+    "qa": {
+      "target_height_mm": 94.0,
+      "dimensions_mm": {
+        "x": 62.81,
+        "y": 63.37,
+        "z": 94.0
+      },
+      "vertices": 4208,
+      "triangles": 8264,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 70.11,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-bharata-05",
+    "name": "Bharata \u2014 Ayodhya Paduka Devotee Mini",
+    "archetype": "epic_divine",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#92400E",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#231914",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Bharata \u2014 Ayodhya Paduka Devotee Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:05:28.549699+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 59.7,
+        "y": 60.23,
+        "z": 92.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.43,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-shatrughna-06",
+    "name": "Shatrughna \u2014 Warrior Prince Mini",
+    "archetype": "epic_archer",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#B45309",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#231914",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Shatrughna \u2014 Warrior Prince Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:19:26.925057+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 61.47,
+        "y": 62.02,
+        "z": 92.0
+      },
+      "vertices": 4208,
+      "triangles": 8264,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.73,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-hanuman-panchamukhi-07",
+    "name": "Veera Hanuman \u2014 Golden Halo Desk Idol",
+    "archetype": "epic_mace",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 100.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#C2410C",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#24130D",
+    "skin_hex": "#D97736",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Veera Hanuman \u2014 Golden Halo Desk Idol \u2014 public-domain Indian heritage stylized 3D-printable miniature (100 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:05:37.557317+00:00",
+    "qa": {
+      "target_height_mm": 100.0,
+      "dimensions_mm": {
+        "x": 65.18,
+        "y": 65.76,
+        "z": 100.0
+      },
+      "vertices": 4290,
+      "triangles": 8448,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 91.67,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-sugriva-08",
+    "name": "Maharaja Sugriva \u2014 Kishkindha Crowned Mini",
+    "archetype": "epic_mace",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#9A3412",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#221611",
+    "skin_hex": "#B87333",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Maharaja Sugriva \u2014 Kishkindha Crowned Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (90 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:05:42.001895+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 58.66,
+        "y": 59.18,
+        "z": 90.0
+      },
+      "vertices": 4290,
+      "triangles": 8448,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 66.83,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-angada-09",
+    "name": "Angada \u2014 Steadfast Messenger Warrior Mini",
+    "archetype": "epic_mace",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#7C2D12",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#201410",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Angada \u2014 Steadfast Messenger Warrior Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (90 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:05:46.473908+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 58.66,
+        "y": 59.18,
+        "z": 90.0
+      },
+      "vertices": 4290,
+      "triangles": 8448,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 66.83,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-jambavan-10",
+    "name": "Jambavan \u2014 Wise Elder Guardian Mini",
+    "archetype": "epic_mace",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#573B26",
+    "accent_hex": "#D9A441",
+    "dark_hex": "#1F1612",
+    "skin_hex": "#8D5B4C",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Jambavan \u2014 Wise Elder Guardian Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:05:50.938966+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 59.96,
+        "y": 60.5,
+        "z": 92.0
+      },
+      "vertices": 4290,
+      "triangles": 8448,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 71.38,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-vibhishana-11",
+    "name": "Vibhishana \u2014 Dharma Counselor Mini",
+    "archetype": "epic_divine",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#1E40AF",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#172554",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Vibhishana \u2014 Dharma Counselor Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:05:55.436918+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 59.7,
+        "y": 60.23,
+        "z": 92.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.43,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-jatayu-12",
+    "name": "Jatayu \u2014 Noble Sky Guardian Emblem",
+    "archetype": "epic_artifact",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#78350F",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1F1610",
+    "skin_hex": "#B45309",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Jatayu \u2014 Noble Sky Guardian Emblem \u2014 public-domain Indian heritage stylized 3D-printable miniature (90 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:19:31.227373+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 69.34,
+        "y": 69.96,
+        "z": 90.0
+      },
+      "vertices": 2078,
+      "triangles": 4064,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 89.82,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-valmiki-13",
+    "name": "Maharishi Valmiki \u2014 Epic Sage Mini",
+    "archetype": "epic_divine",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#C2410C",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#291810",
+    "skin_hex": "#D4A373",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Maharishi Valmiki \u2014 Epic Sage Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (90 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:06:04.266804+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 58.4,
+        "y": 58.92,
+        "z": 90.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 61.25,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-vishwamitra-14",
+    "name": "Rishi Vishwamitra \u2014 Vedic Mentor Mini",
+    "archetype": "epic_divine",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 90.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#B45309",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#231914",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Rishi Vishwamitra \u2014 Vedic Mentor Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (90 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:06:08.782211+00:00",
+    "qa": {
+      "target_height_mm": 90.0,
+      "dimensions_mm": {
+        "x": 58.4,
+        "y": 58.92,
+        "z": 90.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 61.25,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-ayodhya-mandir-15",
+    "name": "Ayodhya Nagara Shikhara Mini Temple",
+    "archetype": "epic_artifact",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 105.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#D97706",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#291810",
+    "skin_hex": "#B45309",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Ayodhya Nagara Shikhara Mini Temple \u2014 public-domain Indian heritage stylized 3D-printable miniature (105 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:19:35.610333+00:00",
+    "qa": {
+      "target_height_mm": 105.0,
+      "dimensions_mm": {
+        "x": 80.9,
+        "y": 81.62,
+        "z": 105.0
+      },
+      "vertices": 2078,
+      "triangles": 4064,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 142.64,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-ram-setu-plinth-16",
+    "name": "Ram Setu Heritage Spire Desk Trophy",
+    "archetype": "epic_artifact",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 95.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#9A3412",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1F1611",
+    "skin_hex": "#B45309",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Ram Setu Heritage Spire Desk Trophy \u2014 public-domain Indian heritage stylized 3D-printable miniature (95 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:19:39.983197+00:00",
+    "qa": {
+      "target_height_mm": 95.0,
+      "dimensions_mm": {
+        "x": 73.19,
+        "y": 73.84,
+        "z": 95.0
+      },
+      "vertices": 2078,
+      "triangles": 4064,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 105.64,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-hanuman-sanjeevani-17",
+    "name": "Sanjeevani Hanuman \u2014 Devotional Desk Mini",
+    "archetype": "epic_mace",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 98.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#EA580C",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#26140E",
+    "skin_hex": "#D97736",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Sanjeevani Hanuman \u2014 Devotional Desk Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (98 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:06:22.381767+00:00",
+    "qa": {
+      "target_height_mm": 98.0,
+      "dimensions_mm": {
+        "x": 63.88,
+        "y": 64.44,
+        "z": 98.0
+      },
+      "vertices": 4290,
+      "triangles": 8448,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 86.28,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-ram-darbar-spire-18",
+    "name": "Ram Darbar Sacred Kalash Temple Crest",
+    "archetype": "epic_artifact",
+    "series": "Ramayana Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 100.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#B45309",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#231914",
+    "skin_hex": "#D97706",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "ramayana",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Ram Darbar Sacred Kalash Temple Crest \u2014 public-domain Indian heritage stylized 3D-printable miniature (100 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:19:44.368725+00:00",
+    "qa": {
+      "target_height_mm": 100.0,
+      "dimensions_mm": {
+        "x": 77.04,
+        "y": 77.73,
+        "z": 100.0
+      },
+      "vertices": 2078,
+      "triangles": 4064,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 123.21,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-krishna-murali-01",
+    "name": "Shri Krishna \u2014 Murali Flute & Peacock Crown",
+    "archetype": "epic_divine",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 96.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#EAB308",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#1E293B",
+    "skin_hex": "#2563EB",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Shri Krishna \u2014 Murali Flute & Peacock Crown \u2014 public-domain Indian heritage stylized 3D-printable miniature (96 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:06:31.568453+00:00",
+    "qa": {
+      "target_height_mm": 96.0,
+      "dimensions_mm": {
+        "x": 62.29,
+        "y": 62.85,
+        "z": 96.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 74.34,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-arjuna-gandiva-02",
+    "name": "Arjuna \u2014 Gandiva Master Archer Mini",
+    "archetype": "epic_archer",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 96.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#1D4ED8",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#172554",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Arjuna \u2014 Gandiva Master Archer Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (96 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:19:48.907810+00:00",
+    "qa": {
+      "target_height_mm": 96.0,
+      "dimensions_mm": {
+        "x": 64.15,
+        "y": 64.72,
+        "z": 96.0
+      },
+      "vertices": 4208,
+      "triangles": 8264,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 74.68,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-bhima-gada-03",
+    "name": "Bhima \u2014 Mighty Gada Warrior Mini",
+    "archetype": "epic_mace",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 98.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#991B1B",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#1F1414",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Bhima \u2014 Mighty Gada Warrior Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (98 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:06:41.081377+00:00",
+    "qa": {
+      "target_height_mm": 98.0,
+      "dimensions_mm": {
+        "x": 63.88,
+        "y": 64.44,
+        "z": 98.0
+      },
+      "vertices": 4290,
+      "triangles": 8448,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 86.28,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-karna-surya-04",
+    "name": "Karna \u2014 Suryaputra Golden Armor Archer",
+    "archetype": "epic_archer",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 96.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#B45309",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#231914",
+    "skin_hex": "#D4A373",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Karna \u2014 Suryaputra Golden Armor Archer \u2014 public-domain Indian heritage stylized 3D-printable miniature (96 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:19:53.463462+00:00",
+    "qa": {
+      "target_height_mm": 96.0,
+      "dimensions_mm": {
+        "x": 64.15,
+        "y": 64.72,
+        "z": 96.0
+      },
+      "vertices": 4208,
+      "triangles": 8264,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 74.68,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-yudhishthira-05",
+    "name": "Yudhishthira \u2014 Dharmaraja Crowned Mini",
+    "archetype": "epic_divine",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 94.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#F59E0B",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#291810",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Yudhishthira \u2014 Dharmaraja Crowned Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (94 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:06:50.574094+00:00",
+    "qa": {
+      "target_height_mm": 94.0,
+      "dimensions_mm": {
+        "x": 61.0,
+        "y": 61.54,
+        "z": 94.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 69.79,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-draupadi-06",
+    "name": "Draupadi \u2014 Panchali Royal Grace Mini",
+    "archetype": "epic_divine",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#9F1239",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#26121A",
+    "skin_hex": "#D4A373",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Draupadi \u2014 Panchali Royal Grace Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:06:55.519829+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 59.7,
+        "y": 60.23,
+        "z": 92.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.43,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-bhishma-07",
+    "name": "Bhishma Pitamaha \u2014 Grand Patriarch Archer",
+    "archetype": "epic_archer",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 98.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#E2E8F0",
+    "accent_hex": "#EAB308",
+    "dark_hex": "#1E293B",
+    "skin_hex": "#CBD5E1",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Bhishma Pitamaha \u2014 Grand Patriarch Archer \u2014 public-domain Indian heritage stylized 3D-printable miniature (98 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:19:58.027814+00:00",
+    "qa": {
+      "target_height_mm": 98.0,
+      "dimensions_mm": {
+        "x": 65.48,
+        "y": 66.07,
+        "z": 98.0
+      },
+      "vertices": 4208,
+      "triangles": 8264,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 79.44,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-dronacharya-08",
+    "name": "Guru Dronacharya \u2014 Royal Archery Master",
+    "archetype": "epic_archer",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 94.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#92400E",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#231914",
+    "skin_hex": "#D4A373",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Guru Dronacharya \u2014 Royal Archery Master \u2014 public-domain Indian heritage stylized 3D-printable miniature (94 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:20:02.627062+00:00",
+    "qa": {
+      "target_height_mm": 94.0,
+      "dimensions_mm": {
+        "x": 62.81,
+        "y": 63.37,
+        "z": 94.0
+      },
+      "vertices": 4208,
+      "triangles": 8264,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 70.11,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-abhimanyu-09",
+    "name": "Abhimanyu \u2014 Chakravyuha Young Hero Mini",
+    "archetype": "epic_archer",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#047857",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#122620",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Abhimanyu \u2014 Chakravyuha Young Hero Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:20:07.264433+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 61.47,
+        "y": 62.02,
+        "z": 92.0
+      },
+      "vertices": 4208,
+      "triangles": 8264,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.73,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-ekalavya-10",
+    "name": "Ekalavya \u2014 Forest Archer Devotee Mini",
+    "archetype": "epic_archer",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#3F6212",
+    "accent_hex": "#DDA15E",
+    "dark_hex": "#1A2412",
+    "skin_hex": "#B87333",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Ekalavya \u2014 Forest Archer Devotee Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:20:11.880684+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 61.47,
+        "y": 62.02,
+        "z": 92.0
+      },
+      "vertices": 4208,
+      "triangles": 8264,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.73,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-balarama-11",
+    "name": "Shri Balarama \u2014 Haladhara Guardian Mini",
+    "archetype": "epic_mace",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 96.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#1E40AF",
+    "accent_hex": "#FDE047",
+    "dark_hex": "#172554",
+    "skin_hex": "#E2E8F0",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Shri Balarama \u2014 Haladhara Guardian Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (96 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:07:19.787971+00:00",
+    "qa": {
+      "target_height_mm": 96.0,
+      "dimensions_mm": {
+        "x": 62.57,
+        "y": 63.13,
+        "z": 96.0
+      },
+      "vertices": 4290,
+      "triangles": 8448,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 81.1,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-nakula-12",
+    "name": "Nakula \u2014 Pandava Charioteer Prince Mini",
+    "archetype": "epic_archer",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#0F766E",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#132A28",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Nakula \u2014 Pandava Charioteer Prince Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:20:16.503847+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 61.47,
+        "y": 62.02,
+        "z": 92.0
+      },
+      "vertices": 4208,
+      "triangles": 8264,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.73,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-sahadeva-13",
+    "name": "Sahadeva \u2014 Wise Astronomer Prince Mini",
+    "archetype": "epic_divine",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#4338CA",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#1E1B4B",
+    "skin_hex": "#C68B59",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Sahadeva \u2014 Wise Astronomer Prince Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:07:29.574131+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 59.7,
+        "y": 60.23,
+        "z": 92.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.43,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-ghatotkacha-14",
+    "name": "Ghatotkacha \u2014 Night Titan Gada Mini",
+    "archetype": "epic_mace",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 98.0,
+    "benchmark_price_usd": 4.49,
+    "price_usd": 3.99,
+    "primary_hex": "#3730A3",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#18182B",
+    "skin_hex": "#64748B",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Ghatotkacha \u2014 Night Titan Gada Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (98 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:07:34.393963+00:00",
+    "qa": {
+      "target_height_mm": 98.0,
+      "dimensions_mm": {
+        "x": 63.88,
+        "y": 64.44,
+        "z": 98.0
+      },
+      "vertices": 4290,
+      "triangles": 8448,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 86.28,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-radha-rani-15",
+    "name": "Shri Radha \u2014 Vrindavan Lotus Grace Mini",
+    "archetype": "epic_divine",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#DB2777",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#2B1420",
+    "skin_hex": "#E8B4B8",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Shri Radha \u2014 Vrindavan Lotus Grace Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:07:39.260866+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 59.7,
+        "y": 60.23,
+        "z": 92.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.43,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-vyasa-16",
+    "name": "Maharishi Ved Vyasa \u2014 Sacred Chronicler",
+    "archetype": "epic_divine",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 92.0,
+    "benchmark_price_usd": 3.99,
+    "price_usd": 3.49,
+    "primary_hex": "#B45309",
+    "accent_hex": "#F59E0B",
+    "dark_hex": "#231914",
+    "skin_hex": "#D4A373",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Maharishi Ved Vyasa \u2014 Sacred Chronicler \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:07:44.105249+00:00",
+    "qa": {
+      "target_height_mm": 92.0,
+      "dimensions_mm": {
+        "x": 59.7,
+        "y": 60.23,
+        "z": 92.0
+      },
+      "vertices": 3464,
+      "triangles": 6812,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 65.43,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-kurukshetra-spire-17",
+    "name": "Gita Upadesh Sacred Temple Spire Plinth",
+    "archetype": "epic_artifact",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 102.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#1D4ED8",
+    "accent_hex": "#FACC15",
+    "dark_hex": "#172554",
+    "skin_hex": "#D97706",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Gita Upadesh Sacred Temple Spire Plinth \u2014 public-domain Indian heritage stylized 3D-printable miniature (102 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:20:20.985679+00:00",
+    "qa": {
+      "target_height_mm": 102.0,
+      "dimensions_mm": {
+        "x": 78.59,
+        "y": 79.29,
+        "z": 102.0
+      },
+      "vertices": 2078,
+      "triangles": 4064,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 130.76,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "epic-dwarka-temple-18",
+    "name": "Dwarka Heritage Golden Kalash Shikhara",
+    "archetype": "epic_artifact",
+    "series": "Mahabharata Heritage Miniatures Vol. 1",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "height_mm": 104.0,
+    "benchmark_price_usd": 4.99,
+    "price_usd": 4.49,
+    "primary_hex": "#92400E",
+    "accent_hex": "#FBBF24",
+    "dark_hex": "#231914",
+    "skin_hex": "#EAB308",
+    "tags": [
+      "3dprintable",
+      "indian",
+      "mythology",
+      "mahabharata",
+      "heritage",
+      "miniature",
+      "lotus",
+      "devotional"
+    ],
+    "summary": "Dwarka Heritage Golden Kalash Shikhara \u2014 public-domain Indian heritage stylized 3D-printable miniature (104 mm) on a lotus pedestal with watertight STL & BLEND source.",
+    "status": "verified",
+    "built_at": "2026-12-30T08:20:25.506254+00:00",
+    "qa": {
+      "target_height_mm": 104.0,
+      "dimensions_mm": {
+        "x": 80.13,
+        "y": 80.84,
+        "z": 104.0
+      },
+      "vertices": 2078,
+      "triangles": 4064,
+      "non_manifold_edges": 0,
+      "estimated_volume_cm3": 138.6,
+      "watertight_pass": true
+    },
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
+    }
+  },
+  {
+    "id": "bundle-ramayana-epic-v1",
+    "name": "Complete Ramayana Heritage Pack (18 Miniatures)",
+    "series": "Collector Bundles \u2014 Indian Epics",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "price_usd": 24.99,
+    "benchmark_price_usd": 67.82,
+    "members": [
+      "epic-ram-kodanda-01",
+      "epic-hanuman-gada-02",
+      "epic-sita-devi-03",
+      "epic-lakshmana-04",
+      "epic-bharata-05",
+      "epic-shatrughna-06",
+      "epic-hanuman-panchamukhi-07",
+      "epic-sugriva-08",
+      "epic-angada-09",
+      "epic-jambavan-10",
+      "epic-vibhishana-11",
+      "epic-jatayu-12",
+      "epic-valmiki-13",
+      "epic-vishwamitra-14",
+      "epic-ayodhya-mandir-15",
+      "epic-ram-setu-plinth-16",
+      "epic-hanuman-sanjeevani-17",
+      "epic-ram-darbar-spire-18"
+    ],
+    "tags": [
+      "3dprintable",
+      "bundle",
+      "ramayana",
+      "hanuman",
+      "ram",
+      "india",
+      "heritage",
+      "stlpack"
+    ],
+    "summary": "All 18 Ramayana miniatures in one collector archive: Shri Ram, Hanuman, Maa Sita, Lakshmana, Bharata, Sugriva, Vibhishana, Valmiki, and Ayodhya Shikhara temple pieces \u2014 Save 63%!",
+    "archetype": "bundle",
+    "status": "verified",
+    "built_at": "2026-12-30T08:20:25.965311+00:00",
+    "verification": {
+      "slug": "bundle-ramayana-epic-v1",
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15,
+      "checked_at": "2026-12-30T08:20:25.965117+00:00"
+    }
+  },
+  {
+    "id": "bundle-mahabharata-epic-v1",
+    "name": "Complete Mahabharata Heritage Pack (18 Miniatures)",
+    "series": "Collector Bundles \u2014 Indian Epics",
+    "regions": [
+      "IN",
+      "GLOBAL",
+      "US"
+    ],
+    "price_usd": 24.99,
+    "benchmark_price_usd": 69.32,
+    "members": [
+      "epic-krishna-murali-01",
+      "epic-arjuna-gandiva-02",
+      "epic-bhima-gada-03",
+      "epic-karna-surya-04",
+      "epic-yudhishthira-05",
+      "epic-draupadi-06",
+      "epic-bhishma-07",
+      "epic-dronacharya-08",
+      "epic-abhimanyu-09",
+      "epic-ekalavya-10",
+      "epic-balarama-11",
+      "epic-nakula-12",
+      "epic-sahadeva-13",
+      "epic-ghatotkacha-14",
+      "epic-radha-rani-15",
+      "epic-vyasa-16",
+      "epic-kurukshetra-spire-17",
+      "epic-dwarka-temple-18"
+    ],
+    "tags": [
+      "3dprintable",
+      "bundle",
+      "mahabharata",
+      "krishna",
+      "arjuna",
+      "karna",
+      "india",
+      "stlpack"
+    ],
+    "summary": "All 18 Mahabharata miniatures in one collector archive: Shri Krishna, Arjuna, Bhima, Karna, Draupadi, Bhishma, Abhimanyu, Balarama, Radha, and Dwarka Temple Shikhara \u2014 Save 64%!",
+    "archetype": "bundle",
+    "status": "verified",
+    "built_at": "2026-12-30T08:20:26.385261+00:00",
+    "verification": {
+      "slug": "bundle-mahabharata-epic-v1",
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15,
+      "checked_at": "2026-12-30T08:20:26.385199+00:00"
     }
   }
 ]
