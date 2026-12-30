@@ -10,6 +10,7 @@
  */
 
 const ALLOWED_ORIGINS = [
+  "https://forgeverse-3d.pages.dev",
   "https://vinodnskandha-sketch.github.io",
   "http://127.0.0.1:8790",
   "http://localhost:8790",
