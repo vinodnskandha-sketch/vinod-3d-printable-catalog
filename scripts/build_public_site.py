@@ -284,8 +284,17 @@ def main():
     .pill {{ background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:6px 13px; font-size:12px; cursor:pointer; font-weight:500; transition:all .15s; }}
     .pill.active, .pill:hover {{ background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }}
     .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(275px,1fr)); gap:22px; }}
-    .card {{ background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow); transition:transform .22s ease, border-color .22s ease; }}
-    .card:hover {{ transform:translateY(-4px); border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); }}
+    .card {{ position:relative; background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow); transition:transform .22s cubic-bezier(.22,1,.36,1), border-color .22s ease, box-shadow .22s ease; will-change:transform; }}
+    .card::before {{ content:""; position:absolute; inset:0; background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%); opacity:0; transition:opacity .25s ease; pointer-events:none; z-index:2; }}
+    .card:hover::before {{ opacity:1; }}
+    .card:hover {{ border-color:color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow:0 26px 56px rgba(0,0,0,.52); }}
+    .scroll-bar {{ position:fixed; top:0; left:0; height:2.5px; width:0%; background:linear-gradient(90deg, var(--accent), #5eead4); z-index:120; transition:width .08s linear; }}
+    .reveal-anim {{ opacity:0; transform:translateY(18px); transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }}
+    .reveal-anim.in {{ opacity:1; transform:translateY(0); }}
+    .hero-reel-dots {{ position:absolute; bottom:12px; left:50%; transform:translateX(-50%); display:flex; gap:6px; background:rgba(6,8,12,.72); backdrop-filter:blur(8px); padding:5px 9px; border-radius:999px; border:1px solid rgba(255,255,255,.12); }}
+    .reel-dot {{ width:7px; height:7px; border-radius:999px; background:rgba(255,255,255,.35); cursor:pointer; border:none; padding:0; transition:all .2s; }}
+    .reel-dot.active {{ width:20px; background:var(--accent); }}
+    .kbd-hint {{ font-size:10.5px; color:var(--muted); border:1px solid var(--border); border-radius:5px; padding:1px 6px; margin-left:6px; }}
     .thumb {{ position:relative; height:235px; background:#070a0f; display:flex; align-items:center; justify-content:center; overflow:hidden; }}
     .thumb img {{ width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }}
     .card:hover .thumb img {{ transform:scale(1.05); }}
@@ -335,6 +344,7 @@ def main():
   </style>
 </head>
 <body>
+  <div id="scroll-bar" class="scroll-bar"></div>
   <div class="promo-bar">NEW YEAR STUDIO DROP · 12 Free 3D Printable STLs · Add 3+ Models to Cart for 15% OFF · Add 5+ for 25% OFF</div>
   <nav>
     <div class="nav-in">
@@ -376,8 +386,10 @@ def main():
             <div class="tier"><strong>Collector Bundles</strong><span>Save 33% · Multi-Model Packs</span></div>
           </div>
         </div>
-        <div class="hero-showcase">
+        <div class="hero-showcase" style="cursor:pointer;" onclick="open3DViewer('free/hero-guardian-01.stl','FORGEVERSE 3D Flagship Preview')">
           <img id="hero-reel" src="assets/organic-lotus-dish-01.png" alt="FORGEVERSE 3D Studio Reel" />
+          <div style="position:absolute;top:12px;right:12px;background:rgba(6,8,12,.78);backdrop-filter:blur(8px);color:#f3d89b;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid rgba(214,178,110,.4);">↻ Click to Spin in 3D</div>
+          <div class="hero-reel-dots" id="reel-dots" onclick="event.stopPropagation()"></div>
         </div>
       </div>
     </section>
@@ -890,13 +902,71 @@ def main():
     if (!prevConsent) document.getElementById('consent').style.display = 'block';
     else if (prevConsent === 'accepted') loadAnalytics();
 
-    const reelImgs = ['assets/organic-lotus-dish-01.png','assets/hero-guardian-01.png','assets/gadget-sundial-01.png','assets/organic-wave-vase-01.png','assets/bot-sentinel-01.png'];
+    const reelImgs = [
+      'assets/organic-lotus-dish-01.png',
+      'assets/legend-valkyr-knight-01.png',
+      'assets/dragon-crimson-wyrm-01.png',
+      'assets/gadget-sundial-01.png',
+      'assets/music-kalimba-walnut-01.png',
+      'assets/japan-torii-vermilion-02.png'
+    ];
     let reelIdx = 0;
-    setInterval(() => {{
-      reelIdx = (reelIdx + 1) % reelImgs.length;
+    const dotsEl = document.getElementById('reel-dots');
+    function setReel(i) {{
+      reelIdx = i % reelImgs.length;
       const el = document.getElementById('hero-reel');
       if (el) el.src = reelImgs[reelIdx];
-    }}, 3500);
+      if (dotsEl) dotsEl.querySelectorAll('.reel-dot').forEach((d, idx) => d.classList.toggle('active', idx === reelIdx));
+    }}
+    if (dotsEl) {{
+      dotsEl.innerHTML = reelImgs.map((_, i) => '<button class="reel-dot ' + (i === 0 ? 'active' : '') + '" onclick="setReel(' + i + ')" aria-label="Slide ' + (i+1) + '"></button>').join('');
+    }}
+    setInterval(() => setReel(reelIdx + 1), 3400);
+
+    // Top scroll progress bar
+    window.addEventListener('scroll', () => {{
+      const sb = document.getElementById('scroll-bar');
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (sb && h > 0) sb.style.width = Math.min(100, (window.scrollY / h) * 100) + '%';
+    }}, {{ passive: true }});
+
+    // Tactile 3D tilt + cursor spotlight sheen on cards (desktop pointers)
+    if (window.matchMedia('(pointer: fine)').matches) {{
+      document.addEventListener('mousemove', e => {{
+        const card = e.target.closest && e.target.closest('.card');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        const rx = ((y / r.height) - 0.5) * -5.5;
+        const ry = ((x / r.width) - 0.5) * 5.5;
+        card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+      }}, {{ passive: true }});
+      document.addEventListener('mouseout', e => {{
+        const card = e.target.closest && e.target.closest('.card');
+        if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
+      }});
+    }}
+
+    // Smooth scroll-reveal for cards & sections
+    const obs = new IntersectionObserver(entries => {{
+      entries.forEach(en => {{ if (en.isIntersecting) {{ en.target.classList.add('in'); obs.unobserve(en.target); }} }});
+    }}, {{ threshold: 0.08 }});
+    document.querySelectorAll('.card, .customizer, .trust-item, .contact-box').forEach(el => {{
+      el.classList.add('reveal-anim');
+      obs.observe(el);
+    }});
+
+    // Keyboard shortcuts: '/' or Cmd+K focuses search, Esc closes modals & cart
+    document.addEventListener('keydown', e => {{
+      if (e.key === 'Escape') {{ closeModal(); closeCart(); }}
+      if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {{
+        e.preventDefault();
+        const s = document.getElementById('search');
+        if (s) {{ s.focus(); s.scrollIntoView({{ behavior: 'smooth', block: 'center' }}); }}
+      }}
+    }});
   </script>
 </body>
 </html>"""
