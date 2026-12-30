@@ -427,6 +427,24 @@ def main():
     .grad-text {{ background:linear-gradient(110deg, var(--text) 15%, var(--accent) 55%, var(--accent2) 95%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }}
     .hero {{ position:relative; border:1px solid var(--border); background:radial-gradient(ellipse 70% 65% at 85% 18%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 58%), radial-gradient(ellipse 55% 60% at 10% 90%, color-mix(in srgb, var(--accent2) 18%, transparent), transparent 60%), linear-gradient(160deg, var(--bg2), var(--bg)); border-radius:26px; padding:48px 42px; margin-bottom:48px; box-shadow:var(--shadow); overflow:hidden; }}
     .btn:active {{ transform:scale(.96); }}
+    .sup-fab {{ position:fixed; right:22px; bottom:22px; z-index:115; display:flex; align-items:center; gap:8px; background:var(--btn-pri); color:var(--accent-fg); border:none; border-radius:999px; padding:11px 16px; font-size:12.5px; font-weight:700; cursor:pointer; box-shadow:0 12px 32px rgba(0,0,0,.45); transition:transform .18s ease, box-shadow .18s ease; }}
+    .sup-fab:hover {{ transform:translateY(-2px); box-shadow:0 16px 38px rgba(0,0,0,.55); }}
+    .sup-dot {{ width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 0 3px rgba(16,185,129,.28); }}
+    .sup-panel {{ position:fixed; right:22px; bottom:76px; z-index:116; width:360px; max-width:calc(100vw - 28px); max-height:540px; background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:0 26px 64px rgba(0,0,0,.62); display:none; flex-direction:column; overflow:hidden; }}
+    .sup-panel.open {{ display:flex; }}
+    .sup-head {{ padding:13px 15px; background:var(--bg2); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px; }}
+    .sup-msgs {{ flex:1; overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:9px; max-height:280px; }}
+    .sup-msg {{ max-width:88%; padding:9px 11px; border-radius:12px; font-size:12px; line-height:1.5; }}
+    .sup-msg.bot {{ align-self:flex-start; background:var(--bg); border:1px solid var(--border); color:var(--text); }}
+    .sup-msg.user {{ align-self:flex-end; background:var(--btn-pri); color:var(--accent-fg); font-weight:600; }}
+    .sup-quick {{ display:flex; flex-wrap:wrap; gap:6px; padding:8px 12px; border-top:1px solid var(--border); background:var(--bg2); }}
+    .sup-chip {{ background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:4px 9px; font-size:11px; cursor:pointer; }}
+    .sup-chip:hover {{ border-color:var(--accent); color:var(--accent); }}
+    .sup-input-row {{ display:flex; gap:6px; padding:10px 12px; border-top:1px solid var(--border); background:var(--card); }}
+    .sup-input-row input {{ flex:1; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:12px; }}
+    .sup-form {{ padding:12px 14px; border-top:1px solid var(--border); background:var(--bg2); display:none; flex-direction:column; gap:7px; }}
+    .sup-form.show {{ display:flex; }}
+    .sup-form input, .sup-form select, .sup-form textarea {{ width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:8px 10px; font-size:12px; }}
     * {{ box-sizing:border-box; }}
     html {{ scroll-behavior:smooth; }}
     body {{ margin:0; font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; transition:background .25s,color .25s; overflow-x:hidden; }}
@@ -572,6 +590,7 @@ def main():
           <button class="swatch" data-t="crimson" style="background:linear-gradient(135deg,#f43f5e,#f59e0b);" onclick="applyTheme('crimson')" aria-label="Crimson Forge"></button>
           <button class="swatch" data-t="light" style="background:linear-gradient(135deg,#ffffff,#9b7228);" onclick="applyTheme('light')" aria-label="Gallery Ivory"></button>
         </div>
+        <button class="btn ghost" onclick="toggleSupport(true)">Support</button>
         <button class="btn primary" id="cart-btn" onclick="openCart()">Cart (0)</button>
       </div>
     </div>
@@ -1433,16 +1452,153 @@ def main():
       obs.observe(el);
     }});
 
-    // Keyboard shortcuts: '/' or Cmd+K focuses search, Esc closes modals & cart
+    // Keyboard shortcuts: '/' or Cmd+K focuses search, Esc closes modals, cart & support
     document.addEventListener('keydown', e => {{
-      if (e.key === 'Escape') {{ closeModal(); closeCart(); }}
+      if (e.key === 'Escape') {{ closeModal(); closeCart(); toggleSupport(false); }}
       if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {{
         e.preventDefault();
         const s = document.getElementById('search');
         if (s) {{ s.focus(); s.scrollIntoView({{ behavior: 'smooth', block: 'center' }}); }}
       }}
     }});
+
+    // Help Bot & Human-in-the-Loop Support Engine
+    const supTranscript = [];
+    function toggleSupport(forceState) {{
+      const p = document.getElementById('sup-panel');
+      if (!p) return;
+      const open = typeof forceState === 'boolean' ? forceState : !p.classList.contains('open');
+      p.classList.toggle('open', open);
+    }}
+    function addSupMsg(sender, htmlText, plainText) {{
+      const box = document.getElementById('sup-msgs');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = 'sup-msg ' + sender;
+      div.innerHTML = htmlText;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      supTranscript.push((sender === 'user' ? 'Visitor: ' : 'HelpBot: ') + (plainText || div.textContent));
+    }}
+    function showHumanForm(topic) {{
+      const f = document.getElementById('sup-human-form');
+      const sel = document.getElementById('sup-topic');
+      if (sel && topic) sel.value = topic;
+      if (f) f.classList.add('show');
+    }}
+    function handleBotQuery(text) {{
+      const q = (text || '').trim();
+      if (!q) return;
+      addSupMsg('user', q.replace(/</g, '&lt;'), q);
+      const l = q.toLowerCase();
+      if (l.includes('upi') || l.includes('pay') || l.includes('checkout') || l.includes('utr')) {{
+        addSupMsg('bot', 'You can pay directly via UPI (<strong>' + UPI_ID + '</strong>) using the QR code or <em>Open UPI</em> button on any model or cart. After paying, enter your 12-digit UTR to receive your STL + BLEND files via email. Need help with an order? <button class="sup-chip" style="margin-top:6px;" onclick="showHumanForm(\'Order & UPI Delivery\')">Escalate to Human →</button>');
+      }} else if (l.includes('print') || l.includes('setting') || l.includes('pla') || l.includes('slicer') || l.includes('temp')) {{
+        addSupMsg('bot', 'All 157 models are <strong>100% watertight (0 non-manifold edges)</strong> and pre-scaled in mm. Recommended baseline: <strong>PLA 205°C / Bed 60°C, 0.12–0.16mm layer, 15% Gyroid infill, 0.2mm tolerance</strong>. Each card also shows model-specific specs!');
+      }} else if (l.includes('broken') || l.includes('corrupt') || l.includes('redownload') || l.includes('re-download') || l.includes('refund')) {{
+        addSupMsg('bot', 'All digital STL/OBJ sales are final, and if any file is broken or corrupted we immediately send a verified <strong>re-download copy</strong>. Let me connect you straight to Vinod N:');
+        showHumanForm('File Re-Download / Broken File');
+      }} else if (l.includes('custom') || l.includes('photo') || l.includes('face') || l.includes('3d')) {{
+        addSupMsg('bot', 'Use our <a href="#custom-hero" onclick="toggleSupport(false)" style="color:var(--accent);">Photo-to-3D Studio</a> to upload Front, Left &amp; Right photos (no suit required!), preview your render, and check out directly. Want a custom sculpt quote from a human? <button class="sup-chip" style="margin-top:6px;" onclick="showHumanForm(\'Custom 3D Request\')">Ask Vinod Directly →</button>');
+      }} else if (l.includes('human') || l.includes('agent') || l.includes('person') || l.includes('email') || l.includes('talk') || l.includes('license') || l.includes('commercial')) {{
+        addSupMsg('bot', 'Connecting you to <strong>Vinod N (Human Designer)</strong>. Fill out the quick ticket below—it triggers an instant email with our chat history so Vinod can reply directly to your inbox:');
+        showHumanForm(l.includes('license') || l.includes('commercial') ? 'Commercial License' : 'General Human Support');
+      }} else {{
+        addSupMsg('bot', 'Got it! I can help with UPI checkout, 3D print settings, free STL downloads, or Photo-to-3D orders—or escalate this straight to <strong>Vinod N</strong> via email. <div style="margin-top:6px;"><button class="sup-chip" onclick="showHumanForm(\'General Human Support\')">Send to Human Support →</button></div>');
+      }}
+    }}
+    function sendBotInput() {{
+      const inp = document.getElementById('sup-input');
+      if (!inp || !inp.value.trim()) return;
+      const val = inp.value; inp.value = '';
+      handleBotQuery(val);
+    }}
+    async function submitHumanTicket(e) {{
+      e.preventDefault();
+      const btn = document.getElementById('sup-send-btn');
+      const name = document.getElementById('sup-name').value.trim();
+      const email = document.getElementById('sup-email').value.trim();
+      const topic = document.getElementById('sup-topic').value;
+      const msg = document.getElementById('sup-msg').value.trim();
+      const ticketId = 'FV-SUP-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(1000 + Math.random()*9000);
+      btn.disabled = true; btn.textContent = 'Sending to Human...';
+      try {{
+        const res = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json', 'Accept': 'application/json' }},
+          body: JSON.stringify({{
+            _subject: 'HUMAN SUPPORT TICKET ' + ticketId + ' [' + topic + '] — ' + name,
+            _template: 'table',
+            _replyto: email,
+            _autoresponse: 'Hi ' + name + ', we received your FORGEVERSE 3D support ticket (' + ticketId + ' — ' + topic + '). Vinod N (Human Support) has been notified and will reply directly to this email shortly.',
+            _captcha: 'false',
+            ticket_id: ticketId,
+            topic: topic,
+            customer_name: name,
+            customer_email: email,
+            message: msg,
+            bot_transcript: supTranscript.slice(-12).join('\\n')
+          }})
+        }});
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        document.getElementById('sup-human-form').classList.remove('show');
+        document.getElementById('sup-msg').value = '';
+        addSupMsg('bot', '<strong>Ticket ' + ticketId + ' Sent!</strong> Vinod N has been notified via email (with this chat transcript attached) and will reply directly to <strong>' + email + '</strong>.');
+        showToast('Support Ticket ' + ticketId + ' Sent!');
+      }} catch (err) {{
+        addSupMsg('bot', 'Could not send inline (' + err.message + '). You can email Vinod directly at <a href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Support Ticket ' + ticketId) + '" style="color:var(--accent);">' + CONTACT_EMAIL + '</a>.');
+      }} finally {{
+        btn.disabled = false; btn.textContent = 'Trigger Human Email Support →';
+      }}
+    }}
   </script>
+
+  <!-- Floating Help Bot & Human-in-the-Loop Support Widget -->
+  <button class="sup-fab" id="sup-fab" onclick="toggleSupport()" aria-label="Open Help Bot and Human Support">
+    <span class="sup-dot"></span> Help &amp; Human Support
+  </button>
+  <aside class="sup-panel" id="sup-panel" aria-label="FORGEVERSE Help Bot and Human Support">
+    <div class="sup-head">
+      <div>
+        <strong style="font-size:13px;">FORGEVERSE Help Bot</strong>
+        <div style="font-size:10.5px;color:var(--muted);">Instant Answers · Human-in-the-Loop Email Escalation</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <a href="mailto:{esc(contact_email)}" title="Email Vinod directly" style="font-size:11px;color:var(--accent);text-decoration:none;font-weight:600;">Email ↗</a>
+        <button class="btn ghost" style="padding:4px 8px;font-size:11px;" onclick="toggleSupport(false)">✕</button>
+      </div>
+    </div>
+    <div class="sup-msgs" id="sup-msgs">
+      <div class="sup-msg bot">Hi! I'm the <strong>FORGEVERSE 3D Assistant</strong>. Ask about UPI checkout, print settings, or free STLs—or click <strong>Talk to Human</strong> to trigger a direct email ticket to <strong>{esc(author)}</strong>.</div>
+    </div>
+    <div class="sup-quick">
+      <button class="sup-chip" onclick="handleBotQuery('How does UPI payment & STL delivery work?')">UPI Checkout</button>
+      <button class="sup-chip" onclick="handleBotQuery('Recommended 3D print settings?')">Print Specs</button>
+      <button class="sup-chip" onclick="handleBotQuery('I need a broken file re-download')">Re-Download</button>
+      <button class="sup-chip" style="border-color:var(--accent);color:var(--accent);" onclick="handleBotQuery('Connect me to a human agent')">Talk to Human</button>
+    </div>
+    <form class="sup-form" id="sup-human-form" onsubmit="submitHumanTicket(event)">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:11.5px;color:var(--accent);">Human-in-the-Loop Ticket → {esc(contact_email)}</strong>
+        <button type="button" onclick="document.getElementById('sup-human-form').classList.remove('show')" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:11px;">Hide</button>
+      </div>
+      <select id="sup-topic">
+        <option value="Order & UPI Delivery">Order &amp; UPI Delivery</option>
+        <option value="File Re-Download / Broken File">File Re-Download / Broken File</option>
+        <option value="Custom 3D Request">Custom 3D Request</option>
+        <option value="Commercial License">Commercial License</option>
+        <option value="General Human Support">General Human Support</option>
+      </select>
+      <input id="sup-name" type="text" placeholder="Your Name" required />
+      <input id="sup-email" type="email" placeholder="Your Email (Vinod replies directly here)" required />
+      <textarea id="sup-msg" rows="2" placeholder="Describe your question, order ref, or UTR..." required></textarea>
+      <button class="btn primary" id="sup-send-btn" type="submit" style="width:100%;">Trigger Human Email Support →</button>
+    </form>
+    <div class="sup-input-row">
+      <input id="sup-input" type="text" placeholder="Ask a question or type 'human'..." onkeydown="if(event.key==='Enter')sendBotInput()" />
+      <button class="btn primary" style="padding:7px 12px;" onclick="sendBotInput()">Send</button>
+    </div>
+  </aside>
 </body>
 </html>"""
 
