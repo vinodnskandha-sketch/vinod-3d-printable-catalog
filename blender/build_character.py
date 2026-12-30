@@ -648,8 +648,84 @@ def build_castle_tower(spec):
     return parts
 
 
+def build_pan_flute(spec):
+    """Pocket 5-tube pentatonic pan flute with stepped closed-end acoustic pipes & binding bar."""
+    mat_primary = make_material("FluteBody", spec.get("primary_hex", "#B55D3C"), roughness=0.42, metallic=0.12)
+    mat_accent = make_material("FluteBand", spec.get("accent_hex", "#D9A441"), roughness=0.28, metallic=0.62)
+    mat_dark = make_material("FluteMouth", spec.get("dark_hex", "#262B31"), roughness=0.45, metallic=0.20)
+    parts = []
+    # 5 stepped pentatonic pipe heights (C5-D5-E5-G5-A5 ratio feel)
+    heights = [3.10, 2.72, 2.38, 2.02, 1.72]
+    top_z = 3.10
+    for i, h in enumerate(heights):
+        x = (i - 2) * 0.56
+        zc = top_z - h * 0.5
+        # Outer pipe body + bottom closed plug + top lip collar
+        parts.append(add_cylinder(f"Pipe_{i}", (x, 0, zc), 0.24, h, 24, mat_primary, bevel_width=0.025))
+        parts.append(add_cylinder(f"PipeCap_{i}", (x, 0, top_z - h + 0.08), 0.26, 0.16, 24, mat_dark, bevel_width=0.02))
+        parts.append(add_cylinder(f"PipeLip_{i}", (x, 0, top_z + 0.03), 0.26, 0.08, 24, mat_accent, bevel_width=0.015))
+    # Twin decorative binding rails across all 5 tubes
+    parts.append(add_cube("BindTop", (0, 0, top_z - 0.52), (2.92, 0.58, 0.24), mat_accent, 0.04, 2))
+    parts.append(add_cube("BindMid", (0, 0, top_z - 1.28), (2.92, 0.56, 0.20), mat_dark, 0.04, 2))
+    # Flat bottom display foot for vertical support-free printing
+    parts.append(add_cube("FluteStandFoot", (-0.56, 0, 0.12), (1.72, 0.72, 0.24), mat_dark, 0.04, 2))
+    return parts
+
+
+def build_acoustic_horn(spec):
+    """Passive acoustic smartphone gramophone amplifier dock (zero batteries)."""
+    mat_primary = make_material("HornBody", spec.get("primary_hex", "#2B3A4A"), roughness=0.40, metallic=0.18)
+    mat_accent = make_material("HornBell", spec.get("accent_hex", "#D9A441"), roughness=0.26, metallic=0.70)
+    mat_dark = make_material("HornDock", spec.get("dark_hex", "#1B2028"), roughness=0.52, metallic=0.15)
+    parts = []
+    # Weighted acoustic dock base with phone slot
+    parts.append(add_cube("DockBase", (0, 0.35, 0.32), (2.50, 1.85, 0.64), mat_dark, 0.08, 3))
+    parts.append(add_cube("DockCradleBack", (0, 0.92, 0.96), (2.30, 0.36, 0.88), mat_primary, 0.06, 3))
+    parts.append(add_cube("DockCradleFront", (0, 0.12, 0.78), (2.30, 0.26, 0.42), mat_accent, 0.05, 3))
+    # Flaring stepped gramophone horn bell projecting forward
+    bell_steps = [
+        (0.0, 0.55, 0.44, 0.46),
+        (-0.42, 0.72, 0.62, 0.50),
+        (-0.88, 0.95, 0.88, 0.52),
+        (-1.34, 1.18, 1.18, 0.50),
+    ]
+    for i, (y, z, r, d) in enumerate(bell_steps):
+        mat = mat_accent if i == len(bell_steps) - 1 else mat_primary
+        parts.append(add_cylinder(f"HornSeg_{i}", (0, y, z), r, d, 32, mat, rotation=(math.radians(74), 0, 0), bevel_width=0.04))
+    parts.append(add_cylinder("HornRim", (0, -1.56, 1.26), 1.26, 0.14, 36, mat_accent, rotation=(math.radians(74), 0, 0), bevel_width=0.03))
+    return parts
+
+
+def build_kalimba_body(spec):
+    """Palm-sized mini thumb-kalimba acoustic resonator box with bridge & sound-hole rim."""
+    mat_primary = make_material("KalimbaWood", spec.get("primary_hex", "#7C4D32"), roughness=0.48, metallic=0.10)
+    mat_accent = make_material("KalimbaBrass", spec.get("accent_hex", "#E6A13C"), roughness=0.28, metallic=0.68)
+    mat_dark = make_material("KalimbaBridge", spec.get("dark_hex", "#231F20"), roughness=0.45, metallic=0.25)
+    parts = []
+    # Ergonomic rounded palm soundbox
+    parts.append(add_cube("SoundBox", (0, 0, 0.42), (2.40, 2.95, 0.84), mat_primary, 0.22, 4))
+    parts.append(add_cube("TopDeck", (0, 0, 0.82), (2.15, 2.68, 0.12), mat_primary, 0.04, 2))
+    # Front acoustic sound-hole bezel
+    parts.append(add_cylinder("SoundHoleRing", (0, -0.35, 0.88), 0.56, 0.12, 32, mat_accent, bevel_width=0.025))
+    parts.append(add_cylinder("SoundHoleInner", (0, -0.35, 0.86), 0.42, 0.14, 28, mat_dark, bevel_width=0.015))
+    # Upper tine bridge bar, saddle & 7 decorative tine slots
+    parts.append(add_cube("BridgeBase", (0, 0.86, 0.94), (1.88, 0.34, 0.20), mat_dark, 0.03, 2))
+    parts.append(add_cylinder("SaddleRod", (0, 0.56, 0.94), 0.08, 1.84, 16, mat_accent, rotation=(0, math.pi / 2, 0), bevel_width=0.015))
+    for i in range(7):
+        x = (i - 3) * 0.24
+        tine_len = 0.95 - abs(i - 3) * 0.12
+        parts.append(add_cube(f"TineGuide_{i}", (x, 0.86 - tine_len * 0.45, 1.04), (0.12, tine_len, 0.05), mat_accent, 0.01, 1))
+    return parts
+
+
 def build_model(spec):
     arch = spec.get("archetype", "sentinel")
+    if arch == "pan_flute":
+        return build_pan_flute(spec)
+    if arch == "acoustic_horn":
+        return build_acoustic_horn(spec)
+    if arch == "kalimba_body":
+        return build_kalimba_body(spec)
     if arch == "cricket_collectible":
         return build_cricket_player(spec)
     if arch == "cultural_diorama":

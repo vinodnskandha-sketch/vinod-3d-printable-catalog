@@ -2032,14 +2032,16 @@
             <div class="btns" style="margin:0 0 10px;">${rzpHtml}</div>
             <form action="https://formsubmit.co/${CONTACT_EMAIL}" method="POST">
               <input type="hidden" name="_subject" value="VERIFIED UPI ORDER ${orderRef} — ${slug} (₹${inrAmt})" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_autoresponse" value="Thank you for your FORGEVERSE 3D order (${orderRef})! We have received your UPI payment reference and will verify your UTR and reply directly with your STL + BLEND download attachments shortly." />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="order_ref" value="${orderRef}" />
               <input type="hidden" name="model_id" value="${slug}" />
               <input type="hidden" name="amount_inr" value="₹${inrAmt}" />
               <input type="text" name="utr_transaction_id" placeholder="12-Digit UPI UTR / Reference Number (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;" />
-              <input type="email" name="buyer_email" placeholder="Your Email for STL/OBJ Delivery (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;" />
+              <input type="email" name="email" placeholder="Your Email for STL/OBJ Delivery (Required)" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;" />
               <input type="text" name="buyer_name" placeholder="Your Name" required style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:10px;font-size:12.5px;" />
-              <button class="btn primary" type="submit" style="width:100%;">Submit UTR &amp; Claim Model ↗</button>
+              <button class="btn primary" type="submit" style="width:100%;">Submit Payment Receipt &amp; Get Files ↗</button>
             </form>
           </div>
         </div>`;
