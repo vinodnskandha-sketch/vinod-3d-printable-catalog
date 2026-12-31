@@ -619,6 +619,7 @@ def main():
           <button class="swatch" data-t="crimson" style="background:linear-gradient(135deg,#f43f5e,#f59e0b);" onclick="applyTheme('crimson')" aria-label="Crimson Forge"></button>
           <button class="swatch" data-t="light" style="background:linear-gradient(135deg,#ffffff,#9b7228);" onclick="applyTheme('light')" aria-label="Gallery Ivory"></button>
         </div>
+        <a class="btn ghost" href="story.html">Our Story</a>
         <button class="btn ghost" onclick="toggleSupport(true)">Support</button>
         <button class="btn primary" id="cart-btn" onclick="openCart()">Cart (0)</button>
       </div>
