@@ -791,11 +791,13 @@ def main():
       <div class="filter-row">
         <input class="search" id="search" type="search" placeholder="Search sundial, shaded lamp, gyro, diya, torii, castle, hero..." oninput="applyFilters()" />
         <select id="sort-sel" class="btn" style="background:var(--bg);" onchange="sortCards()">
-          <option value="featured">Sort: Featured</option>
+          <option value="fresh">Sort: Fresh Mix (Auto-Refresh)</option>
+          <option value="newest">Newest Drops First</option>
           <option value="price-asc">Price: Low to High</option>
           <option value="price-desc">Price: High to Low</option>
           <option value="fast-print">Fastest / Smallest Print</option>
         </select>
+        <button class="btn ghost" onclick="shuffleFreshView(true);showToast('Refreshed with new studio picks!')">↻ Fresh Mix</button>
         {reg_btns}
       </div>
       <div class="filter-row">{cat_btns}</div>
@@ -1525,17 +1527,41 @@ def main():
       closeCart();
       openUpiCheckout(slugs, cart.length + '-Model Custom Bundle (' + t.discPct + '% Off)', t.finalInr, t.finalUsd);
     }}
+    function shuffleFreshView(randomizeVariants) {{
+      const grid = document.getElementById('catalog-grid');
+      if (!grid) return;
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      // Fisher-Yates shuffle on every visit so returning visitors always discover fresh models first
+      for (let i = cards.length - 1; i > 0; i--) {{
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
+      }}
+      cards.forEach(c => {{
+        grid.appendChild(c);
+        if (randomizeVariants && c.dataset.fam && FAMILY_DATA[c.dataset.fam]) {{
+          const vars = FAMILY_DATA[c.dataset.fam].variants || [];
+          if (vars.length > 1) {{
+            selectVariant(c.dataset.fam, Math.floor(Math.random() * vars.length));
+          }}
+        }}
+      }});
+      visibleLimit = 12;
+      applyFilters();
+    }}
     function sortCards() {{
       const mode = document.getElementById('sort-sel').value;
       const grid = document.getElementById('catalog-grid');
       const cards = Array.from(grid.querySelectorAll('.card'));
-      if (mode === 'price-asc') cards.sort((a,b) => parseFloat(a.dataset.price) - parseFloat(b.dataset.price));
+      if (mode === 'fresh') {{ shuffleFreshView(true); return; }}
+      if (mode === 'newest') cards.reverse();
+      else if (mode === 'price-asc') cards.sort((a,b) => parseFloat(a.dataset.price) - parseFloat(b.dataset.price));
       else if (mode === 'price-desc') cards.sort((a,b) => parseFloat(b.dataset.price) - parseFloat(a.dataset.price));
       else if (mode === 'fast-print') cards.sort((a,b) => parseFloat(a.dataset.vol) - parseFloat(b.dataset.vol));
       cards.forEach(c => grid.appendChild(c));
+      applyFilters();
     }}
     saveCart();
-    applyFilters();
+    shuffleFreshView(true);
 
     const prevConsent = localStorage.getItem('studio_privacy_consent');
     if (!prevConsent) document.getElementById('consent').style.display = 'block';
