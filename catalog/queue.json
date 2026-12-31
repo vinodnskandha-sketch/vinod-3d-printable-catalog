@@ -6229,18 +6229,18 @@
     ],
     "summary": "Shri Ram \u2014 Kodanda Archer Mini Figurine \u2014 public-domain Indian heritage stylized 3D-printable miniature (95 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T11:18:04.478108+00:00",
+    "built_at": "2026-12-31T09:05:28.433366+00:00",
     "qa": {
       "target_height_mm": 95.0,
       "dimensions_mm": {
-        "x": 62.08,
-        "y": 62.98,
+        "x": 55.9,
+        "y": 56.72,
         "z": 95.0
       },
-      "vertices": 93464,
-      "triangles": 186100,
+      "vertices": 94048,
+      "triangles": 186924,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 72.28,
+      "estimated_volume_cm3": 52.19,
       "watertight_pass": true
     },
     "verification": {
@@ -6283,14 +6283,14 @@
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 61.64,
-        "y": 62.54,
+        "x": 56.49,
+        "y": 57.31,
         "z": 96.0
       },
-      "vertices": 102484,
-      "triangles": 204116,
+      "vertices": 102312,
+      "triangles": 203428,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 79.29,
+      "estimated_volume_cm3": 57.69,
       "watertight_pass": true
     },
     "verification": {
@@ -6333,14 +6333,14 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.07,
-        "y": 59.93,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 86686,
-      "triangles": 172600,
+      "vertices": 89322,
+      "triangles": 177516,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 66.88,
+      "estimated_volume_cm3": 45.83,
       "watertight_pass": true
     },
     "verification": {
@@ -6383,14 +6383,14 @@
     "qa": {
       "target_height_mm": 94.0,
       "dimensions_mm": {
-        "x": 61.42,
-        "y": 62.31,
+        "x": 55.32,
+        "y": 56.12,
         "z": 94.0
       },
-      "vertices": 93464,
-      "triangles": 186100,
+      "vertices": 94048,
+      "triangles": 186924,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 70.02,
+      "estimated_volume_cm3": 50.55,
       "watertight_pass": true
     },
     "verification": {
@@ -6433,14 +6433,14 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.07,
-        "y": 59.93,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 86686,
-      "triangles": 172600,
+      "vertices": 89322,
+      "triangles": 177516,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 66.88,
+      "estimated_volume_cm3": 45.83,
       "watertight_pass": true
     },
     "verification": {
@@ -6483,14 +6483,14 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 60.11,
-        "y": 60.99,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 93464,
-      "triangles": 186100,
+      "vertices": 94048,
+      "triangles": 186924,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.65,
+      "estimated_volume_cm3": 47.4,
       "watertight_pass": true
     },
     "verification": {
@@ -6533,14 +6533,14 @@
     "qa": {
       "target_height_mm": 100.0,
       "dimensions_mm": {
-        "x": 64.21,
-        "y": 65.14,
+        "x": 58.85,
+        "y": 59.7,
         "z": 100.0
       },
-      "vertices": 102484,
-      "triangles": 204116,
+      "vertices": 102312,
+      "triangles": 203428,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 89.62,
+      "estimated_volume_cm3": 65.21,
       "watertight_pass": true
     },
     "verification": {
@@ -6583,14 +6583,14 @@
     "qa": {
       "target_height_mm": 90.0,
       "dimensions_mm": {
-        "x": 57.79,
-        "y": 58.63,
+        "x": 52.96,
+        "y": 53.73,
         "z": 90.0
       },
-      "vertices": 103064,
-      "triangles": 205264,
+      "vertices": 102892,
+      "triangles": 204576,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.5,
+      "estimated_volume_cm3": 47.65,
       "watertight_pass": true
     },
     "verification": {
@@ -6633,14 +6633,14 @@
     "qa": {
       "target_height_mm": 90.0,
       "dimensions_mm": {
-        "x": 57.79,
-        "y": 58.63,
+        "x": 52.96,
+        "y": 53.73,
         "z": 90.0
       },
-      "vertices": 102484,
-      "triangles": 204116,
+      "vertices": 102312,
+      "triangles": 203428,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.33,
+      "estimated_volume_cm3": 47.53,
       "watertight_pass": true
     },
     "verification": {
@@ -6683,14 +6683,14 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.07,
-        "y": 59.93,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 103064,
-      "triangles": 205264,
+      "vertices": 102892,
+      "triangles": 204576,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 69.97,
+      "estimated_volume_cm3": 50.9,
       "watertight_pass": true
     },
     "verification": {
@@ -6729,18 +6729,18 @@
     ],
     "summary": "Vibhishana \u2014 Dharma Counselor Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T11:20:43.123661+00:00",
+    "built_at": "2026-12-31T09:06:24.758301+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.07,
-        "y": 59.93,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 86686,
-      "triangles": 172600,
+      "vertices": 89322,
+      "triangles": 177516,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 66.88,
+      "estimated_volume_cm3": 45.83,
       "watertight_pass": true
     },
     "verification": {
@@ -6833,14 +6833,14 @@
     "qa": {
       "target_height_mm": 90.0,
       "dimensions_mm": {
-        "x": 57.79,
-        "y": 58.63,
+        "x": 52.96,
+        "y": 53.73,
         "z": 90.0
       },
-      "vertices": 87266,
-      "triangles": 173748,
+      "vertices": 89902,
+      "triangles": 178664,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 62.75,
+      "estimated_volume_cm3": 43.01,
       "watertight_pass": true
     },
     "verification": {
@@ -6879,18 +6879,18 @@
     ],
     "summary": "Rishi Vishwamitra \u2014 Vedic Mentor Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (90 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:06:08.782211+00:00",
+    "built_at": "2026-12-31T09:07:25.502045+00:00",
     "qa": {
       "target_height_mm": 90.0,
       "dimensions_mm": {
-        "x": 57.79,
-        "y": 58.63,
+        "x": 52.96,
+        "y": 53.73,
         "z": 90.0
       },
-      "vertices": 87266,
-      "triangles": 173748,
+      "vertices": 89902,
+      "triangles": 178664,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 62.75,
+      "estimated_volume_cm3": 43.01,
       "watertight_pass": true
     },
     "verification": {
@@ -7033,14 +7033,14 @@
     "qa": {
       "target_height_mm": 98.0,
       "dimensions_mm": {
-        "x": 62.92,
-        "y": 63.84,
+        "x": 57.67,
+        "y": 58.51,
         "z": 98.0
       },
-      "vertices": 102484,
-      "triangles": 204116,
+      "vertices": 102312,
+      "triangles": 203428,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 84.35,
+      "estimated_volume_cm3": 61.37,
       "watertight_pass": true
     },
     "verification": {
@@ -7133,14 +7133,14 @@
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 61.64,
-        "y": 62.54,
+        "x": 56.49,
+        "y": 57.31,
         "z": 96.0
       },
-      "vertices": 86686,
-      "triangles": 172600,
+      "vertices": 89322,
+      "triangles": 177516,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 75.99,
+      "estimated_volume_cm3": 52.07,
       "watertight_pass": true
     },
     "verification": {
@@ -7183,14 +7183,14 @@
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 62.73,
-        "y": 63.64,
+        "x": 56.49,
+        "y": 57.31,
         "z": 96.0
       },
-      "vertices": 93464,
-      "triangles": 186100,
+      "vertices": 94048,
+      "triangles": 186924,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 74.59,
+      "estimated_volume_cm3": 53.85,
       "watertight_pass": true
     },
     "verification": {
@@ -7233,14 +7233,14 @@
     "qa": {
       "target_height_mm": 98.0,
       "dimensions_mm": {
-        "x": 62.92,
-        "y": 63.84,
+        "x": 57.67,
+        "y": 58.51,
         "z": 98.0
       },
-      "vertices": 103064,
-      "triangles": 205264,
+      "vertices": 102892,
+      "triangles": 204576,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 84.57,
+      "estimated_volume_cm3": 61.52,
       "watertight_pass": true
     },
     "verification": {
@@ -7283,14 +7283,14 @@
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 62.73,
-        "y": 63.64,
+        "x": 56.49,
+        "y": 57.31,
         "z": 96.0
       },
-      "vertices": 93464,
-      "triangles": 186100,
+      "vertices": 94048,
+      "triangles": 186924,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 74.59,
+      "estimated_volume_cm3": 53.85,
       "watertight_pass": true
     },
     "verification": {
@@ -7333,14 +7333,14 @@
     "qa": {
       "target_height_mm": 94.0,
       "dimensions_mm": {
-        "x": 60.36,
-        "y": 61.23,
+        "x": 55.32,
+        "y": 56.12,
         "z": 94.0
       },
-      "vertices": 86686,
-      "triangles": 172600,
+      "vertices": 89322,
+      "triangles": 177516,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 71.34,
+      "estimated_volume_cm3": 48.88,
       "watertight_pass": true
     },
     "verification": {
@@ -7379,18 +7379,18 @@
     ],
     "summary": "Draupadi \u2014 Panchali Royal Grace Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:46:47.276185+00:00",
+    "built_at": "2026-12-31T09:08:31.223599+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.07,
-        "y": 59.93,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 86686,
-      "triangles": 172600,
+      "vertices": 89322,
+      "triangles": 177516,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 66.88,
+      "estimated_volume_cm3": 45.83,
       "watertight_pass": true
     },
     "verification": {
@@ -7433,14 +7433,14 @@
     "qa": {
       "target_height_mm": 98.0,
       "dimensions_mm": {
-        "x": 64.04,
-        "y": 64.97,
+        "x": 57.67,
+        "y": 58.51,
         "z": 98.0
       },
-      "vertices": 94044,
-      "triangles": 187248,
+      "vertices": 94628,
+      "triangles": 188072,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 79.55,
+      "estimated_volume_cm3": 57.42,
       "watertight_pass": true
     },
     "verification": {
@@ -7483,14 +7483,14 @@
     "qa": {
       "target_height_mm": 94.0,
       "dimensions_mm": {
-        "x": 61.42,
-        "y": 62.31,
+        "x": 55.32,
+        "y": 56.12,
         "z": 94.0
       },
-      "vertices": 94044,
-      "triangles": 187248,
+      "vertices": 94628,
+      "triangles": 188072,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 70.2,
+      "estimated_volume_cm3": 50.67,
       "watertight_pass": true
     },
     "verification": {
@@ -7533,14 +7533,14 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 60.11,
-        "y": 60.99,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 93464,
-      "triangles": 186100,
+      "vertices": 94048,
+      "triangles": 186924,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.65,
+      "estimated_volume_cm3": 47.4,
       "watertight_pass": true
     },
     "verification": {
@@ -7583,14 +7583,14 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 60.11,
-        "y": 60.99,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 93464,
-      "triangles": 186100,
+      "vertices": 94048,
+      "triangles": 186924,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.65,
+      "estimated_volume_cm3": 47.4,
       "watertight_pass": true
     },
     "verification": {
@@ -7629,18 +7629,18 @@
     ],
     "summary": "Shri Balarama \u2014 Haladhara Guardian Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (96 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:07:19.787971+00:00",
+    "built_at": "2026-12-31T09:09:47.842796+00:00",
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 61.64,
-        "y": 62.54,
+        "x": 56.49,
+        "y": 57.31,
         "z": 96.0
       },
-      "vertices": 103064,
-      "triangles": 205264,
+      "vertices": 102892,
+      "triangles": 204576,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 79.5,
+      "estimated_volume_cm3": 57.83,
       "watertight_pass": true
     },
     "verification": {
@@ -7683,14 +7683,14 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 60.11,
-        "y": 60.99,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 93464,
-      "triangles": 186100,
+      "vertices": 94048,
+      "triangles": 186924,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.65,
+      "estimated_volume_cm3": 47.4,
       "watertight_pass": true
     },
     "verification": {
@@ -7733,14 +7733,14 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.07,
-        "y": 59.93,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 86686,
-      "triangles": 172600,
+      "vertices": 89322,
+      "triangles": 177516,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 66.88,
+      "estimated_volume_cm3": 45.83,
       "watertight_pass": true
     },
     "verification": {
@@ -7783,14 +7783,14 @@
     "qa": {
       "target_height_mm": 98.0,
       "dimensions_mm": {
-        "x": 62.92,
-        "y": 63.84,
+        "x": 57.67,
+        "y": 58.51,
         "z": 98.0
       },
-      "vertices": 102484,
-      "triangles": 204116,
+      "vertices": 102312,
+      "triangles": 203428,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 84.35,
+      "estimated_volume_cm3": 61.37,
       "watertight_pass": true
     },
     "verification": {
@@ -7833,14 +7833,14 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.07,
-        "y": 59.93,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 86686,
-      "triangles": 172600,
+      "vertices": 89322,
+      "triangles": 177516,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 66.88,
+      "estimated_volume_cm3": 45.83,
       "watertight_pass": true
     },
     "verification": {
@@ -7883,14 +7883,14 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 59.07,
-        "y": 59.93,
+        "x": 54.14,
+        "y": 54.93,
         "z": 92.0
       },
-      "vertices": 87266,
-      "triangles": 173748,
+      "vertices": 89902,
+      "triangles": 178664,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 67.03,
+      "estimated_volume_cm3": 45.94,
       "watertight_pass": true
     },
     "verification": {
@@ -8133,18 +8133,18 @@
     "skin_hex": "#D98A54",
     "series": "Sacred Hindu Mythology Master Series",
     "summary": "Shri Ganesha \u2014 Chaturbhuja Siddhi Vinayak Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
-    "built_at": "2026-12-30T16:42:02.076601+00:00",
+    "built_at": "2026-12-31T09:03:36.006122+00:00",
     "qa": {
       "target_height_mm": 105.0,
       "dimensions_mm": {
-        "x": 65.99,
-        "y": 66.95,
+        "x": 61.79,
+        "y": 62.69,
         "z": 105.0
       },
-      "vertices": 123130,
-      "triangles": 245356,
+      "vertices": 131972,
+      "triangles": 262740,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 98.18,
+      "estimated_volume_cm3": 71.95,
       "watertight_pass": true
     },
     "verification": {
@@ -8182,17 +8182,17 @@
     "qa": {
       "target_height_mm": 105.0,
       "dimensions_mm": {
-        "x": 65.99,
-        "y": 66.95,
+        "x": 61.79,
+        "y": 62.69,
         "z": 105.0
       },
-      "vertices": 123130,
-      "triangles": 245356,
+      "vertices": 131972,
+      "triangles": 262740,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 98.18,
+      "estimated_volume_cm3": 71.95,
       "watertight_pass": true
     },
-    "built_at": "2026-12-31T03:32:19.386675+00:00",
+    "built_at": "2026-12-31T09:11:06.834398+00:00",
     "verification": {
       "passed": true,
       "score": 100.0,
@@ -8228,14 +8228,14 @@
     "qa": {
       "target_height_mm": 105.0,
       "dimensions_mm": {
-        "x": 65.99,
-        "y": 66.95,
+        "x": 61.79,
+        "y": 62.69,
         "z": 105.0
       },
-      "vertices": 123130,
-      "triangles": 245356,
+      "vertices": 131972,
+      "triangles": 262740,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 98.18,
+      "estimated_volume_cm3": 71.95,
       "watertight_pass": true
     }
   },
@@ -8268,14 +8268,14 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 69.13,
-        "y": 70.13,
+        "x": 64.73,
+        "y": 65.67,
         "z": 110.0
       },
-      "vertices": 96948,
-      "triangles": 192980,
+      "vertices": 108194,
+      "triangles": 215176,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 107.76,
+      "estimated_volume_cm3": 80.66,
       "watertight_pass": true
     },
     "verification": {
@@ -8315,14 +8315,14 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 69.13,
-        "y": 70.13,
+        "x": 64.73,
+        "y": 65.67,
         "z": 110.0
       },
-      "vertices": 96948,
-      "triangles": 192980,
+      "vertices": 108194,
+      "triangles": 215176,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 107.76,
+      "estimated_volume_cm3": 80.66,
       "watertight_pass": true
     },
     "verification": {
@@ -8360,14 +8360,14 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 67.87,
-        "y": 68.86,
+        "x": 63.55,
+        "y": 64.48,
         "z": 108.0
       },
-      "vertices": 96948,
-      "triangles": 192980,
+      "vertices": 108194,
+      "triangles": 215176,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 101.99,
+      "estimated_volume_cm3": 76.34,
       "watertight_pass": true
     }
   },
@@ -8399,14 +8399,14 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 67.87,
-        "y": 68.86,
+        "x": 63.55,
+        "y": 64.48,
         "z": 108.0
       },
-      "vertices": 96368,
-      "triangles": 191832,
+      "vertices": 107614,
+      "triangles": 214028,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 101.76,
+      "estimated_volume_cm3": 76.16,
       "watertight_pass": true
     }
   },
@@ -8431,22 +8431,29 @@
       "stl",
       "blender"
     ],
-    "status": "pending",
+    "status": "verified",
     "skin_hex": "#E0A87A",
     "series": "Sacred Hindu Mythology Master Series",
     "summary": "Maa Lakshmi \u2014 Padmavati 4-Arm Prosperity Full-Body Idol \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
     "qa": {
       "target_height_mm": 105.0,
       "dimensions_mm": {
-        "x": 65.99,
-        "y": 66.95,
+        "x": 61.79,
+        "y": 62.69,
         "z": 105.0
       },
-      "vertices": 95988,
-      "triangles": 191092,
+      "vertices": 107138,
+      "triangles": 213096,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 93.1,
+      "estimated_volume_cm3": 69.69,
       "watertight_pass": true
+    },
+    "built_at": "2026-12-31T09:12:30.052098+00:00",
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
     }
   },
   {
@@ -8477,14 +8484,14 @@
     "qa": {
       "target_height_mm": 105.0,
       "dimensions_mm": {
-        "x": 65.99,
-        "y": 66.95,
+        "x": 61.79,
+        "y": 62.69,
         "z": 105.0
       },
-      "vertices": 95988,
-      "triangles": 191092,
+      "vertices": 107138,
+      "triangles": 213096,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 93.1,
+      "estimated_volume_cm3": 69.69,
       "watertight_pass": true
     }
   },
@@ -8517,14 +8524,14 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 69.13,
-        "y": 70.13,
+        "x": 64.73,
+        "y": 65.67,
         "z": 110.0
       },
-      "vertices": 95988,
-      "triangles": 191092,
+      "vertices": 107138,
+      "triangles": 213096,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 107.05,
+      "estimated_volume_cm3": 80.13,
       "watertight_pass": true
     },
     "verification": {
@@ -8562,14 +8569,14 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 67.87,
-        "y": 68.86,
+        "x": 63.55,
+        "y": 64.48,
         "z": 108.0
       },
-      "vertices": 81608,
-      "triangles": 162376,
+      "vertices": 93198,
+      "triangles": 185252,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 100.51,
+      "estimated_volume_cm3": 75.27,
       "watertight_pass": true
     }
   },
@@ -8601,14 +8608,14 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 67.87,
-        "y": 68.86,
+        "x": 63.55,
+        "y": 64.48,
         "z": 108.0
       },
-      "vertices": 95988,
-      "triangles": 191092,
+      "vertices": 107138,
+      "triangles": 213096,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 101.31,
+      "estimated_volume_cm3": 75.84,
       "watertight_pass": true
     }
   },
@@ -8633,22 +8640,29 @@
       "stl",
       "blender"
     ],
-    "status": "pending",
+    "status": "verified",
     "skin_hex": "#D49A6A",
     "series": "Sacred Hindu Mythology Master Series",
     "summary": "Lord Brahma \u2014 Chaturmukha Veda Creator Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 67.87,
-        "y": 68.86,
+        "x": 63.55,
+        "y": 64.48,
         "z": 108.0
       },
-      "vertices": 96568,
-      "triangles": 192240,
+      "vertices": 107718,
+      "triangles": 214244,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 101.54,
+      "estimated_volume_cm3": 76.02,
       "watertight_pass": true
+    },
+    "built_at": "2026-12-31T09:13:57.695359+00:00",
+    "verification": {
+      "passed": true,
+      "score": 100.0,
+      "checks_passed": 15,
+      "checks_total": 15
     }
   },
   {
@@ -8680,14 +8694,14 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 67.87,
-        "y": 68.86,
+        "x": 63.55,
+        "y": 64.48,
         "z": 108.0
       },
-      "vertices": 81808,
-      "triangles": 162784,
+      "vertices": 93302,
+      "triangles": 185468,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 100.3,
+      "estimated_volume_cm3": 75.12,
       "watertight_pass": true
     },
     "verification": {
@@ -8725,14 +8739,14 @@
     "qa": {
       "target_height_mm": 105.0,
       "dimensions_mm": {
-        "x": 65.99,
-        "y": 66.95,
+        "x": 61.79,
+        "y": 62.69,
         "z": 105.0
       },
-      "vertices": 81808,
-      "triangles": 162784,
+      "vertices": 93302,
+      "triangles": 185468,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 92.17,
+      "estimated_volume_cm3": 69.03,
       "watertight_pass": true
     }
   },
@@ -8765,14 +8779,14 @@
     "qa": {
       "target_height_mm": 102.0,
       "dimensions_mm": {
-        "x": 64.1,
-        "y": 65.03,
+        "x": 60.02,
+        "y": 60.9,
         "z": 102.0
       },
-      "vertices": 81808,
-      "triangles": 162784,
+      "vertices": 93302,
+      "triangles": 185468,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 84.5,
+      "estimated_volume_cm3": 63.28,
       "watertight_pass": true
     },
     "verification": {
@@ -8810,14 +8824,14 @@
     "qa": {
       "target_height_mm": 102.0,
       "dimensions_mm": {
-        "x": 64.1,
-        "y": 65.03,
+        "x": 60.02,
+        "y": 60.9,
         "z": 102.0
       },
-      "vertices": 81808,
-      "triangles": 162784,
+      "vertices": 93302,
+      "triangles": 185468,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 84.5,
+      "estimated_volume_cm3": 63.28,
       "watertight_pass": true
     }
   },
@@ -8849,14 +8863,14 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 67.87,
-        "y": 68.86,
+        "x": 63.55,
+        "y": 64.48,
         "z": 108.0
       },
-      "vertices": 81228,
-      "triangles": 161636,
+      "vertices": 92722,
+      "triangles": 184320,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 100.07,
+      "estimated_volume_cm3": 74.94,
       "watertight_pass": true
     }
   },
@@ -8888,14 +8902,14 @@
     "qa": {
       "target_height_mm": 106.0,
       "dimensions_mm": {
-        "x": 66.62,
-        "y": 67.58,
+        "x": 62.38,
+        "y": 63.28,
         "z": 106.0
       },
-      "vertices": 81228,
-      "triangles": 161636,
+      "vertices": 92722,
+      "triangles": 184320,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 94.61,
+      "estimated_volume_cm3": 70.85,
       "watertight_pass": true
     }
   },
@@ -8925,18 +8939,18 @@
     "skin_hex": "#D49A6A",
     "series": "Sacred Hindu Mythology Master Series",
     "summary": "Shri Kalki \u2014 Future Radiant Guardian Full-Body Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
-    "built_at": "2026-12-30T16:45:21.812396+00:00",
+    "built_at": "2026-12-31T09:14:33.008959+00:00",
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 69.13,
-        "y": 70.13,
+        "x": 64.73,
+        "y": 65.67,
         "z": 110.0
       },
-      "vertices": 81228,
-      "triangles": 161636,
+      "vertices": 92722,
+      "triangles": 184320,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 105.73,
+      "estimated_volume_cm3": 79.18,
       "watertight_pass": true
     },
     "verification": {

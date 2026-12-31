@@ -56,6 +56,106 @@ def make_material(name: str, hex_color: str, roughness: float = 0.42, metallic: 
     return mat
 
 
+def make_temple_material(name: str, base_hex: str, cavity_hex: str = "#1C140C", roughness: float = 0.34, metallic: float = 0.62):
+    """Museum-grade Chola bronze / carved temple stone shader with real Cycles Ambient Occlusion cavity patina."""
+    mat = bpy.data.materials.new(name=name)
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    if bsdf:
+        ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+        ao.samples = 8
+        ao.inputs["Distance"].default_value = 0.35
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.25
+        ramp.color_ramp.elements[0].color = hex_to_rgba(cavity_hex)
+        ramp.color_ramp.elements[1].position = 0.85
+        ramp.color_ramp.elements[1].color = hex_to_rgba(base_hex)
+        nt.links.new(ao.outputs["AO"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = roughness
+        bsdf.inputs["Metallic"].default_value = metallic
+    return mat
+
+
+def _build_temple_prabhavali_arch(parts, tz, top_z, mat_arch, mat_gold):
+    """Classical Chola/Hoysala carved Prabhavali temple arch: twin ornate pillars, horseshoe Makara Torana, 22 flame scrolls & Kirtimukha apex."""
+    # Twin carved temple columns rising from the lotus plinth
+    for s in (-1, 1):
+        px = s * 1.16
+        parts.append(add_cylinder(f"ArchPillar_{s}", (px, 0.36, tz + 1.38), 0.11, 2.68, 16, mat_arch, bevel_width=0.02))
+        for rz in (tz + 0.22, tz + 1.38, tz + 2.58):
+            parts.append(add_cylinder(f"PillarRing_{s}_{rz:.2f}", (px, 0.36, rz), 0.155, 0.14, 16, mat_gold, bevel_width=0.02))
+    # Horseshoe carved Makara Torana arch curving cleanly above the crown
+    arch_cz = tz + 2.68
+    arch_rx, arch_rz = 1.16, 1.32
+    segs = 22
+    for i in range(segs + 1):
+        ang = (math.pi * i) / segs
+        ax = math.cos(ang) * arch_rx
+        az = arch_cz + math.sin(ang) * arch_rz
+        parts.append(add_sphere(f"ArchCore_{i}", (ax, 0.36, az), 0.135, mat_arch, 12, 10))
+        # Carved flame scrolls (Jwala) radiating outward around the Prabhavali arch
+        fx = math.cos(ang) * (arch_rx + 0.16)
+        fz = arch_cz + math.sin(ang) * (arch_rz + 0.16)
+        parts.append(add_sphere(f"ArchFlame_{i}", (fx, 0.36, fz), 0.105, mat_gold, 10, 8, scale=(0.85, 0.55, 1.45), rotation=(0, -(ang - math.pi / 2), 0)))
+    # Central Kirtimukha / Kalasha crown emblem at top of arch
+    parts.append(add_sphere("KirtimukhaApex", (0, 0.34, arch_cz + arch_rz + 0.18), 0.22, mat_gold, 18, 12, scale=(1.15, 0.65, 1.25)))
+    parts.append(add_sphere("KirtimukhaTip", (0, 0.34, arch_cz + arch_rz + 0.44), 0.10, mat_gold, 12, 10, scale=(0.9, 0.9, 1.5)))
+
+
+def _build_flared_sculpted_dhoti(parts, tz, height, mat_robe, mat_gold):
+    """Gracefully tapered classical Shilpa Shastra pleated dhoti with sculpted hip curves, cascading central fold & ornate waist belt (Katisutra)."""
+    # Tapered sculptural core (narrower waist -> fuller hips -> graceful flared hem above ankles)
+    tiers = [
+        (0.14, 0.66, 0.28),
+        (0.42, 0.60, 0.34),
+        (0.72, 0.56, 0.34),
+        (1.02, 0.52, 0.32),
+    ]
+    for ti, (zt, rt, ht) in enumerate(tiers):
+        parts.append(add_cylinder(f"DhotiTier_{ti}", (0, 0.0, tz + zt), rt, ht, 32, mat_robe, bevel_width=0.05))
+    # 20 cascading sculpted drapery folds tapering gracefully from hip to hem
+    for i in range(20):
+        ang = (2.0 * math.pi * i) / 20.0
+        tilt = 0.10
+        fx = math.cos(ang) * 0.56
+        fy = math.sin(ang) * 0.56
+        parts.append(add_cylinder(f"DrapeFold_{i}", (fx, fy, tz + height * 0.48), 0.068, height * 0.96, 12, mat_robe, rotation=(math.sin(ang) * tilt, -math.cos(ang) * tilt, 0), bevel_width=0.015))
+    # Central cascading silk pleat sash (Kachcha fold) draping down the front between the legs
+    parts.append(add_cube("CenterKachcha", (0, -0.58, tz + height * 0.48), (0.28, 0.12, height * 0.92), mat_gold, 0.04, 3))
+    parts.append(add_cylinder("ZariHemRing", (0, 0, tz + 0.08), 0.69, 0.11, 32, mat_gold, bevel_width=0.025))
+    # Ornate Katisutra waist girdle with beaded jewel loops
+    parts.append(add_cylinder("KatisutraBelt", (0, 0, tz + height + 0.02), 0.55, 0.18, 32, mat_gold, bevel_width=0.03))
+    build_rivet_ring("KatisutraGems", (0, 0), 0.57, tz + height + 0.02, 18, 0.048, mat_gold, parts)
+
+
+def _build_conical_kirita_mukuta(parts, hz, r, mat_gold, crest_mat=None):
+    """Authentic tapered conical Kirita Mukuta temple crown (5 carved architectural tiers + diadem + lotus petals + Kalasha finial)."""
+    # Brow diadem band + 14 carved lotus petals
+    parts.append(add_cylinder("MukutaBase", (0, 0, hz + 0.54 * r), r * 0.84, r * 0.20, 32, mat_gold, bevel_width=0.025))
+    parts.append(add_sphere("MukutaDiadem", (0, -0.86 * r, hz + 0.60 * r), r * 0.15, mat_gold, 16, 12, scale=(0.82, 0.48, 1.35)))
+    for i in range(14):
+        ang = (2.0 * math.pi * i) / 14.0
+        parts.append(add_sphere(f"MukutaPetal_{i}", (math.cos(ang) * r * 0.82, math.sin(ang) * r * 0.82, hz + 0.66 * r), r * 0.095, mat_gold, 10, 8, scale=(0.82, 0.82, 1.45)))
+    # 4 gracefully tapering architectural spire tiers
+    for ti, (z_off, rad_m, h_m, beads) in enumerate([(0.84, 0.72, 0.24, 18), (1.08, 0.58, 0.24, 16), (1.30, 0.44, 0.22, 12), (1.50, 0.30, 0.20, 10)]):
+        parts.append(add_cylinder(f"MukutaSpire_{ti}", (0, 0, hz + z_off * r), r * rad_m, r * h_m, 24, mat_gold, bevel_width=0.02))
+        build_rivet_ring(f"MukutaBead_{ti}", (0, 0), r * (rad_m + 0.02), hz + z_off * r, beads, r * 0.042, mat_gold, parts)
+    parts.append(add_sphere("MukutaKalasha", (0, 0, hz + 1.72 * r), r * 0.18, mat_gold, 18, 12, scale=(0.95, 0.95, 1.45)))
+    if crest_mat:
+        parts.append(add_sphere("MukutaCrest", (0.28 * r, -0.08 * r, hz + 1.62 * r), r * 0.30, crest_mat, 18, 12, scale=(0.52, 0.24, 1.40), rotation=(0, math.radians(-18), 0)))
+
+
+def _add_vanamala_garland(parts, tz, mat_gold):
+    """Sculpted sacred Vanamala flower garland curving gracefully from shoulders down across torso."""
+    for i in range(19):
+        t = (i / 18.0) * 2.0 - 1.0  # -1 to +1
+        gx = t * 0.46
+        gz = tz + 1.32 + (t * t) * 0.96
+        gy = -0.34 - (1.0 - t * t) * 0.10
+        parts.append(add_sphere(f"Vanamala_{i}", (gx, gy, gz), 0.062, mat_gold, 12, 8))
+
+
 def clear_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -222,6 +322,7 @@ def _add_sculpted_human_anatomy(
     athletic_build=1.0,
     arm_pose="heroic",
     include_torso=True,
+    temple_sculpt=False,
 ):
     """Build realistic proportional human head (brow, eyelids, nose, nostrils, lips, cheekbones, jaw, ears) + optional anatomical torso/limbs."""
     r = head_r
@@ -286,22 +387,28 @@ def _add_sculpted_human_anatomy(
         skin_parts.append(add_sphere("TorsoUpper", (0, 0.0, tz + 1.84), 0.50 * athletic_build, mat_skin, 24, 16, scale=(1.06, 0.64, 1.02)))
         skin_parts.append(add_sphere("TorsoMid", (0, -0.02, tz + 1.44), 0.42 * athletic_build, mat_skin, 24, 16, scale=(0.96, 0.62, 0.95)))
 
-    # --- 5. CRISP FACIAL MICRO-DETAILS (SERENE DEEPER-SET EYES, IRISES, EYEBROWS, TILAK, HAIR, BEARD, EARRINGS) ---
+    # --- 5. CRISP FACIAL MICRO-DETAILS (SERENE SCULPTURAL TEMPLE EYES OR LIFELIKE EYES) ---
     for s in (-1, 1):
-        detail_parts.append(add_sphere(f"Eyeball_{s}", (s * 0.27 * r, -0.64 * r, hz + 0.055 * r), r * 0.092, mat_eye, 20, 14, scale=(1.08, 0.65, 0.80)))
-        detail_parts.append(add_sphere(f"Iris_{s}", (s * 0.27 * r, -0.695 * r, hz + 0.055 * r), r * 0.050, mat_iris, 16, 12, scale=(1.0, 0.42, 1.0)))
-        detail_parts.append(add_sphere(f"Eyebrow_{s}", (s * 0.28 * r, -0.71 * r, hz + 0.205 * r), r * 0.132, mat_hair, 16, 10, scale=(1.32, 0.26, 0.22), rotation=(0, s * math.radians(-8), s * math.radians(-10))))
+        if temple_sculpt:
+            # Classical Chola/Hoysala serene meditative almond eyes (sculpted in stone/bronze — NO cartoon white eyeballs!)
+            detail_parts.append(add_sphere(f"AlmondEye_{s}", (s * 0.26 * r, -0.66 * r, hz + 0.055 * r), r * 0.088, mat_skin, 18, 12, scale=(1.28, 0.45, 0.55), rotation=(0, 0, s * math.radians(-6))))
+            detail_parts.append(add_sphere(f"BrowArch_{s}", (s * 0.27 * r, -0.71 * r, hz + 0.195 * r), r * 0.125, mat_skin, 16, 10, scale=(1.42, 0.24, 0.18), rotation=(0, s * math.radians(-8), s * math.radians(-10))))
+        else:
+            detail_parts.append(add_sphere(f"Eyeball_{s}", (s * 0.27 * r, -0.64 * r, hz + 0.055 * r), r * 0.092, mat_eye, 20, 14, scale=(1.08, 0.65, 0.80)))
+            detail_parts.append(add_sphere(f"Iris_{s}", (s * 0.27 * r, -0.695 * r, hz + 0.055 * r), r * 0.050, mat_iris, 16, 12, scale=(1.0, 0.42, 1.0)))
+            detail_parts.append(add_sphere(f"Eyebrow_{s}", (s * 0.28 * r, -0.71 * r, hz + 0.205 * r), r * 0.132, mat_hair, 16, 10, scale=(1.32, 0.26, 0.22), rotation=(0, s * math.radians(-8), s * math.radians(-10))))
         if earrings and mat_gold:
             detail_parts.append(add_cylinder(f"Kundala_{s}", (s * 0.80 * r, 0.0, hz - 0.32 * r), r * 0.14, r * 0.05, 20, mat_gold, rotation=(0, math.pi / 2, 0), bevel_width=0.01))
     if tilak and mat_gold:
-        detail_parts.append(add_cube("ForeheadTilak", (0, -0.74 * r, hz + 0.32 * r), (r * 0.075, r * 0.04, r * 0.20), mat_gold, 0.01, 2))
+        detail_parts.append(add_cube("ForeheadTilak", (0, -0.74 * r, hz + 0.32 * r), (r * 0.068, r * 0.038, r * 0.21), mat_gold, 0.01, 2))
     # Flowing sculpted hair volume at back & sides of cranium
-    detail_parts.append(add_sphere("HairCap", (0, 0.18 * r, hz + 0.20 * r), r * 0.86, mat_hair, 28, 18, scale=(0.95, 1.02, 1.00)))
-    detail_parts.append(add_sphere("HairBack", (0, 0.54 * r, hz - 0.12 * r), r * 0.48, mat_hair, 22, 14, scale=(1.02, 0.70, 1.12)))
+    h_mat = mat_skin if temple_sculpt else mat_hair
+    detail_parts.append(add_sphere("HairCap", (0, 0.18 * r, hz + 0.20 * r), r * 0.86, h_mat, 28, 18, scale=(0.95, 1.02, 1.00)))
+    detail_parts.append(add_sphere("HairBack", (0, 0.54 * r, hz - 0.12 * r), r * 0.48, h_mat, 22, 14, scale=(1.02, 0.70, 1.12)))
     if beard:
-        detail_parts.append(add_sphere("MustacheL", (-0.15 * r, -0.73 * r, hz - 0.28 * r), r * 0.105, mat_hair, 16, 10, scale=(1.40, 0.58, 0.44), rotation=(0, math.radians(-12), math.radians(14))))
-        detail_parts.append(add_sphere("MustacheR", (0.15 * r, -0.73 * r, hz - 0.28 * r), r * 0.105, mat_hair, 16, 10, scale=(1.40, 0.58, 0.44), rotation=(0, math.radians(12), math.radians(-14))))
-        detail_parts.append(add_sphere("RoyalBeard", (0, -0.52 * r, hz - 0.60 * r), r * 0.34, mat_hair, 22, 14, scale=(1.00, 0.82, 0.96)))
+        detail_parts.append(add_sphere("MustacheL", (-0.15 * r, -0.73 * r, hz - 0.28 * r), r * 0.105, h_mat, 16, 10, scale=(1.40, 0.58, 0.44), rotation=(0, math.radians(-12), math.radians(14))))
+        detail_parts.append(add_sphere("MustacheR", (0.15 * r, -0.73 * r, hz - 0.28 * r), r * 0.105, h_mat, 16, 10, scale=(1.40, 0.58, 0.44), rotation=(0, math.radians(12), math.radians(-14))))
+        detail_parts.append(add_sphere("RoyalBeard", (0, -0.52 * r, hz - 0.60 * r), r * 0.34, h_mat, 22, 14, scale=(1.00, 0.82, 0.96)))
 
 
 def _add_pleated_dhoti(parts, tz, radius_bot, height, mat_robe, mat_gold, flutes=20):
@@ -1100,82 +1207,63 @@ def _add_lotus_plinth(parts, mat_base, mat_gold):
 
 
 def build_epic_archer(spec):
-    """High-poly Ramayana/Mahabharata Archer statue (~160k-220k tris) with sculpted human face, pleated dhoti, mukuta crown, quiver & Kodanda bow."""
-    mat_robe = make_material("EpicRobe", spec.get("primary_hex", "#D97706"), roughness=0.46, metallic=0.08)
-    mat_gold = make_material("EpicGold", spec.get("accent_hex", "#EAB308"), roughness=0.22, metallic=0.78)
-    mat_dark = make_material("EpicBase", spec.get("dark_hex", "#2B2118"), roughness=0.52, metallic=0.15)
-    mat_skin = make_material("EpicSkin", spec.get("skin_hex", "#C68B59"), roughness=0.40, metallic=0.02, subsurface=0.16)
-    mat_hair = make_material("EpicHair", "#181412", roughness=0.55, metallic=0.05)
-    mat_eye = make_material("EpicEye", "#F8FAFC", roughness=0.16, metallic=0.0)
-    mat_iris = make_material("EpicIris", "#1E1612", roughness=0.14, metallic=0.05)
+    """Museum-grade Chola Bronze / Temple Stone Ramayana & Mahabharata Archer statue with Prabhavali arch, conical Mukuta, Vanamala garland, 5-finger hands & Kodanda bow."""
+    mat_bronze = make_temple_material("CholaBronze", "#C99658", "#2B1B0E", roughness=0.32, metallic=0.68)
+    mat_robe = make_temple_material("TempleRobe", spec.get("primary_hex", "#B45309"), "#1E120A", roughness=0.40, metallic=0.38)
+    mat_gold = make_temple_material("TempleGold", spec.get("accent_hex", "#EAB308"), "#3B2408", roughness=0.22, metallic=0.84)
+    mat_dark = make_temple_material("TemplePlinth", spec.get("dark_hex", "#2A1F18"), "#0D0906", roughness=0.48, metallic=0.28)
 
     parts = []
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
-    _add_pleated_dhoti(parts, tz, radius_bot=0.64, height=1.08, mat_robe=mat_robe, mat_gold=mat_gold, flutes=22)
+    _build_flared_sculpted_dhoti(parts, tz, height=1.14, mat_robe=mat_robe, mat_gold=mat_gold)
 
-    hz = tz + 2.86
+    hz = tz + 2.88
     skin_parts = []
     detail_parts = []
     slug_low = spec.get("id", "").lower()
     has_beard = any(k in slug_low for k in ("drona", "bhishma", "ravana", "parashu", "valmiki", "vyasa", "dasharatha"))
     _add_sculpted_human_anatomy(
-        skin_parts,
-        detail_parts,
-        tz,
-        hz,
-        head_r=0.54,
-        mat_skin=mat_skin,
-        mat_hair=mat_hair,
-        mat_eye=mat_eye,
-        mat_iris=mat_iris,
-        mat_gold=mat_gold,
-        beard=has_beard,
-        tilak=True,
-        earrings=True,
-        athletic_build=1.04,
-        arm_pose="heroic",
+        skin_parts, detail_parts, tz, hz, head_r=0.52,
+        mat_skin=mat_bronze, mat_hair=mat_bronze, mat_eye=mat_bronze, mat_iris=mat_bronze,
+        mat_gold=mat_gold, beard=has_beard, tilak=True, earrings=True,
+        athletic_build=1.02, arm_pose="heroic", temple_sculpt=True,
     )
-    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold)
-    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicArcherAnatomy", mat_skin, voxel_size=0.0135, smooth_iters=2))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_bronze, mat_gold, foot_y=-0.68, mat_nail=mat_gold)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicArcherTempleSculpt", mat_bronze, voxel_size=0.014, smooth_iters=2))
     parts.extend(detail_parts)
 
-    # Diagonal Angavastram shawl + Kaustubha chest medallion + Yajnopavita sacred thread + beaded Hara necklace
-    parts.append(add_cube("Angavastram", (0, -0.36, tz + 1.78), (0.28, 0.09, 1.24), mat_robe, 0.035, 3, rotation=(0, math.radians(34), 0)))
-    parts.append(add_cylinder("SacredThread", (-0.04, -0.34, tz + 1.76), 0.028, 1.18, 12, mat_gold, rotation=(0, math.radians(-30), 0)))
-    parts.append(add_sphere("KaustubhaJewel", (0, -0.40, tz + 2.02), 0.095, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
-    build_rivet_ring("HaraBeads", (0, -0.04), 0.42, tz + 2.22, 20, 0.052, mat_gold, parts)
+    # Sacred Vanamala garland + Yajnopavita thread + Kaustubha jewel + Keyura armlets
+    _add_vanamala_garland(parts, tz, mat_gold)
+    parts.append(add_cylinder("SacredThread", (-0.04, -0.34, tz + 1.78), 0.025, 1.18, 12, mat_gold, rotation=(0, math.radians(-30), 0)))
+    parts.append(add_sphere("KaustubhaJewel", (0, -0.38, tz + 2.02), 0.09, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
+    build_rivet_ring("HaraBeads", (0, -0.04), 0.40, tz + 2.24, 22, 0.048, mat_gold, parts)
     for side in (-1, 1):
-        parts.append(add_cylinder(f"Keyura_{side}", (side * 0.74, -0.04, tz + 1.92), 0.19, 0.12, 20, mat_gold, bevel_width=0.02))
-        parts.append(add_cylinder(f"Kankana_{side}", (side * 0.76, -0.18, tz + 1.26), 0.17, 0.10, 20, mat_gold, bevel_width=0.02))
+        parts.append(add_cylinder(f"Keyura_{side}", (side * 0.72, -0.04, tz + 1.92), 0.18, 0.11, 20, mat_gold, bevel_width=0.02))
+        parts.append(add_cylinder(f"Kankana_{side}", (side * 0.74, -0.18, tz + 1.26), 0.16, 0.09, 20, mat_gold, bevel_width=0.02))
 
-    # Back quiver with detailed fletched arrows
-    parts.append(add_cylinder("Quiver", (0.30, 0.48, tz + 1.88), 0.18, 1.08, 20, mat_dark, rotation=(math.radians(12), math.radians(-18), 0), bevel_width=0.02))
-    parts.append(add_cylinder("QuiverRim", (0.42, 0.56, tz + 2.38), 0.21, 0.08, 20, mat_gold, rotation=(math.radians(12), math.radians(-18), 0)))
-    for a in (-0.06, 0.0, 0.06):
-        parts.append(add_cylinder(f"Arrow_{a}", (0.40 + a, 0.56, tz + 2.52), 0.032, 0.36, 12, mat_gold))
+    # Carved quiver with fletched arrows & continuous Kodanda / Gandiva Bow
+    parts.append(add_cylinder("Quiver", (0.30, 0.48, tz + 1.88), 0.16, 1.08, 20, mat_dark, rotation=(math.radians(12), math.radians(-18), 0), bevel_width=0.02))
+    for a in (-0.05, 0.0, 0.05):
+        parts.append(add_cylinder(f"Arrow_{a}", (0.38 + a, 0.52, tz + 2.32), 0.030, 0.42, 12, mat_gold, rotation=(math.radians(12), math.radians(-18), 0)))
+    for seg_i, (dz, dy, rot_x) in enumerate([(-0.92, -0.14, -28), (-0.46, -0.32, -14), (0.0, -0.38, 0), (0.46, -0.32, 14), (0.92, -0.14, 28)]):
+        parts.append(add_cylinder(f"BowSeg_{seg_i}", (-0.82, dy, tz + 1.64 + dz), 0.068, 0.66, 18, mat_gold, rotation=(math.radians(rot_x), 0, 0), bevel_width=0.015))
+    parts.append(add_cube("BowGripBridge", (-0.78, -0.22, tz + 1.64), (0.24, 0.34, 0.20), mat_gold, 0.03, 2))
 
-    # Continuous solid Kodanda / Gandiva Bow fused cleanly to left arm
-    for seg_i, (dz, dy, rot_x) in enumerate([(-0.88, -0.14, -28), (-0.44, -0.32, -14), (0.0, -0.38, 0), (0.44, -0.32, 14), (0.88, -0.14, 28)]):
-        parts.append(add_cylinder(f"BowSeg_{seg_i}", (-0.84, dy, tz + 1.62 + dz), 0.075, 0.64, 18, mat_gold, rotation=(math.radians(rot_x), 0, 0), bevel_width=0.015))
-    parts.append(add_cube("BowGripBridge", (-0.80, -0.22, tz + 1.62), (0.26, 0.34, 0.22), mat_gold, 0.03, 2))
-
-    _add_ornate_mukuta_and_halo(parts, hz, 0.54, mat_gold, halo_r=0.94)
+    _build_conical_kirita_mukuta(parts, hz, 0.52, mat_gold)
+    _build_temple_prabhavali_arch(parts, tz, hz + 1.2, mat_bronze, mat_gold)
     return parts
 
 
 def build_epic_mace(spec):
-    """High-poly Ramayana/Mahabharata Gada Warrior statue (~160k-220k tris) with sculpted human face, muscular anatomy, fluted Gada mace & sacred halo."""
-    mat_robe = make_material("MaceRobe", spec.get("primary_hex", "#EA580C"), roughness=0.45, metallic=0.08)
-    mat_gold = make_material("MaceGold", spec.get("accent_hex", "#F59E0B"), roughness=0.22, metallic=0.78)
-    mat_dark = make_material("MaceBase", spec.get("dark_hex", "#291810"), roughness=0.52, metallic=0.15)
-    mat_skin = make_material("MaceSkin", spec.get("skin_hex", "#D97736"), roughness=0.40, metallic=0.02, subsurface=0.16)
-    mat_hair = make_material("MaceHair", "#181412", roughness=0.55, metallic=0.05)
-    mat_eye = make_material("MaceEye", "#F8FAFC", roughness=0.16, metallic=0.0)
-    mat_iris = make_material("MaceIris", "#1E1612", roughness=0.14, metallic=0.05)
+    """Museum-grade Chola Bronze Gada Warrior statue (Hanuman / Bhima / Balarama) with Prabhavali arch, conical Mukuta, Vanamala & fluted Gada mace."""
+    mat_bronze = make_temple_material("MaceBronze", "#D29356", "#2B180B", roughness=0.32, metallic=0.68)
+    mat_robe = make_temple_material("MaceRobe", spec.get("primary_hex", "#C2410C"), "#1E1008", roughness=0.40, metallic=0.36)
+    mat_gold = make_temple_material("MaceGold", spec.get("accent_hex", "#F59E0B"), "#3B2206", roughness=0.22, metallic=0.84)
+    mat_dark = make_temple_material("MaceBase", spec.get("dark_hex", "#291810"), "#0D0805", roughness=0.48, metallic=0.28)
 
     parts = []
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
-    _add_pleated_dhoti(parts, tz, radius_bot=0.70, height=1.08, mat_robe=mat_robe, mat_gold=mat_gold, flutes=22)
+    _build_flared_sculpted_dhoti(parts, tz, height=1.14, mat_robe=mat_robe, mat_gold=mat_gold)
 
     hz = tz + 2.90
     skin_parts = []
@@ -1183,96 +1271,72 @@ def build_epic_mace(spec):
     slug_low = spec.get("id", "").lower()
     has_beard = any(k in slug_low for k in ("bhima", "duryodhana", "kumbhakarna", "shiva", "balarama", "sugriva", "vali", "jambavan"))
     _add_sculpted_human_anatomy(
-        skin_parts,
-        detail_parts,
-        tz,
-        hz,
-        head_r=0.56,
-        mat_skin=mat_skin,
-        mat_hair=mat_hair,
-        mat_eye=mat_eye,
-        mat_iris=mat_iris,
-        mat_gold=mat_gold,
-        beard=has_beard,
-        tilak=True,
-        earrings=True,
-        athletic_build=1.14,
-        arm_pose="heroic",
+        skin_parts, detail_parts, tz, hz, head_r=0.54,
+        mat_skin=mat_bronze, mat_hair=mat_bronze, mat_eye=mat_bronze, mat_iris=mat_bronze,
+        mat_gold=mat_gold, beard=has_beard, tilak=True, earrings=True,
+        athletic_build=1.12, arm_pose="heroic", temple_sculpt=True,
     )
-    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold)
-    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicMaceAnatomy", mat_skin, voxel_size=0.0135, smooth_iters=2))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_bronze, mat_gold, foot_y=-0.68, mat_nail=mat_gold)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicMaceTempleSculpt", mat_bronze, voxel_size=0.014, smooth_iters=2))
     parts.extend(detail_parts)
 
-    # Ceremonial chest garland + sacred thread + medallion & armlets
-    parts.append(add_cylinder("SacredThread", (-0.04, -0.38, tz + 1.78), 0.030, 1.20, 12, mat_gold, rotation=(0, math.radians(-30), 0)))
-    parts.append(add_sphere("MaceMedallion", (0, -0.44, tz + 2.04), 0.105, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
-    build_rivet_ring("MaceGarland", (0, -0.06), 0.48, tz + 2.20, 22, 0.058, mat_gold, parts)
+    _add_vanamala_garland(parts, tz, mat_gold)
+    parts.append(add_cylinder("SacredThread", (-0.04, -0.36, tz + 1.80), 0.028, 1.20, 12, mat_gold, rotation=(0, math.radians(-30), 0)))
+    parts.append(add_sphere("MaceMedallion", (0, -0.42, tz + 2.04), 0.10, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
+    build_rivet_ring("MaceGarland", (0, -0.06), 0.46, tz + 2.22, 22, 0.052, mat_gold, parts)
     for side in (-1, 1):
-        parts.append(add_cylinder(f"Keyura_{side}", (side * 0.82, -0.04, tz + 1.94), 0.21, 0.13, 20, mat_gold, bevel_width=0.02))
-        parts.append(add_cylinder(f"Wrist_{side}", (side * 0.84, -0.18, tz + 1.24), 0.19, 0.12, 20, mat_gold, bevel_width=0.02))
+        parts.append(add_cylinder(f"Keyura_{side}", (side * 0.80, -0.04, tz + 1.94), 0.20, 0.12, 20, mat_gold, bevel_width=0.02))
+        parts.append(add_cylinder(f"Wrist_{side}", (side * 0.82, -0.18, tz + 1.24), 0.18, 0.10, 20, mat_gold, bevel_width=0.02))
 
-    # Iconic Sculpted Fluted Gada (Mace) with lotus petals
-    parts.append(add_cylinder("GadaShaft", (0.98, -0.22, tz + 1.38), 0.085, 1.68, 20, mat_gold, bevel_width=0.015))
-    parts.append(add_sphere("GadaHead", (0.98, -0.22, tz + 0.54), 0.42, mat_gold, 28, 18))
+    # Fluted Gada Mace
+    parts.append(add_cylinder("GadaShaft", (0.96, -0.22, tz + 1.38), 0.080, 1.68, 20, mat_gold, bevel_width=0.015))
+    parts.append(add_sphere("GadaHead", (0.96, -0.22, tz + 0.54), 0.40, mat_gold, 28, 18))
     for i in range(12):
         ang = (2.0 * math.pi * i) / 12.0
-        parts.append(add_sphere(f"GadaFlute_{i}", (0.98 + math.cos(ang) * 0.36, -0.22 + math.sin(ang) * 0.36, tz + 0.54), 0.11, mat_gold, 12, 10, scale=(0.8, 0.8, 2.2)))
-    parts.append(add_cylinder("GadaCollar", (0.98, -0.22, tz + 0.96), 0.22, 0.16, 20, mat_robe, bevel_width=0.02))
-    parts.append(add_sphere("GadaPommel", (0.98, -0.22, tz + 2.26), 0.14, mat_gold, 16, 12))
+        parts.append(add_sphere(f"GadaFlute_{i}", (0.96 + math.cos(ang) * 0.34, -0.22 + math.sin(ang) * 0.34, tz + 0.54), 0.105, mat_gold, 12, 10, scale=(0.8, 0.8, 2.2)))
+    parts.append(add_cylinder("GadaCollar", (0.96, -0.22, tz + 0.96), 0.21, 0.15, 20, mat_robe, bevel_width=0.02))
+    parts.append(add_sphere("GadaPommel", (0.96, -0.22, tz + 2.26), 0.13, mat_gold, 16, 12))
 
-    _add_ornate_mukuta_and_halo(parts, hz, 0.56, mat_gold, halo_r=0.98)
+    _build_conical_kirita_mukuta(parts, hz, 0.54, mat_gold)
+    _build_temple_prabhavali_arch(parts, tz, hz + 1.2, mat_bronze, mat_gold)
     return parts
 
 
 def build_epic_divine(spec):
-    """High-poly ceremonial heritage statue (~160k-220k tris) with sculpted human face, pleated silk robes, beaded garlands, flute & radiant halo."""
-    mat_robe = make_material("DivRobe", spec.get("primary_hex", "#1D4ED8"), roughness=0.44, metallic=0.10)
-    mat_gold = make_material("DivGold", spec.get("accent_hex", "#FACC15"), roughness=0.22, metallic=0.78)
-    mat_dark = make_material("DivBase", spec.get("dark_hex", "#1E293B"), roughness=0.50, metallic=0.15)
-    mat_skin = make_material("DivSkin", spec.get("skin_hex", "#C68B59"), roughness=0.38, metallic=0.02, subsurface=0.16)
-    mat_hair = make_material("DivHair", "#181412", roughness=0.52, metallic=0.05)
-    mat_eye = make_material("DivEye", "#F8FAFC", roughness=0.16, metallic=0.0)
-    mat_iris = make_material("DivIris", "#1E1612", roughness=0.14, metallic=0.05)
+    """Museum-grade Chola Bronze / Sandstone ceremonial deity statue (Krishna / Sita / Draupadi / Bhishma / Sages) with Prabhavali arch, Abhaya Mudra & Vanamala."""
+    mat_bronze = make_temple_material("DivBronze", "#CFA066", "#2A1C10", roughness=0.30, metallic=0.66)
+    mat_robe = make_temple_material("DivRobe", spec.get("primary_hex", "#1D4ED8"), "#0F172A", roughness=0.38, metallic=0.40)
+    mat_gold = make_temple_material("DivGold", spec.get("accent_hex", "#FACC15"), "#3B2408", roughness=0.22, metallic=0.84)
+    mat_dark = make_temple_material("DivBase", spec.get("dark_hex", "#1E293B"), "#0A0E14", roughness=0.48, metallic=0.28)
 
     parts = []
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
-    _add_pleated_dhoti(parts, tz, radius_bot=0.74, height=1.22, mat_robe=mat_robe, mat_gold=mat_gold, flutes=24)
+    _build_flared_sculpted_dhoti(parts, tz, height=1.20, mat_robe=mat_robe, mat_gold=mat_gold)
 
-    hz = tz + 2.86
+    hz = tz + 2.88
     skin_parts = []
     detail_parts = []
     slug_low = spec.get("id", "").lower()
     has_beard = any(k in slug_low for k in ("bhishma", "vyasa", "valmiki", "vishwamitra", "vasishtha", "narada", "drona", "shiva"))
     _add_sculpted_human_anatomy(
-        skin_parts,
-        detail_parts,
-        tz,
-        hz,
-        head_r=0.53,
-        mat_skin=mat_skin,
-        mat_hair=mat_hair,
-        mat_eye=mat_eye,
-        mat_iris=mat_iris,
-        mat_gold=mat_gold,
-        beard=has_beard,
-        tilak=True,
-        earrings=True,
-        athletic_build=0.96,
-        arm_pose="divine",
+        skin_parts, detail_parts, tz, hz, head_r=0.52,
+        mat_skin=mat_bronze, mat_hair=mat_bronze, mat_eye=mat_bronze, mat_iris=mat_bronze,
+        mat_gold=mat_gold, beard=has_beard, tilak=True, earrings=True,
+        athletic_build=0.96, arm_pose="divine", temple_sculpt=True,
     )
-    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold)
-    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicDivineAnatomy", mat_skin, voxel_size=0.0135, smooth_iters=2))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_bronze, mat_gold, foot_y=-0.68, mat_nail=mat_gold)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicDivineTempleSculpt", mat_bronze, voxel_size=0.014, smooth_iters=2))
     parts.extend(detail_parts)
 
-    # Flowing ceremonial shawl + Kaustubha medallion + pearl Hara necklace + wrist bangles + Bansuri flute
-    parts.append(add_cube("DrapeShawl", (0, -0.34, tz + 1.82), (0.32, 0.09, 1.18), mat_robe, 0.04, 3, rotation=(0, math.radians(-26), 0)))
-    parts.append(add_sphere("DivMedallion", (0, -0.38, tz + 2.02), 0.095, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
-    build_rivet_ring("DivNecklace", (0, -0.04), 0.40, tz + 2.22, 20, 0.050, mat_gold, parts)
+    _add_vanamala_garland(parts, tz, mat_gold)
+    parts.append(add_sphere("DivMedallion", (0, -0.38, tz + 2.04), 0.095, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
+    build_rivet_ring("DivNecklace", (0, -0.04), 0.40, tz + 2.24, 22, 0.048, mat_gold, parts)
     for side in (-1, 1):
-        parts.append(add_cylinder(f"Bangle_{side}", (side * 0.56, -0.36, tz + 1.46), 0.15, 0.10, 18, mat_gold, bevel_width=0.015))
-    parts.append(add_cylinder("CeremonialFlute", (0.10, -0.46, tz + 1.48), 0.055, 1.56, 18, mat_gold, rotation=(0, math.radians(78), math.radians(-8)), bevel_width=0.015))
+        parts.append(add_cylinder(f"Bangle_{side}", (side * 0.58, -0.36, tz + 1.46), 0.14, 0.09, 18, mat_gold, bevel_width=0.015))
+    parts.append(add_cylinder("CeremonialFlute", (0.10, -0.46, tz + 1.48), 0.050, 1.56, 18, mat_gold, rotation=(0, math.radians(78), math.radians(-8)), bevel_width=0.015))
 
-    _add_ornate_mukuta_and_halo(parts, hz, 0.53, mat_gold, halo_r=1.02, crest_mat=mat_robe)
+    _build_conical_kirita_mukuta(parts, hz, 0.52, mat_gold, crest_mat=mat_robe)
+    _build_temple_prabhavali_arch(parts, tz, hz + 1.2, mat_bronze, mat_gold)
     return parts
 
 
@@ -1296,15 +1360,12 @@ def build_epic_artifact(spec):
 
 
 def build_fullbody_mythic(spec):
-    """Full-body micro-detailed Hindu mythological deity statue (~155k-205k tris) with 4-arm/2-arm mudras, 5-finger hands + fingernails, bare feet + toenails, sacred weapons & double-tier lotus plinth."""
-    mat_robe = make_material("MythRobe", spec.get("primary_hex", "#EA580C"), roughness=0.44, metallic=0.10)
-    mat_gold = make_material("MythGold", spec.get("accent_hex", "#F59E0B"), roughness=0.22, metallic=0.78)
-    mat_dark = make_material("MythBase", spec.get("dark_hex", "#1E1815"), roughness=0.52, metallic=0.15)
-    mat_skin = make_material("MythSkin", spec.get("skin_hex", "#C68B59"), roughness=0.38, metallic=0.02, subsurface=0.16)
-    mat_nail = make_material("MythNail", "#F3DEC8", roughness=0.22, metallic=0.04)
-    mat_hair = make_material("MythHair", "#181412", roughness=0.52, metallic=0.05)
-    mat_eye = make_material("MythEye", "#F8FAFC", roughness=0.16, metallic=0.0)
-    mat_iris = make_material("MythIris", "#1E1612", roughness=0.14, metallic=0.05)
+    """Museum-grade Chola Bronze / Temple Stone 4-arm & 2-arm Hindu deity statue with Prabhavali arch, conical Mukuta, Vanamala, 5-finger hands + fingernails & bare feet + toenails."""
+    mat_bronze = make_temple_material("MythBronze", "#CC985A", "#2A1B0E", roughness=0.31, metallic=0.68)
+    mat_robe = make_temple_material("MythRobe", spec.get("primary_hex", "#B45309"), "#1D1109", roughness=0.38, metallic=0.40)
+    mat_gold = make_temple_material("MythGold", spec.get("accent_hex", "#F59E0B"), "#3B2408", roughness=0.22, metallic=0.84)
+    mat_dark = make_temple_material("MythBase", spec.get("dark_hex", "#1E1815"), "#0B0806", roughness=0.48, metallic=0.28)
+    mat_ivory = make_temple_material("MythIvory", "#EADBC8", "#5E4B38", roughness=0.28, metallic=0.12)
 
     parts = []
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
@@ -1313,56 +1374,58 @@ def build_fullbody_mythic(spec):
     is_shiva = "shiva" in slug or "nataraj" in slug or "mahadev" in slug or "rudra" in slug
     is_four_arm = is_ganesha or is_shiva or any(k in slug for k in ("durga", "lakshmi", "saraswati", "vishnu", "narayana", "kali", "brahma"))
 
-    _add_pleated_dhoti(parts, tz, radius_bot=0.70, height=1.28, mat_robe=mat_robe, mat_gold=mat_gold, flutes=24)
+    _build_flared_sculpted_dhoti(parts, tz, height=1.22, mat_robe=mat_robe, mat_gold=mat_gold)
     hz = tz + 2.94
     skin_parts = []
     detail_parts = []
 
     if is_ganesha:
-        skin_parts.append(add_sphere("GaneshaHead", (0, 0.0, hz), 0.56, mat_skin, 32, 20, scale=(0.95, 1.0, 1.02)))
+        skin_parts.append(add_sphere("GaneshaHead", (0, 0.0, hz), 0.54, mat_bronze, 32, 20, scale=(0.95, 1.0, 1.02)))
         for s in (-1, 1):
-            skin_parts.append(add_sphere(f"GaneshaEar_{s}", (s * 0.68, 0.04, hz - 0.04), 0.36, mat_skin, 20, 14, scale=(0.24, 0.72, 1.15), rotation=(0, s * math.radians(-18), s * math.radians(14))))
-            detail_parts.append(add_sphere(f"GaneshaEye_{s}", (s * 0.22, -0.48, hz + 0.08), 0.055, mat_eye, 14, 10))
-            detail_parts.append(add_sphere(f"GaneshaIris_{s}", (s * 0.22, -0.53, hz + 0.08), 0.030, mat_iris, 12, 8))
-            detail_parts.append(add_cylinder(f"Tusk_{s}", (s * 0.16, -0.54, hz - 0.20), 0.038, 0.28 if s == -1 else 0.16, 12, mat_nail, rotation=(math.radians(52), s * math.radians(16), 0)))
-        for ti, (tx, ty, tz_o, tr) in enumerate([(0.0, -0.54, -0.14, 0.14), (0.0, -0.66, -0.34, 0.12), (-0.06, -0.68, -0.54, 0.105), (-0.16, -0.62, -0.64, 0.095)]):
-            skin_parts.append(add_sphere(f"Trunk_{ti}", (tx, ty, hz + tz_o), tr, mat_skin, 18, 12))
-        skin_parts.append(add_sphere("GaneshaBelly", (0, -0.12, tz + 1.54), 0.62, mat_skin, 28, 18, scale=(1.08, 0.85, 0.96)))
-        skin_parts.append(add_sphere("GaneshaChest", (0, 0.0, tz + 2.02), 0.52, mat_skin, 24, 16, scale=(1.08, 0.72, 0.88)))
+            skin_parts.append(add_sphere(f"GaneshaEar_{s}", (s * 0.66, 0.04, hz - 0.04), 0.35, mat_bronze, 20, 14, scale=(0.24, 0.72, 1.15), rotation=(0, s * math.radians(-18), s * math.radians(14))))
+            # Sculpted meditative temple eyes (in Chola bronze — NO cartoon white eyes!)
+            detail_parts.append(add_sphere(f"GaneshaEye_{s}", (s * 0.22, -0.47, hz + 0.08), 0.055, mat_bronze, 14, 10, scale=(1.25, 0.45, 0.55)))
+            detail_parts.append(add_cylinder(f"Tusk_{s}", (s * 0.16, -0.52, hz - 0.20), 0.036, 0.28 if s == -1 else 0.16, 12, mat_ivory, rotation=(math.radians(52), s * math.radians(16), 0)))
+        for ti, (tx, ty, tz_o, tr) in enumerate([(0.0, -0.52, -0.14, 0.14), (0.0, -0.64, -0.34, 0.12), (-0.06, -0.66, -0.54, 0.105), (-0.16, -0.60, -0.64, 0.095)]):
+            skin_parts.append(add_sphere(f"Trunk_{ti}", (tx, ty, hz + tz_o), tr, mat_bronze, 18, 12))
+        skin_parts.append(add_sphere("GaneshaBelly", (0, -0.10, tz + 1.54), 0.58, mat_bronze, 28, 18, scale=(1.06, 0.84, 0.96)))
+        skin_parts.append(add_sphere("GaneshaChest", (0, 0.0, tz + 2.02), 0.50, mat_bronze, 24, 16, scale=(1.08, 0.72, 0.88)))
         for s in (-1, 1):
-            skin_parts.append(add_cylinder(f"ArmF_{s}", (s * 0.72, -0.06, tz + 1.82), 0.15, 0.58, 18, mat_skin, rotation=(math.radians(22), s * math.radians(12), 0)))
-            _add_sculpted_hand(skin_parts, f"HandF_{s}", (s * 0.76, -0.26, tz + 1.52), s, mat_skin, scale=1.0, pose="blessing" if s == 1 else "grip", detail_parts=detail_parts, mat_nail=mat_nail)
+            skin_parts.append(add_cylinder(f"ArmF_{s}", (s * 0.70, -0.06, tz + 1.82), 0.145, 0.58, 18, mat_bronze, rotation=(math.radians(22), s * math.radians(12), 0)))
+            _add_sculpted_hand(skin_parts, f"HandF_{s}", (s * 0.74, -0.26, tz + 1.52), s, mat_bronze, scale=1.0, pose="blessing" if s == 1 else "grip", detail_parts=detail_parts, mat_nail=mat_gold)
     else:
         has_beard = any(k in slug for k in ("shiva", "brahma", "parashu", "agastya", "dattatreya", "narada"))
         _add_sculpted_human_anatomy(
-            skin_parts, detail_parts, tz, hz, head_r=0.53,
-            mat_skin=mat_skin, mat_hair=mat_hair, mat_eye=mat_eye, mat_iris=mat_iris,
+            skin_parts, detail_parts, tz, hz, head_r=0.52,
+            mat_skin=mat_bronze, mat_hair=mat_bronze, mat_eye=mat_bronze, mat_iris=mat_bronze,
             mat_gold=mat_gold, beard=has_beard, tilak=True, earrings=True,
-            athletic_build=1.02, arm_pose="divine"
+            athletic_build=1.02, arm_pose="divine", temple_sculpt=True,
         )
 
     if is_four_arm:
         for s in (-1, 1):
-            skin_parts.append(add_cylinder(f"UpperDivArm_{s}", (s * 0.74, 0.14, tz + 2.18), 0.125, 0.54, 16, mat_skin, rotation=(math.radians(-16), s * math.radians(-38), 0), bevel_width=0.01))
-            skin_parts.append(add_sphere(f"UpperDivElbow_{s}", (s * 0.96, 0.08, tz + 2.38), 0.12, mat_skin, 14, 10))
-            skin_parts.append(add_cylinder(f"UpperDivFore_{s}", (s * 1.06, -0.02, tz + 2.66), 0.105, 0.48, 16, mat_skin, rotation=(math.radians(-12), s * math.radians(-10), 0), bevel_width=0.01))
-            _add_sculpted_hand(skin_parts, f"UpperHand_{s}", (s * 1.08, -0.08, tz + 2.86), s, mat_skin, scale=0.95, pose="blessing", detail_parts=detail_parts, mat_nail=mat_nail)
-            detail_parts.append(add_cylinder(f"UpperBangle_{s}", (s * 1.08, -0.06, tz + 2.74), 0.13, 0.08, 16, mat_gold))
+            skin_parts.append(add_cylinder(f"UpperDivArm_{s}", (s * 0.72, 0.12, tz + 2.18), 0.12, 0.54, 16, mat_bronze, rotation=(math.radians(-16), s * math.radians(-38), 0), bevel_width=0.01))
+            skin_parts.append(add_sphere(f"UpperDivElbow_{s}", (s * 0.94, 0.06, tz + 2.38), 0.115, mat_bronze, 14, 10))
+            skin_parts.append(add_cylinder(f"UpperDivFore_{s}", (s * 1.04, -0.02, tz + 2.66), 0.10, 0.48, 16, mat_bronze, rotation=(math.radians(-12), s * math.radians(-10), 0), bevel_width=0.01))
+            _add_sculpted_hand(skin_parts, f"UpperHand_{s}", (s * 1.06, -0.08, tz + 2.86), s, mat_bronze, scale=0.95, pose="blessing", detail_parts=detail_parts, mat_nail=mat_gold)
+            detail_parts.append(add_cylinder(f"UpperBangle_{s}", (s * 1.06, -0.06, tz + 2.74), 0.125, 0.08, 16, mat_gold))
 
-    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold, foot_y=-0.72, mat_nail=mat_nail)
-    parts.append(_voxel_sculpt_fuse(skin_parts, "FullBodyMythicSculpt", mat_skin, voxel_size=0.0145, smooth_iters=2))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_bronze, mat_gold, foot_y=-0.68, mat_nail=mat_gold)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "FullBodyMythicTempleSculpt", mat_bronze, voxel_size=0.014, smooth_iters=2))
     parts.extend(detail_parts)
 
-    parts.append(add_cylinder("SacredThread", (-0.04, -0.36, tz + 1.84), 0.028, 1.22, 12, mat_gold, rotation=(0, math.radians(-30), 0)))
-    parts.append(add_sphere("Kaustubha", (0, -0.40, tz + 2.08), 0.10, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
-    build_rivet_ring("MythNecklace", (0, -0.04), 0.42, tz + 2.28, 20, 0.052, mat_gold, parts)
+    _add_vanamala_garland(parts, tz, mat_gold)
+    parts.append(add_cylinder("SacredThread", (-0.04, -0.36, tz + 1.84), 0.026, 1.22, 12, mat_gold, rotation=(0, math.radians(-30), 0)))
+    parts.append(add_sphere("Kaustubha", (0, -0.40, tz + 2.08), 0.095, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
+    build_rivet_ring("MythNecklace", (0, -0.04), 0.42, tz + 2.28, 22, 0.048, mat_gold, parts)
     if is_shiva or "murugan" in slug or "kartikeya" in slug or "durga" in slug:
-        parts.append(add_cylinder("TrishulShaft", (-0.98, -0.18, tz + 1.82), 0.055, 2.75, 16, mat_gold, bevel_width=0.01))
-        parts.append(add_cylinder("TrishulCenter", (-0.98, -0.18, tz + 3.32), 0.055, 0.44, 14, mat_gold, bevel_width=0.01))
+        parts.append(add_cylinder("TrishulShaft", (-0.98, -0.18, tz + 1.82), 0.052, 2.75, 16, mat_gold, bevel_width=0.01))
+        parts.append(add_cylinder("TrishulCenter", (-0.98, -0.18, tz + 3.32), 0.052, 0.44, 14, mat_gold, bevel_width=0.01))
         for sp in (-1, 1):
-            parts.append(add_cylinder(f"TrishulProng_{sp}", (-0.98 + sp * 0.22, -0.18, tz + 3.22), 0.042, 0.38, 12, mat_gold, rotation=(0, sp * math.radians(18), 0)))
-        parts.append(add_cube("TrishulCross", (-0.98, -0.18, tz + 3.04), (0.50, 0.08, 0.09), mat_gold, 0.02, 2))
-    _add_ornate_mukuta_and_halo(parts, hz, 0.53, mat_gold, halo_r=1.04, crest_mat=mat_robe)
+            parts.append(add_cylinder(f"TrishulProng_{sp}", (-0.98 + sp * 0.22, -0.18, tz + 3.22), 0.040, 0.38, 12, mat_gold, rotation=(0, sp * math.radians(18), 0)))
+        parts.append(add_cube("TrishulCross", (-0.98, -0.18, tz + 3.04), (0.48, 0.08, 0.09), mat_gold, 0.02, 2))
+    _build_conical_kirita_mukuta(parts, hz, 0.52, mat_gold, crest_mat=mat_robe)
+    _build_temple_prabhavali_arch(parts, tz, hz + 1.2, mat_bronze, mat_gold)
     return parts
 
 
@@ -2057,7 +2120,7 @@ def setup_studio_and_render(outdir: Path, joined_obj, render_parts):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
-    scene.cycles.samples = 12
+    scene.cycles.samples = 20
     scene.cycles.use_denoising = False
     scene.render.resolution_x = 768
     scene.render.resolution_y = 768
