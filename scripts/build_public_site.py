@@ -52,7 +52,7 @@ def category_of(item: dict) -> str:
         return "Bundles"
     if arch in ("organic_vase", "organic_lotus"):
         return "Organic & Nature"
-    if arch in ("dragon_egg", "spiral_cone", "book_nook", "annoying_box", "rugged_case", "honeycomb_wall", "infinity_cube", "moon_lamp"):
+    if arch in ("dragon_egg", "spiral_cone", "book_nook", "annoying_box", "rugged_case", "honeycomb_wall", "infinity_cube", "moon_lamp", "gridfinity_bin", "flexi_pet", "dice_tower", "lithophane_box", "geometric_bust", "keychain_clicker"):
         return "Global Viral Bestsellers"
     if arch in ("epic_archer", "epic_mace", "epic_divine", "epic_artifact", "fullbody_mythic"):
         return "Ramayana & Mahabharata Miniatures"
@@ -174,6 +174,12 @@ def main():
     free_samples = [x for x in verified_items if x.get("free_stl_rel")]
 
     ARCHETYPE_LABELS = {
+        "gridfinity_bin": "🔥 Viral Gridfinity Modular Desk & Drawer Bins",
+        "flexi_pet": "🔥 Viral Articulated Print-in-Place Flexi Pets",
+        "dice_tower": "🔥 Viral Tabletop RPG Castle Dice Towers",
+        "lithophane_box": "🔥 Viral Backlit LED Lithophane Shadow Boxes",
+        "geometric_bust": "🔥 Viral Faceted Museum Busts & Wildlife Trophies",
+        "keychain_clicker": "🔥 Viral Mechanical ASMR Keycap Clicker Fidgets",
         "dragon_egg": "🔥 Viral Threaded Dragon-Scale Mystery Eggs",
         "spiral_cone": "🔥 Viral Impossible Optical Illusion Spiral Cones",
         "book_nook": "🔥 Viral Fantasy Bookshelf Insert Book Nooks",
@@ -619,6 +625,7 @@ def main():
           <button class="swatch" data-t="crimson" style="background:linear-gradient(135deg,#f43f5e,#f59e0b);" onclick="applyTheme('crimson')" aria-label="Crimson Forge"></button>
           <button class="swatch" data-t="light" style="background:linear-gradient(135deg,#ffffff,#9b7228);" onclick="applyTheme('light')" aria-label="Gallery Ivory"></button>
         </div>
+        <a class="btn ghost" href="#how-it-works">▶ 60s Guide</a>
         <a class="btn ghost" href="story.html">Our Story</a>
         <button class="btn ghost" onclick="toggleSupport(true)">Support</button>
         <button class="btn primary" id="cart-btn" onclick="openCart()">Cart (0)</button>
@@ -665,6 +672,48 @@ def main():
       <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.75;max-width:960px;">
         We are stepping into a quieter, smarter era of making—where overproduction and disposable factories give way to <strong style="color:var(--text);">precision, on-demand 3D creation</strong>. Every blueprint in <strong>FORGEVERSE 3D</strong> is engineered for adaptable utility, intricate geometry, and a dramatically lighter carbon footprint—shipping pure digital craftsmanship to your printer instead of plastic across oceans.
       </p>
+    </section>
+
+    <h2 id="how-it-works">60-Second Studio Walkthrough &amp; Micro-STL Setup Guide</h2>
+    <section class="customizer" style="margin-bottom:38px;">
+      <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:center;">
+        <div style="background:#070a10;border:1px solid var(--border);border-radius:16px;padding:18px;position:relative;overflow:hidden;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span id="walk-badge" style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;">Chapter 1 / 4 · 0:00 — Explore &amp; Spin 360°</span>
+            <button class="btn primary" id="walk-play-btn" style="padding:5px 12px;font-size:11.5px;" onclick="toggleWalkthrough()">⏸ Pause Reel</button>
+          </div>
+          <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#0c111b;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+            <img id="walk-img" src="assets/hero-guardian-01.png" alt="FORGEVERSE 3D Interactive Walkthrough" style="width:100%;height:100%;object-fit:contain;transition:opacity .35s ease, transform .6s ease;" />
+            <div id="walk-overlay" style="position:absolute;left:12px;right:12px;bottom:12px;background:rgba(6,8,12,.86);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:10px 14px;">
+              <strong id="walk-title" style="display:block;font-size:13.5px;color:#fff;">1. Pick a Collection, Switch Colors &amp; Spin in 360°</strong>
+              <span id="walk-desc" style="font-size:12px;color:#cbd5e1;">Click any color swatch dot on a card, open 360° WebGL or Turntable view, and test all 5 studio lighting presets before buying.</span>
+            </div>
+          </div>
+          <div style="height:4px;background:rgba(255,255,255,.1);border-radius:99px;margin-top:12px;overflow:hidden;">
+            <div id="walk-progress" style="height:100%;width:25%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s linear;"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;">
+            <button class="pill active" data-w="0" onclick="setWalkStep(0)">0:00 Spin 360°</button>
+            <button class="pill" data-w="1" onclick="setWalkStep(1)">0:15 Photo-to-3D</button>
+            <button class="pill" data-w="2" onclick="setWalkStep(2)">0:30 UPI → STL</button>
+            <button class="pill" data-w="3" onclick="setWalkStep(3)">0:45 Print Setup</button>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow">Zero-Guesswork Delivery &amp; Print Timeline</div>
+          <h3 style="margin:0 0 10px;font-size:20px;">From Browser Preview to Self-Printed Micro-STL in 4 Steps</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--muted);line-height:1.55;">
+            <div><span class="step-badge">1</span><strong style="color:var(--text);">Inspect &amp; Customize:</strong> Spin any model in 360° or upload Front/Left/Right photos in the Photo-to-3D Studio (original outfit or optional suit).</div>
+            <div><span class="step-badge">2</span><strong style="color:var(--text);">Instant Verified Checkout:</strong> Pay via UPI (<code>8050239240@ybl</code>) or Gumroad, enter your 12-digit UTR, and get an automatic confirmation receipt.</div>
+            <div><span class="step-badge">3</span><strong style="color:var(--text);">Receive Watertight STL + OBJ + BLEND:</strong> Verified <code>0 non-manifold</code> files delivered directly to your inbox (or download 12 Free STLs instantly!).</div>
+            <div><span class="step-badge">4</span><strong style="color:var(--text);">Slice &amp; Micro-Print at Home:</strong> Drop the pre-scaled mm STL into Bambu Studio, PrusaSlicer, or Cura (<code>0.12–0.16mm</code> layer · <code>205°C/60°C</code> PLA+ · <code>15% Gyroid</code>) and press Print!</div>
+          </div>
+          <div class="btns" style="margin-top:14px;">
+            <a class="btn primary" href="#free">Try 12 Free STLs Now →</a>
+            <a class="btn ghost" href="#custom-hero">Open Photo-to-3D Studio</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <h2 id="custom-hero">Custom Photo-to-3D Studio (AI Render Preview + STL &amp; OBJ)</h2>
@@ -1246,12 +1295,16 @@ def main():
     async function open3DViewer(stlUrl, title) {{
       if (ttTimer) {{ clearInterval(ttTimer); ttTimer = null; }}
       document.getElementById('m-title').textContent = title + ' — Live 360° WebGL 3D Engine';
-      document.getElementById('m-sub').textContent = 'Auto-rotating 360° · Drag to orbit · Scroll to zoom · Switch filament color';
+      document.getElementById('m-sub').textContent = 'Auto-rotating 360° · Drag to orbit · Scroll to zoom · Switch filament color & studio lighting';
       document.getElementById('m-body').innerHTML = `
-        <canvas id="viewer-canvas"></canvas>
+        <div style="position:relative;">
+          <canvas id="viewer-canvas" style="width:100%;height:420px;display:block;border-radius:12px;background:#0b0f17;"></canvas>
+          <div id="v-loading" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:13px;font-weight:600;pointer-events:none;">Loading watertight 3D STL mesh…</div>
+        </div>
         <div class="btns" style="justify-content:center;margin-top:10px;">
           <button class="btn primary" id="v-spin">Pause 360°</button>
           <button class="btn ghost" id="v-wire">Wireframe</button>
+          <button class="btn ghost" id="v-reset">Reset View</button>
           <button class="btn ghost" onclick="window.__set3DColor && window.__set3DColor(0xc8a45d)">Gold PLA</button>
           <button class="btn ghost" onclick="window.__set3DColor && window.__set3DColor(0x38bdf8)">Cobalt PLA</button>
           <button class="btn ghost" onclick="window.__set3DColor && window.__set3DColor(0xe07a5f)">Terracotta</button>
@@ -1266,58 +1319,112 @@ def main():
           <button class="pill" onclick="window.__set3DLight && window.__set3DLight(this,'forge')">Dark Forge</button>
         </div>`;
       document.getElementById('modal').style.display = 'flex';
-      const [THREE, {{ STLLoader }}, {{ OrbitControls }}] = await Promise.all([
-        import('https://esm.sh/three@0.169.0'),
-        import('https://esm.sh/three@0.169.0/examples/jsm/loaders/STLLoader.js'),
-        import('https://esm.sh/three@0.169.0/examples/jsm/controls/OrbitControls.js')
-      ]);
-      const canvas = document.getElementById('viewer-canvas');
-      if (!canvas) return;
-      const renderer = new THREE.WebGLRenderer({{ canvas, antialias: true }});
-      renderer.setSize(canvas.clientWidth, 420, false);
-      const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0f17);
-      const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / 420, 0.1, 2000);
-      camera.position.set(120, 100, 160);
-      const controls = new OrbitControls(camera, canvas);
-      controls.enableDamping = true;
-      controls.autoRotate = true;
-      controls.autoRotateSpeed = 3.2;
-      const amb = new THREE.AmbientLight(0xffffff, 0.72); scene.add(amb);
-      const dl = new THREE.DirectionalLight(0xffe6b3, 1.45); dl.position.set(120, 180, 140); scene.add(dl);
-      const dl2 = new THREE.DirectionalLight(0x7aa2f7, 0.85); dl2.position.set(-140, 60, -100); scene.add(dl2);
-      const dl3 = new THREE.DirectionalLight(0xffffff, 0.55); dl3.position.set(0, -120, 80); scene.add(dl3);
-      const mat = new THREE.MeshStandardMaterial({{ color: 0xc8a45d, metalness: 0.35, roughness: 0.35 }});
-      window.__set3DColor = hex => {{ mat.color.setHex(hex); }};
-      const lightPresets = {{
-        golden:   {{ bg: 0x0b0f17, amb: [0xffffff, 0.72], k: [0xffe6b3, 1.5], r: [0x7aa2f7, 0.85], f: [0xffd28a, 0.4] }},
-        cyber:    {{ bg: 0x07081a, amb: [0x38bdf8, 0.55], k: [0x22d3ee, 1.8], r: [0xc084fc, 1.6], f: [0x818cf8, 0.6] }},
-        daylight: {{ bg: 0xeef1f5, amb: [0xffffff, 1.15], k: [0xffffff, 1.35], r: [0xdbeafe, 0.75], f: [0xfef9c3, 0.5] }},
-        sunset:   {{ bg: 0x160b10, amb: [0xfda4af, 0.55], k: [0xf59e0b, 1.9], r: [0xf43f5e, 1.3], f: [0xfb923c, 0.5] }},
-        forge:    {{ bg: 0x050608, amb: [0x475569, 0.35], k: [0xffffff, 2.2], r: [0xf97316, 1.5], f: [0xea580c, 0.8] }}
-      }};
-      window.__set3DLight = (el, name) => {{
-        el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-        el.classList.add('active');
-        const p = lightPresets[name] || lightPresets.golden;
-        scene.background.setHex(p.bg);
-        amb.color.setHex(p.amb[0]); amb.intensity = p.amb[1];
-        dl.color.setHex(p.k[0]); dl.intensity = p.k[1];
-        dl2.color.setHex(p.r[0]); dl2.intensity = p.r[1];
-        dl3.color.setHex(p.f[0]); dl3.intensity = p.f[1];
-      }};
-      document.getElementById('v-spin').onclick = e => {{
-        controls.autoRotate = !controls.autoRotate;
-        e.target.textContent = controls.autoRotate ? 'Pause 360°' : 'Play 360°';
-      }};
-      document.getElementById('v-wire').onclick = () => {{ mat.wireframe = !mat.wireframe; }};
-      new STLLoader().load(stlUrl, geom => {{
-        geom.computeVertexNormals(); geom.center();
-        const mesh = new THREE.Mesh(geom, mat);
-        mesh.rotation.x = -Math.PI / 2;
-        scene.add(mesh);
-        (function anim() {{ if (!document.getElementById('viewer-canvas')) return; requestAnimationFrame(anim); controls.update(); renderer.render(scene, camera); }})();
-      }});
+      try {{
+        const [THREE, {{ STLLoader }}, {{ OrbitControls }}] = await Promise.all([
+          import('https://esm.sh/three@0.169.0'),
+          import('https://esm.sh/three@0.169.0/examples/jsm/loaders/STLLoader.js'),
+          import('https://esm.sh/three@0.169.0/examples/jsm/controls/OrbitControls.js')
+        ]);
+        const canvas = document.getElementById('viewer-canvas');
+        if (!canvas) return;
+        const w = Math.max(canvas.clientWidth || 680, 320);
+        const h = 420;
+        const renderer = new THREE.WebGLRenderer({{ canvas, antialias: true, alpha: false }});
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0f17);
+        const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 5000);
+        const controls = new OrbitControls(camera, canvas);
+        controls.enableDamping = true;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 3.0;
+        const amb = new THREE.AmbientLight(0xffffff, 0.78); scene.add(amb);
+        const dl = new THREE.DirectionalLight(0xffe6b3, 1.5); dl.position.set(140, 200, 160); scene.add(dl);
+        const dl2 = new THREE.DirectionalLight(0x7aa2f7, 0.9); dl2.position.set(-160, 80, -120); scene.add(dl2);
+        const dl3 = new THREE.DirectionalLight(0xffffff, 0.55); dl3.position.set(0, -120, 80); scene.add(dl3);
+        const mat = new THREE.MeshStandardMaterial({{ color: 0xc8a45d, metalness: 0.35, roughness: 0.34 }});
+        window.__set3DColor = hex => {{ mat.color.setHex(hex); }};
+        const lightPresets = {{
+          golden:   {{ bg: 0x0b0f17, amb: [0xffffff, 0.78], k: [0xffe6b3, 1.55], r: [0x7aa2f7, 0.90], f: [0xffd28a, 0.45] }},
+          cyber:    {{ bg: 0x07081a, amb: [0x38bdf8, 0.58], k: [0x22d3ee, 1.85], r: [0xc084fc, 1.65], f: [0x818cf8, 0.60] }},
+          daylight: {{ bg: 0xeef1f5, amb: [0xffffff, 1.20], k: [0xffffff, 1.40], r: [0xdbeafe, 0.80], f: [0xfef9c3, 0.55] }},
+          sunset:   {{ bg: 0x160b10, amb: [0xfda4af, 0.58], k: [0xf59e0b, 1.95], r: [0xf43f5e, 1.35], f: [0xfb923c, 0.55] }},
+          forge:    {{ bg: 0x050608, amb: [0x475569, 0.40], k: [0xffffff, 2.25], r: [0xf97316, 1.55], f: [0xea580c, 0.80] }}
+        }};
+        window.__set3DLight = (el, name) => {{
+          el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+          el.classList.add('active');
+          const p = lightPresets[name] || lightPresets.golden;
+          scene.background.setHex(p.bg);
+          amb.color.setHex(p.amb[0]); amb.intensity = p.amb[1];
+          dl.color.setHex(p.k[0]); dl.intensity = p.k[1];
+          dl2.color.setHex(p.r[0]); dl2.intensity = p.r[1];
+          dl3.color.setHex(p.f[0]); dl3.intensity = p.f[1];
+        }};
+        let fitDist = 160;
+        const resetCam = () => {{ camera.position.set(fitDist * 0.72, fitDist * 0.55, fitDist * 0.92); controls.target.set(0, 0, 0); controls.update(); }};
+        document.getElementById('v-spin').onclick = e => {{
+          controls.autoRotate = !controls.autoRotate;
+          e.target.textContent = controls.autoRotate ? 'Pause 360°' : 'Play 360°';
+        }};
+        document.getElementById('v-wire').onclick = () => {{ mat.wireframe = !mat.wireframe; }};
+        document.getElementById('v-reset').onclick = resetCam;
+        new STLLoader().load(
+          stlUrl,
+          geom => {{
+            const ld = document.getElementById('v-loading'); if (ld) ld.style.display = 'none';
+            geom.computeVertexNormals();
+            geom.center();
+            geom.computeBoundingSphere();
+            geom.computeBoundingBox();
+            const mesh = new THREE.Mesh(geom, mat);
+            mesh.rotation.x = -Math.PI / 2;
+            scene.add(mesh);
+            const r = Math.max((geom.boundingSphere && geom.boundingSphere.radius) || 50, 12);
+            fitDist = r * 2.55;
+            const grid = new THREE.GridHelper(r * 3.2, 16, 0x334155, 0x1e293b);
+            grid.position.y = -((geom.boundingBox.max.z - geom.boundingBox.min.z) * 0.5) - 1;
+            scene.add(grid);
+            resetCam();
+            (function anim() {{ if (!document.getElementById('viewer-canvas')) return; requestAnimationFrame(anim); controls.update(); renderer.render(scene, camera); }})();
+          }},
+          undefined,
+          err => {{
+            const ld = document.getElementById('v-loading');
+            if (ld) ld.textContent = 'Could not load 3D STL (' + (err && err.message ? err.message : 'network error') + '). Try downloading the STL directly.';
+          }}
+        );
+      }} catch (e) {{
+        const ld = document.getElementById('v-loading');
+        if (ld) ld.textContent = 'WebGL 3D Engine unavailable on this browser (' + e.message + ').';
+      }}
     }}
+
+    // 60-Second Interactive Studio Walkthrough Reel
+    const walkSteps = [
+      {{ badge: 'Chapter 1 / 4 · 0:00 — Explore & Spin 360°', img: 'assets/viral-egg-emerald-01.png', title: '1. Pick a Collection, Switch Colors & Spin in 360°', desc: 'Click any color swatch dot on a card, open 360° WebGL or Turntable view, and test all 5 studio lighting presets.' }},
+      {{ badge: 'Chapter 2 / 4 · 0:15 — Photo-to-3D Studio', img: 'assets/myth-ganesha-siddhi-01.png', title: '2. Upload Front, Left & Right Photos (No Suit Required)', desc: 'Keep your natural look or pick an optional armor suit, choose Matte Clay / Gold PLA finish, and preview before checkout.' }},
+      {{ badge: 'Chapter 3 / 4 · 0:30 — Verified UPI Checkout → STL', img: 'assets/viral-nook-obsidian-01.png', title: '3. Scan UPI QR (8050239240@ybl) & Claim Your Files', desc: 'Enter your 12-digit UTR for automatic receipt confirmation and direct email delivery of your verified STL + OBJ + BLEND.' }},
+      {{ badge: 'Chapter 4 / 4 · 0:45 — Self Micro-3D Print Setup', img: 'assets/mech-astrolabe-brass-01.png', title: '4. Slice & Print Cleanly at Home (0 Non-Manifold)', desc: 'Drop your pre-scaled mm STL into Bambu Studio, PrusaSlicer, or Cura (0.12–0.16mm layer, 205°C/60°C PLA+, 15% Gyroid) and print!' }}
+    ];
+    let walkIdx = 0, walkPlaying = true;
+    function setWalkStep(i) {{
+      walkIdx = i % walkSteps.length;
+      const st = walkSteps[walkIdx];
+      const b = document.getElementById('walk-badge'), im = document.getElementById('walk-img'), t = document.getElementById('walk-title'), d = document.getElementById('walk-desc'), pr = document.getElementById('walk-progress');
+      if (b) b.textContent = st.badge;
+      if (im) {{ im.style.opacity = '0.25'; setTimeout(() => {{ im.src = st.img; im.style.opacity = '1'; }}, 140); }}
+      if (t) t.textContent = st.title;
+      if (d) d.textContent = st.desc;
+      if (pr) pr.style.width = ((walkIdx + 1) * 25) + '%';
+      document.querySelectorAll('[data-w]').forEach(el => el.classList.toggle('active', Number(el.dataset.w) === walkIdx));
+    }}
+    function toggleWalkthrough() {{
+      walkPlaying = !walkPlaying;
+      const btn = document.getElementById('walk-play-btn');
+      if (btn) btn.textContent = walkPlaying ? '⏸ Pause Reel' : '▶ Play Reel';
+    }}
+    setInterval(() => {{ if (walkPlaying) setWalkStep((walkIdx + 1) % walkSteps.length); }}, 4500);
 
     function loadAnalytics() {{
       if (GA4_ID && !window.__gaLoaded) {{

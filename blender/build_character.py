@@ -1519,6 +1519,136 @@ def build_desk_organizer_pro(spec):
     return parts
 
 
+def build_gridfinity_bin(spec):
+    """Viral Modular Gridfinity-Style Desk & Drawer Organizer Bin with chamfered magnetic base lip & dividers."""
+    mat_bin = make_material("GridBin", spec.get("primary_hex", "#1E293B"), roughness=0.42, metallic=0.14)
+    mat_lip = make_material("GridLip", spec.get("accent_hex", "#38BDF8"), roughness=0.30, metallic=0.28)
+    mat_base = make_material("GridBase", spec.get("dark_hex", "#0F172A"), roughness=0.52, metallic=0.16)
+    parts = []
+    # Modular Gridfinity 2x1 interlocking base foot pads
+    for sx in (-0.68, 0.68):
+        parts.append(add_cube(f"GridFoot_{sx}", (sx, 0, 0.14), (1.18, 1.32, 0.28), mat_base, 0.05, 2))
+    # Main ribbed bin shell + stacking top collar
+    parts.append(add_cube("BinFloor", (0, 0, 0.36), (2.68, 1.48, 0.22), mat_bin, 0.04, 2))
+    for sy in (-0.66, 0.66):
+        parts.append(add_cube(f"BinWallY_{sy}", (0, sy, 0.94), (2.68, 0.16, 1.06), mat_bin, 0.03, 2))
+    for sx in (-1.26, 0.0, 1.26):
+        parts.append(add_cube(f"BinWallX_{sx}", (sx, 0, 0.94), (0.16, 1.48, 1.06), mat_bin, 0.03, 2))
+    # Top color-coded stacking lip + front label tab
+    parts.append(add_cube("StackLipF", (0, -0.68, 1.50), (2.74, 0.20, 0.12), mat_lip, 0.025, 2))
+    parts.append(add_cube("StackLipB", (0, 0.68, 1.50), (2.74, 0.20, 0.12), mat_lip, 0.025, 2))
+    parts.append(add_cube("LabelTab", (0, -0.78, 1.18), (1.12, 0.10, 0.34), mat_lip, 0.02, 2))
+    return parts
+
+
+def build_flexi_pet(spec):
+    """Viral Cute Articulated Print-in-Place Flexi Pet (Axolotl / Sea Turtle / Baby Dino) with segmented spine."""
+    mat_body = make_material("PetBody", spec.get("primary_hex", "#F472B6"), roughness=0.38, metallic=0.10)
+    mat_fin = make_material("PetFin", spec.get("accent_hex", "#FACC15"), roughness=0.32, metallic=0.25)
+    mat_eye = make_material("PetEye", "#111827", roughness=0.15, metallic=0.05)
+    parts = []
+    # Cute rounded sculpted head + glossy chibi eyes + side gills/ears
+    parts.append(add_sphere("PetHead", (0, -1.22, 0.62), 0.64, mat_body, 28, 18, scale=(1.12, 1.04, 0.88)))
+    for s in (-1, 1):
+        parts.append(add_sphere(f"PetEye_{s}", (s * 0.34, -1.78, 0.72), 0.11, mat_eye, 16, 12))
+        for gi in range(3):
+            parts.append(add_sphere(f"PetGill_{s}_{gi}", (s * (0.76 + gi * 0.06), -1.16 + gi * 0.12, 0.56 + gi * 0.16), 0.14, mat_fin, 12, 8, scale=(1.35, 0.45, 0.55), rotation=(0, s * math.radians(20 - gi * 18), 0)))
+    # 7 articulated curved body & tail segments + 4 stubby legs
+    for i in range(7):
+        frac = i / 6.0
+        sy = -0.52 + i * 0.46
+        r_seg = 0.56 * (1.0 - frac * 0.68)
+        parts.append(add_sphere(f"PetSeg_{i}", (0, sy, max(0.28, r_seg * 0.86)), r_seg, mat_body, 20, 14, scale=(1.12, 0.78, 0.88)))
+        parts.append(add_sphere(f"PetCrest_{i}", (0, sy, max(0.28, r_seg * 0.86) + r_seg * 0.76), r_seg * 0.32, mat_fin, 12, 8, scale=(0.45, 0.95, 1.25)))
+        if i < 6:
+            parts.append(add_cylinder(f"PetLink_{i}", (0, sy + 0.23, 0.34), max(0.10, r_seg * 0.35), 0.32, 12, mat_fin, rotation=(math.pi / 2, 0, 0)))
+    for ly in (-0.48, 0.48):
+        for s in (-1, 1):
+            parts.append(add_sphere(f"PetFoot_{s}_{ly}", (s * 0.64, ly, 0.22), 0.24, mat_body, 14, 10, scale=(1.25, 0.85, 0.72)))
+    return parts
+
+
+def build_dice_tower(spec):
+    """Viral Tabletop RPG Castle Dice Tower with battlement chute, carved gothic arch & walled dice catch tray."""
+    mat_stone = make_material("TowerStone", spec.get("primary_hex", "#475569"), roughness=0.58, metallic=0.10)
+    mat_trim = make_material("TowerTrim", spec.get("accent_hex", "#D97706"), roughness=0.28, metallic=0.65)
+    mat_base = make_material("TowerBase", spec.get("dark_hex", "#1E293B"), roughness=0.55, metallic=0.12)
+    parts = []
+    # Walled dice catch tray extending forward (-Y)
+    parts.append(add_cube("TrayFloor", (0, -0.35, 0.14), (2.10, 2.85, 0.28), mat_base, 0.04, 2))
+    parts.append(add_cube("TrayFrontWall", (0, -1.68, 0.42), (2.10, 0.22, 0.48), mat_stone, 0.03, 2))
+    for s in (-1, 1):
+        parts.append(add_cube(f"TraySideWall_{s}", (s * 0.96, -0.96, 0.42), (0.22, 1.56, 0.48), mat_stone, 0.03, 2))
+    # Main octagonal castle tower chute with crenellated parapet & gothic exit arch
+    parts.append(add_cylinder("TowerShaft", (0, 0.45, 1.72), 0.92, 2.95, 8, mat_stone, bevel_width=0.04))
+    parts.append(add_cylinder("TowerRing1", (0, 0.45, 1.18), 0.98, 0.14, 8, mat_trim, bevel_width=0.02))
+    parts.append(add_cylinder("TowerRing2", (0, 0.45, 2.38), 0.98, 0.14, 8, mat_trim, bevel_width=0.02))
+    parts.append(add_cylinder("TowerParapet", (0, 0.45, 3.16), 1.06, 0.28, 8, mat_stone, bevel_width=0.03))
+    for i in range(8):
+        ang = (2.0 * math.pi * i) / 8.0
+        parts.append(add_cube(f"Merlon_{i}", (math.cos(ang) * 0.94, 0.45 + math.sin(ang) * 0.94, 3.44), (0.34, 0.24, 0.34), mat_trim if i % 2 == 0 else mat_stone, 0.02, 2, rotation=(0, 0, ang)))
+    # Exit arch portal framing dice chute
+    parts.append(add_cube("ExitArch", (0, -0.44, 0.72), (1.06, 0.28, 0.84), mat_trim, 0.04, 2))
+    return parts
+
+
+def build_lithophane_box(spec):
+    """Architectural Backlit LED Lightbox & Lithophane Display Frame with stepped bezel & weighted base."""
+    mat_frame = make_material("LithoFrame", spec.get("primary_hex", "#18181B"), roughness=0.40, metallic=0.22)
+    mat_panel = make_material("LithoGlow", spec.get("accent_hex", "#FDE68A"), roughness=0.35, metallic=0.06)
+    mat_trim = make_material("LithoTrim", spec.get("dark_hex", "#D97706"), roughness=0.26, metallic=0.72)
+    parts = []
+    parts.append(add_cube("LithoBase", (0, 0, 0.18), (2.75, 1.15, 0.36), mat_frame, 0.05, 3))
+    parts.append(add_cube("LithoTrimBar", (0, -0.56, 0.24), (2.52, 0.10, 0.14), mat_trim, 0.02, 2))
+    # Backlit sculpted relief housing + recessed luminous panel with geometric relief waves
+    parts.append(add_cube("BoxHousing", (0, 0.06, 1.54), (2.52, 0.64, 2.38), mat_frame, 0.06, 3))
+    parts.append(add_cube("GlowPanel", (0, -0.22, 1.54), (2.12, 0.14, 1.98), mat_panel, 0.02, 2))
+    for wi in range(5):
+        parts.append(add_sphere(f"ReliefWave_{wi}", (-0.72 + wi * 0.36, -0.28, 1.18 + (wi % 2) * 0.42), 0.34, mat_panel, 16, 12, scale=(0.95, 0.24, 1.65)))
+    parts.append(add_cube("TopCrest", (0, 0.06, 2.78), (2.62, 0.72, 0.14), mat_trim, 0.03, 2))
+    return parts
+
+
+def build_geometric_bust(spec):
+    """Viral Faceted Low-Poly Museum Sculpture Bust & Wildlife Trophy on Architectural Pedestal."""
+    mat_sculpt = make_material("BustPrimary", spec.get("primary_hex", "#E2E8F0"), roughness=0.38, metallic=0.22)
+    mat_gold = make_material("BustAccent", spec.get("accent_hex", "#D6B26E"), roughness=0.24, metallic=0.78)
+    mat_base = make_material("BustPlinth", spec.get("dark_hex", "#111827"), roughness=0.50, metallic=0.18)
+    parts = []
+    # Museum gallery pedestal
+    parts.append(add_cube("GalleryPlinth", (0, 0, 0.32), (1.76, 1.76, 0.64), mat_base, 0.06, 3))
+    parts.append(add_cube("PlinthPlaque", (0, -0.88, 0.32), (0.96, 0.08, 0.28), mat_gold, 0.02, 2))
+    parts.append(add_cylinder("PlinthCollar", (0, 0, 0.76), 0.68, 0.24, 8, mat_gold, bevel_width=0.03))
+    # Faceted geometric bust shoulders, neck & sculpted faceted crown/mane head
+    parts.append(add_cylinder("BustShoulders", (0, 0, 1.24), 0.96, 0.76, 8, mat_sculpt, bevel_width=0.06))
+    parts.append(add_cylinder("BustNeck", (0, 0.04, 1.76), 0.44, 0.56, 8, mat_sculpt, bevel_width=0.04))
+    parts.append(add_sphere("BustHead", (0, -0.08, 2.38), 0.68, mat_sculpt, 10, 8, scale=(0.88, 1.05, 1.12)))
+    # Radial faceted geometric mane / crown spikes (iconic museum lion/wolf/guardian silhouette)
+    for i in range(14):
+        ang = (2.0 * math.pi * i) / 14.0
+        parts.append(add_sphere(f"FacetCrest_{i}", (math.cos(ang) * 0.68, 0.14, 2.38 + math.sin(ang) * 0.72), 0.26, mat_gold if i % 2 == 0 else mat_sculpt, 6, 5, scale=(1.15, 0.65, 1.15), rotation=(0, -ang, 0)))
+    parts.append(add_cube("BustSnout", (0, -0.72, 2.26), (0.42, 0.46, 0.34), mat_sculpt, 0.04, 2))
+    return parts
+
+
+def build_keychain_clicker(spec):
+    """Viral Mechanical Keyboard-Style ASMR Clicker Fidget & Bag Charm with beveled keycap & lanyard loop."""
+    mat_cap = make_material("ClickCap", spec.get("primary_hex", "#22D3EE"), roughness=0.30, metallic=0.22)
+    mat_body = make_material("ClickBody", spec.get("dark_hex", "#18181B"), roughness=0.44, metallic=0.25)
+    mat_trim = make_material("ClickTrim", spec.get("accent_hex", "#FACC15"), roughness=0.26, metallic=0.68)
+    parts = []
+    # Dual-switch pocket EDC fidget housing + tactile beveled keycaps
+    parts.append(add_cube("ClickerBase", (0, 0, 0.56), (2.45, 1.38, 1.12), mat_body, 0.12, 3))
+    parts.append(add_cube("ClickerBezel", (0, 0, 1.14), (2.52, 1.44, 0.14), mat_trim, 0.03, 2))
+    for sx in (-0.58, 0.58):
+        parts.append(add_cube(f"SwitchStem_{sx}", (sx, 0, 1.34), (0.86, 0.86, 0.32), mat_trim, 0.04, 2))
+        parts.append(add_cube(f"KeyCap_{sx}", (sx, 0, 1.72), (1.02, 1.02, 0.52), mat_cap, 0.10, 3))
+        parts.append(add_sphere(f"CapDish_{sx}", (sx, 0, 1.98), 0.24, mat_trim, 14, 10, scale=(1.2, 1.2, 0.25)))
+    # Keychain lanyard ring loop on right side
+    parts.append(add_cylinder("KeyLoop", (1.42, 0, 0.62), 0.28, 0.18, 20, mat_trim, rotation=(math.pi / 2, 0, 0), bevel_width=0.03))
+    return parts
+
+
 def build_dragon_egg(spec):
     """Viral threaded Dragon-Scale Mystery Egg with 6 staggered tiers of sculpted overlapping diamond scales & pedestal."""
     mat_scale = make_material("EggScale", spec.get("primary_hex", "#047857"), roughness=0.28, metallic=0.45)
@@ -1751,6 +1881,18 @@ def build_model(spec):
     arch = spec.get("archetype", "sentinel")
     if arch == "seasonal_holiday":
         return build_holiday_sleigh(spec)
+    if arch == "gridfinity_bin":
+        return build_gridfinity_bin(spec)
+    if arch == "flexi_pet":
+        return build_flexi_pet(spec)
+    if arch == "dice_tower":
+        return build_dice_tower(spec)
+    if arch == "lithophane_box":
+        return build_lithophane_box(spec)
+    if arch == "geometric_bust":
+        return build_geometric_bust(spec)
+    if arch == "keychain_clicker":
+        return build_keychain_clicker(spec)
     if arch == "dragon_egg":
         return build_dragon_egg(spec)
     if arch == "spiral_cone":
@@ -1915,7 +2057,7 @@ def setup_studio_and_render(outdir: Path, joined_obj, render_parts):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
-    scene.cycles.samples = 18
+    scene.cycles.samples = 12
     scene.cycles.use_denoising = False
     scene.render.resolution_x = 768
     scene.render.resolution_y = 768
