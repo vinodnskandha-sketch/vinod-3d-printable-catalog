@@ -16,15 +16,31 @@ const ALLOWED_ORIGINS = [
   "http://localhost:8790",
 ];
 
+const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+
 // STRICT FREE-TIER GUARDRAILS (Zero Paid Overages)
 const MAX_RENDERS_PER_IP_PER_HOUR = 3;
 const MAX_GLOBAL_RENDERS_PER_DAY = 40;
+const MAX_IP_MAP_SIZE = 500;
+const MAX_SINGLE_PHOTO_B64_LEN = 1_800_000;
+const UPSTREAM_TIMEOUT_MS = 25_000;
+
 const ipHits = new Map();
 let dayKey = "";
 let dayCount = 0;
 
+function pruneIpHits(now) {
+  if (ipHits.size <= MAX_IP_MAP_SIZE) return;
+  for (const [key, times] of ipHits.entries()) {
+    const active = times.filter((t) => now - t < 3_600_000);
+    if (active.length) ipHits.set(key, active);
+    else ipHits.delete(key);
+  }
+}
+
 function checkFreeTierQuota(ip) {
   const now = Date.now();
+  pruneIpHits(now);
   const today = new Date(now).toISOString().slice(0, 10);
   if (dayKey !== today) {
     dayKey = today;
@@ -33,7 +49,7 @@ function checkFreeTierQuota(ip) {
   if (dayCount >= MAX_GLOBAL_RENDERS_PER_DAY) {
     return { ok: false, reason: "Daily free-tier AI render limit reached. Using instant Studio Preview until tomorrow." };
   }
-  const recent = (ipHits.get(ip) || []).filter((t) => now - t < 3600_000);
+  const recent = (ipHits.get(ip) || []).filter((t) => now - t < 3_600_000);
   if (recent.length >= MAX_RENDERS_PER_IP_PER_HOUR) {
     return { ok: false, reason: "Free-tier limit: max 3 AI renders per hour. Instant Studio Preview remains unlimited!" };
   }
@@ -49,8 +65,13 @@ function corsHeaders(origin) {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
-    "Content-Type": "application/json",
+    "Vary": "Origin",
+    "Content-Type": "application/json; charset=utf-8",
   };
+}
+
+function jsonResp(payload, status, headers) {
+  return new Response(JSON.stringify(payload), { status, headers });
 }
 
 export default {
@@ -62,32 +83,45 @@ export default {
       return new Response(null, { status: 204, headers });
     }
     if (request.method !== "POST") {
-      return new Response(JSON.stringify({ error: "POST required" }), { status: 405, headers });
+      return jsonResp({ error: "POST required" }, 405, headers);
     }
     if (!ALLOWED_ORIGINS.includes(origin)) {
-      return new Response(JSON.stringify({ error: "Forbidden origin" }), { status: 403, headers });
+      return jsonResp({ error: "Forbidden origin" }, 403, headers);
     }
     const contentLen = parseInt(request.headers.get("content-length") || "0", 10);
     if (contentLen > 4 * 1024 * 1024) {
-      return new Response(JSON.stringify({ error: "Payload too large (max 4MB)" }), { status: 413, headers });
+      return jsonResp({ error: "Payload too large (max 4MB)" }, 413, headers);
     }
     if (!env.GEMINI_API_KEY) {
-      return new Response(JSON.stringify({ error: "GEMINI_API_KEY secret not configured" }), { status: 500, headers });
+      return jsonResp({ error: "GEMINI_API_KEY secret not configured" }, 500, headers);
+    }
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResp({ error: "Invalid JSON request body" }, 400, headers);
+    }
+
+    const photos = Array.isArray(body?.photos) ? body.photos.slice(0, 3) : [];
+    const validPhotos = photos.filter(
+      (p) =>
+        p &&
+        typeof p.data === "string" &&
+        p.data.length > 50 &&
+        p.data.length <= MAX_SINGLE_PHOTO_B64_LEN
+    );
+    if (!validPhotos.length) {
+      return jsonResp({ error: "Upload at least 1 valid photo (JPEG/PNG/WebP)" }, 400, headers);
     }
 
     const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
     const quota = checkFreeTierQuota(clientIp);
     if (!quota.ok) {
-      return new Response(JSON.stringify({ error: quota.reason, free_tier_capped: true }), { status: 429, headers });
+      return jsonResp({ error: quota.reason, free_tier_capped: true }, 429, headers);
     }
 
     try {
-      const body = await request.json();
-      const photos = Array.isArray(body.photos) ? body.photos.slice(0, 3) : [];
-      if (!photos.length) {
-        return new Response(JSON.stringify({ error: "Upload at least 1 photo" }), { status: 400, headers });
-      }
-
       const suit = (body.suit || "Natural 3D Figurine (Original Outfit)").toString().slice(0, 120);
       const finish = (body.finish || "Matte Clay").toString().slice(0, 60);
       const scale = (body.scale || "100 mm Desk Scale").toString().slice(0, 60);
@@ -105,14 +139,13 @@ export default {
       ].join(" ");
 
       const input = [{ type: "text", text: prompt }];
-      for (const p of photos) {
-        if (p && typeof p.data === "string" && p.data.length > 50) {
-          input.push({
-            type: "image",
-            mime_type: p.mime_type || "image/jpeg",
-            data: p.data,
-          });
-        }
+      for (const p of validPhotos) {
+        const mime = ALLOWED_MIME_TYPES.has(p.mime_type) ? p.mime_type : "image/jpeg";
+        input.push({
+          type: "image",
+          mime_type: mime,
+          data: p.data,
+        });
       }
 
       const apiRes = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
@@ -126,43 +159,54 @@ export default {
           model: "gemini-nano-banana-2.1",
           input,
         }),
+        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
       });
 
-      const data = await apiRes.json();
+      const rawText = await apiRes.text();
+      let data = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        data = { error: { message: "Unexpected non-JSON response from Gemini API" } };
+      }
+
       if (!apiRes.ok) {
-        return new Response(JSON.stringify({ error: data?.error?.message || "Gemini API error" }), {
-          status: apiRes.status,
-          headers,
-        });
+        return jsonResp({ error: data?.error?.message || "Gemini API error" }, apiRes.status, headers);
       }
 
       // Extract image from Interactions API response (output_image or outputs array)
       let b64 = data?.output_image?.data || null;
-      let mime = data?.output_image?.mime_type || "image/png";
+      let mime = ALLOWED_MIME_TYPES.has(data?.output_image?.mime_type) ? data.output_image.mime_type : "image/png";
       if (!b64 && Array.isArray(data?.outputs)) {
         for (const out of data.outputs) {
           if (out?.type === "image" && out?.data) {
             b64 = out.data;
-            mime = out.mime_type || "image/png";
+            mime = ALLOWED_MIME_TYPES.has(out.mime_type) ? out.mime_type : "image/png";
             break;
           }
         }
       }
 
       if (!b64) {
-        return new Response(JSON.stringify({ error: "No image returned by Gemini model" }), { status: 502, headers });
+        return jsonResp({ error: "No image returned by Gemini model" }, 502, headers);
       }
 
-      return new Response(
-        JSON.stringify({
+      return jsonResp(
+        {
           ok: true,
           engine: "gemini-nano-banana-2.1",
+          remaining_today: quota.remainingToday,
           image_data_url: `data:${mime};base64,${b64}`,
-        }),
-        { status: 200, headers }
+        },
+        200,
+        headers
       );
     } catch (err) {
-      return new Response(JSON.stringify({ error: String(err) }), { status: 500, headers });
+      if (err?.name === "TimeoutError" || err?.name === "AbortError") {
+        return jsonResp({ error: "AI render timed out. Please try again or use instant Studio Preview." }, 504, headers);
+      }
+      console.error("Worker render error:", err);
+      return jsonResp({ error: "Render service temporarily unavailable. Using instant Studio Preview." }, 500, headers);
     }
   },
 };

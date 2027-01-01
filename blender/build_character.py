@@ -77,83 +77,327 @@ def make_temple_material(name: str, base_hex: str, cavity_hex: str = "#1C140C", 
     return mat
 
 
+def _finalize_bmesh_obj(name, bm, mat, smooth=True, location=(0, 0, 0), rotation=(0, 0, 0)):
+    """Create a watertight manifold Blender object from a bmesh with consistent outward normals."""
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = location
+    obj.rotation_euler = rotation
+    bpy.context.collection.objects.link(obj)
+    if rotation != (0, 0, 0):
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    assign_mat(obj, mat)
+    set_smooth(obj, smooth)
+    return obj
+
+
+def _add_swept_tube(name, points, radii, mat, segments=14, cap_ends=True, smooth=True):
+    """Build a continuous smooth closed watertight tube along arbitrary 3D points using parallel transport frames."""
+    pts = [Vector(p) for p in points]
+    rads = [float(r) for r in radii]
+    # Remove near-duplicate consecutive points to prevent degenerate tangents
+    clean_pts = [pts[0]]
+    clean_rads = [rads[0]]
+    for p, r in zip(pts[1:], rads[1:]):
+        if (p - clean_pts[-1]).length > 1e-4:
+            clean_pts.append(p)
+            clean_rads.append(r)
+    pts, rads = clean_pts, clean_rads
+    if len(pts) < 2:
+        return add_sphere(name, tuple(pts[0]), max(rads[0], 0.01), mat, segments=segments, rings=8)
+
+    tangents = []
+    for i in range(len(pts)):
+        if i == 0:
+            t = (pts[1] - pts[0]).normalized()
+        elif i == len(pts) - 1:
+            t = (pts[-1] - pts[-2]).normalized()
+        else:
+            t1 = (pts[i] - pts[i - 1]).normalized()
+            t2 = (pts[i + 1] - pts[i]).normalized()
+            s = t1 + t2
+            t = s.normalized() if s.length > 1e-4 else t1
+        tangents.append(t)
+
+    # Initial perpendicular frame
+    up = Vector((0, 0, 1)) if abs(tangents[0].z) < 0.92 else Vector((1, 0, 0))
+    normal = tangents[0].cross(up).normalized()
+
+    bm = bmesh.new()
+    rings = []
+    for i, (p, r, t) in enumerate(zip(pts, rads, tangents)):
+        if i > 0:
+            prev_t = tangents[i - 1]
+            axis = prev_t.cross(t)
+            if axis.length > 1e-5:
+                ang = math.acos(max(-1.0, min(1.0, prev_t.dot(t))))
+                rot_m = Matrix.Rotation(ang, 3, axis.normalized())
+                normal = (rot_m @ normal).normalized()
+            # Re-orthogonalize against tangent
+            normal = (normal - t * normal.dot(t))
+            if normal.length < 1e-5:
+                up2 = Vector((0, 0, 1)) if abs(t.z) < 0.92 else Vector((1, 0, 0))
+                normal = t.cross(up2).normalized()
+            else:
+                normal.normalize()
+        binorm = t.cross(normal).normalized()
+        ring = []
+        rr = max(r, 1e-3)
+        for s_i in range(segments):
+            ang = (2.0 * math.pi * s_i) / segments
+            offset = (normal * math.cos(ang) + binorm * math.sin(ang)) * rr
+            ring.append(bm.verts.new(p + offset))
+        rings.append(ring)
+
+    for i in range(len(rings) - 1):
+        r0, r1 = rings[i], rings[i + 1]
+        for s_i in range(segments):
+            sn = (s_i + 1) % segments
+            bm.faces.new((r0[s_i], r0[sn], r1[sn], r1[s_i]))
+
+    if cap_ends:
+        c0 = bm.verts.new(pts[0])
+        c1 = bm.verts.new(pts[-1])
+        for s_i in range(segments):
+            sn = (s_i + 1) % segments
+            bm.faces.new((rings[0][sn], rings[0][s_i], c0))
+            bm.faces.new((rings[-1][s_i], rings[-1][sn], c1))
+
+    return _finalize_bmesh_obj(name, bm, mat, smooth=smooth)
+
+
+def _add_limb_segment(name, p0, p1, r0, r1, mat, segments=16):
+    """Build a smoothly capped tapered anatomical limb or mechanical strut connecting exact 3D endpoints p0 -> p1."""
+    v0 = Vector(p0)
+    v1 = Vector(p1)
+    diff = v1 - v0
+    length = diff.length
+    if length < 1e-4:
+        return add_sphere(name, p0, max(r0, r1, 0.01), mat, segments=segments, rings=10)
+    direction = diff.normalized()
+    pts = [
+        v0 - direction * (r0 * 0.48),
+        v0 - direction * (r0 * 0.16),
+        v0,
+        v0.lerp(v1, 0.33),
+        v0.lerp(v1, 0.67),
+        v1,
+        v1 + direction * (r1 * 0.16),
+        v1 + direction * (r1 * 0.48),
+    ]
+    rads = [
+        r0 * 0.55,
+        r0 * 0.92,
+        r0,
+        r0 * 0.67 + r1 * 0.33,
+        r0 * 0.33 + r1 * 0.67,
+        r1,
+        r1 * 0.92,
+        r1 * 0.55,
+    ]
+    return _add_swept_tube(name, pts, rads, mat, segments=segments, cap_ends=True, smooth=True)
+
+
+def _add_lathe_profile(name, profile_rz, mat, segments=32, location=(0, 0, 0), rotation=(0, 0, 0), smooth=True):
+    """Build a closed watertight lathed/turned solid from [(r, z), ...] points. Handles r=0 apexes with zero degenerate quads."""
+    bm = bmesh.new()
+    rings = []
+    # Ensure bottom & top are closed cleanly
+    prof = [(max(0.0, float(r)), float(z)) for r, z in profile_rz]
+    if prof[0][0] > 1e-4:
+        prof.insert(0, (0.0, prof[0][1]))
+    if prof[-1][0] > 1e-4:
+        prof.append((0.0, prof[-1][1]))
+
+    for r, z in prof:
+        if r <= 1e-4:
+            rings.append([bm.verts.new((0.0, 0.0, z))])
+        else:
+            ring = []
+            for s_i in range(segments):
+                ang = (2.0 * math.pi * s_i) / segments
+                ring.append(bm.verts.new((math.cos(ang) * r, math.sin(ang) * r, z)))
+            rings.append(ring)
+
+    for i in range(len(rings) - 1):
+        a, b = rings[i], rings[i + 1]
+        if len(a) == 1 and len(b) == 1:
+            continue
+        if len(a) == 1:
+            for s_i in range(segments):
+                sn = (s_i + 1) % segments
+                bm.faces.new((a[0], b[sn], b[s_i]))
+        elif len(b) == 1:
+            for s_i in range(segments):
+                sn = (s_i + 1) % segments
+                bm.faces.new((a[s_i], a[sn], b[0]))
+        else:
+            for s_i in range(segments):
+                sn = (s_i + 1) % segments
+                bm.faces.new((a[s_i], a[sn], b[sn], b[s_i]))
+
+    return _finalize_bmesh_obj(name, bm, mat, smooth=smooth, location=location, rotation=rotation)
+
+
+def _add_faceted_crystal(name, base_pos, direction, length, radius, mat, sides=6, tip_ratio=0.30, base_taper=0.92):
+    """Build a crisp flat-shaded faceted crystal spire emerging from base_pos along direction."""
+    d = Vector(direction).normalized()
+    up = Vector((0, 0, 1)) if abs(d.z) < 0.92 else Vector((1, 0, 0))
+    u = d.cross(up).normalized()
+    v = d.cross(u).normalized()
+    b0 = Vector(base_pos)
+    shaft_len = length * (1.0 - tip_ratio)
+    tip_pt = b0 + d * length
+    bm = bmesh.new()
+    bot_c = bm.verts.new(b0)
+    ring_b = []
+    ring_t = []
+    for i in range(sides):
+        ang = (2.0 * math.pi * i) / sides
+        # Subtle natural hexagonal irregularity
+        irr = 0.88 + 0.22 * (math.sin(ang * 2.0 + sides) * 0.5 + 0.5)
+        rb = radius * irr * base_taper
+        rt = radius * irr
+        ring_b.append(bm.verts.new(b0 + (u * math.cos(ang) + v * math.sin(ang)) * rb))
+        ring_t.append(bm.verts.new(b0 + d * shaft_len + (u * math.cos(ang) + v * math.sin(ang)) * rt))
+    apex = bm.verts.new(tip_pt)
+    for i in range(sides):
+        inext = (i + 1) % sides
+        bm.faces.new((ring_b[inext], ring_b[i], bot_c))
+        bm.faces.new((ring_b[i], ring_b[inext], ring_t[inext], ring_t[i]))
+        bm.faces.new((ring_t[i], ring_t[inext], apex))
+    return _finalize_bmesh_obj(name, bm, mat, smooth=False)
+
+
+def _add_pointed_scale(name, location, normal, up_dir, radius_w, length, thickness, mat):
+    """Build a sharp diamond/teardrop faceted dragon scale oriented outward along normal and pointing toward up_dir."""
+    n = Vector(normal).normalized()
+    u = Vector(up_dir).normalized()
+    side = u.cross(n)
+    if side.length < 1e-4:
+        side = Vector((1, 0, 0))
+    else:
+        side.normalize()
+    u = n.cross(side).normalized()
+    loc = Vector(location)
+    bm = bmesh.new()
+    # Closed sharp 6-vert diamond scale prism with raised central spine ridge
+    p_base = bm.verts.new(loc - u * (length * 0.42) - n * (thickness * 0.55))
+    p_tip = bm.verts.new(loc + u * (length * 0.62) + n * (thickness * 0.15))
+    p_left = bm.verts.new(loc - side * radius_w - n * (thickness * 0.18))
+    p_right = bm.verts.new(loc + side * radius_w - n * (thickness * 0.18))
+    p_top = bm.verts.new(loc + u * (length * 0.05) + n * thickness)
+    p_bot = bm.verts.new(loc + u * (length * 0.05) - n * (thickness * 0.90))
+    bm.faces.new((p_base, p_right, p_top))
+    bm.faces.new((p_base, p_top, p_left))
+    bm.faces.new((p_right, p_tip, p_top))
+    bm.faces.new((p_top, p_tip, p_left))
+    bm.faces.new((p_base, p_bot, p_right))
+    bm.faces.new((p_base, p_left, p_bot))
+    bm.faces.new((p_right, p_bot, p_tip))
+    bm.faces.new((p_bot, p_left, p_tip))
+    return _finalize_bmesh_obj(name, bm, mat, smooth=False)
+
+
 def _build_temple_prabhavali_arch(parts, tz, top_z, mat_arch, mat_gold):
-    """Classical Chola/Hoysala carved Prabhavali temple arch: twin ornate pillars, horseshoe Makara Torana, 22 flame scrolls & Kirtimukha apex."""
-    # Twin carved temple columns rising from the lotus plinth
+    """Classical Chola/Hoysala carved Prabhavali temple arch: twin fluted pillars, continuous swept horseshoe arch, sculpted flame scrolls (Jwala) & Kirtimukha apex."""
     for s in (-1, 1):
-        px = s * 1.16
-        parts.append(add_cylinder(f"ArchPillar_{s}", (px, 0.36, tz + 1.38), 0.11, 2.68, 16, mat_arch, bevel_width=0.02))
-        for rz in (tz + 0.22, tz + 1.38, tz + 2.58):
-            parts.append(add_cylinder(f"PillarRing_{s}_{rz:.2f}", (px, 0.36, rz), 0.155, 0.14, 16, mat_gold, bevel_width=0.02))
-    # Horseshoe carved Makara Torana arch curving cleanly above the crown
-    arch_cz = tz + 2.68
-    arch_rx, arch_rz = 1.16, 1.32
-    segs = 22
+        px = s * 1.18
+        parts.append(add_cylinder(f"ArchPillar_{s}", (px, 0.36, tz + 1.38), 0.105, 2.74, 20, mat_arch, bevel_width=0.02))
+        for rz, rr, rh in [(tz + 0.14, 0.175, 0.16), (tz + 0.34, 0.145, 0.10), (tz + 1.38, 0.155, 0.14), (tz + 2.58, 0.165, 0.14)]:
+            parts.append(add_cylinder(f"PillarRing_{s}_{rz:.2f}", (px, 0.36, rz), rr, rh, 20, mat_gold, bevel_width=0.02))
+    # Continuous smooth swept horseshoe Makara Torana arch
+    arch_cz = tz + 2.66
+    arch_rx, arch_rz = 1.18, 1.34
+    arch_pts = []
+    arch_rads = []
+    segs = 32
     for i in range(segs + 1):
         ang = (math.pi * i) / segs
-        ax = math.cos(ang) * arch_rx
-        az = arch_cz + math.sin(ang) * arch_rz
-        parts.append(add_sphere(f"ArchCore_{i}", (ax, 0.36, az), 0.135, mat_arch, 12, 10))
-        # Carved flame scrolls (Jwala) radiating outward around the Prabhavali arch
-        fx = math.cos(ang) * (arch_rx + 0.16)
-        fz = arch_cz + math.sin(ang) * (arch_rz + 0.16)
-        parts.append(add_sphere(f"ArchFlame_{i}", (fx, 0.36, fz), 0.105, mat_gold, 10, 8, scale=(0.85, 0.55, 1.45), rotation=(0, -(ang - math.pi / 2), 0)))
-    # Central Kirtimukha / Kalasha crown emblem at top of arch
-    parts.append(add_sphere("KirtimukhaApex", (0, 0.34, arch_cz + arch_rz + 0.18), 0.22, mat_gold, 18, 12, scale=(1.15, 0.65, 1.25)))
-    parts.append(add_sphere("KirtimukhaTip", (0, 0.34, arch_cz + arch_rz + 0.44), 0.10, mat_gold, 12, 10, scale=(0.9, 0.9, 1.5)))
+        arch_pts.append((math.cos(ang) * arch_rx, 0.36, arch_cz + math.sin(ang) * arch_rz))
+        arch_rads.append(0.115 + 0.025 * math.sin(ang))
+    parts.append(_add_swept_tube("PrabhavaliArchCore", arch_pts, arch_rads, mat_arch, segments=16))
+    # Inner golden fillet ring just inside arch
+    inner_pts = [(math.cos(math.pi * i / 28) * (arch_rx - 0.10), 0.36, arch_cz + math.sin(math.pi * i / 28) * (arch_rz - 0.10)) for i in range(29)]
+    parts.append(_add_swept_tube("PrabhavaliInnerFillet", inner_pts, [0.036] * 29, mat_gold, segments=10))
+    # Sculpted sharp tapered Jwala flame scrolls radiating seamlessly out of the arch
+    flame_count = 17
+    for i in range(flame_count):
+        ang = math.pi * (0.04 + 0.92 * i / (flame_count - 1))
+        base = Vector((math.cos(ang) * (arch_rx + 0.05), 0.36, arch_cz + math.sin(ang) * (arch_rz + 0.05)))
+        out_dir = Vector((math.cos(ang), 0.0, math.sin(ang))).normalized()
+        parts.append(_add_faceted_crystal(f"ArchFlame_{i}", base, out_dir, 0.25 + 0.05 * (i % 2), 0.072, mat_gold, sides=6, tip_ratio=0.58))
+    # Central Kirtimukha / Kalasha crown emblem at apex
+    parts.append(add_sphere("KirtimukhaApex", (0, 0.34, arch_cz + arch_rz + 0.16), 0.21, mat_gold, 20, 14, scale=(1.12, 0.62, 1.24)))
+    parts.append(_add_lathe_profile("KirtimukhaFinial", [(0.12, 0.0), (0.09, 0.12), (0.04, 0.26), (0.0, 0.34)], mat_gold, segments=16, location=(0, 0.34, arch_cz + arch_rz + 0.28)))
 
 
 def _build_flared_sculpted_dhoti(parts, tz, height, mat_robe, mat_gold):
-    """Gracefully tapered classical Shilpa Shastra pleated dhoti with sculpted hip curves, cascading central fold & ornate waist belt (Katisutra)."""
-    # Tapered sculptural core (narrower waist -> fuller hips -> graceful flared hem above ankles)
-    tiers = [
-        (0.14, 0.66, 0.28),
-        (0.42, 0.60, 0.34),
-        (0.72, 0.56, 0.34),
-        (1.02, 0.52, 0.32),
+    """Gracefully tapered classical Shilpa Shastra pleated dhoti using a continuous lathed bell-curve skirt with crisp sculpted folds & Katisutra waist belt."""
+    profile = [
+        (0.68, 0.0),
+        (0.69, 0.08),
+        (0.66, 0.18),
+        (0.62, height * 0.34),
+        (0.58, height * 0.56),
+        (0.54, height * 0.78),
+        (0.52, height),
     ]
-    for ti, (zt, rt, ht) in enumerate(tiers):
-        parts.append(add_cylinder(f"DhotiTier_{ti}", (0, 0.0, tz + zt), rt, ht, 32, mat_robe, bevel_width=0.05))
-    # 20 cascading sculpted drapery folds tapering gracefully from hip to hem
-    for i in range(20):
-        ang = (2.0 * math.pi * i) / 20.0
-        tilt = 0.10
-        fx = math.cos(ang) * 0.56
-        fy = math.sin(ang) * 0.56
-        parts.append(add_cylinder(f"DrapeFold_{i}", (fx, fy, tz + height * 0.48), 0.068, height * 0.96, 12, mat_robe, rotation=(math.sin(ang) * tilt, -math.cos(ang) * tilt, 0), bevel_width=0.015))
-    # Central cascading silk pleat sash (Kachcha fold) draping down the front between the legs
-    parts.append(add_cube("CenterKachcha", (0, -0.58, tz + height * 0.48), (0.28, 0.12, height * 0.92), mat_gold, 0.04, 3))
-    parts.append(add_cylinder("ZariHemRing", (0, 0, tz + 0.08), 0.69, 0.11, 32, mat_gold, bevel_width=0.025))
-    # Ornate Katisutra waist girdle with beaded jewel loops
-    parts.append(add_cylinder("KatisutraBelt", (0, 0, tz + height + 0.02), 0.55, 0.18, 32, mat_gold, bevel_width=0.03))
-    build_rivet_ring("KatisutraGems", (0, 0), 0.57, tz + height + 0.02, 18, 0.048, mat_gold, parts)
+    parts.append(_add_lathe_profile("DhotiSkirt", profile, mat_robe, segments=48, location=(0, 0, tz)))
+    # Sculpted subtle overlapping drapery folds embedded flush along skirt curve
+    for i in range(18):
+        ang = (2.0 * math.pi * i) / 18.0
+        ca, sa = math.cos(ang), math.sin(ang)
+        pts = [
+            (ca * 0.65, sa * 0.65, tz + 0.10),
+            (ca * 0.59, sa * 0.59, tz + height * 0.45),
+            (ca * 0.51, sa * 0.51, tz + height * 0.94),
+        ]
+        parts.append(_add_swept_tube(f"DrapeFold_{i}", pts, [0.058, 0.050, 0.042], mat_robe, segments=10))
+    # Central cascading silk pleat sash (Kachcha fold) draping cleanly down the front
+    sash_pts = [(0, -0.53, tz + height * 0.96), (0, -0.59, tz + height * 0.52), (0, -0.66, tz + 0.10)]
+    parts.append(_add_swept_tube("CenterKachcha", sash_pts, [0.13, 0.115, 0.145], mat_gold, segments=10))
+    parts.append(add_cylinder("ZariHemRing", (0, 0, tz + 0.07), 0.70, 0.10, 36, mat_gold, bevel_width=0.025))
+    # Ornate Katisutra waist girdle with flush jewel beads
+    parts.append(add_cylinder("KatisutraBelt", (0, 0, tz + height + 0.02), 0.54, 0.16, 36, mat_gold, bevel_width=0.03))
+    build_rivet_ring("KatisutraGems", (0, 0), 0.555, tz + height + 0.02, 18, 0.042, mat_gold, parts)
 
 
 def _build_conical_kirita_mukuta(parts, hz, r, mat_gold, crest_mat=None):
     """Authentic tapered conical Kirita Mukuta temple crown (5 carved architectural tiers + diadem + lotus petals + Kalasha finial)."""
-    # Brow diadem band + 14 carved lotus petals
     parts.append(add_cylinder("MukutaBase", (0, 0, hz + 0.54 * r), r * 0.84, r * 0.20, 32, mat_gold, bevel_width=0.025))
-    parts.append(add_sphere("MukutaDiadem", (0, -0.86 * r, hz + 0.60 * r), r * 0.15, mat_gold, 16, 12, scale=(0.82, 0.48, 1.35)))
+    parts.append(add_sphere("MukutaDiadem", (0, -0.84 * r, hz + 0.60 * r), r * 0.15, mat_gold, 16, 12, scale=(0.82, 0.48, 1.35)))
     for i in range(14):
         ang = (2.0 * math.pi * i) / 14.0
         parts.append(add_sphere(f"MukutaPetal_{i}", (math.cos(ang) * r * 0.82, math.sin(ang) * r * 0.82, hz + 0.66 * r), r * 0.095, mat_gold, 10, 8, scale=(0.82, 0.82, 1.45)))
-    # 4 gracefully tapering architectural spire tiers
     for ti, (z_off, rad_m, h_m, beads) in enumerate([(0.84, 0.72, 0.24, 18), (1.08, 0.58, 0.24, 16), (1.30, 0.44, 0.22, 12), (1.50, 0.30, 0.20, 10)]):
         parts.append(add_cylinder(f"MukutaSpire_{ti}", (0, 0, hz + z_off * r), r * rad_m, r * h_m, 24, mat_gold, bevel_width=0.02))
-        build_rivet_ring(f"MukutaBead_{ti}", (0, 0), r * (rad_m + 0.02), hz + z_off * r, beads, r * 0.042, mat_gold, parts)
+        build_rivet_ring(f"MukutaBead_{ti}", (0, 0), r * (rad_m + 0.01), hz + z_off * r, beads, r * 0.038, mat_gold, parts)
     parts.append(add_sphere("MukutaKalasha", (0, 0, hz + 1.72 * r), r * 0.18, mat_gold, 18, 12, scale=(0.95, 0.95, 1.45)))
     if crest_mat:
         parts.append(add_sphere("MukutaCrest", (0.28 * r, -0.08 * r, hz + 1.62 * r), r * 0.30, crest_mat, 18, 12, scale=(0.52, 0.24, 1.40), rotation=(0, math.radians(-18), 0)))
 
 
 def _add_vanamala_garland(parts, tz, mat_gold):
-    """Sculpted sacred Vanamala flower garland curving gracefully from shoulders down across torso."""
-    for i in range(19):
-        t = (i / 18.0) * 2.0 - 1.0  # -1 to +1
-        gx = t * 0.46
-        gz = tz + 1.32 + (t * t) * 0.96
-        gy = -0.34 - (1.0 - t * t) * 0.10
-        parts.append(add_sphere(f"Vanamala_{i}", (gx, gy, gz), 0.062, mat_gold, 12, 8))
+    """Sculpted sacred Vanamala flower garland seated tightly against shoulders & torso with a continuous inner cord (zero floating beads)."""
+    pts = []
+    rads = []
+    for i in range(21):
+        t = (i / 20.0) * 2.0 - 1.0  # -1 to +1
+        gx = t * 0.39
+        gz = tz + 1.38 + (t * t) * 0.88
+        gy = -0.32 - (1.0 - t * t) * 0.07 + (t * t) * 0.10
+        pts.append((gx, gy, gz))
+        rads.append(0.036)
+        if i % 2 == 0:
+            parts.append(add_sphere(f"Vanamala_{i}", (gx, gy, gz), 0.056, mat_gold, 12, 8))
+    parts.append(_add_swept_tube("VanamalaCord", pts, rads, mat_gold, segments=10))
 
 
 def clear_scene():
@@ -367,23 +611,39 @@ def _add_sculpted_human_anatomy(
             skin_parts.append(add_sphere(f"Trap_{s}", (s * 0.38, 0.04, tz + 2.16), 0.22 * athletic_build, mat_skin, 18, 12, scale=(1.15, 0.75, 0.62)))
             # Sleek flat athletic pectorals (natural male warrior silhouette)
             skin_parts.append(add_sphere(f"Pec_{s}", (s * 0.24 * athletic_build, -0.18, tz + 1.92), 0.28 * athletic_build, mat_skin, 20, 14, scale=(1.08, 0.52, 0.74)))
-            skin_parts.append(add_sphere(f"Deltoid_{s}", (s * 0.62 * athletic_build, -0.02, tz + 2.02), 0.23 * athletic_build, mat_skin, 20, 14, scale=(0.92, 0.88, 1.02)))
-            ax = s * 0.68 * athletic_build
+            shoulder_pt = (s * 0.56 * athletic_build, -0.02, tz + 2.02)
+            skin_parts.append(add_sphere(f"Deltoid_{s}", shoulder_pt, 0.21 * athletic_build, mat_skin, 20, 14, scale=(0.95, 0.90, 1.02)))
             if arm_pose == "divine":
-                skin_parts.append(add_cylinder(f"UpperArm_{s}", (ax, -0.05, tz + 1.78), 0.135 * athletic_build, 0.52, 18, mat_skin, rotation=(math.radians(20), s * math.radians(10), 0), bevel_width=0.01))
-                skin_parts.append(add_sphere(f"Elbow_{s}", (ax * 0.96, -0.14, tz + 1.56), 0.135 * athletic_build, mat_skin, 16, 12))
+                elbow_pt = (s * 0.72 * athletic_build, -0.14, tz + 1.56)
+                skin_parts.append(_add_limb_segment(f"UpperArm_{s}", shoulder_pt, elbow_pt, 0.145 * athletic_build, 0.125 * athletic_build, mat_skin))
+                skin_parts.append(add_sphere(f"Elbow_{s}", elbow_pt, 0.125 * athletic_build, mat_skin, 16, 12))
                 if s == 1:
-                    # Right hand raised clearly forward/outward in graceful Abhaya (blessing) Mudra with 5 articulated fingers!
-                    skin_parts.append(add_cylinder(f"Forearm_{s}", (ax * 1.12, -0.26, tz + 1.78), 0.115 * athletic_build, 0.46, 18, mat_skin, rotation=(math.radians(-26), s * math.radians(12), 0), bevel_width=0.01))
-                    _add_sculpted_hand(skin_parts, f"Hand_{s}", (ax * 1.18, -0.40, tz + 1.98), s, mat_skin, scale=athletic_build * 1.08, pose="blessing")
+                    wrist_pt = (s * 0.80 * athletic_build, -0.38, tz + 1.98)
+                    skin_parts.append(_add_limb_segment(f"Forearm_{s}", elbow_pt, wrist_pt, 0.120 * athletic_build, 0.095 * athletic_build, mat_skin))
+                    _add_sculpted_hand(skin_parts, f"Hand_{s}", wrist_pt, s, mat_skin, scale=athletic_build * 1.06, pose="blessing")
                 else:
-                    skin_parts.append(add_cylinder(f"Forearm_{s}", (ax * 0.84, -0.28, tz + 1.48), 0.118 * athletic_build, 0.46, 18, mat_skin, rotation=(math.radians(64), s * math.radians(-18), 0), bevel_width=0.01))
-                    _add_sculpted_hand(skin_parts, f"Hand_{s}", (ax * 0.68, -0.44, tz + 1.42), s, mat_skin, scale=athletic_build, pose="grip")
+                    wrist_pt = (s * 0.52 * athletic_build, -0.44, tz + 1.46)
+                    skin_parts.append(_add_limb_segment(f"Forearm_{s}", elbow_pt, wrist_pt, 0.120 * athletic_build, 0.095 * athletic_build, mat_skin))
+                    _add_sculpted_hand(skin_parts, f"Hand_{s}", wrist_pt, s, mat_skin, scale=athletic_build, pose="grip")
+            elif arm_pose == "archer":
+                if s == -1:
+                    # Left arm raised slightly forward gripping the Kodanda bow center cleanly
+                    elbow_pt = (-0.70 * athletic_build, -0.16, tz + 1.68)
+                    wrist_pt = (-0.76 * athletic_build, -0.40, tz + 1.62)
+                else:
+                    elbow_pt = (0.72 * athletic_build, -0.10, tz + 1.58)
+                    wrist_pt = (0.64 * athletic_build, -0.32, tz + 1.46)
+                skin_parts.append(_add_limb_segment(f"UpperArm_{s}", shoulder_pt, elbow_pt, 0.145 * athletic_build, 0.128 * athletic_build, mat_skin))
+                skin_parts.append(add_sphere(f"Elbow_{s}", elbow_pt, 0.128 * athletic_build, mat_skin, 16, 12))
+                skin_parts.append(_add_limb_segment(f"Forearm_{s}", elbow_pt, wrist_pt, 0.122 * athletic_build, 0.098 * athletic_build, mat_skin))
+                _add_sculpted_hand(skin_parts, f"Hand_{s}", wrist_pt, s, mat_skin, scale=athletic_build, pose="grip")
             else:
-                skin_parts.append(add_cylinder(f"UpperArm_{s}", (ax, -0.04, tz + 1.76), 0.155 * athletic_build, 0.54, 18, mat_skin, rotation=(math.radians(10), s * math.radians(8), 0), bevel_width=0.01))
-                skin_parts.append(add_sphere(f"Elbow_{s}", (ax * 1.02, -0.09, tz + 1.52), 0.15 * athletic_build, mat_skin, 16, 12))
-                skin_parts.append(add_cylinder(f"Forearm_{s}", (ax * 1.02, -0.15, tz + 1.32), 0.132 * athletic_build, 0.46, 18, mat_skin, rotation=(math.radians(22), s * math.radians(-4), 0), bevel_width=0.01))
-                _add_sculpted_hand(skin_parts, f"Hand_{s}", (ax * 1.00, -0.24, tz + 1.12), s, mat_skin, scale=athletic_build, pose="grip")
+                elbow_pt = (s * 0.72 * athletic_build, -0.10, tz + 1.56)
+                wrist_pt = (s * 0.74 * athletic_build, -0.26, tz + 1.24)
+                skin_parts.append(_add_limb_segment(f"UpperArm_{s}", shoulder_pt, elbow_pt, 0.150 * athletic_build, 0.132 * athletic_build, mat_skin))
+                skin_parts.append(add_sphere(f"Elbow_{s}", elbow_pt, 0.132 * athletic_build, mat_skin, 16, 12))
+                skin_parts.append(_add_limb_segment(f"Forearm_{s}", elbow_pt, wrist_pt, 0.126 * athletic_build, 0.100 * athletic_build, mat_skin))
+                _add_sculpted_hand(skin_parts, f"Hand_{s}", wrist_pt, s, mat_skin, scale=athletic_build, pose="grip")
         skin_parts.append(add_sphere("TorsoUpper", (0, 0.0, tz + 1.84), 0.50 * athletic_build, mat_skin, 24, 16, scale=(1.06, 0.64, 1.02)))
         skin_parts.append(add_sphere("TorsoMid", (0, -0.02, tz + 1.44), 0.42 * athletic_build, mat_skin, 24, 16, scale=(0.96, 0.62, 0.95)))
 
@@ -921,29 +1181,59 @@ def build_cricket_player(spec):
         add_sphere("JerseyWaist", (0, 0.0, top_z + 1.42), 0.48, mat_jersey, 24, 16, scale=(1.02, 0.68, 0.92)),
     ]
     for side in (-1, 1):
-        jersey_parts.append(add_sphere(f"JerseyShoulder_{side}", (side * 0.62, 0.0, top_z + 2.04), 0.24, mat_jersey, 20, 14))
-        jersey_parts.append(add_cylinder(f"JerseySleeve_{side}", (side * 0.70, -0.04, top_z + 1.84), 0.18, 0.48, 20, mat_jersey, rotation=(math.radians(12), side * math.radians(12), 0), bevel_width=0.02))
+        jersey_parts.append(add_sphere(f"JerseyShoulder_{side}", (side * 0.58, 0.0, top_z + 2.04), 0.23, mat_jersey, 20, 14))
+        sleeve_end = (side * 0.72, -0.06, top_z + 1.72)
+        jersey_parts.append(_add_limb_segment(f"JerseySleeve_{side}", (side * 0.58, 0.0, top_z + 2.04), sleeve_end, 0.19, 0.155, mat_jersey, segments=18))
     parts.append(_voxel_sculpt_fuse(jersey_parts, "CricketJerseySculpt", mat_jersey, voxel_size=0.017, smooth_iters=3))
     parts.append(add_cube("JerseyStripe", (0, -0.44, top_z + 1.86), (0.84, 0.08, 0.18), mat_accent, 0.025, 2))
     parts.append(add_cylinder("JerseyCollar", (0, 0, top_z + 2.34), 0.34, 0.14, 24, mat_accent, bevel_width=0.02))
-    for side in (-1, 1):
-        parts.append(add_cylinder(f"ForearmSkin_{side}", (side * 0.74, -0.14, top_z + 1.44), 0.135, 0.44, 18, mat_skin, rotation=(math.radians(24), side * math.radians(-4), 0), bevel_width=0.015))
-        parts.append(add_sphere(f"Glove_{side}", (side * 0.74, -0.26, top_z + 1.18), 0.19, mat_pad, 20, 14, scale=(0.95, 1.15, 1.05)))
 
-    # Contoured English willow cricket bat with ribbed rubber grip
-    parts.append(add_cylinder("BatHandle", (0.76, -0.38, top_z + 1.62), 0.065, 0.64, 18, mat_base, bevel_width=0.01))
+    # Connected forearms & gloves — classic batting stance gripping the English willow bat handle cleanly!
+    # Left arm (-1) crosses forward to lower grip; right arm (+1) grips upper handle (zero floating glove!)
+    grip_hi = (0.34, -0.46, top_z + 1.56)
+    grip_lo = (0.28, -0.46, top_z + 1.36)
+    l_elbow = (-0.72, -0.10, top_z + 1.66)
+    r_elbow = (0.74, -0.10, top_z + 1.68)
+    parts.append(_add_limb_segment("ForearmSkin_L", (-0.72, -0.06, top_z + 1.72), l_elbow, 0.14, 0.125, mat_skin))
+    parts.append(_add_limb_segment("ForearmSkin_L2", l_elbow, grip_lo, 0.125, 0.105, mat_skin))
+    parts.append(_add_limb_segment("ForearmSkin_R", (0.72, -0.06, top_z + 1.72), r_elbow, 0.14, 0.125, mat_skin))
+    parts.append(_add_limb_segment("ForearmSkin_R2", r_elbow, grip_hi, 0.125, 0.105, mat_skin))
+    parts.append(add_sphere("Glove_L", grip_lo, 0.145, mat_pad, 20, 14, scale=(1.05, 1.15, 0.92)))
+    parts.append(add_sphere("Glove_R", grip_hi, 0.145, mat_pad, 20, 14, scale=(1.05, 1.15, 0.92)))
+    # Padded wrist cuffs connecting forearms flush into gloves
+    parts.append(add_cylinder("GloveCuff_L", (-0.06, -0.34, top_z + 1.44), 0.115, 0.14, 16, mat_accent, rotation=(math.radians(78), 0, math.radians(-58))))
+    parts.append(add_cylinder("GloveCuff_R", (0.52, -0.32, top_z + 1.60), 0.115, 0.14, 16, mat_accent, rotation=(math.radians(74), 0, math.radians(52))))
+
+    # Contoured English willow cricket bat held firmly by BOTH gloved hands
+    parts.append(add_cylinder("BatHandle", (0.31, -0.46, top_z + 1.54), 0.062, 0.68, 18, mat_base, rotation=(0, math.radians(-10), 0), bevel_width=0.01))
     for g_i in range(6):
-        parts.append(add_cylinder(f"BatGrip_{g_i}", (0.76, -0.38, top_z + 1.38 + g_i * 0.09), 0.074, 0.035, 16, mat_accent))
-    parts.append(add_cube("BatBlade", (0.76, -0.38, top_z + 0.78), (0.34, 0.14, 1.24), mat_bat, 0.035, 3))
-    parts.append(add_cube("BatSpine", (0.76, -0.29, top_z + 0.78), (0.14, 0.10, 1.12), mat_bat, 0.025, 3))
+        t = g_i / 5.0
+        parts.append(add_cylinder(f"BatGrip_{g_i}", (0.27 + t * 0.07, -0.46, top_z + 1.30 + t * 0.44), 0.072, 0.036, 16, mat_accent, rotation=(0, math.radians(-10), 0)))
+    parts.append(add_cube("BatShoulder", (0.40, -0.46, top_z + 1.16), (0.26, 0.13, 0.22), mat_bat, 0.04, 2, rotation=(0, math.radians(-10), 0)))
+    parts.append(add_cube("BatBlade", (0.46, -0.46, top_z + 0.64), (0.34, 0.14, 1.16), mat_bat, 0.04, 3, rotation=(0, math.radians(-10), 0)))
+    parts.append(add_cube("BatSpine", (0.46, -0.37, top_z + 0.64), (0.14, 0.09, 1.04), mat_bat, 0.025, 3, rotation=(0, math.radians(-10), 0)))
 
-    # High-sitting open-face cricket helmet + peak + titanium grill (revealing eyes, nose, lips & beard cleanly!)
-    parts.append(add_sphere("HelmetShell", (0, 0.12, hz + 0.34), 0.54, mat_jersey, 32, 20, scale=(0.98, 1.02, 0.78)))
-    parts.append(add_cube("HelmetPeak", (0, -0.44, hz + 0.32), (0.74, 0.34, 0.07), mat_accent, 0.025, 2, rotation=(math.radians(6), 0, 0)))
+    # High-sitting open-face cricket helmet + peak + connected curved titanium grill anchored into BOTH ear guards
+    parts.append(add_sphere("HelmetShell", (0, 0.10, hz + 0.32), 0.54, mat_jersey, 32, 20, scale=(0.98, 1.02, 0.78)))
+    parts.append(add_cube("HelmetPeak", (0, -0.42, hz + 0.30), (0.76, 0.34, 0.075), mat_accent, 0.025, 2, rotation=(math.radians(8), 0, 0)))
     for side in (-1, 1):
-        parts.append(add_cube(f"HelmetGuard_{side}", (side * 0.48, -0.06, hz - 0.10), (0.10, 0.36, 0.44), mat_jersey, 0.02, 2))
-    for g_off in (-0.22, -0.10):
-        parts.append(add_cylinder(f"GrillBar_{g_off}", (0, -0.58, hz + g_off), 0.018, 0.84, 12, mat_pad, rotation=(0, math.pi / 2, 0)))
+        parts.append(add_cube(f"HelmetGuard_{side}", (side * 0.47, -0.06, hz - 0.12), (0.11, 0.38, 0.48), mat_jersey, 0.025, 2))
+    # Continuous curved grill bars anchoring smoothly from left ear guard around face to right ear guard
+    for gz in (-0.08, -0.22):
+        arc_pts = [
+            (-0.47, -0.14, hz + gz),
+            (-0.42, -0.42, hz + gz),
+            (-0.20, -0.56, hz + gz),
+            (0.0, -0.59, hz + gz),
+            (0.20, -0.56, hz + gz),
+            (0.42, -0.42, hz + gz),
+            (0.47, -0.14, hz + gz),
+        ]
+        parts.append(_add_swept_tube(f"GrillBar_{gz:.2f}", arc_pts, [0.019] * len(arc_pts), mat_pad, segments=10))
+    # Vertical center & side grill struts locking upper bar to lower bar and peak
+    for vx, vy in [(0.0, -0.59), (-0.28, -0.52), (0.28, -0.52)]:
+        top_z_g = hz + 0.28 if vx == 0.0 else hz - 0.05
+        parts.append(_add_limb_segment(f"GrillV_{vx:.2f}", (vx, vy, hz - 0.24), (vx, vy + (0.12 if vx == 0 else 0), top_z_g), 0.016, 0.016, mat_pad, segments=8))
     return parts
 
 
@@ -1226,7 +1516,7 @@ def build_epic_archer(spec):
         skin_parts, detail_parts, tz, hz, head_r=0.52,
         mat_skin=mat_bronze, mat_hair=mat_bronze, mat_eye=mat_bronze, mat_iris=mat_bronze,
         mat_gold=mat_gold, beard=has_beard, tilak=True, earrings=True,
-        athletic_build=1.02, arm_pose="heroic", temple_sculpt=True,
+        athletic_build=1.02, arm_pose="archer", temple_sculpt=True,
     )
     _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_bronze, mat_gold, foot_y=-0.68, mat_nail=mat_gold)
     parts.append(_voxel_sculpt_fuse(skin_parts, "EpicArcherTempleSculpt", mat_bronze, voxel_size=0.014, smooth_iters=2))
@@ -1234,20 +1524,41 @@ def build_epic_archer(spec):
 
     # Sacred Vanamala garland + Yajnopavita thread + Kaustubha jewel + Keyura armlets
     _add_vanamala_garland(parts, tz, mat_gold)
-    parts.append(add_cylinder("SacredThread", (-0.04, -0.34, tz + 1.78), 0.025, 1.18, 12, mat_gold, rotation=(0, math.radians(-30), 0)))
+    parts.append(_add_limb_segment("SacredThread", (-0.34, -0.26, tz + 2.24), (0.36, -0.32, tz + 1.32), 0.026, 0.026, mat_gold, segments=10))
     parts.append(add_sphere("KaustubhaJewel", (0, -0.38, tz + 2.02), 0.09, mat_gold, 16, 12, scale=(1.0, 0.55, 1.25)))
-    build_rivet_ring("HaraBeads", (0, -0.04), 0.40, tz + 2.24, 22, 0.048, mat_gold, parts)
+    build_rivet_ring("HaraBeads", (0, -0.04), 0.39, tz + 2.24, 22, 0.046, mat_gold, parts)
     for side in (-1, 1):
-        parts.append(add_cylinder(f"Keyura_{side}", (side * 0.72, -0.04, tz + 1.92), 0.18, 0.11, 20, mat_gold, bevel_width=0.02))
-        parts.append(add_cylinder(f"Kankana_{side}", (side * 0.74, -0.18, tz + 1.26), 0.16, 0.09, 20, mat_gold, bevel_width=0.02))
+        parts.append(add_cylinder(f"Keyura_{side}", (side * 0.65, -0.10, tz + 1.88), 0.165, 0.10, 20, mat_gold, bevel_width=0.02))
+        wrist_z = tz + 1.62 if side == -1 else tz + 1.46
+        wrist_x = -0.76 if side == -1 else 0.64
+        wrist_y = -0.40 if side == -1 else -0.32
+        parts.append(add_cylinder(f"Kankana_{side}", (wrist_x, wrist_y, wrist_z), 0.135, 0.085, 20, mat_gold, bevel_width=0.02))
 
-    # Carved quiver with fletched arrows & continuous Kodanda / Gandiva Bow
-    parts.append(add_cylinder("Quiver", (0.30, 0.48, tz + 1.88), 0.16, 1.08, 20, mat_dark, rotation=(math.radians(12), math.radians(-18), 0), bevel_width=0.02))
+    # Carved quiver with fletched arrows seated behind right shoulder
+    parts.append(add_cylinder("Quiver", (0.32, 0.44, tz + 1.88), 0.155, 1.06, 20, mat_dark, rotation=(math.radians(10), math.radians(-16), 0), bevel_width=0.02))
     for a in (-0.05, 0.0, 0.05):
-        parts.append(add_cylinder(f"Arrow_{a}", (0.38 + a, 0.52, tz + 2.32), 0.030, 0.42, 12, mat_gold, rotation=(math.radians(12), math.radians(-18), 0)))
-    for seg_i, (dz, dy, rot_x) in enumerate([(-0.92, -0.14, -28), (-0.46, -0.32, -14), (0.0, -0.38, 0), (0.46, -0.32, 14), (0.92, -0.14, 28)]):
-        parts.append(add_cylinder(f"BowSeg_{seg_i}", (-0.82, dy, tz + 1.64 + dz), 0.068, 0.66, 18, mat_gold, rotation=(math.radians(rot_x), 0, 0), bevel_width=0.015))
-    parts.append(add_cube("BowGripBridge", (-0.78, -0.22, tz + 1.64), (0.24, 0.34, 0.20), mat_gold, 0.03, 2))
+        parts.append(add_cylinder(f"Arrow_{a}", (0.40 + a, 0.48, tz + 2.34), 0.028, 0.44, 12, mat_gold, rotation=(math.radians(10), math.radians(-16), 0)))
+
+    # Continuous smooth swept recurve Kodanda / Gandiva Bow seated directly inside left hand grip!
+    bx = -0.78
+    bow_pts = [
+        (bx, 0.08, tz + 2.86),
+        (bx, -0.10, tz + 2.66),
+        (bx, -0.26, tz + 2.34),
+        (bx, -0.40, tz + 1.98),
+        (bx, -0.43, tz + 1.62),
+        (bx, -0.40, tz + 1.26),
+        (bx, -0.26, tz + 0.90),
+        (bx, -0.10, tz + 0.58),
+        (bx, 0.08, tz + 0.38),
+    ]
+    bow_rads = [0.036, 0.050, 0.058, 0.064, 0.072, 0.064, 0.058, 0.050, 0.036]
+    parts.append(_add_swept_tube("KodandaBow", bow_pts, bow_rads, mat_gold, segments=14))
+    # Ornate bow grip wrap & carved lotus tip caps + continuous taut bowstring
+    parts.append(add_cylinder("BowGripWrap", (bx, -0.43, tz + 1.62), 0.088, 0.24, 18, mat_robe, bevel_width=0.015))
+    parts.append(add_sphere("BowTipTop", bow_pts[0], 0.062, mat_gold, 12, 10))
+    parts.append(add_sphere("BowTipBot", bow_pts[-1], 0.062, mat_gold, 12, 10))
+    parts.append(_add_limb_segment("BowString", bow_pts[0], bow_pts[-1], 0.018, 0.018, mat_gold, segments=8))
 
     _build_conical_kirita_mukuta(parts, hz, 0.52, mat_gold)
     _build_temple_prabhavali_arch(parts, tz, hz + 1.2, mat_bronze, mat_gold)
@@ -1288,14 +1599,15 @@ def build_epic_mace(spec):
         parts.append(add_cylinder(f"Keyura_{side}", (side * 0.80, -0.04, tz + 1.94), 0.20, 0.12, 20, mat_gold, bevel_width=0.02))
         parts.append(add_cylinder(f"Wrist_{side}", (side * 0.82, -0.18, tz + 1.24), 0.18, 0.10, 20, mat_gold, bevel_width=0.02))
 
-    # Fluted Gada Mace
-    parts.append(add_cylinder("GadaShaft", (0.96, -0.22, tz + 1.38), 0.080, 1.68, 20, mat_gold, bevel_width=0.015))
-    parts.append(add_sphere("GadaHead", (0.96, -0.22, tz + 0.54), 0.40, mat_gold, 28, 18))
+    # Fluted Gada Mace aligned directly through the right gripping hand down to the lotus plinth!
+    gx, gy = 0.84, -0.29
+    parts.append(_add_limb_segment("GadaShaft", (gx, gy, tz + 0.48), (gx, gy, tz + 2.02), 0.072, 0.062, mat_gold, segments=18))
+    parts.append(add_sphere("GadaHead", (gx, gy, tz + 0.44), 0.38, mat_gold, 28, 18))
     for i in range(12):
         ang = (2.0 * math.pi * i) / 12.0
-        parts.append(add_sphere(f"GadaFlute_{i}", (0.96 + math.cos(ang) * 0.34, -0.22 + math.sin(ang) * 0.34, tz + 0.54), 0.105, mat_gold, 12, 10, scale=(0.8, 0.8, 2.2)))
-    parts.append(add_cylinder("GadaCollar", (0.96, -0.22, tz + 0.96), 0.21, 0.15, 20, mat_robe, bevel_width=0.02))
-    parts.append(add_sphere("GadaPommel", (0.96, -0.22, tz + 2.26), 0.13, mat_gold, 16, 12))
+        parts.append(add_sphere(f"GadaFlute_{i}", (gx + math.cos(ang) * 0.32, gy + math.sin(ang) * 0.32, tz + 0.44), 0.10, mat_gold, 12, 10, scale=(0.78, 0.78, 2.15)))
+    parts.append(add_cylinder("GadaCollar", (gx, gy, tz + 0.86), 0.20, 0.14, 20, mat_robe, bevel_width=0.02))
+    parts.append(_add_lathe_profile("GadaPommel", [(0.11, 0.0), (0.14, 0.08), (0.08, 0.18), (0.0, 0.26)], mat_gold, segments=18, location=(gx, gy, tz + 2.00)))
 
     _build_conical_kirita_mukuta(parts, hz, 0.54, mat_gold)
     _build_temple_prabhavali_arch(parts, tz, hz + 1.2, mat_bronze, mat_gold)
@@ -1380,19 +1692,39 @@ def build_fullbody_mythic(spec):
     detail_parts = []
 
     if is_ganesha:
-        skin_parts.append(add_sphere("GaneshaHead", (0, 0.0, hz), 0.54, mat_bronze, 32, 20, scale=(0.95, 1.0, 1.02)))
+        skin_parts.append(add_sphere("GaneshaHead", (0, 0.0, hz), 0.54, mat_bronze, 32, 20, scale=(0.96, 1.0, 1.02)))
         for s in (-1, 1):
-            skin_parts.append(add_sphere(f"GaneshaEar_{s}", (s * 0.66, 0.04, hz - 0.04), 0.35, mat_bronze, 20, 14, scale=(0.24, 0.72, 1.15), rotation=(0, s * math.radians(-18), s * math.radians(14))))
-            # Sculpted meditative temple eyes (in Chola bronze — NO cartoon white eyes!)
+            # Sculpted ears rooted cleanly into sides of cranium
+            skin_parts.append(add_sphere(f"GaneshaEar_{s}", (s * 0.62, 0.06, hz - 0.02), 0.36, mat_bronze, 24, 16, scale=(0.24, 0.72, 1.15), rotation=(0, s * math.radians(-16), s * math.radians(14))))
             detail_parts.append(add_sphere(f"GaneshaEye_{s}", (s * 0.22, -0.47, hz + 0.08), 0.055, mat_bronze, 14, 10, scale=(1.25, 0.45, 0.55)))
-            detail_parts.append(add_cylinder(f"Tusk_{s}", (s * 0.16, -0.52, hz - 0.20), 0.036, 0.28 if s == -1 else 0.16, 12, mat_ivory, rotation=(math.radians(52), s * math.radians(16), 0)))
-        for ti, (tx, ty, tz_o, tr) in enumerate([(0.0, -0.52, -0.14, 0.14), (0.0, -0.64, -0.34, 0.12), (-0.06, -0.66, -0.54, 0.105), (-0.16, -0.60, -0.64, 0.095)]):
-            skin_parts.append(add_sphere(f"Trunk_{ti}", (tx, ty, hz + tz_o), tr, mat_bronze, 18, 12))
+            detail_parts.append(_add_limb_segment(f"Tusk_{s}", (s * 0.16, -0.42, hz - 0.16), (s * 0.20, -0.62, hz - (0.34 if s == -1 else 0.24)), 0.048, 0.016, mat_ivory, segments=12))
+        # Continuous smooth S-curved tapering Ganesha trunk (ZERO stacked floating spheres!)
+        trunk_pts = [
+            (0.0, -0.34, hz - 0.06),
+            (0.0, -0.52, hz - 0.16),
+            (0.0, -0.62, hz - 0.32),
+            (-0.02, -0.65, hz - 0.50),
+            (-0.08, -0.62, hz - 0.64),
+            (-0.18, -0.55, hz - 0.68),
+            (-0.24, -0.46, hz - 0.60),
+        ]
+        trunk_rads = [0.185, 0.155, 0.132, 0.112, 0.092, 0.076, 0.058]
+        skin_parts.append(_add_swept_tube("GaneshaTrunk", trunk_pts, trunk_rads, mat_bronze, segments=18))
+        # Modak sweet nestled right inside the curled trunk tip!
+        detail_parts.append(add_sphere("GaneshaModak", (-0.22, -0.48, hz - 0.53), 0.082, mat_gold, 16, 12, scale=(1.0, 1.0, 1.25)))
         skin_parts.append(add_sphere("GaneshaBelly", (0, -0.10, tz + 1.54), 0.58, mat_bronze, 28, 18, scale=(1.06, 0.84, 0.96)))
         skin_parts.append(add_sphere("GaneshaChest", (0, 0.0, tz + 2.02), 0.50, mat_bronze, 24, 16, scale=(1.08, 0.72, 0.88)))
         for s in (-1, 1):
-            skin_parts.append(add_cylinder(f"ArmF_{s}", (s * 0.70, -0.06, tz + 1.82), 0.145, 0.58, 18, mat_bronze, rotation=(math.radians(22), s * math.radians(12), 0)))
-            _add_sculpted_hand(skin_parts, f"HandF_{s}", (s * 0.74, -0.26, tz + 1.52), s, mat_bronze, scale=1.0, pose="blessing" if s == 1 else "grip", detail_parts=detail_parts, mat_nail=mat_gold)
+            # Fully connected shoulder -> elbow -> forearm -> hand (ZERO floating cylinders!)
+            sh_pt = (s * 0.52, -0.02, tz + 2.04)
+            el_pt = (s * 0.74, -0.10, tz + 1.62)
+            wr_pt = (s * 0.64, -0.34, tz + 1.82) if s == 1 else (s * 0.58, -0.38, tz + 1.48)
+            skin_parts.append(add_sphere(f"GaneshaDeltoid_{s}", sh_pt, 0.20, mat_bronze, 18, 12))
+            skin_parts.append(_add_limb_segment(f"ArmUpperF_{s}", sh_pt, el_pt, 0.145, 0.125, mat_bronze))
+            skin_parts.append(add_sphere(f"ArmElbowF_{s}", el_pt, 0.125, mat_bronze, 14, 10))
+            skin_parts.append(_add_limb_segment(f"ArmForeF_{s}", el_pt, wr_pt, 0.120, 0.095, mat_bronze))
+            _add_sculpted_hand(skin_parts, f"HandF_{s}", wr_pt, s, mat_bronze, scale=1.0, pose="blessing" if s == 1 else "grip", detail_parts=detail_parts, mat_nail=mat_gold)
+            detail_parts.append(add_cylinder(f"BangleF_{s}", wr_pt, 0.128, 0.075, 16, mat_gold))
     else:
         has_beard = any(k in slug for k in ("shiva", "brahma", "parashu", "agastya", "dattatreya", "narada"))
         _add_sculpted_human_anatomy(
@@ -1404,11 +1736,22 @@ def build_fullbody_mythic(spec):
 
     if is_four_arm:
         for s in (-1, 1):
-            skin_parts.append(add_cylinder(f"UpperDivArm_{s}", (s * 0.72, 0.12, tz + 2.18), 0.12, 0.54, 16, mat_bronze, rotation=(math.radians(-16), s * math.radians(-38), 0), bevel_width=0.01))
-            skin_parts.append(add_sphere(f"UpperDivElbow_{s}", (s * 0.94, 0.06, tz + 2.38), 0.115, mat_bronze, 14, 10))
-            skin_parts.append(add_cylinder(f"UpperDivFore_{s}", (s * 1.04, -0.02, tz + 2.66), 0.10, 0.48, 16, mat_bronze, rotation=(math.radians(-12), s * math.radians(-10), 0), bevel_width=0.01))
-            _add_sculpted_hand(skin_parts, f"UpperHand_{s}", (s * 1.06, -0.08, tz + 2.86), s, mat_bronze, scale=0.95, pose="blessing", detail_parts=detail_parts, mat_nail=mat_gold)
-            detail_parts.append(add_cylinder(f"UpperBangle_{s}", (s * 1.06, -0.06, tz + 2.74), 0.125, 0.08, 16, mat_gold))
+            # Rear divine arms rooted firmly INSIDE the torso scapula & shoulder!
+            sh_r = (s * 0.44, 0.12, tz + 2.08)
+            el_r = (s * 0.88, 0.10, tz + 2.24)
+            wr_r = (s * 0.96, -0.02, tz + 2.66)
+            skin_parts.append(add_sphere(f"RearShoulder_{s}", sh_r, 0.16, mat_bronze, 14, 10))
+            skin_parts.append(_add_limb_segment(f"UpperDivArm_{s}", sh_r, el_r, 0.125, 0.108, mat_bronze))
+            skin_parts.append(add_sphere(f"UpperDivElbow_{s}", el_r, 0.112, mat_bronze, 14, 10))
+            skin_parts.append(_add_limb_segment(f"UpperDivFore_{s}", el_r, wr_r, 0.105, 0.088, mat_bronze))
+            _add_sculpted_hand(skin_parts, f"UpperHand_{s}", wr_r, s, mat_bronze, scale=0.92, pose="blessing", detail_parts=detail_parts, mat_nail=mat_gold)
+            detail_parts.append(add_cylinder(f"UpperBangle_{s}", wr_r, 0.118, 0.075, 16, mat_gold))
+            # Sacred attributes resting in upper palms (Lotus / Pasha / Ankusha style medallion)
+            if is_ganesha:
+                if s == 1:
+                    detail_parts.append(_add_lathe_profile("SacredLotusBud", [(0.04, 0.0), (0.14, 0.10), (0.11, 0.22), (0.0, 0.30)], mat_gold, segments=12, location=(s * 0.96, -0.04, tz + 2.84)))
+                else:
+                    detail_parts.append(add_cylinder("SacredChakra", (s * 0.96, -0.04, tz + 2.94), 0.16, 0.055, 16, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.015))
 
     _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_bronze, mat_gold, foot_y=-0.68, mat_nail=mat_gold)
     parts.append(_voxel_sculpt_fuse(skin_parts, "FullBodyMythicTempleSculpt", mat_bronze, voxel_size=0.014, smooth_iters=2))
@@ -1464,27 +1807,85 @@ def build_fullbody_warrior(spec):
         mat_gold=mat_gold, beard=has_beard, tilak=False, earrings=False,
         athletic_build=1.0, arm_pose="heroic", include_torso=False
     )
+    # Vector-connected warrior arms (shoulder -> elbow -> wrist -> hand) — ZERO floating elbows!
     for s in (-1, 1):
-        skin_parts.append(add_cylinder(f"WarForearm_{s}", (s * 0.74, -0.12, tz + 1.82), 0.125, 0.46, 16, mat_skin, rotation=(math.radians(22), s * math.radians(-4), 0)))
-        _add_sculpted_hand(skin_parts, f"WarHand_{s}", (s * 0.74, -0.22, tz + 1.58), s, mat_skin, scale=1.0, pose="grip", detail_parts=detail_parts, mat_nail=mat_nail)
+        sh_w = (s * 0.58, -0.02, tz + 2.48)
+        el_w = (s * 0.76, -0.08, tz + 2.02)
+        wr_w = (s * 0.74, -0.34, tz + 1.66) if s == 1 else (s * 0.68, -0.22, tz + 1.56)
+        skin_parts.append(_add_limb_segment(f"WarForearm_{s}", el_w, wr_w, 0.125, 0.098, mat_skin))
+        _add_sculpted_hand(skin_parts, f"WarHand_{s}", wr_w, s, mat_skin, scale=1.0, pose="grip", detail_parts=detail_parts, mat_nail=mat_nail)
     parts.append(_voxel_sculpt_fuse(skin_parts, "FullBodyWarriorAnatomy", mat_skin, voxel_size=0.0145, smooth_iters=2))
     parts.extend(detail_parts)
 
+    # Layered warrior cuirass, shoulder sode plates, armored tassets & belt studs
     parts.append(add_cylinder("WarBelt", (0, 0, tz + 1.66), 0.56, 0.22, 24, mat_gold, bevel_width=0.03))
-    parts.append(add_cube("WarCuirass", (0, 0, tz + 2.20), (1.06, 0.64, 0.98), mat_armor, 0.14, 3))
-    parts.append(add_cube("WarChestCrest", (0, -0.34, tz + 2.28), (0.44, 0.08, 0.44), mat_gold, 0.03, 2, rotation=(0, math.radians(45), 0)))
+    build_rivet_ring("WarBeltStud", (0, 0), 0.57, tz + 1.66, 12, 0.04, mat_dark, parts)
+    parts.append(add_cube("WarCuirass", (0, 0, tz + 2.20), (1.06, 0.66, 0.98), mat_armor, 0.14, 3))
+    # Layered horizontal lamellar armor ribs across chest
+    for li in range(3):
+        parts.append(add_cube(f"Lamella_{li}", (0, -0.32, tz + 1.94 + li * 0.20), (0.94 - li * 0.04, 0.12, 0.14), mat_armor if li % 2 else mat_dark, 0.025, 2))
+    parts.append(add_cube("WarChestCrest", (0, -0.38, tz + 2.34), (0.34, 0.08, 0.34), mat_gold, 0.025, 2, rotation=(0, math.radians(45), 0)))
     for s in (-1, 1):
-        parts.append(add_sphere(f"WarPauldron_{s}", (s * 0.68, 0.0, tz + 2.52), 0.28, mat_armor, 20, 14, scale=(1.1, 0.95, 0.85)))
-        parts.append(add_cylinder(f"WarPauldronTrim_{s}", (s * 0.72, 0.0, tz + 2.38), 0.26, 0.07, 20, mat_gold))
-        parts.append(add_cylinder(f"WarUpperArm_{s}", (s * 0.72, -0.04, tz + 2.16), 0.16, 0.56, 18, mat_dark, rotation=(math.radians(10), s * math.radians(6), 0), bevel_width=0.02))
-        parts.append(add_sphere(f"WarElbow_{s}", (s * 0.74, -0.08, tz + 1.96), 0.15, mat_armor, 14, 10))
+        sh_w = (s * 0.58, -0.02, tz + 2.48)
+        el_w = (s * 0.76, -0.08, tz + 2.02)
+        parts.append(add_sphere(f"WarPauldron_{s}", (s * 0.64, 0.0, tz + 2.54), 0.26, mat_armor, 20, 14, scale=(1.15, 0.98, 0.72)))
+        parts.append(add_cube(f"WarSode_{s}", (s * 0.76, 0.0, tz + 2.34), (0.14, 0.48, 0.44), mat_armor, 0.03, 2, rotation=(0, s * math.radians(16), 0)))
+        parts.append(add_cube(f"WarSodeTrim_{s}", (s * 0.80, 0.0, tz + 2.18), (0.16, 0.50, 0.07), mat_gold, 0.015, 2, rotation=(0, s * math.radians(16), 0)))
+        parts.append(_add_limb_segment(f"WarUpperArm_{s}", sh_w, el_w, 0.165, 0.140, mat_dark, segments=16))
+        parts.append(add_sphere(f"WarElbow_{s}", el_w, 0.145, mat_armor, 16, 12))
     for ci in (-1, 0, 1):
-        parts.append(add_cube(f"WarCape_{ci}", (ci * 0.36, 0.46, tz + 1.52), (0.38, 0.10, 1.85), mat_dark, 0.03, 2, rotation=(math.radians(12), 0, math.radians(ci * -5))))
-    parts.append(add_cylinder("WeaponHilt", (0.76, -0.34, tz + 1.62), 0.055, 0.52, 14, mat_dark, rotation=(math.radians(74), 0, 0)))
-    parts.append(add_cube("WeaponGuard", (0.76, -0.56, tz + 1.68), (0.34, 0.08, 0.14), mat_gold, 0.02, 2))
-    parts.append(add_cube("WeaponBlade", (0.76, -1.26, tz + 1.86), (0.07, 1.38, 0.18), mat_gold, 0.015, 2, rotation=(math.radians(-14), 0, 0)))
-    parts.append(add_sphere("HelmCrown", (0, 0.06, hz + 0.28), 0.50, mat_armor, 28, 18, scale=(0.98, 1.04, 0.78)))
-    parts.append(add_cube("HelmCrest", (0, 0.02, hz + 0.66), (0.10, 0.78, 0.28), mat_gold, 0.03, 2))
+        parts.append(add_cube(f"WarCape_{ci}", (ci * 0.34, 0.44, tz + 1.56), (0.38, 0.10, 1.92), mat_dark, 0.03, 2, rotation=(math.radians(10), 0, math.radians(ci * -5))))
+
+    # Sleek Katana / Broadblade extending cleanly forward-right from the gripping hand!
+    hx_w, hy_w, hz_w = 0.74, -0.34, tz + 1.66
+    parts.append(_add_limb_segment("WeaponHilt", (hx_w - 0.06, hy_w + 0.22, hz_w - 0.08), (hx_w + 0.06, hy_w - 0.20, hz_w + 0.05), 0.048, 0.048, mat_dark, segments=14))
+    parts.append(add_sphere("WeaponPommel", (hx_w - 0.07, hy_w + 0.24, hz_w - 0.09), 0.068, mat_gold, 14, 10))
+    parts.append(add_cylinder("WeaponGuard", (hx_w + 0.07, hy_w - 0.22, hz_w + 0.06), 0.17, 0.055, 16, mat_gold, rotation=(math.radians(74), 0, math.radians(-16)), bevel_width=0.015))
+    # Continuous tapered katana blade extending forward & subtly upward
+    blade_pts = [
+        (hx_w + 0.08, hy_w - 0.24, hz_w + 0.07),
+        (hx_w + 0.22, hy_w - 0.72, hz_w + 0.26),
+        (hx_w + 0.34, hy_w - 1.16, hz_w + 0.50),
+        (hx_w + 0.44, hy_w - 1.48, hz_w + 0.72),
+    ]
+    blade_bm = bmesh.new()
+    b_rings = []
+    for bi, (bp, bw, bt) in enumerate(zip(blade_pts, [0.095, 0.088, 0.068, 0.012], [0.028, 0.024, 0.018, 0.008])):
+        v = Vector(bp)
+        b_rings.append([
+            blade_bm.verts.new(v + Vector((0, 0, bw))),
+            blade_bm.verts.new(v + Vector((bt, 0, 0))),
+            blade_bm.verts.new(v + Vector((0, 0, -bw))),
+            blade_bm.verts.new(v + Vector((-bt, 0, 0))),
+        ])
+    for i in range(len(b_rings) - 1):
+        r0, r1 = b_rings[i], b_rings[i + 1]
+        for k in range(4):
+            kn = (k + 1) % 4
+            blade_bm.faces.new((r0[k], r0[kn], r1[kn], r1[k]))
+    c_start = blade_bm.verts.new(Vector(blade_pts[0]))
+    c_end = blade_bm.verts.new(Vector(blade_pts[-1]) + Vector((0, -0.10, 0.06)))
+    for k in range(4):
+        kn = (k + 1) % 4
+        blade_bm.faces.new((b_rings[0][kn], b_rings[0][k], c_start))
+        blade_bm.faces.new((b_rings[-1][k], b_rings[-1][kn], c_end))
+    parts.append(_finalize_bmesh_obj("WeaponBlade", blade_bm, mat_gold, smooth=False))
+
+    # Sculpted Samurai Kabuto / Warrior Helm (hugging head properly with curved neck guard & sweeping golden kuwagata horns!)
+    parts.append(add_sphere("HelmCrown", (0, 0.05, hz + 0.22), 0.49, mat_armor, 32, 20, scale=(0.98, 1.04, 0.72)))
+    # Curved shikoro neck guard skirting back & sides
+    for s in (-1, 1):
+        parts.append(add_cube(f"HelmFlap_{s}", (s * 0.46, 0.14, hz - 0.08), (0.12, 0.56, 0.44), mat_armor, 0.025, 2, rotation=(math.radians(-14), s * math.radians(-16), 0)))
+        # Sweeping golden kuwagata crescent horns
+        horn_pts = [
+            (s * 0.08, -0.44, hz + 0.34),
+            (s * 0.28, -0.48, hz + 0.54),
+            (s * 0.44, -0.44, hz + 0.78),
+            (s * 0.50, -0.36, hz + 0.96),
+        ]
+        parts.append(_add_swept_tube(f"HelmHorn_{s}", horn_pts, [0.065, 0.055, 0.036, 0.012], mat_gold, segments=10, smooth=False))
+    parts.append(add_cube("HelmVisor", (0, -0.46, hz + 0.24), (0.68, 0.24, 0.075), mat_gold, 0.02, 2, rotation=(math.radians(16), 0, 0)))
+    parts.append(add_sphere("HelmCrestGem", (0, -0.46, hz + 0.36), 0.11, mat_gold, 16, 12, scale=(1.0, 0.45, 1.0)))
     return parts
 
 
@@ -1515,31 +1916,57 @@ def build_micro_diorama(spec):
 
 
 def build_mechanical_art(spec):
-    """Precision kinetic planetary gear sculpture & clockwork astrolabe desk art with involute-style gear teeth."""
-    mat_gear = make_material("MechGear", spec.get("primary_hex", "#334155"), roughness=0.32, metallic=0.58)
-    mat_brass = make_material("MechBrass", spec.get("accent_hex", "#D97706"), roughness=0.24, metallic=0.82)
-    mat_base = make_material("MechBase", spec.get("dark_hex", "#0F172A"), roughness=0.48, metallic=0.28)
+    """Precision kinetic open-spoked planetary gear sculpture & clockwork astrolabe with continuous meridian ring."""
+    mat_gear = make_material("MechGear", spec.get("primary_hex", "#334155"), roughness=0.32, metallic=0.60)
+    mat_brass = make_material("MechBrass", spec.get("accent_hex", "#D97706"), roughness=0.26, metallic=0.80)
+    mat_base = make_material("MechBase", spec.get("dark_hex", "#0F172A"), roughness=0.46, metallic=0.30)
     parts = []
-    parts.append(add_cylinder("ClockBase", (0, 0, 0.18), 1.48, 0.36, 32, mat_base, bevel_width=0.04))
-    parts.append(add_cylinder("ClockRing", (0, 0, 0.38), 1.28, 0.08, 32, mat_brass, bevel_width=0.02))
+    # Stepped beveled observatory plinth
+    parts.append(_add_lathe_profile("ClockBase", [(1.52, 0.0), (1.50, 0.24), (1.38, 0.34), (1.28, 0.42), (0.0, 0.42)], mat_base, segments=48))
+    parts.append(add_cylinder("ClockRing", (0, 0, 0.43), 1.30, 0.07, 48, mat_brass, bevel_width=0.015))
+    build_rivet_ring("ClockRivet", (0, 0), 1.18, 0.46, 16, 0.032, mat_brass, parts)
+
+    cz = 1.94
+    # Twin stepped brass-trimmed meridian gantry uprights
     for s in (-1, 1):
-        parts.append(add_cube(f"Gantry_{s}", (s * 1.12, 0, 1.38), (0.20, 0.34, 2.02), mat_base, 0.03, 2))
-    cz = 1.68
-    parts.append(add_cylinder("Axle", (0, 0, cz), 0.16, 2.38, 20, mat_brass, rotation=(0, math.pi / 2, 0), bevel_width=0.02))
-    parts.append(add_cylinder("SunGear", (0, 0, cz), 0.72, 0.24, 36, mat_brass, rotation=(math.pi / 2, 0, 0), bevel_width=0.025))
+        parts.append(add_cube(f"GantryFoot_{s}", (s * 1.18, 0, 0.62), (0.34, 0.48, 0.38), mat_brass, 0.03, 2))
+        parts.append(add_cube(f"Gantry_{s}", (s * 1.18, 0, 1.30), (0.18, 0.30, 1.34), mat_base, 0.03, 2))
+        parts.append(add_cylinder(f"GantryHub_{s}", (s * 1.18, 0, cz), 0.19, 0.36, 20, mat_brass, rotation=(0, math.pi / 2, 0), bevel_width=0.02))
+
+    # Rear-mounted main axle & slim decorative front finial pin (no thick bar blocking the Sun Gear face!)
+    parts.append(_add_limb_segment("MainAxleBack", (-1.18, 0.16, cz), (1.18, 0.16, cz), 0.075, 0.075, mat_gear, segments=16))
+    parts.append(add_cylinder("SunHub", (0, 0.02, cz), 0.22, 0.34, 24, mat_brass, rotation=(math.pi / 2, 0, 0), bevel_width=0.025))
+    parts.append(add_sphere("SunJewel", (0, -0.18, cz), 0.10, mat_gear, 16, 12))
+
+    # Open-spoked Sun Gear (outer ring + 6 radial spokes + 18 crisp involute teeth) — welded closed tube (0 non-manifold edges!)
+    sun_r = 0.68
+    sun_pts = [(math.cos(2 * math.pi * i / 36) * sun_r, 0.0, cz + math.sin(2 * math.pi * i / 36) * sun_r) for i in range(37)]
+    parts.append(_add_swept_tube("SunRim", sun_pts, [0.105] * 37, mat_brass, segments=12, cap_ends=True))
+    for i in range(6):
+        ang = (2.0 * math.pi * i) / 6.0
+        parts.append(_add_limb_segment(f"SunSpoke_{i}", (0, 0, cz), (math.cos(ang) * sun_r, 0, cz + math.sin(ang) * sun_r), 0.048, 0.042, mat_brass, segments=10))
     for i in range(18):
         ang = (2.0 * math.pi * i) / 18.0
-        parts.append(add_cube(f"SunTooth_{i}", (math.cos(ang) * 0.78, 0, cz + math.sin(ang) * 0.78), (0.14, 0.22, 0.10), mat_brass, 0.015, 2, rotation=(0, -ang, 0)))
+        parts.append(add_cube(f"SunTooth_{i}", (math.cos(ang) * 0.80, 0, cz + math.sin(ang) * 0.80), (0.14, 0.19, 0.095), mat_brass, 0.015, 2, rotation=(0, -ang, 0)))
+
+    # Smooth continuous outer Meridian Astrolabe Ring with 24 carved degree ticks
+    astro_r = 1.24
+    astro_pts = [(math.cos(2 * math.pi * i / 48) * astro_r, 0.0, cz + math.sin(2 * math.pi * i / 48) * astro_r) for i in range(49)]
+    parts.append(_add_swept_tube("AstroRing", astro_pts, [0.09] * 49, mat_gear, segments=12, cap_ends=True))
     for i in range(24):
         ang = (2.0 * math.pi * i) / 24.0
-        parts.append(add_cube(f"AstroArc_{i}", (math.cos(ang) * 1.18, 0, cz + math.sin(ang) * 1.18), (0.12, 0.22, 0.34), mat_gear, 0.02, 2, rotation=(0, -ang, 0)))
+        parts.append(add_cube(f"AstroTick_{i}", (math.cos(ang) * 1.24, -0.09, cz + math.sin(ang) * 1.24), (0.04, 0.05, 0.14 if i % 3 == 0 else 0.08), mat_brass, 0.008, 1, rotation=(0, -ang, 0)))
+
+    # 3 open-trimmed planet gears meshing cleanly around Sun Gear (bottom planet clears plinth!)
     for p_i in range(3):
         pang = (2.0 * math.pi * p_i) / 3.0 + math.pi / 6.0
-        px, pz = math.cos(pang) * 0.96, cz + math.sin(pang) * 0.96
-        parts.append(add_cylinder(f"Planet_{p_i}", (px, -0.18, pz), 0.24, 0.18, 20, mat_gear, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+        px, pz = math.cos(pang) * 1.02, cz + math.sin(pang) * 1.02
+        parts.append(add_cylinder(f"Planet_{p_i}", (px, -0.10, pz), 0.23, 0.16, 24, mat_gear, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+        parts.append(add_cylinder(f"PlanetHub_{p_i}", (px, -0.16, pz), 0.09, 0.14, 16, mat_brass, rotation=(math.pi / 2, 0, 0), bevel_width=0.015))
+        parts.append(_add_limb_segment(f"PlanetArm_{p_i}", (px, 0.02, pz), (px, 0.16, pz), 0.055, 0.055, mat_brass, segments=10))
         for t in range(10):
             tang = (2.0 * math.pi * t) / 10.0
-            parts.append(add_cube(f"PTooth_{p_i}_{t}", (px + math.cos(tang) * 0.27, -0.18, pz + math.sin(tang) * 0.27), (0.07, 0.16, 0.06), mat_brass, 0.01, 1, rotation=(0, -tang, 0)))
+            parts.append(add_cube(f"PTooth_{p_i}_{t}", (px + math.cos(tang) * 0.26, -0.10, pz + math.sin(tang) * 0.26), (0.068, 0.14, 0.058), mat_brass, 0.01, 1, rotation=(0, -tang, 0)))
     return parts
 
 
@@ -1605,92 +2032,144 @@ def build_gridfinity_bin(spec):
 
 
 def build_flexi_pet(spec):
-    """Viral Cute Articulated Print-in-Place Flexi Pet (Axolotl / Sea Turtle / Baby Dino) with segmented spine."""
+    """Viral Cute Articulated Print-in-Place Flexi Pet (Axolotl) with feathered gill stalks, expressive eyes & overlapping dorsal crest."""
     mat_body = make_material("PetBody", spec.get("primary_hex", "#F472B6"), roughness=0.38, metallic=0.10)
-    mat_fin = make_material("PetFin", spec.get("accent_hex", "#FACC15"), roughness=0.32, metallic=0.25)
-    mat_eye = make_material("PetEye", "#111827", roughness=0.15, metallic=0.05)
+    mat_fin = make_material("PetFin", spec.get("accent_hex", "#FACC15"), roughness=0.30, metallic=0.28)
+    mat_eye = make_material("PetEye", "#111827", roughness=0.14, metallic=0.08)
     parts = []
-    # Cute rounded sculpted head + glossy chibi eyes + side gills/ears
-    parts.append(add_sphere("PetHead", (0, -1.22, 0.62), 0.64, mat_body, 28, 18, scale=(1.12, 1.04, 0.88)))
+    # Cute rounded sculpted head + glossy expressive eyes + subtle smile arc
+    parts.append(add_sphere("PetHead", (0, -1.24, 0.62), 0.64, mat_body, 32, 20, scale=(1.14, 1.04, 0.86)))
+    smile_pts = [(-0.22, -1.84, 0.56), (-0.11, -1.90, 0.50), (0.0, -1.91, 0.48), (0.11, -1.90, 0.50), (0.22, -1.84, 0.56)]
+    parts.append(_add_swept_tube("PetSmile", smile_pts, [0.026] * 5, mat_eye, segments=8))
     for s in (-1, 1):
-        parts.append(add_sphere(f"PetEye_{s}", (s * 0.34, -1.78, 0.72), 0.11, mat_eye, 16, 12))
-        for gi in range(3):
-            parts.append(add_sphere(f"PetGill_{s}_{gi}", (s * (0.76 + gi * 0.06), -1.16 + gi * 0.12, 0.56 + gi * 0.16), 0.14, mat_fin, 12, 8, scale=(1.35, 0.45, 0.55), rotation=(0, s * math.radians(20 - gi * 18), 0)))
-    # 7 articulated curved body & tail segments + 4 stubby legs
+        parts.append(add_sphere(f"PetEye_{s}", (s * 0.34, -1.76, 0.72), 0.125, mat_eye, 18, 12))
+        parts.append(add_sphere(f"PetCheek_{s}", (s * 0.48, -1.64, 0.54), 0.085, mat_fin, 12, 8, scale=(1.2, 0.45, 0.85)))
+        # Connected feathered gill stalks radiating cleanly out of the cheeks
+        for gi, (gz, gy, ang_y) in enumerate([(0.44, -1.04, -18), (0.64, -1.08, 4), (0.84, -1.14, 24)]):
+            root = (s * 0.62, gy, gz)
+            tip = (s * 1.06, gy + 0.14, gz + (gi - 1) * 0.18)
+            parts.append(_add_limb_segment(f"PetGillStem_{s}_{gi}", root, tip, 0.055, 0.032, mat_body, segments=10))
+            parts.append(add_sphere(f"PetGillFrill_{s}_{gi}", (s * 0.94, gy + 0.10, gz + (gi - 1) * 0.13), 0.12, mat_fin, 12, 8, scale=(1.4, 0.42, 0.62), rotation=(0, s * math.radians(-ang_y), 0)))
+    # 7 articulated curved body & tail segments + smooth dorsal crest + 4 webbed legs
     for i in range(7):
         frac = i / 6.0
-        sy = -0.52 + i * 0.46
-        r_seg = 0.56 * (1.0 - frac * 0.68)
-        parts.append(add_sphere(f"PetSeg_{i}", (0, sy, max(0.28, r_seg * 0.86)), r_seg, mat_body, 20, 14, scale=(1.12, 0.78, 0.88)))
-        parts.append(add_sphere(f"PetCrest_{i}", (0, sy, max(0.28, r_seg * 0.86) + r_seg * 0.76), r_seg * 0.32, mat_fin, 12, 8, scale=(0.45, 0.95, 1.25)))
+        sy = -0.50 + i * 0.46
+        r_seg = 0.56 * (1.0 - frac * 0.66)
+        cz_s = max(0.26, r_seg * 0.84)
+        parts.append(add_sphere(f"PetSeg_{i}", (0, sy, cz_s), r_seg, mat_body, 22, 14, scale=(1.12, 0.80, 0.86)))
+        parts.append(add_cube(f"PetCrest_{i}", (0, sy, cz_s + r_seg * 0.72), (0.09, 0.34, r_seg * 0.52), mat_fin, 0.03, 2, rotation=(math.radians(-18), 0, 0)))
         if i < 6:
-            parts.append(add_cylinder(f"PetLink_{i}", (0, sy + 0.23, 0.34), max(0.10, r_seg * 0.35), 0.32, 12, mat_fin, rotation=(math.pi / 2, 0, 0)))
-    for ly in (-0.48, 0.48):
+            parts.append(add_cylinder(f"PetLink_{i}", (0, sy + 0.23, 0.34), max(0.10, r_seg * 0.36), 0.34, 12, mat_fin, rotation=(math.pi / 2, 0, 0)))
+    for ly in (-0.46, 0.46):
         for s in (-1, 1):
-            parts.append(add_sphere(f"PetFoot_{s}_{ly}", (s * 0.64, ly, 0.22), 0.24, mat_body, 14, 10, scale=(1.25, 0.85, 0.72)))
+            parts.append(_add_limb_segment(f"PetLeg_{s}_{ly}", (s * 0.42, ly, 0.34), (s * 0.72, ly - 0.08, 0.18), 0.14, 0.11, mat_body, segments=12))
+            parts.append(add_sphere(f"PetFoot_{s}_{ly}", (s * 0.76, ly - 0.12, 0.16), 0.18, mat_fin, 14, 10, scale=(1.2, 0.9, 0.58)))
     return parts
 
 
 def build_dice_tower(spec):
-    """Viral Tabletop RPG Castle Dice Tower with battlement chute, carved gothic arch & walled dice catch tray."""
+    """Viral Tabletop RPG Castle Dice Tower with true open recessed gothic exit arch, corner turrets & watertight walled catch tray."""
     mat_stone = make_material("TowerStone", spec.get("primary_hex", "#475569"), roughness=0.58, metallic=0.10)
     mat_trim = make_material("TowerTrim", spec.get("accent_hex", "#D97706"), roughness=0.28, metallic=0.65)
     mat_base = make_material("TowerBase", spec.get("dark_hex", "#1E293B"), roughness=0.55, metallic=0.12)
     parts = []
-    # Walled dice catch tray extending forward (-Y)
-    parts.append(add_cube("TrayFloor", (0, -0.35, 0.14), (2.10, 2.85, 0.28), mat_base, 0.04, 2))
-    parts.append(add_cube("TrayFrontWall", (0, -1.68, 0.42), (2.10, 0.22, 0.48), mat_stone, 0.03, 2))
+    # Solid overlapped walled dice catch tray (zero corner bevel notches!)
+    parts.append(add_cube("TrayFloor", (0, -0.35, 0.14), (2.22, 2.94, 0.28), mat_base, 0.04, 2))
+    parts.append(add_cube("TrayFrontWall", (0, -1.72, 0.44), (2.22, 0.24, 0.50), mat_stone, 0.03, 2))
+    parts.append(add_cube("TrayFrontCap", (0, -1.72, 0.70), (2.26, 0.28, 0.08), mat_trim, 0.015, 2))
     for s in (-1, 1):
-        parts.append(add_cube(f"TraySideWall_{s}", (s * 0.96, -0.96, 0.42), (0.22, 1.56, 0.48), mat_stone, 0.03, 2))
-    # Main octagonal castle tower chute with crenellated parapet & gothic exit arch
-    parts.append(add_cylinder("TowerShaft", (0, 0.45, 1.72), 0.92, 2.95, 8, mat_stone, bevel_width=0.04))
-    parts.append(add_cylinder("TowerRing1", (0, 0.45, 1.18), 0.98, 0.14, 8, mat_trim, bevel_width=0.02))
-    parts.append(add_cylinder("TowerRing2", (0, 0.45, 2.38), 0.98, 0.14, 8, mat_trim, bevel_width=0.02))
-    parts.append(add_cylinder("TowerParapet", (0, 0.45, 3.16), 1.06, 0.28, 8, mat_stone, bevel_width=0.03))
+        parts.append(add_cube(f"TraySideWall_{s}", (s * 1.00, -0.82, 0.44), (0.24, 1.98, 0.50), mat_stone, 0.03, 2))
+        parts.append(add_cube(f"TraySideCap_{s}", (s * 1.00, -0.82, 0.70), (0.28, 2.02, 0.08), mat_trim, 0.015, 2))
+        parts.append(add_cube(f"TrayCornerPost_{s}", (s * 1.00, -1.72, 0.48), (0.32, 0.32, 0.62), mat_trim, 0.03, 2))
+    # Main octagonal castle tower chute with buttresses, stone bands & crenellated parapet
+    parts.append(add_cylinder("TowerBasePlinth", (0, 0.45, 0.44), 1.04, 0.38, 8, mat_base, bevel_width=0.04))
+    parts.append(add_cylinder("TowerShaft", (0, 0.45, 1.80), 0.90, 2.86, 8, mat_stone, bevel_width=0.04))
+    for s in (-1, 1):
+        # Diagonal buttress ribs anchoring shaft cleanly into tray deck
+        parts.append(add_cube(f"Buttress_{s}", (s * 0.84, 0.45, 1.18), (0.26, 0.38, 1.72), mat_base, 0.03, 2))
+    parts.append(add_cylinder("TowerRing1", (0, 0.45, 1.38), 0.96, 0.14, 8, mat_trim, bevel_width=0.02))
+    parts.append(add_cylinder("TowerRing2", (0, 0.45, 2.48), 0.96, 0.14, 8, mat_trim, bevel_width=0.02))
+    # Recessed gothic arrow slits on upper facade
+    for sx in (-0.34, 0.34):
+        parts.append(add_cube(f"ArrowSlit_{sx}", (sx, -0.39, 2.04), (0.12, 0.10, 0.46), mat_base, 0.015, 2))
+    parts.append(add_cylinder("TowerParapet", (0, 0.45, 3.18), 1.08, 0.28, 8, mat_stone, bevel_width=0.03))
+    parts.append(add_cylinder("TowerParapetTrim", (0, 0.45, 3.04), 1.04, 0.08, 8, mat_trim, bevel_width=0.015))
     for i in range(8):
         ang = (2.0 * math.pi * i) / 8.0
-        parts.append(add_cube(f"Merlon_{i}", (math.cos(ang) * 0.94, 0.45 + math.sin(ang) * 0.94, 3.44), (0.34, 0.24, 0.34), mat_trim if i % 2 == 0 else mat_stone, 0.02, 2, rotation=(0, 0, ang)))
-    # Exit arch portal framing dice chute
-    parts.append(add_cube("ExitArch", (0, -0.44, 0.72), (1.06, 0.28, 0.84), mat_trim, 0.04, 2))
+        parts.append(add_cube(f"Merlon_{i}", (math.cos(ang) * 0.94, 0.45 + math.sin(ang) * 0.94, 3.46), (0.36, 0.26, 0.36), mat_stone, 0.03, 2, rotation=(0, 0, ang)))
+        parts.append(add_cube(f"MerlonCap_{i}", (math.cos(ang) * 0.94, 0.45 + math.sin(ang) * 0.94, 3.66), (0.40, 0.30, 0.08), mat_trim, 0.015, 2, rotation=(0, 0, ang)))
+    # TRUE open recessed gothic exit arch framing the dark chute portal (NO solid blocking slab!)
+    for s in (-1, 1):
+        parts.append(add_cube(f"ArchPillar_{s}", (s * 0.46, -0.44, 0.66), (0.22, 0.32, 0.84), mat_trim, 0.03, 2))
+    arch_pts = [(math.cos(math.pi * i / 14) * 0.46, -0.46, 0.98 + math.sin(math.pi * i / 14) * 0.36) for i in range(15)]
+    parts.append(_add_swept_tube("ArchFrame", arch_pts, [0.11] * 15, mat_trim, segments=10))
+    parts.append(add_cube("ArchKeystone", (0, -0.48, 1.38), (0.20, 0.26, 0.22), mat_trim, 0.025, 2))
+    parts.append(add_cube("ArchPortalVoid", (0, -0.34, 0.68), (0.70, 0.14, 0.80), mat_base, 0.01, 1))
     return parts
 
 
 def build_lithophane_box(spec):
-    """Architectural Backlit LED Lightbox & Lithophane Display Frame with stepped bezel & weighted base."""
-    mat_frame = make_material("LithoFrame", spec.get("primary_hex", "#18181B"), roughness=0.40, metallic=0.22)
-    mat_panel = make_material("LithoGlow", spec.get("accent_hex", "#FDE68A"), roughness=0.35, metallic=0.06)
+    """Architectural Backlit LED Lightbox & Lithophane Display Frame with layered mountain-sun-wave relief & chamfered brass bezel."""
+    mat_frame = make_material("LithoFrame", spec.get("primary_hex", "#18181B"), roughness=0.40, metallic=0.24)
+    mat_panel = make_material("LithoGlow", spec.get("accent_hex", "#FDE68A"), roughness=0.38, metallic=0.04)
     mat_trim = make_material("LithoTrim", spec.get("dark_hex", "#D97706"), roughness=0.26, metallic=0.72)
     parts = []
-    parts.append(add_cube("LithoBase", (0, 0, 0.18), (2.75, 1.15, 0.36), mat_frame, 0.05, 3))
-    parts.append(add_cube("LithoTrimBar", (0, -0.56, 0.24), (2.52, 0.10, 0.14), mat_trim, 0.02, 2))
-    # Backlit sculpted relief housing + recessed luminous panel with geometric relief waves
-    parts.append(add_cube("BoxHousing", (0, 0.06, 1.54), (2.52, 0.64, 2.38), mat_frame, 0.06, 3))
-    parts.append(add_cube("GlowPanel", (0, -0.22, 1.54), (2.12, 0.14, 1.98), mat_panel, 0.02, 2))
-    for wi in range(5):
-        parts.append(add_sphere(f"ReliefWave_{wi}", (-0.72 + wi * 0.36, -0.28, 1.18 + (wi % 2) * 0.42), 0.34, mat_panel, 16, 12, scale=(0.95, 0.24, 1.65)))
-    parts.append(add_cube("TopCrest", (0, 0.06, 2.78), (2.62, 0.72, 0.14), mat_trim, 0.03, 2))
+    # Stepped weighted display pedestal
+    parts.append(add_cube("LithoBase", (0, 0, 0.18), (2.82, 1.18, 0.36), mat_frame, 0.05, 3))
+    parts.append(add_cube("LithoTrimBar", (0, -0.57, 0.22), (2.56, 0.10, 0.12), mat_trim, 0.02, 2))
+    # Deep shadow-box frame housing (4 distinct beveled rails enclosing recessed scene)
+    parts.append(add_cube("BoxBack", (0, 0.20, 1.56), (2.56, 0.34, 2.42), mat_frame, 0.05, 3))
+    for s in (-1, 1):
+        parts.append(add_cube(f"FrameSide_{s}", (s * 1.16, -0.02, 1.56), (0.24, 0.64, 2.42), mat_frame, 0.04, 2))
+        parts.append(add_cube(f"FrameSideTrim_{s}", (s * 1.04, -0.32, 1.56), (0.07, 0.08, 2.18), mat_trim, 0.015, 2))
+    parts.append(add_cube("FrameTop", (0, -0.02, 2.66), (2.64, 0.72, 0.24), mat_frame, 0.04, 2))
+    parts.append(add_cube("FrameBot", (0, -0.02, 0.46), (2.56, 0.64, 0.22), mat_frame, 0.04, 2))
+    parts.append(add_cube("FrameTopTrim", (0, -0.35, 2.62), (2.40, 0.08, 0.08), mat_trim, 0.015, 2))
+    parts.append(add_cube("FrameBotTrim", (0, -0.32, 0.54), (2.16, 0.08, 0.08), mat_trim, 0.015, 2))
+    for sx in (-1.12, 1.12):
+        for sz in (0.52, 2.60):
+            parts.append(add_sphere(f"CornerRivet_{sx}_{sz}", (sx, -0.34, sz), 0.055, mat_trim, 12, 8))
+    # Luminous recessed relief panel depicting a layered mountain skyline, glowing rising sun disc & horizon waves!
+    parts.append(add_cube("GlowBack", (0, 0.02, 1.56), (2.08, 0.10, 1.98), mat_panel, 0.02, 2))
+    parts.append(add_cylinder("SunDisc", (0.28, -0.06, 2.02), 0.34, 0.09, 32, mat_trim, rotation=(math.pi / 2, 0, 0), bevel_width=0.015))
+    # Back distant peaks
+    for px, pz, pr, ph in [(-0.52, 1.24, 0.62, 0.92), (0.56, 1.20, 0.58, 0.84), (0.04, 1.38, 0.72, 1.18)]:
+        parts.append(_add_faceted_crystal(f"PeakBack_{px:.2f}", (px, -0.04, 0.72), (0, 0, 1), ph, pr, mat_frame, sides=4, tip_ratio=0.88))
+    # Mid terraced ridge bands
+    for wi, (wz, wy, mat_w) in enumerate([(1.06, -0.10, mat_trim), (0.86, -0.14, mat_panel), (0.68, -0.18, mat_frame)]):
+        parts.append(add_cube(f"RidgeBand_{wi}", (0, wy, wz), (2.04, 0.08, 0.24), mat_w, 0.03, 2))
     return parts
 
 
 def build_geometric_bust(spec):
-    """Viral Faceted Low-Poly Museum Sculpture Bust & Wildlife Trophy on Architectural Pedestal."""
+    """Viral Faceted Low-Poly Museum Guardian Lion Sculpture Bust on Architectural Octagonal Pedestal."""
     mat_sculpt = make_material("BustPrimary", spec.get("primary_hex", "#E2E8F0"), roughness=0.38, metallic=0.22)
-    mat_gold = make_material("BustAccent", spec.get("accent_hex", "#D6B26E"), roughness=0.24, metallic=0.78)
-    mat_base = make_material("BustPlinth", spec.get("dark_hex", "#111827"), roughness=0.50, metallic=0.18)
+    mat_gold = make_material("BustAccent", spec.get("accent_hex", "#D6B26E"), roughness=0.26, metallic=0.76)
+    mat_base = make_material("BustPlinth", spec.get("dark_hex", "#111827"), roughness=0.48, metallic=0.20)
     parts = []
-    # Museum gallery pedestal
-    parts.append(add_cube("GalleryPlinth", (0, 0, 0.32), (1.76, 1.76, 0.64), mat_base, 0.06, 3))
-    parts.append(add_cube("PlinthPlaque", (0, -0.88, 0.32), (0.96, 0.08, 0.28), mat_gold, 0.02, 2))
-    parts.append(add_cylinder("PlinthCollar", (0, 0, 0.76), 0.68, 0.24, 8, mat_gold, bevel_width=0.03))
-    # Faceted geometric bust shoulders, neck & sculpted faceted crown/mane head
-    parts.append(add_cylinder("BustShoulders", (0, 0, 1.24), 0.96, 0.76, 8, mat_sculpt, bevel_width=0.06))
-    parts.append(add_cylinder("BustNeck", (0, 0.04, 1.76), 0.44, 0.56, 8, mat_sculpt, bevel_width=0.04))
-    parts.append(add_sphere("BustHead", (0, -0.08, 2.38), 0.68, mat_sculpt, 10, 8, scale=(0.88, 1.05, 1.12)))
-    # Radial faceted geometric mane / crown spikes (iconic museum lion/wolf/guardian silhouette)
-    for i in range(14):
-        ang = (2.0 * math.pi * i) / 14.0
-        parts.append(add_sphere(f"FacetCrest_{i}", (math.cos(ang) * 0.68, 0.14, 2.38 + math.sin(ang) * 0.72), 0.26, mat_gold if i % 2 == 0 else mat_sculpt, 6, 5, scale=(1.15, 0.65, 1.15), rotation=(0, -ang, 0)))
-    parts.append(add_cube("BustSnout", (0, -0.72, 2.26), (0.42, 0.46, 0.34), mat_sculpt, 0.04, 2))
+    # Stepped museum gallery pedestal rotated so flat octagon face aims straight -Y for clean plaque mounting!
+    parts.append(_add_lathe_profile("GalleryPlinth", [(1.18, 0.0), (1.18, 0.24), (1.06, 0.34), (1.02, 0.64), (0.88, 0.74), (0.0, 0.74)], mat_base, segments=8, rotation=(0, 0, math.pi / 8.0), smooth=False))
+    parts.append(add_cube("PlinthPlaque", (0, -0.97, 0.46), (0.72, 0.08, 0.22), mat_gold, 0.02, 2))
+    parts.append(add_cylinder("PlinthCollar", (0, 0, 0.80), 0.72, 0.18, 8, mat_gold, bevel_width=0.02))
+    # Broad faceted chest/shoulders tapering cleanly into angled neck
+    parts.append(add_cube("BustChest", (0, 0.02, 1.24), (1.34, 0.82, 0.76), mat_sculpt, 0.14, 1))
+    parts.append(add_cube("BustNeck", (0, -0.02, 1.72), (0.76, 0.64, 0.56), mat_sculpt, 0.10, 1))
+    # Faceted lion cranium, angular brow ridge, sculpted tapered muzzle, chin & ears
+    parts.append(add_sphere("BustHead", (0, -0.10, 2.26), 0.56, mat_sculpt, 8, 6, scale=(0.94, 1.06, 1.04)))
+    set_smooth(parts[-1], False)
+    parts.append(add_cube("BustBrow", (0, -0.52, 2.42), (0.72, 0.32, 0.18), mat_sculpt, 0.04, 1))
+    parts.append(add_cube("BustBridge", (0, -0.66, 2.24), (0.34, 0.42, 0.24), mat_sculpt, 0.04, 1, rotation=(math.radians(16), 0, 0)))
+    parts.append(add_cube("BustNose", (0, -0.88, 2.18), (0.24, 0.14, 0.14), mat_gold, 0.025, 1))
+    parts.append(add_cube("BustJaw", (0, -0.58, 1.98), (0.42, 0.46, 0.22), mat_sculpt, 0.04, 1))
+    for s in (-1, 1):
+        parts.append(add_cube(f"BustEye_{s}", (s * 0.24, -0.62, 2.34), (0.14, 0.08, 0.08), mat_gold, 0.01, 1, rotation=(0, 0, s * math.radians(-14))))
+        parts.append(_add_faceted_crystal(f"BustEar_{s}", (s * 0.36, 0.08, 2.68), (s * 0.35, -0.15, 0.92), 0.36, 0.16, mat_sculpt, sides=4, tip_ratio=0.72))
+    # Dramatic layered radiating faceted mane shards sweeping backward around head & chest!
+    for i in range(13):
+        ang = math.radians(-30 + i * 20)
+        base_pt = Vector((math.cos(ang) * 0.48, 0.16, 2.24 + math.sin(ang) * 0.50))
+        out_dir = Vector((math.cos(ang) * 0.85, 0.65, math.sin(ang) * 0.85)).normalized()
+        parts.append(_add_faceted_crystal(f"ManeOuter_{i}", base_pt, out_dir, 0.62 + 0.10 * (i % 2), 0.20, mat_gold if i % 2 == 0 else mat_sculpt, sides=5, tip_ratio=0.68))
     return parts
 
 
@@ -1713,25 +2192,50 @@ def build_keychain_clicker(spec):
 
 
 def build_dragon_egg(spec):
-    """Viral threaded Dragon-Scale Mystery Egg with 6 staggered tiers of sculpted overlapping diamond scales & pedestal."""
+    """Viral Dragon-Scale Mystery Egg with 8 tight staggered rings of sharp diamond faceted scales & clawed pedestal."""
     mat_scale = make_material("EggScale", spec.get("primary_hex", "#047857"), roughness=0.28, metallic=0.45)
-    mat_gold = make_material("EggTrim", spec.get("accent_hex", "#F59E0B"), roughness=0.22, metallic=0.78)
-    mat_base = make_material("EggStand", spec.get("dark_hex", "#111827"), roughness=0.48, metallic=0.22)
+    mat_gold = make_material("EggTrim", spec.get("accent_hex", "#F59E0B"), roughness=0.26, metallic=0.76)
+    mat_base = make_material("EggStand", spec.get("dark_hex", "#111827"), roughness=0.46, metallic=0.24)
     parts = []
-    # Clawed display stand base
-    parts.append(add_cylinder("EggStandBase", (0, 0, 0.16), 1.12, 0.32, 24, mat_base, bevel_width=0.04))
-    parts.append(add_cylinder("EggStandRing", (0, 0, 0.34), 0.96, 0.10, 24, mat_gold, bevel_width=0.02))
-    # Ovoid egg core + threaded waist seam ring
-    parts.append(add_sphere("EggCore", (0, 0, 1.62), 1.06, mat_scale, 36, 24, scale=(0.94, 0.94, 1.32)))
-    parts.append(add_cylinder("EggThreadSeam", (0, 0, 1.48), 1.04, 0.10, 32, mat_gold, bevel_width=0.02))
-    # 6 staggered rings of 14 overlapping sculpted dragon scales
-    for tier, (zt, rt, tilt) in enumerate([(0.72, 0.78, 28), (1.06, 0.94, 16), (1.42, 1.02, 4), (1.80, 0.98, -10), (2.18, 0.84, -22), (2.54, 0.58, -34)]):
-        count = 14 if tier < 5 else 10
+    # Ornate clawed chalice display stand
+    parts.append(_add_lathe_profile("EggStand", [(1.14, 0.0), (1.12, 0.20), (0.98, 0.32), (0.86, 0.40), (0.0, 0.40)], mat_base, segments=32))
+    parts.append(add_cylinder("EggStandRing", (0, 0, 0.42), 0.92, 0.09, 32, mat_gold, bevel_width=0.02))
+    for i in range(6):
+        ang = (2.0 * math.pi * i) / 6.0
+        claw_pts = [
+            (math.cos(ang) * 0.86, math.sin(ang) * 0.86, 0.38),
+            (math.cos(ang) * 0.98, math.sin(ang) * 0.98, 0.72),
+            (math.cos(ang) * 0.94, math.sin(ang) * 0.94, 0.98),
+        ]
+        parts.append(_add_swept_tube(f"StandClaw_{i}", claw_pts, [0.09, 0.068, 0.025], mat_gold, segments=10, smooth=False))
+    # Ovoid lathed dragon egg core
+    egg_prof = []
+    for k in range(21):
+        t = k / 20.0
+        z = 0.36 + t * 2.58
+        ang = t * math.pi
+        r = 1.00 * math.sin(ang) * (1.0 - 0.22 * t)
+        egg_prof.append((r, z))
+    parts.append(_add_lathe_profile("EggCore", egg_prof, mat_scale, segments=36))
+    # 8 tight staggered rings of sharp faceted diamond scales from bottom cup to apex!
+    tiers = [
+        (0.62, 0.78, 14, 0.28, 0.46),
+        (0.94, 0.92, 16, 0.29, 0.48),
+        (1.26, 0.97, 16, 0.29, 0.50),
+        (1.58, 0.95, 16, 0.28, 0.48),
+        (1.90, 0.88, 14, 0.27, 0.46),
+        (2.20, 0.75, 12, 0.25, 0.42),
+        (2.48, 0.56, 10, 0.22, 0.38),
+        (2.72, 0.34, 8, 0.18, 0.32),
+    ]
+    for ti, (zt, rt, count, sw, sl) in enumerate(tiers):
         for i in range(count):
-            ang = (2.0 * math.pi * i) / count + (tier % 2) * (math.pi / count)
-            sx, sy = math.cos(ang) * rt, math.sin(ang) * rt
-            parts.append(add_sphere(f"Scale_{tier}_{i}", (sx, sy, zt), 0.22, mat_scale if (tier + i) % 3 else mat_gold, 12, 8, scale=(0.55, 0.95, 1.25), rotation=(math.radians(tilt) * math.sin(ang), -math.radians(tilt) * math.cos(ang), ang)))
-    parts.append(add_sphere("EggCrownTip", (0, 0, 2.94), 0.22, mat_gold, 16, 12, scale=(1.0, 1.0, 1.35)))
+            ang = (2.0 * math.pi * i) / count + (ti % 2) * (math.pi / count)
+            n = Vector((math.cos(ang), math.sin(ang), 0.18 + 0.06 * ti)).normalized()
+            pos = Vector((math.cos(ang) * rt, math.sin(ang) * rt, zt))
+            up_d = Vector((-math.cos(ang) * 0.18, -math.sin(ang) * 0.18, 1.0)).normalized()
+            parts.append(_add_pointed_scale(f"Scale_{ti}_{i}", pos, n, up_d, sw, sl, 0.16, mat_gold if (ti + i) % 4 == 0 else mat_scale))
+    parts.append(_add_faceted_crystal("EggCrownTip", (0, 0, 2.86), (0, 0, 1), 0.34, 0.14, mat_gold, sides=6, tip_ratio=0.65))
     return parts
 
 
@@ -1755,31 +2259,47 @@ def build_spiral_cone(spec):
 
 
 def build_book_nook(spec):
-    """Viral Fantasy Bookshelf Insert Book Nook with gothic carved archway, stepped stone alley, lantern & crest."""
+    """Viral Fantasy Bookshelf Insert Book Nook with slender gothic pointed archway, paneled stone walls, stairs & hanging lantern."""
     mat_wall = make_material("NookStone", spec.get("primary_hex", "#334155"), roughness=0.52, metallic=0.14)
-    mat_gold = make_material("NookGold", spec.get("accent_hex", "#F59E0B"), roughness=0.26, metallic=0.72)
+    mat_gold = make_material("NookGold", spec.get("accent_hex", "#F59E0B"), roughness=0.28, metallic=0.72)
     mat_dark = make_material("NookShadow", spec.get("dark_hex", "#0F172A"), roughness=0.58, metallic=0.12)
     parts = []
-    # Bookshelf insert enclosure (tall narrow architectural box with open front)
-    parts.append(add_cube("NookFloor", (0, 0, 0.14), (1.85, 2.45, 0.28), mat_dark, 0.04, 2))
-    parts.append(add_cube("NookRoof", (0, 0, 3.16), (1.85, 2.45, 0.24), mat_wall, 0.04, 2))
-    parts.append(add_cube("NookBack", (0, 1.12, 1.65), (1.85, 0.22, 3.04), mat_dark, 0.04, 2))
+    # Architectural bookshelf enclosure with beveled cornice trim & recessed side paneling
+    parts.append(add_cube("NookFloor", (0, 0, 0.14), (1.92, 2.48, 0.28), mat_dark, 0.04, 2))
+    parts.append(add_cube("NookRoof", (0, 0, 3.22), (1.98, 2.54, 0.22), mat_wall, 0.04, 2))
+    parts.append(add_cube("NookCornice", (0, 0, 3.36), (2.08, 2.62, 0.10), mat_gold, 0.025, 2))
+    parts.append(add_cube("NookBack", (0, 1.14, 1.68), (1.88, 0.24, 3.04), mat_dark, 0.04, 2))
     for s in (-1, 1):
-        parts.append(add_cube(f"NookSide_{s}", (s * 0.82, 0, 1.65), (0.22, 2.45, 3.04), mat_wall, 0.04, 2))
-        # Carved gothic front columns
-        parts.append(add_cylinder(f"FrontCol_{s}", (s * 0.72, -1.16, 1.65), 0.16, 2.86, 16, mat_gold, bevel_width=0.02))
-        # Recessed interior side arches
-        for ay in (-0.45, 0.35):
-            parts.append(add_cylinder(f"InnerPil_{s}_{ay}", (s * 0.64, ay, 1.56), 0.11, 2.65, 12, mat_wall))
-    # Stepped cobblestone alley stairs inside book nook
+        parts.append(add_cube(f"NookSide_{s}", (s * 0.85, 0, 1.68), (0.22, 2.46, 3.04), mat_wall, 0.04, 2))
+        # Outer gothic relief ribs & horizontal stone string-course on exterior walls
+        for ry in (-0.82, 0.0, 0.82):
+            parts.append(add_cube(f"ExtPil_{s}_{ry}", (s * 0.96, ry, 1.68), (0.08, 0.16, 2.94), mat_dark, 0.02, 2))
+        parts.append(add_cube(f"ExtCourse_{s}", (s * 0.97, 0, 1.12), (0.08, 2.44, 0.10), mat_gold, 0.015, 2))
+        # Slender fluted front gothic column with plinth & capital
+        parts.append(add_cube(f"ColPlinth_{s}", (s * 0.72, -1.16, 0.36), (0.24, 0.24, 0.24), mat_dark, 0.025, 2))
+        parts.append(add_cylinder(f"FrontCol_{s}", (s * 0.72, -1.16, 1.38), 0.088, 1.92, 16, mat_gold, bevel_width=0.015))
+        parts.append(add_cube(f"ColCap_{s}", (s * 0.72, -1.16, 2.34), (0.24, 0.24, 0.16), mat_gold, 0.02, 2))
+        # Interior alley side pilasters & miniature recessed shelf ledges
+        for ay in (-0.42, 0.38):
+            parts.append(add_cylinder(f"InnerPil_{s}_{ay}", (s * 0.68, ay, 1.56), 0.085, 2.66, 12, mat_wall))
+        for sz in (0.95, 1.52, 2.08):
+            parts.append(add_cube(f"ShelfLedge_{s}_{sz}", (s * 0.68, -0.02, sz), (0.14, 0.66, 0.07), mat_gold, 0.015, 2))
+    # Graceful pointed gothic front archway spanning twin capitals
+    l_arch = [(-0.72, -1.16, 2.36), (-0.64, -1.16, 2.68), (-0.36, -1.16, 2.94), (0.0, -1.16, 3.12)]
+    r_arch = [(0.72, -1.16, 2.36), (0.64, -1.16, 2.68), (0.36, -1.16, 2.94), (0.0, -1.16, 3.12)]
+    parts.append(_add_swept_tube("GothicArchL", l_arch, [0.095, 0.088, 0.082, 0.09], mat_gold, segments=10))
+    parts.append(_add_swept_tube("GothicArchR", r_arch, [0.095, 0.088, 0.082, 0.09], mat_gold, segments=10))
+    parts.append(_add_faceted_crystal("ArchKeystone", (0, -1.20, 3.06), (0, -0.2, 1), 0.28, 0.11, mat_gold, sides=4, tip_ratio=0.65))
+    # Stepped cobblestone alley stairs leading to glowing arched back portal
     for st in range(5):
-        parts.append(add_cube(f"AlleyStep_{st}", (0, -0.75 + st * 0.38, 0.32 + st * 0.14), (1.36, 0.42, 0.16), mat_wall, 0.02, 2))
-    # Central glowing fantasy archway crest & hanging lantern
-    parts.append(add_cube("ArchLintel", (0, -1.14, 2.94), (1.68, 0.28, 0.32), mat_gold, 0.04, 2))
-    parts.append(add_sphere("CrestMedallion", (0, -1.28, 2.94), 0.24, mat_gold, 18, 12, scale=(1.0, 0.45, 1.2)))
-    parts.append(add_cylinder("BackPortal", (0, 0.94, 1.68), 0.56, 0.18, 24, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.03))
-    parts.append(add_sphere("HangingLantern", (0, -0.58, 2.52), 0.20, mat_gold, 16, 12, scale=(0.85, 0.85, 1.25)))
-    parts.append(add_cylinder("LanternChain", (0, -0.58, 2.84), 0.045, 0.44, 10, mat_dark))
+        parts.append(add_cube(f"AlleyStep_{st}", (0, -0.78 + st * 0.36, 0.30 + st * 0.15), (1.36, 0.42, 0.16), mat_wall, 0.02, 2))
+    parts.append(add_cylinder("BackPortal", (0, 0.96, 1.72), 0.52, 0.16, 24, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.03))
+    parts.append(add_cylinder("BackPortalInner", (0, 0.92, 1.72), 0.36, 0.14, 24, mat_wall, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+    # Hanging brass lantern on slender rod anchored to ceiling
+    parts.append(_add_limb_segment("LanternChain", (0, -0.54, 3.16), (0, -0.54, 2.54), 0.028, 0.028, mat_dark, segments=8))
+    parts.append(add_cylinder("LanternCap", (0, -0.54, 2.54), 0.18, 0.10, 6, mat_dark, bevel_width=0.015))
+    parts.append(add_cylinder("HangingLantern", (0, -0.54, 2.34), 0.14, 0.30, 6, mat_gold, bevel_width=0.02))
+    parts.append(add_cylinder("LanternBot", (0, -0.54, 2.18), 0.17, 0.08, 6, mat_dark, bevel_width=0.015))
     return parts
 
 
@@ -1940,8 +2460,554 @@ def build_holiday_sleigh(spec):
     return parts
 
 
+def build_botanical_bonsai(spec):
+    """Sculptural Japanese Bonsai Tree in a fluted ceramic pot with nebari roots, gnarled S-curve trunk, stone moss mound & cloud foliage pads."""
+    mat_foliage = make_material("BonsaiFoliage", spec.get("primary_hex", "#2E6F40"), roughness=0.56, metallic=0.05)
+    mat_pot = make_material("BonsaiPot", spec.get("accent_hex", "#B45309"), roughness=0.38, metallic=0.22)
+    mat_bark = make_material("BonsaiBark", spec.get("dark_hex", "#3E2C22"), roughness=0.72, metallic=0.05)
+    mat_moss = make_material("BonsaiMoss", "#4D7C4A", roughness=0.78, metallic=0.02)
+    mat_stone = make_material("BonsaiStone", "#64748B", roughness=0.72, metallic=0.05)
+    parts = []
+
+    # 1. Carved Tokoname-style ceramic bonsai pot on 4 corner feet
+    for fx in (-1.04, 1.04):
+        for fy in (-0.68, 0.68):
+            parts.append(add_cube(f"PotFoot_{fx}_{fy}", (fx, fy, 0.10), (0.34, 0.28, 0.20), mat_bark, 0.04, 2))
+    parts.append(add_cube("PotBase", (0, 0, 0.26), (2.56, 1.76, 0.18), mat_pot, 0.05, 3))
+    parts.append(add_cube("PotBody", (0, 0, 0.56), (2.78, 1.96, 0.48), mat_pot, 0.09, 3))
+    # Subtle fluted vertical ceramic ribs along front & back pot walls
+    for rx in (-1.05, -0.70, -0.35, 0.0, 0.35, 0.70, 1.05):
+        for sy in (-0.98, 0.98):
+            parts.append(add_cylinder(f"PotFlute_{rx:.2f}_{sy:.2f}", (rx, sy, 0.56), 0.055, 0.42, 10, mat_pot, bevel_width=0.01))
+    parts.append(add_cube("PotRim", (0, 0, 0.84), (2.94, 2.12, 0.14), mat_pot, 0.04, 3))
+    parts.append(add_cube("PotBand", (0, 0, 0.74), (2.84, 2.02, 0.06), mat_bark, 0.015, 2))
+
+    # 2. Sculpted moss mound & zen accent stones
+    parts.append(add_sphere("MossMound", (-0.10, 0.0, 0.90), 0.88, mat_moss, 24, 14, scale=(1.32, 0.90, 0.26)))
+    parts.append(add_sphere("ZenRockA", (0.76, -0.22, 0.98), 0.28, mat_stone, 10, 7, scale=(1.2, 0.9, 0.72)))
+    set_smooth(parts[-1], False)
+    parts.append(add_sphere("ZenRockB", (-0.82, 0.28, 0.96), 0.20, mat_stone, 9, 6, scale=(1.1, 0.9, 0.65)))
+    set_smooth(parts[-1], False)
+
+    # 3. Exposed nebari surface roots anchored cleanly into moss mound
+    for ri, (rx, ry) in enumerate([(-0.62, -0.28), (-0.48, 0.34), (0.34, -0.32), (0.28, 0.26), (-0.16, -0.44)]):
+        r_pts = [(-0.18, 0.0, 1.16), (rx * 0.6, ry * 0.6, 1.02), (rx, ry, 0.86)]
+        parts.append(_add_swept_tube(f"Nebari_{ri}", r_pts, [0.14, 0.10, 0.05], mat_bark, segments=10))
+
+    # 4. Gnarled sculptural S-curve main trunk
+    trunk_pts = [
+        (-0.20, 0.0, 0.92),
+        (-0.32, 0.04, 1.32),
+        (-0.10, -0.06, 1.72),
+        (0.26, -0.04, 2.08),
+        (0.18, 0.06, 2.48),
+        (-0.10, 0.02, 2.86),
+        (0.06, -0.02, 3.16),
+    ]
+    trunk_rads = [0.29, 0.24, 0.21, 0.175, 0.145, 0.115, 0.075]
+    parts.append(_add_swept_tube("BonsaiTrunk", trunk_pts, trunk_rads, mat_bark, segments=16))
+
+    # 5. Sweeping secondary branches & clustered layered cloud foliage pads (zero floating pads!)
+    branches = [
+        ([(-0.14, -0.05, 1.68), (-0.64, -0.14, 1.88), (-1.04, -0.10, 1.98)], [0.11, 0.08, 0.05], (1.02, 0.80, 0.34)),
+        ([(0.24, -0.04, 2.04), (0.78, -0.12, 2.20), (1.16, -0.06, 2.28)], [0.105, 0.075, 0.048], (0.98, 0.78, 0.32)),
+        ([(0.16, 0.06, 2.42), (0.56, 0.36, 2.60), (0.82, 0.42, 2.68)], [0.09, 0.065, 0.042], (0.82, 0.70, 0.28)),
+        ([(-0.08, 0.04, 2.74), (-0.54, 0.18, 2.90), (-0.82, 0.12, 2.96)], [0.085, 0.060, 0.040], (0.82, 0.68, 0.28)),
+        ([(0.02, -0.02, 3.04), (0.06, -0.02, 3.24)], [0.072, 0.045], (0.96, 0.78, 0.32)),
+        ([(0.06, -0.05, 1.90), (-0.28, -0.34, 2.18), (-0.54, -0.46, 2.38)], [0.088, 0.062, 0.042], (0.68, 0.60, 0.26)),
+    ]
+    for bi, (bpts, brads, pscale) in enumerate(branches):
+        parts.append(_add_swept_tube(f"Branch_{bi}", bpts, brads, mat_bark, segments=12))
+        tip = Vector(bpts[-1])
+        # Multi-lobe organic cloud pad directly anchored around each branch tip
+        parts.append(add_sphere(f"CloudMain_{bi}", tuple(tip + Vector((0, 0, 0.10))), 0.48, mat_foliage, 20, 12, scale=pscale))
+        for li in range(3):
+            lang = (2.0 * math.pi * li) / 3.0 + bi * 0.7
+            loff = Vector((math.cos(lang) * pscale[0] * 0.32, math.sin(lang) * pscale[1] * 0.30, 0.06 + (li % 2) * 0.05))
+            parts.append(add_sphere(f"CloudLobe_{bi}_{li}", tuple(tip + loff), 0.32, mat_foliage, 16, 10, scale=(pscale[0] * 0.85, pscale[1] * 0.85, pscale[2] * 1.05)))
+    return parts
+
+
+def build_chess_guardian(spec):
+    """Museum-grade Staunton Royal Chess Piece Collector Sculpture (king/queen/knight/rook/bishop/pawn variants via spec['id'])."""
+    mat_body = make_material("ChessBody", spec.get("primary_hex", "#1E293B"), roughness=0.30, metallic=0.28)
+    mat_gold = make_material("ChessGold", spec.get("accent_hex", "#E5B454"), roughness=0.26, metallic=0.78)
+    mat_base = make_material("ChessPlinth", spec.get("dark_hex", "#0F172A"), roughness=0.46, metallic=0.22)
+    slug = spec.get("id", "").lower()
+
+    if "queen" in slug:
+        piece = "queen"
+    elif "knight" in slug:
+        piece = "knight"
+    elif "rook" in slug:
+        piece = "rook"
+    elif "bishop" in slug:
+        piece = "bishop"
+    elif "pawn" in slug:
+        piece = "pawn"
+    else:
+        piece = "king"
+
+    parts = []
+    # Shared weighted museum octagon plinth & brass collar inlay
+    parts.append(add_cylinder("ChessPlinth", (0, 0, 0.14), 1.34, 0.28, 8, mat_base, bevel_width=0.04))
+    parts.append(add_cylinder("ChessPlinthRing", (0, 0, 0.30), 1.18, 0.06, 36, mat_gold, bevel_width=0.015))
+    build_rivet_ring("ChessPlinthRivets", (0, 0), 1.24, 0.14, 8, 0.036, mat_gold, parts)
+
+    if piece == "king":
+        prof = [
+            (1.06, 0.32), (1.06, 0.44), (0.94, 0.56), (0.98, 0.64), (0.82, 0.78),
+            (0.62, 1.06), (0.48, 1.48), (0.42, 1.88), (0.58, 2.02), (0.72, 2.10),
+            (0.64, 2.20), (0.46, 2.28), (0.58, 2.52), (0.72, 2.86), (0.64, 3.04),
+            (0.42, 3.16), (0.20, 3.22), (0.0, 3.22),
+        ]
+        parts.append(_add_lathe_profile("KingBody", prof, mat_body, segments=48))
+        for rz, rr in [(0.58, 0.96), (2.10, 0.74), (2.94, 0.70)]:
+            parts.append(add_cylinder(f"KingGoldRing_{rz:.2f}", (0, 0, rz), rr, 0.075, 40, mat_gold, bevel_width=0.018))
+        # Imperial orb + beveled Maltese cross finial (distinct depths prevent coplanar Z-fighting!)
+        parts.append(add_sphere("KingOrb", (0, 0, 3.30), 0.19, mat_gold, 20, 14))
+        parts.append(add_cube("KingCrossV", (0, 0, 3.68), (0.14, 0.15, 0.56), mat_gold, 0.025, 2))
+        parts.append(add_cube("KingCrossH", (0, 0, 3.74), (0.48, 0.115, 0.14), mat_gold, 0.025, 2))
+
+    elif piece == "queen":
+        prof = [
+            (1.04, 0.32), (1.04, 0.44), (0.92, 0.56), (0.94, 0.64), (0.76, 0.80),
+            (0.56, 1.12), (0.44, 1.56), (0.38, 1.92), (0.56, 2.04), (0.70, 2.12),
+            (0.62, 2.22), (0.46, 2.30), (0.62, 2.66), (0.74, 2.94), (0.58, 2.96),
+            (0.42, 2.86), (0.28, 3.04), (0.0, 3.12),
+        ]
+        parts.append(_add_lathe_profile("QueenBody", prof, mat_body, segments=48))
+        for rz, rr in [(0.58, 0.94), (2.12, 0.72), (2.88, 0.72)]:
+            parts.append(add_cylinder(f"QueenGoldRing_{rz:.2f}", (0, 0, rz), rr, 0.075, 40, mat_gold, bevel_width=0.018))
+        # 8-point coronet spikes with pearl tips + central orb finial
+        for i in range(8):
+            ang = (2.0 * math.pi * i) / 8.0
+            px, py = math.cos(ang) * 0.68, math.sin(ang) * 0.68
+            parts.append(_add_faceted_crystal(f"Coronet_{i}", (px, py, 2.90), (math.cos(ang) * 0.25, math.sin(ang) * 0.25, 0.96), 0.34, 0.09, mat_gold, sides=5, tip_ratio=0.55))
+            parts.append(add_sphere(f"CoronetPearl_{i}", (math.cos(ang) * 0.76, math.sin(ang) * 0.76, 3.24), 0.068, mat_gold, 12, 10))
+        parts.append(add_sphere("QueenOrb", (0, 0, 3.20), 0.22, mat_gold, 22, 14))
+        parts.append(add_sphere("QueenTip", (0, 0, 3.46), 0.095, mat_gold, 14, 10))
+
+    elif piece == "rook":
+        prof = [
+            (1.06, 0.32), (1.06, 0.48), (0.94, 0.62), (0.82, 0.84), (0.68, 1.38),
+            (0.62, 2.02), (0.72, 2.26), (0.88, 2.46), (0.88, 2.86), (0.60, 2.86),
+            (0.60, 2.66), (0.0, 2.66),
+        ]
+        parts.append(_add_lathe_profile("RookBody", prof, mat_body, segments=48))
+        for rz, rr in [(0.60, 0.96), (2.28, 0.76), (2.82, 0.90)]:
+            parts.append(add_cylinder(f"RookGoldRing_{rz:.2f}", (0, 0, rz), rr, 0.08, 40, mat_gold, bevel_width=0.018))
+        # 6 fortified battlement merlons + recessed arrow slit accents
+        for i in range(6):
+            ang = (2.0 * math.pi * i) / 6.0
+            parts.append(add_cube(f"RookMerlon_{i}", (math.cos(ang) * 0.74, math.sin(ang) * 0.74, 3.06), (0.34, 0.24, 0.38), mat_body, 0.03, 2, rotation=(0, 0, ang)))
+            parts.append(add_cube(f"RookCap_{i}", (math.cos(ang) * 0.74, math.sin(ang) * 0.74, 3.28), (0.38, 0.28, 0.075), mat_gold, 0.015, 2, rotation=(0, 0, ang)))
+        for i in range(4):
+            ang = (2.0 * math.pi * i) / 4.0 + math.pi / 4.0
+            parts.append(add_cube(f"RookSlit_{i}", (math.cos(ang) * 0.65, math.sin(ang) * 0.65, 1.56), (0.10, 0.12, 0.44), mat_gold, 0.015, 2, rotation=(0, 0, ang)))
+
+    elif piece == "bishop":
+        prof = [
+            (1.02, 0.32), (1.02, 0.44), (0.90, 0.56), (0.92, 0.64), (0.72, 0.84),
+            (0.54, 1.24), (0.42, 1.72), (0.58, 1.90), (0.68, 1.98), (0.58, 2.08),
+            (0.42, 2.18), (0.60, 2.52), (0.62, 2.74), (0.46, 3.02), (0.24, 3.20),
+            (0.0, 3.26),
+        ]
+        parts.append(_add_lathe_profile("BishopBody", prof, mat_body, segments=48))
+        for rz, rr in [(0.58, 0.92), (1.98, 0.70)]:
+            parts.append(add_cylinder(f"BishopGoldRing_{rz:.2f}", (0, 0, rz), rr, 0.075, 40, mat_gold, bevel_width=0.018))
+        # Iconic diagonal gold mitre inlay slash across the bishop cap
+        parts.append(add_cube("BishopMitreBand", (0.20, -0.34, 2.78), (0.14, 0.58, 0.54), mat_gold, 0.025, 2, rotation=(math.radians(-26), math.radians(32), 0)))
+        parts.append(add_sphere("BishopFinial", (0, 0, 3.36), 0.16, mat_gold, 18, 12))
+
+    elif piece == "pawn":
+        prof = [
+            (0.98, 0.32), (0.98, 0.44), (0.86, 0.58), (0.88, 0.66), (0.68, 0.84),
+            (0.52, 1.18), (0.40, 1.62), (0.36, 1.88), (0.56, 2.00), (0.62, 2.08),
+            (0.54, 2.16), (0.36, 2.24), (0.0, 2.24),
+        ]
+        parts.append(_add_lathe_profile("PawnBody", prof, mat_body, segments=48))
+        for rz, rr in [(0.60, 0.88), (2.08, 0.64)]:
+            parts.append(add_cylinder(f"PawnGoldRing_{rz:.2f}", (0, 0, rz), rr, 0.075, 40, mat_gold, bevel_width=0.018))
+        parts.append(add_sphere("PawnHead", (0, 0, 2.66), 0.52, mat_body, 32, 20))
+        parts.append(add_cylinder("PawnNeckHalo", (0, 0, 2.20), 0.44, 0.07, 32, mat_gold, bevel_width=0.015))
+
+    else:  # knight — sculpted royal armored warhorse crest on Staunton pedestal
+        base_prof = [
+            (1.06, 0.32), (1.06, 0.46), (0.94, 0.60), (0.96, 0.68), (0.78, 0.86),
+            (0.68, 1.04), (0.76, 1.14), (0.66, 1.24), (0.0, 1.24),
+        ]
+        parts.append(_add_lathe_profile("KnightBase", base_prof, mat_body, segments=48))
+        parts.append(add_cylinder("KnightCollar", (0, 0, 1.14), 0.78, 0.08, 40, mat_gold, bevel_width=0.018))
+        # Arched sculpted horse neck & head via smooth swept tube
+        neck_pts = [
+            (0.0, 0.14, 1.10),
+            (0.0, 0.36, 1.56),
+            (0.0, 0.38, 2.12),
+            (0.0, 0.22, 2.58),
+            (0.0, -0.10, 2.74),
+            (0.0, -0.52, 2.54),
+            (0.0, -0.84, 2.24),
+        ]
+        neck_rads = [0.56, 0.52, 0.46, 0.42, 0.39, 0.29, 0.20]
+        parts.append(_add_swept_tube("KnightNeck", neck_pts, neck_rads, mat_body, segments=20))
+        # Sculpted chest breastplate blended cleanly into neck, tapered muzzle bridle & twin pointed ears
+        parts.append(add_sphere("KnightChest", (0, -0.06, 1.46), 0.44, mat_body, 22, 14, scale=(0.86, 0.88, 1.18)))
+        parts.append(add_cube("KnightBridle", (0, -0.54, 2.48), (0.58, 0.12, 0.12), mat_gold, 0.025, 2, rotation=(math.radians(38), 0, 0)))
+        parts.append(add_cube("KnightMuzzle", (0, -0.84, 2.24), (0.30, 0.34, 0.24), mat_body, 0.06, 2, rotation=(math.radians(40), 0, 0)))
+        for s in (-1, 1):
+            parts.append(add_sphere(f"KnightEye_{s}", (s * 0.28, -0.16, 2.66), 0.085, mat_gold, 14, 10))
+            parts.append(_add_faceted_crystal(f"KnightEar_{s}", (s * 0.20, 0.24, 2.86), (s * 0.22, -0.18, 0.96), 0.48, 0.12, mat_body, sides=4, tip_ratio=0.72))
+        # Layered sculpted golden armored mane crest arching down back of neck
+        for mi in range(7):
+            t = mi / 6.0
+            my = 0.44 + math.sin(t * math.pi) * 0.32
+            mz = 2.94 - t * 1.48
+            parts.append(add_cube(f"KnightMane_{mi}", (0, my, mz), (0.14, 0.34, 0.26), mat_gold if mi % 2 == 0 else mat_body, 0.025, 2, rotation=(math.radians(-22 - t * 18), 0, 0)))
+    return parts
+
+
+def build_mecha_bust(spec):
+    """High-Detail Sci-Fi Mecha Display Bust with articulated armor collar, chamfered optic visor, hydraulic neck pistons & louvered shoulder pods."""
+    mat_armor = make_material("MechaArmor", spec.get("primary_hex", "#334155"), roughness=0.34, metallic=0.42)
+    mat_accent = make_material("MechaVisor", spec.get("accent_hex", "#38BDF8"), roughness=0.22, metallic=0.68)
+    mat_frame = make_material("MechaFrame", spec.get("dark_hex", "#0F172A"), roughness=0.48, metallic=0.36)
+    parts = []
+
+    # Heavy beveled display plinth with brass/cyan nameplate & corner bolts
+    parts.append(add_cube("MechaPlinthBot", (0, 0, 0.18), (2.36, 1.72, 0.36), mat_frame, 0.06, 3))
+    parts.append(add_cube("MechaPlinthMid", (0, 0, 0.48), (1.96, 1.38, 0.28), mat_armor, 0.05, 3))
+    parts.append(add_cube("MechaPlaque", (0, -0.71, 0.46), (1.16, 0.08, 0.18), mat_accent, 0.02, 2))
+    for sx in (-1.0, 1.0):
+        for sy in (-0.68, 0.68):
+            parts.append(add_cylinder(f"PlinthBolt_{sx}_{sy}", (sx, sy, 0.38), 0.065, 0.08, 6, mat_accent, bevel_width=0.01))
+
+    # Layered Armored Chest Core, Sternum Vent & Articulated Collar
+    parts.append(add_cube("BustCore", (0, 0.04, 1.16), (1.84, 1.16, 1.12), mat_frame, 0.12, 3))
+    parts.append(add_cube("ChestPlateF", (0, -0.48, 1.24), (1.42, 0.30, 0.88), mat_armor, 0.08, 3, rotation=(math.radians(-10), 0, 0)))
+    parts.append(add_cylinder("ReactorBezel", (0, -0.64, 1.22), 0.24, 0.14, 8, mat_frame, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+    parts.append(add_cylinder("ReactorCore", (0, -0.70, 1.22), 0.15, 0.10, 24, mat_accent, rotation=(math.pi / 2, 0, 0), bevel_width=0.015))
+    # Rear dorsal spine pack
+    parts.append(add_cube("BackPack", (0, 0.62, 1.22), (1.12, 0.42, 0.92), mat_armor, 0.06, 3))
+    # High armored gorget collar framing the hydraulic neck
+    parts.append(add_cube("CollarBack", (0, 0.32, 1.84), (1.18, 0.44, 0.36), mat_armor, 0.06, 2, rotation=(math.radians(18), 0, 0)))
+    for s in (-1, 1):
+        parts.append(add_cube(f"CollarSide_{s}", (s * 0.58, -0.06, 1.78), (0.28, 0.82, 0.30), mat_armor, 0.04, 2, rotation=(0, s * math.radians(-18), 0)))
+        # Shoulder armor pods with 3 louvered exhaust vent slats
+        parts.append(add_cube(f"ShoulderPod_{s}", (s * 1.18, 0.02, 1.38), (0.72, 0.96, 0.82), mat_armor, 0.09, 3, rotation=(0, s * math.radians(14), 0)))
+        parts.append(add_cube(f"ShoulderTrim_{s}", (s * 1.24, 0.02, 1.78), (0.58, 0.78, 0.12), mat_accent, 0.025, 2, rotation=(0, s * math.radians(14), 0)))
+        for vi in range(3):
+            parts.append(add_cube(f"Vent_{s}_{vi}", (s * 1.54, -0.04, 1.18 + vi * 0.18), (0.08, 0.54, 0.08), mat_frame, 0.015, 1, rotation=(0, s * math.radians(14), 0)))
+
+    # Neck Spine Core + Twin Angled Hydraulic Pistons
+    parts.append(add_cylinder("NeckSpine", (0, 0.04, 1.98), 0.28, 0.58, 16, mat_frame, bevel_width=0.02))
+    for s in (-1, 1):
+        parts.append(_add_limb_segment(f"PistonL_{s}", (s * 0.42, -0.14, 1.66), (s * 0.28, -0.08, 2.22), 0.072, 0.056, mat_accent, segments=12))
+        parts.append(_add_limb_segment(f"PistonR_{s}", (s * 0.36, 0.24, 1.68), (s * 0.26, 0.14, 2.20), 0.068, 0.052, mat_frame, segments=12))
+
+    # Angular Sci-Fi Mecha Helmet, Chamfered Optic Visor, Jaw Vents & Swept V-Fin Telemetry Antennae
+    hz = 2.48
+    parts.append(add_cube("HelmMain", (0, 0.04, hz), (0.98, 1.12, 0.78), mat_armor, 0.14, 3))
+    parts.append(add_cube("HelmCrestRidge", (0, 0.02, hz + 0.44), (0.28, 1.02, 0.22), mat_frame, 0.04, 2))
+    parts.append(add_cube("HelmBrow", (0, -0.44, hz + 0.24), (0.88, 0.28, 0.18), mat_armor, 0.04, 2, rotation=(math.radians(14), 0, 0)))
+    parts.append(add_cube("OpticVisor", (0, -0.54, hz + 0.02), (0.78, 0.16, 0.22), mat_accent, 0.03, 2))
+    parts.append(add_cube("JawMask", (0, -0.46, hz - 0.24), (0.62, 0.28, 0.28), mat_frame, 0.04, 2, rotation=(math.radians(-10), 0, 0)))
+    for ji in (-0.16, 0.0, 0.16):
+        parts.append(add_cube(f"BreathSlit_{ji}", (ji, -0.60, hz - 0.24), (0.05, 0.06, 0.18), mat_accent, 0.01, 1))
+    # Swept telemetry V-fins & ear sensor pods
+    parts.append(add_sphere("VFinHub", (0, -0.56, hz + 0.34), 0.11, mat_accent, 14, 10, scale=(1.0, 0.55, 1.1)))
+    for s in (-1, 1):
+        parts.append(add_cylinder(f"EarPod_{s}", (s * 0.56, 0.04, hz), 0.20, 0.16, 16, mat_frame, rotation=(0, math.pi / 2, 0), bevel_width=0.02))
+        parts.append(add_cylinder(f"EarCap_{s}", (s * 0.64, 0.04, hz), 0.12, 0.08, 16, mat_accent, rotation=(0, math.pi / 2, 0), bevel_width=0.015))
+        vfin_pts = [(0, -0.56, hz + 0.36), (s * 0.44, -0.50, hz + 0.62), (s * 0.92, -0.34, hz + 0.92)]
+        parts.append(_add_swept_tube(f"VFin_{s}", vfin_pts, [0.062, 0.048, 0.018], mat_accent, segments=8, smooth=False))
+        # Tall rear telemetry blade antenna
+        parts.append(_add_limb_segment(f"TelemetryAnt_{s}", (s * 0.54, 0.24, hz + 0.18), (s * 0.62, 0.46, hz + 0.96), 0.042, 0.018, mat_armor, segments=8))
+    return parts
+
+
+def build_temple_torana_lamp(spec):
+    """Ornate Indian Heritage Mandir Bell & Lotus Pillar Tea-Light Lamp with carved twin columns, hanging bell & stepped Padma base."""
+    mat_bronze = make_temple_material("MandirBronze", spec.get("primary_hex", "#B45309"), "#231206", roughness=0.32, metallic=0.68)
+    mat_gold = make_temple_material("MandirGold", spec.get("accent_hex", "#EAB308"), "#3B2408", roughness=0.24, metallic=0.84)
+    mat_stone = make_temple_material("MandirPlinth", spec.get("dark_hex", "#2A1F1A"), "#0D0906", roughness=0.50, metallic=0.26)
+    parts = []
+
+    # 1. Stepped Padma (Lotus) plinth & central tea-light diya bowl
+    parts.append(_add_lathe_profile("MandirBase", [(1.68, 0.0), (1.68, 0.18), (1.52, 0.28), (1.46, 0.42), (1.28, 0.52), (0.0, 0.52)], mat_stone, segments=16, smooth=False))
+    parts.append(add_cylinder("MandirTrimRing", (0, 0, 0.46), 1.48, 0.08, 36, mat_gold, bevel_width=0.02))
+    for i in range(16):
+        ang = (2.0 * math.pi * i) / 16.0
+        parts.append(add_sphere(f"BasePetal_{i}", (math.cos(ang) * 1.38, math.sin(ang) * 1.38, 0.34), 0.20, mat_gold, 12, 8, scale=(0.72, 1.15, 0.48)))
+    # Central concave hollow diya tea-light cradle (real recessed candle well!)
+    diya_prof = [(0.66, 0.50), (0.76, 0.64), (0.68, 0.88), (0.54, 0.88), (0.50, 0.66), (0.0, 0.66)]
+    parts.append(_add_lathe_profile("TeaLightBowl", diya_prof, mat_bronze, segments=36))
+    rim_pts = [(math.cos(2 * math.pi * i / 36) * 0.61, math.sin(2 * math.pi * i / 36) * 0.61, 0.88) for i in range(37)]
+    parts.append(_add_swept_tube("TeaLightRimRing", rim_pts, [0.068] * 37, mat_gold, segments=12, cap_ends=True))
+
+    # 2. Twin carved turned Mandir pillars with filigree rings
+    pillar_prof = [
+        (0.24, 0.48), (0.24, 0.68), (0.16, 0.82), (0.14, 1.35), (0.20, 1.50),
+        (0.14, 1.65), (0.13, 2.28), (0.19, 2.44), (0.15, 2.60), (0.24, 2.74), (0.24, 2.88),
+    ]
+    for s in (-1, 1):
+        px = s * 1.16
+        parts.append(_add_lathe_profile(f"MandirPillar_{s}", pillar_prof, mat_bronze, segments=24, location=(px, 0.0, 0.0)))
+        for rz in (0.72, 1.50, 2.44, 2.82):
+            parts.append(add_cylinder(f"Filigree_{s}_{rz:.2f}", (px, 0.0, rz), 0.22, 0.08, 20, mat_gold, bevel_width=0.018))
+
+    # 3. Carved Makara Torana Architrave, stepped Gopuram lintel & Kalasha apex spire
+    parts.append(add_cube("Architrave", (0, 0, 2.94), (2.82, 0.48, 0.22), mat_gold, 0.04, 2))
+    parts.append(add_cube("GopuramStep1", (0, 0, 3.16), (2.34, 0.42, 0.22), mat_bronze, 0.04, 2))
+    parts.append(add_cube("GopuramStep2", (0, 0, 3.36), (1.72, 0.36, 0.18), mat_gold, 0.03, 2))
+    arch_pts = [(math.cos(math.pi * i / 20) * 1.06, 0.0, 2.26 + math.sin(math.pi * i / 20) * 0.62) for i in range(21)]
+    parts.append(_add_swept_tube("InnerTorana", arch_pts, [0.085] * 21, mat_gold, segments=12))
+    parts.append(_add_lathe_profile("MandirKalasha", [(0.24, 3.44), (0.28, 3.58), (0.16, 3.74), (0.08, 3.88), (0.0, 4.02)], mat_gold, segments=24))
+    for s in (-1, 1):
+        parts.append(_add_lathe_profile(f"SideKalasha_{s}", [(0.11, 3.04), (0.13, 3.14), (0.05, 3.26), (0.0, 3.36)], mat_gold, segments=16, location=(s * 1.16, 0.0, 0.0)))
+
+    # 4. Hanging turned brass temple bell suspended solidly by rod from arch apex!
+    parts.append(_add_limb_segment("BellRod", (0, 0, 2.90), (0, 0, 2.24), 0.045, 0.045, mat_gold, segments=12))
+    bell_prof = [
+        (0.06, 2.28), (0.16, 2.22), (0.20, 2.02), (0.24, 1.78),
+        (0.36, 1.56), (0.42, 1.48), (0.34, 1.48), (0.26, 1.62), (0.0, 1.62),
+    ]
+    parts.append(_add_lathe_profile("TempleBell", bell_prof, mat_gold, segments=32))
+    parts.append(add_sphere("BellClapper", (0, 0, 1.46), 0.095, mat_bronze, 16, 12))
+    build_rivet_ring("BellFiligree", (0, 0), 0.255, 1.74, 14, 0.032, mat_bronze, parts)
+    return parts
+
+
+def build_kinetic_windmill(spec):
+    """Precision Mechanical Miniature Windmill / Orrery Tower with geared nacelle, riveted blades, spiral stair shaft & stone courtyard plinth."""
+    mat_tower = make_material("WindTower", spec.get("primary_hex", "#475569"), roughness=0.52, metallic=0.18)
+    mat_brass = make_material("WindBrass", spec.get("accent_hex", "#D9A441"), roughness=0.26, metallic=0.78)
+    mat_base = make_material("WindPlinth", spec.get("dark_hex", "#1E293B"), roughness=0.58, metallic=0.14)
+    parts = []
+
+    # 1. Octagonal cobblestone courtyard plinth with steps & corner bollards
+    parts.append(_add_lathe_profile("CourtPlinth", [(1.68, 0.0), (1.68, 0.24), (1.56, 0.34), (0.0, 0.34)], mat_base, segments=8, smooth=False))
+    parts.append(add_cylinder("CourtRing", (0, 0, 0.36), 1.42, 0.06, 8, mat_brass, bevel_width=0.015))
+    for st in range(3):
+        parts.append(add_cube(f"CourtStep_{st}", (0, -1.52 + st * 0.14, 0.08 + st * 0.09), (0.72, 0.26, 0.10), mat_tower, 0.015, 2))
+    for i in range(4):
+        ang = (2.0 * math.pi * i) / 4.0 + math.pi / 4.0
+        parts.append(add_cylinder(f"Bollard_{i}", (math.cos(ang) * 1.38, math.sin(ang) * 1.38, 0.48), 0.09, 0.30, 12, mat_brass, bevel_width=0.02))
+
+    # 2. Tapered masonry/iron tower shaft with doorway & upper balcony gallery
+    tower_prof = [(0.92, 0.32), (0.78, 1.15), (0.64, 2.05), (0.58, 2.48), (0.86, 2.58), (0.86, 2.72), (0.56, 2.72), (0.56, 2.94), (0.0, 2.94)]
+    parts.append(_add_lathe_profile("TowerShaft", tower_prof, mat_tower, segments=24))
+    parts.append(add_cube("TowerDoor", (0, -0.84, 0.72), (0.42, 0.18, 0.68), mat_brass, 0.03, 2))
+    # Wrapping spiral external staircase firmly embedded into the tapered shaft!
+    for si in range(16):
+        t = si / 15.0
+        ang = -math.pi * 0.35 + t * math.pi * 2.15
+        sz = 0.44 + t * 2.08
+        sr = 0.82 - t * 0.24
+        parts.append(add_cube(f"SpiralStep_{si}", (math.cos(ang) * sr, math.sin(ang) * sr, sz), (0.38, 0.18, 0.095), mat_brass, 0.015, 1, rotation=(0, 0, ang)))
+    # Connected vertical balustrade posts + continuous top handrail ring (zero floating spheres!)
+    for bi in range(12):
+        ang = (2.0 * math.pi * bi) / 12.0
+        parts.append(add_cylinder(f"GalleryPost_{bi}", (math.cos(ang) * 0.80, math.sin(ang) * 0.80, 2.84), 0.032, 0.28, 10, mat_brass, bevel_width=0.008))
+    rail_pts = [(math.cos(2 * math.pi * i / 36) * 0.80, math.sin(2 * math.pi * i / 36) * 0.80, 2.96) for i in range(37)]
+    parts.append(_add_swept_tube("GalleryHandrail", rail_pts, [0.038] * 37, mat_brass, segments=10, cap_ends=True))
+
+    # 3. Geared swivel nacelle housing & brass rear rudder tail-vane
+    nz = 3.12
+    parts.append(add_cylinder("NacelleBaseGear", (0, 0, 2.94), 0.62, 0.12, 20, mat_brass, bevel_width=0.02))
+    parts.append(add_cube("NacelleBody", (0, 0.06, nz), (0.68, 1.08, 0.56), mat_tower, 0.08, 3))
+    parts.append(add_cube("NacelleRoof", (0, 0.06, nz + 0.30), (0.76, 1.16, 0.12), mat_brass, 0.03, 2))
+    parts.append(_add_limb_segment("TailBoom", (0, 0.56, nz), (0, 1.38, nz + 0.08), 0.06, 0.045, mat_brass, segments=10))
+    parts.append(add_cube("TailVane", (0, 1.48, nz + 0.12), (0.07, 0.48, 0.68), mat_brass, 0.02, 2, rotation=(math.radians(-10), 0, 0)))
+
+    # 4. Forward rotor hub, spun nose cone & 4 riveted sail blades
+    parts.append(add_cylinder("RotorAxle", (0, -0.62, nz), 0.14, 0.36, 20, mat_brass, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+    parts.append(_add_lathe_profile("RotorCone", [(0.24, 0.0), (0.20, 0.18), (0.08, 0.38), (0.0, 0.48)], mat_brass, segments=20, location=(0, -0.78, nz), rotation=(math.radians(90), 0, 0)))
+    for bi in range(4):
+        ang = (2.0 * math.pi * bi) / 4.0 + math.pi / 4.0
+        ca, sa = math.cos(ang), math.sin(ang)
+        parts.append(_add_limb_segment(f"BladeSpar_{bi}", (0, -0.78, nz), (ca * 1.46, -0.78, nz + sa * 1.46), 0.052, 0.032, mat_brass, segments=10))
+        parts.append(add_cube(f"BladeSail_{bi}", (ca * 0.92, -0.74, nz + sa * 0.92), (0.34, 0.06, 1.12), mat_tower if bi % 2 == 0 else mat_brass, 0.015, 2, rotation=(0, -ang + math.pi / 2, 0)))
+        parts.append(add_sphere(f"BladeRivet_{bi}", (ca * 0.48, -0.80, nz + sa * 0.48), 0.048, mat_brass, 10, 8))
+    return parts
+
+
+def build_artisan_bookend(spec):
+    """Heavy Sculptural Architectural L-Bracket Bookend (gothic arch / geometric crystal / mountain cliff relief via spec['id'])."""
+    mat_stone = make_material("BookendStone", spec.get("primary_hex", "#334155"), roughness=0.48, metallic=0.18)
+    mat_accent = make_material("BookendAccent", spec.get("accent_hex", "#D9A441"), roughness=0.26, metallic=0.76)
+    mat_dark = make_material("BookendBase", spec.get("dark_hex", "#0F172A"), roughness=0.54, metallic=0.16)
+    slug = spec.get("id", "").lower()
+    parts = []
+
+    # Heavy weighted L-bracket base & flat book-slide tongue plate + corner rivets
+    parts.append(add_cube("BasePlate", (0, -0.36, 0.14), (2.28, 2.24, 0.28), mat_dark, 0.05, 3))
+    parts.append(add_cube("BaseTrim", (0, -0.36, 0.30), (2.14, 2.10, 0.07), mat_accent, 0.02, 2))
+    parts.append(add_cube("BackWall", (0, 0.56, 1.72), (2.18, 0.42, 3.04), mat_stone, 0.06, 3))
+    parts.append(add_cube("WallCap", (0, 0.56, 3.28), (2.28, 0.52, 0.16), mat_accent, 0.03, 2))
+    for rx in (-0.92, 0.92):
+        for ry in (-1.28, 0.14):
+            parts.append(add_cylinder(f"BaseRivet_{rx}_{ry}", (rx, ry, 0.34), 0.085, 0.09, 6, mat_accent, bevel_width=0.015))
+
+    if "mountain" in slug or "cliff" in slug or "peak" in slug:
+        # Dramatic sculpted layered mountain cliff relief rising out of the L-bracket
+        peaks = [
+            (-0.56, -0.02, 2.18, 0.62, mat_stone),
+            (0.58, -0.08, 1.94, 0.58, mat_stone),
+            (0.02, 0.12, 2.86, 0.78, mat_dark),
+            (-0.14, -0.34, 1.56, 0.56, mat_accent),
+            (0.34, -0.36, 1.24, 0.44, mat_accent),
+        ]
+        for pi, (px, py, ph, pr, pmat) in enumerate(peaks):
+            parts.append(_add_faceted_crystal(f"CliffPeak_{pi}", (px, py, 0.24), (0, 0.05, 1), ph, pr, pmat, sides=4, tip_ratio=0.84))
+    elif "crystal" in slug or "geode" in slug or "prism" in slug:
+        # Geometric erupting quartz crystal relief crest
+        crystals = [
+            (0.0, 0.06, (0.04, -0.14, 1.0), 2.74, 0.36, mat_accent),
+            (-0.52, 0.04, (-0.28, -0.18, 0.94), 2.12, 0.30, mat_stone),
+            (0.54, 0.02, (0.30, -0.14, 0.94), 1.96, 0.28, mat_stone),
+            (-0.26, -0.26, (-0.18, -0.34, 0.92), 1.48, 0.24, mat_accent),
+            (0.32, -0.24, (0.24, -0.32, 0.92), 1.32, 0.22, mat_accent),
+        ]
+        for ci, (cx, cy, cdir, clen, crad, cmat) in enumerate(crystals):
+            parts.append(_add_faceted_crystal(f"BookCrystal_{ci}", (cx, cy, 0.24), cdir, clen, crad, cmat, sides=6, tip_ratio=0.34))
+    else:
+        # Classical Cathedral Gothic Arch bookend with twin buttress spires & rose window tracery!
+        for s in (-1, 1):
+            parts.append(add_cube(f"Buttress_{s}", (s * 0.88, -0.02, 1.48), (0.34, 0.86, 2.52), mat_stone, 0.04, 2))
+            parts.append(_add_faceted_crystal(f"Spire_{s}", (s * 0.88, 0.14, 2.70), (0, 0, 1), 0.78, 0.20, mat_accent, sides=4, tip_ratio=0.72))
+        l_arch = [(-0.78, -0.22, 0.34), (-0.72, -0.22, 1.88), (-0.42, -0.22, 2.54), (0.0, -0.22, 2.88)]
+        r_arch = [(0.78, -0.22, 0.34), (0.72, -0.22, 1.88), (0.42, -0.22, 2.54), (0.0, -0.22, 2.88)]
+        parts.append(_add_swept_tube("BookArchL", l_arch, [0.11, 0.10, 0.095, 0.10], mat_accent, segments=10))
+        parts.append(_add_swept_tube("BookArchR", r_arch, [0.11, 0.10, 0.095, 0.10], mat_accent, segments=10))
+        parts.append(_add_faceted_crystal("BookArchKeystone", (0.0, -0.22, 2.74), (0, 0, 1), 0.38, 0.14, mat_accent, sides=4, tip_ratio=0.58))
+        # Rose window tracery medallion embedded against back wall
+        parts.append(add_cylinder("RoseRing", (0, 0.28, 1.88), 0.48, 0.16, 24, mat_accent, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+        parts.append(add_cylinder("RoseCore", (0, 0.26, 1.88), 0.30, 0.16, 8, mat_dark, rotation=(math.pi / 2, 0, 0), bevel_width=0.02))
+        for ri in range(8):
+            ang = (2.0 * math.pi * ri) / 8.0
+            parts.append(_add_limb_segment(f"RoseSpoke_{ri}", (0, 0.22, 1.88), (math.cos(ang) * 0.46, 0.22, 1.88 + math.sin(ang) * 0.46), 0.036, 0.032, mat_accent, segments=8))
+    return parts
+
+
+def build_crystal_cluster(spec):
+    """Faceted Geode Crystal Spire Cluster emerging from a sculpted hexagonal basalt rock matrix base (ideal for Silk/Translucent PLA LED decor!)."""
+    mat_crystal = make_material("QuartzSpire", spec.get("primary_hex", "#38BDF8"), roughness=0.18, metallic=0.22, subsurface=0.25)
+    mat_accent = make_material("CrystalAccent", spec.get("accent_hex", "#A855F7"), roughness=0.22, metallic=0.40)
+    mat_basalt = make_material("BasaltMatrix", spec.get("dark_hex", "#18181B"), roughness=0.72, metallic=0.10)
+    parts = []
+
+    # Sculpted hexagonal basalt rock matrix (12 interlocking columnar basalt pillars at varied heights)
+    parts.append(add_cylinder("BasaltSlab", (0, 0, 0.18), 1.48, 0.36, 6, mat_basalt, bevel_width=0.04))
+    set_smooth(parts[-1], False)
+    for i in range(12):
+        ang = (2.0 * math.pi * i) / 12.0
+        rad = 0.86 + (i % 3) * 0.24
+        h = 0.44 + (i % 4) * 0.18
+        r_col = 0.36 + (i % 2) * 0.09
+        col = add_cylinder(f"BasaltCol_{i}", (math.cos(ang) * rad, math.sin(ang) * rad, h * 0.5), r_col, h, 6, mat_basalt, bevel_width=0.03)
+        set_smooth(col, False)
+        parts.append(col)
+    parts.append(add_cylinder("MatrixRimRing", (0, 0, 0.38), 1.24, 0.08, 6, mat_accent, bevel_width=0.015))
+
+    # 13 dynamic faceted quartz crystal spires erupting outward from center core!
+    spires = [
+        ((0.0, 0.0, 0.28), (0.04, -0.04, 1.0), 3.16, 0.42, mat_crystal),
+        ((0.28, -0.18, 0.28), (0.34, -0.20, 0.92), 2.54, 0.34, mat_crystal),
+        ((-0.30, 0.14, 0.28), (-0.36, 0.20, 0.91), 2.38, 0.32, mat_accent),
+        ((-0.24, -0.28, 0.28), (-0.28, -0.38, 0.88), 2.18, 0.30, mat_crystal),
+        ((0.22, 0.30, 0.28), (0.28, 0.36, 0.89), 2.26, 0.31, mat_accent),
+        ((0.54, 0.06, 0.32), (0.58, 0.08, 0.81), 1.82, 0.26, mat_crystal),
+        ((-0.56, -0.08, 0.32), (-0.60, -0.08, 0.79), 1.74, 0.25, mat_crystal),
+        ((0.06, -0.52, 0.32), (0.08, -0.58, 0.81), 1.62, 0.24, mat_accent),
+        ((-0.08, 0.56, 0.32), (-0.10, 0.60, 0.79), 1.56, 0.23, mat_crystal),
+        ((0.46, -0.38, 0.56), (0.58, -0.44, 0.68), 1.18, 0.19, mat_crystal),
+        ((-0.52, 0.44, 0.34), (-0.62, 0.52, 0.58), 1.28, 0.20, mat_accent),
+        ((0.46, 0.52, 0.34), (0.54, 0.58, 0.61), 1.18, 0.19, mat_crystal),
+        ((-0.44, -0.54, 0.34), (-0.52, -0.60, 0.60), 1.14, 0.18, mat_accent),
+    ]
+    for si, (bp, dvec, slen, srad, smat) in enumerate(spires):
+        parts.append(_add_faceted_crystal(f"Quartz_{si}", bp, dvec, slen, srad, smat, sides=6 if si % 3 else 5, tip_ratio=0.30))
+    return parts
+
+
+def build_mini_spacecraft(spec):
+    """Retro-Futuristic Orbital Lander / Deep-Space Rocket Diorama with multi-stage riveted fuselage, engine bells, grid fins, landing struts & cratered lunar pad."""
+    mat_hull = make_material("RocketHull", spec.get("primary_hex", "#E2E8F0"), roughness=0.30, metallic=0.32)
+    mat_accent = make_material("RocketAccent", spec.get("accent_hex", "#EA580C"), roughness=0.28, metallic=0.58)
+    mat_dark = make_material("RocketDark", spec.get("dark_hex", "#1E293B"), roughness=0.52, metallic=0.26)
+    parts = []
+
+    # 1. Cratered Circular Lunar Landing Pad Plinth
+    parts.append(_add_lathe_profile("LunarPad", [(1.68, 0.0), (1.68, 0.22), (1.58, 0.32), (0.0, 0.32)], mat_dark, segments=48))
+    parts.append(add_cylinder("PadRing", (0, 0, 0.34), 1.46, 0.06, 48, mat_accent, bevel_width=0.015))
+    for ci, (cx, cy, cr) in enumerate([(1.02, -0.56, 0.22), (-1.08, -0.34, 0.26), (0.64, 0.98, 0.20), (-0.72, 0.88, 0.18), (0.08, -1.16, 0.16)]):
+        parts.append(add_cylinder(f"CraterRim_{ci}", (cx, cy, 0.35), cr, 0.08, 18, mat_hull, bevel_width=0.02))
+        parts.append(add_cylinder(f"CraterFloor_{ci}", (cx, cy, 0.37), cr * 0.64, 0.07, 16, mat_dark, bevel_width=0.01))
+
+    # 2. Multi-stage lathed retro-futuristic rocket/lander fuselage
+    fuse_prof = [
+        (0.54, 0.82), (0.62, 1.02), (0.64, 1.56), (0.58, 1.68), (0.58, 1.78),
+        (0.54, 1.88), (0.52, 2.38), (0.44, 2.66), (0.36, 2.98), (0.24, 3.24),
+        (0.10, 3.44), (0.0, 3.52),
+    ]
+    parts.append(_add_lathe_profile("RocketFuselage", fuse_prof, mat_hull, segments=40))
+    # Stage interstage collar rings & escape tower spire
+    for rz, rr in [(1.04, 0.65), (1.72, 0.61), (2.42, 0.54), (2.96, 0.39)]:
+        parts.append(add_cylinder(f"StageRing_{rz:.2f}", (0, 0, rz), rr, 0.09, 36, mat_accent, bevel_width=0.015))
+        build_rivet_ring(f"StageRivet_{rz:.2f}", (0, 0), rr + 0.01, rz, 12, 0.026, mat_dark, parts)
+    parts.append(_add_limb_segment("EscapeSpire", (0, 0, 3.42), (0, 0, 3.92), 0.045, 0.015, mat_accent, segments=12))
+    parts.append(add_sphere("EscapeTip", (0, 0, 3.92), 0.045, mat_accent, 12, 10))
+    # Forward armored porthole window bezel
+    parts.append(add_cylinder("PortholeBezel", (0, -0.50, 2.22), 0.16, 0.10, 20, mat_accent, rotation=(math.pi / 2, 0, 0), bevel_width=0.015))
+    parts.append(add_sphere("PortholeGlass", (0, -0.54, 2.22), 0.10, mat_dark, 16, 12))
+
+    # 3. 4 contoured rocket engine bells underneath stage 1 (hovering cleanly over lunar blast zone)
+    bell_prof = [(0.22, 0.0), (0.19, 0.14), (0.13, 0.28), (0.09, 0.42), (0.16, 0.48), (0.0, 0.48)]
+    for i in range(4):
+        ang = (2.0 * math.pi * i) / 4.0 + math.pi / 4.0
+        ex, ey = math.cos(ang) * 0.28, math.sin(ang) * 0.28
+        parts.append(_add_lathe_profile(f"EngineBell_{i}", bell_prof, mat_dark, segments=20, location=(ex, ey, 0.36)))
+
+    # 4. 4 articulated landing struts anchored cleanly into lunar pad footpads!
+    for i in range(4):
+        ang = (2.0 * math.pi * i) / 4.0
+        ca, sa = math.cos(ang), math.sin(ang)
+        foot = (ca * 1.18, sa * 1.18, 0.36)
+        hip_hi = (ca * 0.60, sa * 0.60, 1.50)
+        hip_lo = (ca * 0.56, sa * 0.56, 0.90)
+        parts.append(add_cylinder(f"FootPad_{i}", foot, 0.18, 0.09, 16, mat_accent, bevel_width=0.015))
+        parts.append(_add_limb_segment(f"StrutMain_{i}", hip_hi, foot, 0.056, 0.044, mat_dark, segments=12))
+        parts.append(_add_limb_segment(f"StrutBrace_{i}", hip_lo, foot, 0.042, 0.036, mat_accent, segments=10))
+        parts.append(add_cube(f"StrutMount_{i}", hip_hi, (0.16, 0.16, 0.18), mat_accent, 0.02, 2, rotation=(0, 0, ang)))
+
+    # 5. 4 upper aerodynamic grid-fin stabilizer vanes
+    for i in range(4):
+        ang = (2.0 * math.pi * i) / 4.0 + math.pi / 4.0
+        ca, sa = math.cos(ang), math.sin(ang)
+        parts.append(add_cube(f"GridFin_{i}", (ca * 0.68, sa * 0.68, 2.38), (0.34, 0.09, 0.36), mat_dark, 0.02, 2, rotation=(0, 0, ang)))
+        parts.append(add_cube(f"GridFinFrame_{i}", (ca * 0.72, sa * 0.72, 2.38), (0.28, 0.11, 0.08), mat_accent, 0.01, 1, rotation=(0, 0, ang)))
+    return parts
+
+
 def build_model(spec):
     arch = spec.get("archetype", "sentinel")
+    if arch == "botanical_bonsai":
+        return build_botanical_bonsai(spec)
+    if arch == "chess_guardian":
+        return build_chess_guardian(spec)
+    if arch == "mecha_bust":
+        return build_mecha_bust(spec)
+    if arch == "temple_torana_lamp":
+        return build_temple_torana_lamp(spec)
+    if arch == "kinetic_windmill":
+        return build_kinetic_windmill(spec)
+    if arch == "artisan_bookend":
+        return build_artisan_bookend(spec)
+    if arch == "crystal_cluster":
+        return build_crystal_cluster(spec)
+    if arch == "mini_spacecraft":
+        return build_mini_spacecraft(spec)
     if arch == "seasonal_holiday":
         return build_holiday_sleigh(spec)
     if arch == "gridfinity_bin":
@@ -2120,28 +3186,33 @@ def setup_studio_and_render(outdir: Path, joined_obj, render_parts):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
-    scene.cycles.samples = 20
+    scene.cycles.samples = 18
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_threshold = 0.045
+    scene.cycles.max_bounces = 6
+    scene.cycles.diffuse_bounces = 3
+    scene.cycles.glossy_bounces = 3
     scene.cycles.use_denoising = False
     scene.render.resolution_x = 768
     scene.render.resolution_y = 768
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
 
-    # Soft studio world
+    # Subtle seamless dark-slate studio world
     world = bpy.data.worlds.new("StudioWorld")
     scene.world = world
     bg = world.node_tree.nodes.get("Background")
     if bg:
-        bg.inputs["Color"].default_value = (0.09, 0.11, 0.15, 1.0)
-        bg.inputs["Strength"].default_value = 1.2
+        bg.inputs["Color"].default_value = (0.042, 0.052, 0.072, 1.0)
+        bg.inputs["Strength"].default_value = 1.15
 
-    # Ground plane
-    bpy.ops.mesh.primitive_plane_add(size=40.0, location=(0, 0, 0))
+    # Seamless large circular studio stage floor (eliminates hard diagonal square corner!)
+    bpy.ops.mesh.primitive_circle_add(vertices=64, radius=95.0, fill_type="NGON", location=(0, 0, 0))
     ground = bpy.context.active_object
-    assign_mat(ground, make_material("Ground", "#1E222B", roughness=0.78, metallic=0.05))
+    assign_mat(ground, make_material("Ground", "#141820", roughness=0.72, metallic=0.06))
 
-    # Three-point studio lighting
-    def add_area_light(name, loc, energy, size, color, target=(0, 0, 2.2)):
+    # Three-point soft studio lighting (balanced for zero harsh specular blowouts)
+    def add_area_light(name, loc, energy, size, color, target=(0, 0, 1.9)):
         light_data = bpy.data.lights.new(name=name, type="AREA")
         light_data.energy = energy
         light_data.size = size
@@ -2153,9 +3224,9 @@ def setup_studio_and_render(outdir: Path, joined_obj, render_parts):
         light_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
         return light_obj
 
-    add_area_light("KeyLight", (4.5, -5.0, 6.2), 620.0, 4.0, (1.0, 0.96, 0.90))
-    add_area_light("FillLight", (-5.0, -3.5, 4.0), 260.0, 5.0, (0.78, 0.88, 1.0))
-    add_area_light("RimLight", (0.5, 5.2, 5.0), 480.0, 3.5, (1.0, 1.0, 1.0))
+    add_area_light("KeyLight", (4.8, -5.2, 6.4), 560.0, 5.2, (1.0, 0.96, 0.90))
+    add_area_light("FillLight", (-5.4, -3.8, 4.2), 290.0, 6.2, (0.78, 0.88, 1.0))
+    add_area_light("RimLight", (-0.8, 5.4, 5.2), 520.0, 4.4, (0.96, 0.98, 1.0))
 
     # Camera helper
     cam_data = bpy.data.cameras.new("Camera")
@@ -2164,17 +3235,17 @@ def setup_studio_and_render(outdir: Path, joined_obj, render_parts):
     bpy.context.collection.objects.link(cam_obj)
     scene.camera = cam_obj
 
-    # Auto-frame camera from actual unscaled render_parts bounding box
+    # Auto-frame camera from actual unscaled render_parts bounding box with generous margin
     all_pts = [obj.matrix_world @ Vector(c) for obj in render_parts for c in obj.bound_box]
     min_v = Vector((min(p.x for p in all_pts), min(p.y for p in all_pts), min(p.z for p in all_pts)))
     max_v = Vector((max(p.x for p in all_pts), max(p.y for p in all_pts), max(p.z for p in all_pts)))
     center = (min_v + max_v) * 0.5
     span = max(max_v.x - min_v.x, max_v.y - min_v.y, max_v.z - min_v.z, 1.5)
-    dist = span * 1.95
-    target = Vector((center.x, center.y, center.z))
+    dist = span * 2.08
+    target = Vector((center.x, center.y, center.z - span * 0.02))
     shots = [
         ("hero.png", target + Vector((dist * 0.58, -dist * 0.78, dist * 0.34))),
-        ("side.png", target + Vector((dist * 0.98, -dist * 0.05, dist * 0.14))),
+        ("side.png", target + Vector((dist * 0.98, -dist * 0.06, dist * 0.14))),
         ("back.png", target + Vector((-dist * 0.54, dist * 0.78, dist * 0.34))),
     ]
     for filename, cam_loc in shots:

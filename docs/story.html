@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>The ForgeVerse Story — Crafted Locally. Printed Purposefully. Built Beyond Throwaway Plastic.</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="canonical" href="https://forgeverse-3d.pages.dev/story.html" />
+  <link rel="canonical" href="https://forgeverse-3d.pages.dev/story" />
   <meta name="description" content="Why everyday objects are shifting from mass-produced waste to bespoke, on-demand 3D printing—and the founder's story behind FORGEVERSE 3D." />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://forgeverse-3d.pages.dev/story.html" />
+  <meta property="og:url" content="https://forgeverse-3d.pages.dev/story" />
   <meta property="og:title" content="Why the Future of Everyday Objects Won't Be Shipped Across Oceans — FORGEVERSE 3D" />
-  <meta property="og:description" content="Crafted Locally. Printed Purposefully. Built Beyond Throwaway Plastic. Explore the mission behind FORGEVERSE 3D and 289 verified watertight blueprints." />
+  <meta property="og:description" content="Crafted Locally. Printed Purposefully. Built Beyond Throwaway Plastic. Explore the mission behind FORGEVERSE 3D and 589 verified watertight blueprints." />
   <meta property="og:image" content="https://forgeverse-3d.pages.dev/assets/hero-guardian-01.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The ForgeVerse Story — Made On Demand, Never Mass-Wasted" />
@@ -22,41 +24,85 @@
   <style>
     :root {
       --bg:#06080c; --bg2:#0d1119; --card:#101520; --border:rgba(255,255,255,.10);
-      --text:#f3f5f8; --muted:#94a3b8; --accent:#22d3ee; --accent2:#d6b26e; --accent-fg:#060812;
+      --text:#f3f5f8; --body-text:#d4dce8; --muted:#94a3b8; --accent:#d6b26e; --accent2:#5eead4; --accent-fg:#090b10;
+    }
+    [data-theme="cyber"] {
+      --bg:#070815; --bg2:#0f1229; --card:#131735; --border:rgba(129,140,248,.18);
+      --text:#f1f5f9; --body-text:#d4dce8; --muted:#94a3b8; --accent:#22d3ee; --accent2:#c084fc; --accent-fg:#060812;
+    }
+    [data-theme="emerald"] {
+      --bg:#06100d; --bg2:#0c1d18; --card:#10251f; --border:rgba(52,211,153,.16);
+      --text:#ecfdf5; --body-text:#d1fae5; --muted:#9ca3af; --accent:#34d399; --accent2:#fbbf24; --accent-fg:#05140e;
+    }
+    [data-theme="crimson"] {
+      --bg:#0e070a; --bg2:#1b0d13; --card:#211118; --border:rgba(244,63,94,.18);
+      --text:#fff1f2; --body-text:#ffe4e6; --muted:#c4aeb6; --accent:#f43f5e; --accent2:#f59e0b; --accent-fg:#ffffff;
+    }
+    [data-theme="light"] {
+      --bg:#f8f6f2; --bg2:#efeae1; --card:#ffffff; --border:rgba(15,23,42,.12);
+      --text:#11141a; --body-text:#2d3748; --muted:#5a6475; --accent:#9b7228; --accent2:#2563eb; --accent-fg:#ffffff;
     }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.8; transition:background .25s,color .25s; }
     h1,h2,h3 { font-family:'Space Grotesk',sans-serif; letter-spacing:-.02em; }
-    nav { position:sticky; top:0; z-index:40; background:rgba(6,8,12,.84); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-    .nav-in { max-width:920px; margin:0 auto; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    .brand { text-decoration:none; color:var(--text); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; }
+    nav { position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .nav-in { max-width:920px; margin:0 auto; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .brand { text-decoration:none; color:var(--text); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; display:flex; align-items:center; gap:9px; letter-spacing:.04em; }
     .brand span { color:var(--accent); }
-    .btn { display:inline-block; padding:9px 16px; border-radius:10px; font-size:13px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--text); transition:all .15s; }
+    .nav-right { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .theme-swatches { display:flex; gap:6px; align-items:center; background:var(--card); border:1px solid var(--border); padding:4px 8px; border-radius:999px; }
+    .swatch { width:15px; height:15px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; transition:transform .15s; }
+    .swatch:hover { transform:scale(1.2); }
+    .swatch.active { border-color:var(--text); transform:scale(1.15); }
+    .btn { display:inline-block; padding:8px 15px; border-radius:10px; font-size:13px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--text); transition:all .15s; }
     .btn.pri { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
-    .btn:hover { transform:translateY(-1px); }
-    article { max-width:780px; margin:0 auto; padding:54px 22px 96px; }
+    .btn:hover { transform:translateY(-1px); border-color:var(--accent); }
+    article { max-width:780px; margin:0 auto; padding:52px 22px 92px; }
     .eyebrow { font-size:11.5px; text-transform:uppercase; letter-spacing:.18em; color:var(--accent); font-weight:700; margin-bottom:12px; }
-    h1 { font-size:clamp(30px,4.5vw,46px); line-height:1.12; margin:0 0 18px; background:linear-gradient(110deg,#fff 15%,var(--accent) 55%,var(--accent2) 95%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .lede { font-size:18px; color:#cbd5e1; margin:0 0 32px; line-height:1.7; }
-    .meta { font-size:12.5px; color:var(--muted); padding-bottom:24px; border-bottom:1px solid var(--border); margin-bottom:32px; }
-    .hero-img { width:100%; max-height:420px; object-fit:cover; border-radius:18px; border:1px solid var(--border); margin-bottom:34px; background:#090d14; }
-    h2 { font-size:24px; margin:38px 0 12px; color:#fff; }
-    p { margin:0 0 18px; color:#d4dce8; font-size:15.5px; }
-    blockquote { margin:28px 0; padding:20px 24px; border-left:3px solid var(--accent); background:var(--card); border-radius:0 14px 14px 0; font-size:16.5px; color:#fff; font-weight:500; }
+    h1 { font-size:clamp(30px,4.5vw,46px); line-height:1.12; margin:0 0 18px; background:linear-gradient(110deg,var(--text) 15%,var(--accent) 55%,var(--accent2) 95%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .lede { font-size:18px; color:var(--body-text); margin:0 0 28px; line-height:1.7; }
+    .meta { font-size:12.5px; color:var(--muted); padding-bottom:22px; border-bottom:1px solid var(--border); margin-bottom:32px; }
+    .hero-img { width:100%; aspect-ratio:16/10; max-height:440px; object-fit:cover; border-radius:18px; border:1px solid var(--border); margin-bottom:34px; background:#090d14; display:block; }
+    h2 { font-size:24px; margin:38px 0 12px; color:var(--text); }
+    p { margin:0 0 18px; color:var(--body-text); font-size:15.5px; }
+    blockquote { margin:28px 0; padding:20px 24px; border-left:3px solid var(--accent); background:var(--card); border-radius:0 14px 14px 0; font-size:16.5px; color:var(--text); font-weight:500; }
     .pillars { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:26px 0 34px; }
     .pillar { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
     .pillar strong { display:block; color:var(--accent2); margin-bottom:6px; font-size:14.5px; }
     .pillar span { font-size:13px; color:var(--muted); line-height:1.55; }
-    .cta-box { margin-top:44px; padding:30px; border-radius:20px; border:1px solid var(--border); background:linear-gradient(135deg,rgba(34,211,238,.12),var(--card)); text-align:center; }
+    .cta-box { margin-top:44px; padding:30px; border-radius:20px; border:1px solid var(--border); background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,transparent),var(--card)); text-align:center; }
     .cta-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
-    footer { text-align:center; padding:28px 22px 48px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--border); }
+    footer { max-width:920px; margin:0 auto; padding:26px 22px 48px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center; }
+    footer a { color:var(--accent); text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
+    @media (max-width:600px) {
+      article { padding:34px 18px 72px; }
+      .nav-in { padding:12px 16px; }
+      .cta-box { padding:22px 18px; }
+    }
   </style>
 </head>
 <body>
   <nav>
     <div class="nav-in">
-      <a class="brand" href="./">FORGEVERSE <span>3D</span></a>
-      <div style="display:flex;gap:10px;align-items:center;">
+      <a class="brand" href="./">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="fvG" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#f3d89b"/><stop offset="1" stop-color="#b68736"/></linearGradient></defs>
+          <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="#101520" stroke="url(#fvG)" stroke-width="3"/>
+          <polygon points="32,12 50,22 32,32 14,22" fill="url(#fvG)"/>
+          <polygon points="14,22 32,32 32,52 14,42" fill="#233044" stroke="url(#fvG)" stroke-width="1.5"/>
+          <polygon points="50,22 32,32 32,52 50,42" fill="#151d2b" stroke="url(#fvG)" stroke-width="1.5"/>
+        </svg>
+        FORGEVERSE <span>3D</span>
+      </a>
+      <div class="nav-right">
+        <div class="theme-swatches" role="group" aria-label="Switch Studio Color Palette">
+          <button class="swatch" data-t="dark" style="background:linear-gradient(135deg,#0d1119,#d6b26e);" aria-label="Obsidian Gold theme"></button>
+          <button class="swatch" data-t="cyber" style="background:linear-gradient(135deg,#22d3ee,#a855f7);" aria-label="Cyber Neon theme"></button>
+          <button class="swatch" data-t="emerald" style="background:linear-gradient(135deg,#34d399,#fbbf24);" aria-label="Emerald Studio theme"></button>
+          <button class="swatch" data-t="crimson" style="background:linear-gradient(135deg,#f43f5e,#f59e0b);" aria-label="Crimson Forge theme"></button>
+          <button class="swatch" data-t="light" style="background:linear-gradient(135deg,#ffffff,#9b7228);" aria-label="Gallery Ivory theme"></button>
+        </div>
         <a class="btn" href="./#free">12 Free STLs</a>
         <a class="btn pri" href="./">Explore Studio →</a>
       </div>
@@ -67,9 +113,9 @@
     <div class="eyebrow">Founder's Manifesto · The Future of On-Demand Making</div>
     <h1>Why the Future of Everyday Objects Won't Be Shipped Across Oceans</h1>
     <p class="lede">The way everyday things are made is quietly shifting—from mass-produced overstock and throwaway plastic to bespoke, on-demand 3D craftsmanship.</p>
-    <div class="meta">By <strong>Vinod N</strong> · Founder, FORGEVERSE 3D · Updated December 2026 · 3 min read</div>
+    <div class="meta">By <strong>Vinod N</strong> · Founder, FORGEVERSE 3D · Updated January 2027 · 3 min read</div>
 
-    <img class="hero-img" src="assets/hero-guardian-01.png" alt="FORGEVERSE 3D Studio Craftsmanship" />
+    <img class="hero-img" src="assets/hero-guardian-01.png" alt="FORGEVERSE 3D Studio Craftsmanship" decoding="async" />
 
     <p>For decades, manufacturing followed a single rigid script: design one generic shape, mold a hundred thousand copies in a distant factory, pack them into shipping containers, burn fuel across oceans, and discard whatever doesn't sell. We accepted throwaway plastic and massive carbon footprints simply because there was no other way to put a lamp, a desk organizer, or a sculpture on a table.</p>
 
@@ -100,14 +146,14 @@
 
     <p>Every release in the studio—from precision solar sundials and shadow-projection LED lamps to micro-sculpted Indian mythological statues, articulated dragons, world heritage dioramas, and modular desk ecosystems—is built with strict watertight verification (<strong>0 non-manifold edges</strong>), exact millimeter scaling, and practical slicer guidance.</p>
 
-    <p>It is still early. Today's studio of <strong>289 verified blueprints</strong> is just the opening chapter, and a far broader library of functional, sculptural, and custom Photo-to-3D pieces is unfolding next. I'm sharing this openly so you can explore where it's headed, spin the models in live 360° WebGL, download 12 free starter STLs, and tell me what you'd love to see engineered next.</p>
+    <p>It is still early. Today's studio of <strong>589 verified blueprints</strong> is just the opening chapter, and a far broader library of functional, sculptural, and custom Photo-to-3D pieces is unfolding next. I'm sharing this openly so you can explore where it's headed, spin the models in live 360° WebGL, download 12 free starter STLs, and tell me what you'd love to see engineered next.</p>
 
     <div class="cta-box">
       <div class="eyebrow" style="margin-bottom:6px;">Experience On-Demand Craftsmanship</div>
       <h3 style="margin:0 0 8px;font-size:22px;">Explore FORGEVERSE 3D Today</h3>
       <p style="margin:0;font-size:14px;color:var(--muted);">Spin 360° WebGL models with live studio lighting, download 12 free STLs, or commission a custom Photo-to-3D figurine.</p>
       <div class="cta-btns">
-        <a class="btn pri" href="./">Browse All 289 Models →</a>
+        <a class="btn pri" href="./">Browse All 589 Models →</a>
         <a class="btn" href="./#free">Download 12 Free STLs</a>
         <a class="btn" href="./#custom-hero">Try Photo-to-3D Studio</a>
       </div>
@@ -115,7 +161,32 @@
   </article>
 
   <footer>
-    <strong>FORGEVERSE 3D</strong> · Crafted Locally. Printed Purposefully. Built Beyond Throwaway Plastic. · <a href="./" style="color:var(--accent);">Back to Storefront</a>
+    <div>
+      <strong style="color:var(--text);">FORGEVERSE 3D</strong> · Crafted Locally. Printed Purposefully. Built Beyond Throwaway Plastic. · © 2027
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="./#catalog">Catalog</a>
+      <a href="./#free">12 Free STLs</a>
+      <a href="./#contact">Contact</a>
+      <a href="mailto:vinodnskandha@gmail.com">vinodnskandha@gmail.com</a>
+    </div>
   </footer>
+  <script>
+    (function () {
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        document.querySelectorAll('.swatch').forEach(function (s) {
+          s.classList.toggle('active', s.dataset.t === t);
+        });
+        try { localStorage.setItem('studio_theme', t); } catch (e) {}
+      }
+      document.querySelectorAll('.swatch').forEach(function (s) {
+        s.addEventListener('click', function () { applyTheme(s.dataset.t); });
+      });
+      var saved = 'cyber';
+      try { saved = localStorage.getItem('studio_theme') || 'cyber'; } catch (e) {}
+      applyTheme(saved);
+    })();
+  </script>
 </body>
 </html>
