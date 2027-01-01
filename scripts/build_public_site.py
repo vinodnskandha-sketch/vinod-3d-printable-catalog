@@ -643,7 +643,7 @@ def main():
     .nav-actions .btn {{ padding:6px 10px; font-size:11.5px; white-space:nowrap; }}
     .nav-right-fixed {{ display:flex; gap:6px; align-items:center; flex-shrink:0; }}
     .nav-right-fixed .btn {{ padding:6px 11px; font-size:11.5px; white-space:nowrap; }}
-    .nav-toggle {{ display:none; }}
+    .btn.nav-toggle {{ display:none; }}
     .wrap {{ max-width:1260px; margin:0 auto; padding:36px 22px 96px; }}
     .hero {{ position:relative; border:1px solid var(--border); background:radial-gradient(ellipse 70% 65% at 85% 18%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 58%), radial-gradient(ellipse 55% 60% at 10% 90%, color-mix(in srgb, var(--accent2) 18%, transparent), transparent 60%), linear-gradient(160deg, var(--bg2), var(--bg)); border-radius:26px; padding:48px 42px; margin-bottom:48px; box-shadow:var(--shadow); overflow:hidden; }}
     .hero-grid {{ display:grid; grid-template-columns:1.25fr 0.85fr; gap:32px; align-items:center; }}
@@ -661,6 +661,7 @@ def main():
     .walk-grid {{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:24px; align-items:center; }}
     .walk-chapters {{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px; }}
     .cust-grid {{ display:grid; grid-template-columns:1.1fr 0.95fr; gap:26px; align-items:start; }}
+    .cust-grid > * {{ min-width:0; }}
     .upload-row {{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0; }}
     .up-slot {{ border:1px dashed var(--border); border-radius:12px; padding:12px 8px; text-align:center; background:var(--bg); cursor:pointer; font-size:11.5px; color:var(--muted); transition:border-color .15s; }}
     .up-slot:hover {{ border-color:var(--accent); }}
@@ -709,7 +710,8 @@ def main():
     .v-all-btn:hover, .v-more:hover {{ border-color:var(--accent); color:var(--accent); }}
     .v-grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; max-height:65vh; overflow-y:auto; padding-right:4px; }}
     .v-item {{ background:var(--bg); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }}
-    .v-item img {{ width:100%; height:150px; object-fit:cover; background:#070a0f; }}
+    .v-item img {{ width:100%; height:150px; object-fit:cover; background:linear-gradient(110deg, #0b1019 30%, #162032 50%, #0b1019 70%); background-size:200% 100%; animation:shimmer 1.4s ease-in-out infinite; }}
+    @keyframes shimmer {{ from {{ background-position:200% 0; }} to {{ background-position:-200% 0; }} }}
     .v-item-body {{ padding:10px; display:flex; flex-direction:column; flex:1; gap:6px; }}
     .body {{ padding:16px 17px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }}
     .meta-row {{ display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px; }}
@@ -771,7 +773,7 @@ def main():
     }}
     @media (max-width:860px) {{
       .nav-in {{ flex-wrap:wrap; padding:10px 14px; }}
-      .nav-toggle {{ display:inline-flex; align-items:center; justify-content:center; }}
+      .btn.nav-toggle {{ display:inline-flex; align-items:center; justify-content:center; }}
       .nav-actions {{ display:none; width:100%; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--border); margin-top:4px; gap:6px; }}
       .nav-actions.open {{ display:flex; }}
       .nav-actions .hide-md {{ display:inline-block; }}
@@ -941,18 +943,18 @@ def main():
 
           <div style="font-size:12px;font-weight:700;margin-top:8px;"><span class="step-badge">3</span>Finish, Format &amp; Scale</div>
           <div class="cust-selects">
-            <select id="cust-finish" class="btn" style="background:var(--bg);" aria-label="Select print finish">
+            <select id="cust-finish" class="btn" aria-label="Select print finish">
               <option value="Matte Clay">Finish: Matte Clay</option>
               <option value="Silk Gold PLA">Finish: Silk Gold PLA</option>
               <option value="Resin Gray">Finish: Resin Gray</option>
               <option value="Full-Color Studio">Finish: Full-Color Studio</option>
             </select>
-            <select id="cust-format" class="btn" style="background:var(--bg);" aria-label="Select delivery format">
+            <select id="cust-format" class="btn" aria-label="Select delivery format">
               <option value="STL + OBJ + BLEND ($9.99 / ₹849)" data-inr="849" data-usd="9.99">STL + OBJ + BLEND ($9.99 / ₹849)</option>
               <option value="STL Only ($7.99 / ₹679)" data-inr="679" data-usd="7.99">STL Only ($7.99 / ₹679)</option>
               <option value="Commercial Pack STL + OBJ ($19.99 / ₹1,699)" data-inr="1699" data-usd="19.99">Commercial Pack STL + OBJ ($19.99 / ₹1,699)</option>
             </select>
-            <select id="cust-scale" class="btn" style="background:var(--bg);" aria-label="Select print scale">
+            <select id="cust-scale" class="btn" aria-label="Select print scale">
               <option value="100 mm Desk Scale">100 mm Desk Scale</option>
               <option value="150 mm Collector Scale">150 mm Collector Scale</option>
               <option value="75 mm Tabletop Scale">75 mm Tabletop Scale</option>
@@ -988,7 +990,7 @@ def main():
     <div class="filter-bar">
       <div class="filter-row">
         <input class="search" id="search" type="search" placeholder="Search sundial, bonsai, chess, mecha, dragon, diya, torii..." aria-label="Search 3D model catalog" />
-        <select id="sort-sel" class="btn" style="background:var(--bg);" aria-label="Sort catalog models">
+        <select id="sort-sel" class="btn" aria-label="Sort catalog models">
           <option value="fresh">Sort: Fresh Mix (Auto-Refresh)</option>
           <option value="newest">Newest Drops First</option>
           <option value="price-asc">Price: Low to High</option>
