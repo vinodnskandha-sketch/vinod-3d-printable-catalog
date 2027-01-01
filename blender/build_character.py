@@ -549,6 +549,23 @@ def _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_g
         detail_parts.append(add_cylinder(f"Anklet_{s}", (fx, foot_y + 0.10, tz + 0.125), 0.138, 0.058, 20, mat_gold, bevel_width=0.01))
 
 
+def _chubby_skin_palette(slug: str):
+    """Return canonical soft satin Bal-Roop (chubby-kid) skin palette: (skin_hex, blush_hex, lip_hex, hair_hex, is_elder)."""
+    s = (slug or "").lower()
+    is_elder = any(k in s for k in ("valmiki", "vyasa", "vishwamitra", "bhishma", "drona", "agastya", "vasishtha", "dasharatha"))
+    if any(k in s for k in ("ram-kodanda", "ram-darbar", "krishna", "vishnu", "narayana", "kalki")):
+        return ("#74B0EC", "#A79CE2", "#35538F", "#1A171C", is_elder)
+    if any(k in s for k in ("shiva", "mahadev", "nataraj", "adiyogi", "rudra")):
+        return ("#94B9DC", "#B6A6DC", "#415A7C", "#18181F", False)
+    if any(k in s for k in ("kali", "bhairavi")):
+        return ("#7A89A8", "#B392B8", "#3B3455", "#14121A", False)
+    if any(k in s for k in ("hanuman", "bhima", "sugriva", "angada", "surya", "balarama", "ghatotkacha")):
+        return ("#E8B084", "#E98676", "#A44E3D", "#1E1612", False)
+    if is_elder:
+        return ("#EAC4A4", "#E89B8B", "#A35847", "#E2E6EC", True)
+    return ("#EDC6A5", "#ED9589", "#A85648", "#1E1613", False)
+
+
 def _add_sculpted_human_anatomy(
     skin_parts,
     detail_parts,
@@ -567,49 +584,116 @@ def _add_sculpted_human_anatomy(
     arm_pose="heroic",
     include_torso=True,
     temple_sculpt=False,
+    mat_blush=None,
+    mat_lip=None,
+    chubby_kid=True,
 ):
-    """Build realistic proportional human head (brow, eyelids, nose, nostrils, lips, cheekbones, jaw, ears) + optional anatomical torso/limbs."""
-    r = head_r
-    # --- 1. PROPORTIONAL CRANIUM, FACIAL MASK, CHEEKBONES & JAWLINE (facing -Y) ---
-    # Cranium front reaches ~ -0.74*r; FaceMask front reaches ~ -0.72*r so eyes/nose/lips project crisply!
-    skin_parts.append(add_sphere("Cranium", (0, 0.08 * r, hz + 0.16 * r), r * 0.84, mat_skin, 32, 20, scale=(0.90, 0.98, 1.02)))
-    skin_parts.append(add_sphere("FaceMask", (0, -0.10 * r, hz - 0.06 * r), r * 0.68, mat_skin, 28, 18, scale=(0.84, 0.90, 1.04)))
-    skin_parts.append(add_sphere("LowerJaw", (0, -0.14 * r, hz - 0.44 * r), r * 0.48, mat_skin, 24, 16, scale=(0.80, 0.88, 0.80)))
-    skin_parts.append(add_sphere("Chin", (0, -0.56 * r, hz - 0.60 * r), r * 0.22, mat_skin, 20, 14, scale=(0.92, 0.78, 0.74)))
-    # Subtle supraorbital brow ridge
-    skin_parts.append(add_sphere("BrowRidge", (0, -0.62 * r, hz + 0.22 * r), r * 0.22, mat_skin, 20, 14, scale=(2.05, 0.52, 0.34)))
-    # Subtle cheekbones (zygomatic arches) + jaw angles + eyelids + ears
-    for s in (-1, 1):
-        skin_parts.append(add_sphere(f"Cheekbone_{s}", (s * 0.38 * r, -0.44 * r, hz - 0.08 * r), r * 0.22, mat_skin, 20, 14, scale=(0.88, 0.72, 0.78)))
-        skin_parts.append(add_sphere(f"JawAngle_{s}", (s * 0.42 * r, -0.06 * r, hz - 0.40 * r), r * 0.22, mat_skin, 18, 12, scale=(0.72, 0.88, 0.82)))
-        # Sculpted eyelids cleanly framing the eyeball
-        skin_parts.append(add_sphere(f"UpperLid_{s}", (s * 0.27 * r, -0.67 * r, hz + 0.13 * r), r * 0.125, mat_skin, 18, 12, scale=(1.22, 0.48, 0.34), rotation=(0, 0, s * math.radians(-10))))
-        skin_parts.append(add_sphere(f"LowerLid_{s}", (s * 0.27 * r, -0.66 * r, hz - 0.02 * r), r * 0.105, mat_skin, 18, 12, scale=(1.15, 0.44, 0.28), rotation=(0, 0, s * math.radians(6))))
-        # Anatomical ear (helix + lobe)
-        skin_parts.append(add_sphere(f"Ear_{s}", (s * 0.76 * r, 0.04 * r, hz - 0.02 * r), r * 0.21, mat_skin, 18, 12, scale=(0.34, 0.66, 1.16), rotation=(0, s * math.radians(-10), s * math.radians(14))))
-        skin_parts.append(add_sphere(f"EarLobe_{s}", (s * 0.74 * r, 0.0, hz - 0.22 * r), r * 0.095, mat_skin, 14, 10, scale=(0.45, 0.62, 0.90)))
+    """Build adorable silky-smooth chubby-kid (Bal-Roop / chibi collectible) face + connected anatomical torso/limbs/hands/nails."""
+    # Scale head slightly larger and rounder for irresistible chubby-kid appeal!
+    r = head_r * (1.20 if chubby_kid else 1.0)
+    # Put face directly in detail_parts so it stays silky-smooth 64x48 (NO lumpy voxel-remesh pits on the face!)
+    f_dst = detail_parts if chubby_kid else skin_parts
 
-    # --- 2. SCULPTED NOSE (BRIDGE, TIP & NOSTRIL ALAE) ---
-    skin_parts.append(add_cylinder("NoseBridge", (0, -0.70 * r, hz + 0.01 * r), r * 0.095, r * 0.34, 16, mat_skin, rotation=(math.radians(-18), 0, 0), bevel_width=0.01))
-    skin_parts.append(add_sphere("NoseTip", (0, -0.84 * r, hz - 0.14 * r), r * 0.115, mat_skin, 20, 14, scale=(0.92, 1.05, 0.82)))
-    for s in (-1, 1):
-        skin_parts.append(add_sphere(f"NostrilAla_{s}", (s * 0.105 * r, -0.75 * r, hz - 0.18 * r), r * 0.08, mat_skin, 16, 12, scale=(0.95, 0.88, 0.68)))
+    # --- 1. SILKY-SMOOTH SEAMLESS CHUBBY KID HEAD & ROSY BLUSH (facing -Y) ---
+    # Single deformed 64x48 UV sphere -> ZERO seam/crease where cheeks meet face!
+    bm_head = bmesh.new()
+    bmesh.ops.create_uvsphere(bm_head, u_segments=64, v_segments=48, radius=r * 0.92)
+    for v in bm_head.verts:
+        nx, ny, nz = v.co.x / (r * 0.92), v.co.y / (r * 0.92), v.co.z / (r * 0.92)
+        # Soft oval apple-head proportions
+        x = v.co.x * 1.12
+        y = v.co.y * 0.97
+        z = v.co.z * 0.95
+        # Smooth baby-cheek fullness across lower-front cheeks (pure Gaussian falloff, zero hard seam!)
+        cheek_gauss = math.exp(-((abs(nx) - 0.56) ** 2 / 0.16 + (ny + 0.48) ** 2 / 0.30 + (nz + 0.22) ** 2 / 0.18))
+        x += math.copysign(r * 0.085 * cheek_gauss, nx)
+        y -= r * 0.070 * cheek_gauss
+        # Subtle soft cute rounded chin cushion
+        chin_gauss = math.exp(-(nx ** 2 / 0.22 + (ny + 0.35) ** 2 / 0.32 + (nz + 0.85) ** 2 / 0.14))
+        z -= r * 0.045 * chin_gauss
+        y -= r * 0.025 * chin_gauss
+        # Gently flatten eye socket plane slightly so big glossy eyes hug the face cleanly
+        eye_flat = math.exp(-((abs(nx) - 0.34) ** 2 / 0.08 + (ny + 0.82) ** 2 / 0.16 + (nz - 0.08) ** 2 / 0.09))
+        y += r * 0.032 * eye_flat
+        v.co = Vector((x, y + 0.02 * r, hz + 0.02 * r + z))
+    f_dst.append(_finalize_bmesh_obj("KidHeadCore", bm_head, mat_skin, smooth=True))
 
-    # --- 3. PHILTRUM & SCULPTED LIPS (CUPID'S BOW + LOWER LIP) ---
-    skin_parts.append(add_sphere("UpperLipL", (-0.085 * r, -0.71 * r, hz - 0.33 * r), r * 0.095, mat_skin, 18, 12, scale=(1.35, 0.68, 0.48), rotation=(0, 0, math.radians(12))))
-    skin_parts.append(add_sphere("UpperLipR", (0.085 * r, -0.71 * r, hz - 0.33 * r), r * 0.095, mat_skin, 18, 12, scale=(1.35, 0.68, 0.48), rotation=(0, 0, math.radians(-12))))
-    skin_parts.append(add_sphere("LowerLip", (0, -0.70 * r, hz - 0.42 * r), r * 0.105, mat_skin, 18, 12, scale=(1.50, 0.72, 0.54)))
+    blush_mat = mat_blush if mat_blush is not None else make_material("KidBlushAuto", "#EC9185", roughness=0.58, metallic=0.0, subsurface=0.18)
+    lip_mat = mat_lip if mat_lip is not None else make_material("KidLipAuto", "#B85C52", roughness=0.40, metallic=0.0)
+    gloss_eye = make_material("KidGlossIris", "#141010", roughness=0.04, metallic=0.03)
+    sparkle_w = make_material("KidEyeSparkle", "#FFFFFF", roughness=0.04, metallic=0.0)
+    soft_sclera = make_material("KidSclera", "#FBF8F4", roughness=0.14, metallic=0.0)
 
-    # --- 4. ANATOMICAL NECK (+ OPTIONAL ATHLETIC TORSO & SMOOTHLY JOINTED ARMS) ---
-    neck_z = hz - 0.90 * r
-    skin_parts.append(add_cylinder("NeckCore", (0, 0.02 * r, neck_z), r * 0.42, r * 0.92, 24, mat_skin, bevel_width=0.015))
     for s in (-1, 1):
-        skin_parts.append(add_cylinder(f"NeckSCM_{s}", (s * 0.22 * r, -0.08 * r, neck_z - 0.06 * r), r * 0.12, r * 0.68, 14, mat_skin, rotation=(math.radians(14), s * math.radians(-18), 0), bevel_width=0.01))
+        # Soft rosy blush pad hugging the seamless plump cheeks right below outer eye corners
+        detail_parts.append(add_sphere(f"KidBlush_{s}", (s * 0.55 * r, -0.765 * r, hz - 0.18 * r), r * 0.135, blush_mat, 24, 16, scale=(1.20, 0.16, 0.72), rotation=(0, s * math.radians(-10), s * math.radians(32))))
+        # Cute rounded small ears tucked cleanly behind jaw
+        f_dst.append(add_sphere(f"KidEar_{s}", (s * 0.99 * r, 0.06 * r, hz - 0.06 * r), r * 0.21, mat_skin, 28, 20, scale=(0.42, 0.72, 1.04), rotation=(0, s * math.radians(-10), s * math.radians(12))))
+        f_dst.append(add_sphere(f"KidEarInner_{s}", (s * 1.01 * r, 0.00 * r, hz - 0.06 * r), r * 0.105, blush_mat, 18, 12, scale=(0.34, 0.62, 0.88)))
+
+    # --- 2. TINY CUTE BUTTON NOSE ---
+    f_dst.append(add_sphere("KidButtonNose", (0, -0.87 * r, hz - 0.12 * r), r * 0.078, mat_skin, 28, 20, scale=(1.14, 0.82, 0.84)))
+
+    # --- 3. WARM, SWEET, JOYFUL CRESCENT SMILE (seated flush on cheek curve!) ---
+    smile_pts = [
+        (-0.20 * r, -0.77 * r, hz - 0.29 * r),
+        (-0.10 * r, -0.805 * r, hz - 0.355 * r),
+        (0.0, -0.818 * r, hz - 0.375 * r),
+        (0.10 * r, -0.805 * r, hz - 0.355 * r),
+        (0.20 * r, -0.77 * r, hz - 0.29 * r),
+    ]
+    smile_rads = [0.016 * r, 0.023 * r, 0.027 * r, 0.023 * r, 0.016 * r]
+    detail_parts.append(_add_swept_tube("KidSmile", smile_pts, smile_rads, lip_mat, segments=12))
+    # Tiny gentle rosy lower-lip hint right beneath smile
+    detail_parts.append(add_sphere("KidLowerLip", (0, -0.785 * r, hz - 0.425 * r), r * 0.052, blush_mat, 18, 12, scale=(1.62, 0.32, 0.40)))
+
+    # --- 4. BIG, EXPRESSIVE, SPARKLING CHIBI EYES & HAPPY ARCHED BROWS ---
+    for s in (-1, 1):
+        ex = s * 0.35 * r
+        ez = hz + 0.07 * r
+        # Soft sclera backing hugging the seamless front face
+        detail_parts.append(add_sphere(f"KidSclera_{s}", (ex, -0.77 * r, ez), r * 0.198, soft_sclera, 32, 22, scale=(1.04, 0.38, 1.06), rotation=(0, 0, s * math.radians(-16))))
+        # Large glossy deep-espresso iris covering most of the eye (pure Pixar/Bal-Rama charm!)
+        detail_parts.append(add_sphere(f"KidIris_{s}", (ex - s * 0.01 * r, -0.82 * r, ez - 0.005 * r), r * 0.164, gloss_eye, 32, 22, scale=(0.98, 0.34, 1.04), rotation=(0, 0, s * math.radians(-16))))
+        # Dual crisp white catchlight sparkles bringing the eyes to life!
+        detail_parts.append(add_sphere(f"KidSparkleBig_{s}", (ex - 0.055 * r, -0.875 * r, ez + 0.068 * r), r * 0.052, sparkle_w, 16, 12, scale=(1.0, 0.32, 1.0)))
+        detail_parts.append(add_sphere(f"KidSparkleSm_{s}", (ex + 0.052 * r, -0.872 * r, ez - 0.052 * r), r * 0.025, sparkle_w, 12, 8, scale=(1.0, 0.32, 1.0)))
+        # Soft curved upper eyelash arch framing top of each eye
+        lash_pts = [
+            (ex - 0.18 * r, -0.76 * r, ez + 0.12 * r),
+            (ex, -0.80 * r, ez + 0.205 * r),
+            (ex + 0.18 * r, -0.76 * r, ez + 0.12 * r),
+        ]
+        detail_parts.append(_add_swept_tube(f"KidLash_{s}", lash_pts, [0.020 * r, 0.032 * r, 0.020 * r], mat_hair, segments=10))
+        # Cute joyful gentle arched eyebrow (slightly calmer outer lift -> warm happy gaze!)
+        brow_pts = [
+            (ex - s * 0.13 * r, -0.75 * r, hz + 0.32 * r),
+            (ex, -0.79 * r, hz + 0.37 * r),
+            (ex + s * 0.14 * r, -0.73 * r, hz + 0.34 * r),
+        ]
+        detail_parts.append(_add_swept_tube(f"KidBrow_{s}", brow_pts, [0.020 * r, 0.028 * r, 0.018 * r], mat_hair, segments=10))
+        if earrings and mat_gold:
+            detail_parts.append(add_cylinder(f"Kundala_{s}", (s * 1.02 * r, -0.02 * r, hz - 0.30 * r), r * 0.135, r * 0.052, 20, mat_gold, rotation=(0, math.pi / 2, 0), bevel_width=0.01))
+
+    # --- 5. TILAK, SMOOTH WRAPPED HAIR & OPTIONAL GENTLE ELDER BEARD ---
+    if tilak and mat_gold:
+        detail_parts.append(add_cube("ForeheadTilak", (0, -0.84 * r, hz + 0.36 * r), (r * 0.068, r * 0.04, r * 0.20), mat_gold, 0.01, 2))
+    # Smooth wrapped hair cap hugging skull cleanly (NO protruding black temple blobs!)
+    detail_parts.append(add_sphere("KidHairCap", (0, 0.18 * r, hz + 0.20 * r), r * 0.94, mat_hair, 40, 28, scale=(1.08, 1.00, 0.92)))
+    detail_parts.append(add_sphere("KidHairBack", (0, 0.56 * r, hz - 0.14 * r), r * 0.58, mat_hair, 28, 18, scale=(1.12, 0.70, 1.06)))
+    if beard:
+        # Soft cute trimmed elder sage beard (kept compact below the warm smile!)
+        detail_parts.append(add_sphere("ElderMustacheL", (-0.13 * r, -0.84 * r, hz - 0.27 * r), r * 0.095, mat_hair, 16, 10, scale=(1.42, 0.48, 0.40), rotation=(0, math.radians(-12), math.radians(14))))
+        detail_parts.append(add_sphere("ElderMustacheR", (0.13 * r, -0.84 * r, hz - 0.27 * r), r * 0.095, mat_hair, 16, 10, scale=(1.42, 0.48, 0.40), rotation=(0, math.radians(12), math.radians(-14))))
+        detail_parts.append(add_sphere("ElderBeard", (0, -0.50 * r, hz - 0.64 * r), r * 0.32, mat_hair, 24, 16, scale=(1.12, 0.74, 0.78)))
+
+    # --- 6. SHORT CUTE NECK (+ CONNECTED ANATOMICAL TORSO & ARMS) ---
+    neck_z = hz - 0.84 * r
+    skin_parts.append(add_cylinder("NeckCore", (0, 0.02 * r, neck_z), r * 0.36, r * 0.58, 24, mat_skin, bevel_width=0.015))
 
     if include_torso:
         for s in (-1, 1):
             skin_parts.append(add_sphere(f"Trap_{s}", (s * 0.38, 0.04, tz + 2.16), 0.22 * athletic_build, mat_skin, 18, 12, scale=(1.15, 0.75, 0.62)))
-            # Sleek flat athletic pectorals (natural male warrior silhouette)
             skin_parts.append(add_sphere(f"Pec_{s}", (s * 0.24 * athletic_build, -0.18, tz + 1.92), 0.28 * athletic_build, mat_skin, 20, 14, scale=(1.08, 0.52, 0.74)))
             shoulder_pt = (s * 0.56 * athletic_build, -0.02, tz + 2.02)
             skin_parts.append(add_sphere(f"Deltoid_{s}", shoulder_pt, 0.21 * athletic_build, mat_skin, 20, 14, scale=(0.95, 0.90, 1.02)))
@@ -627,7 +711,6 @@ def _add_sculpted_human_anatomy(
                     _add_sculpted_hand(skin_parts, f"Hand_{s}", wrist_pt, s, mat_skin, scale=athletic_build, pose="grip")
             elif arm_pose == "archer":
                 if s == -1:
-                    # Left arm raised slightly forward gripping the Kodanda bow center cleanly
                     elbow_pt = (-0.70 * athletic_build, -0.16, tz + 1.68)
                     wrist_pt = (-0.76 * athletic_build, -0.40, tz + 1.62)
                 else:
@@ -646,29 +729,6 @@ def _add_sculpted_human_anatomy(
                 _add_sculpted_hand(skin_parts, f"Hand_{s}", wrist_pt, s, mat_skin, scale=athletic_build, pose="grip")
         skin_parts.append(add_sphere("TorsoUpper", (0, 0.0, tz + 1.84), 0.50 * athletic_build, mat_skin, 24, 16, scale=(1.06, 0.64, 1.02)))
         skin_parts.append(add_sphere("TorsoMid", (0, -0.02, tz + 1.44), 0.42 * athletic_build, mat_skin, 24, 16, scale=(0.96, 0.62, 0.95)))
-
-    # --- 5. CRISP FACIAL MICRO-DETAILS (SERENE SCULPTURAL TEMPLE EYES OR LIFELIKE EYES) ---
-    for s in (-1, 1):
-        if temple_sculpt:
-            # Classical Chola/Hoysala serene meditative almond eyes (sculpted in stone/bronze — NO cartoon white eyeballs!)
-            detail_parts.append(add_sphere(f"AlmondEye_{s}", (s * 0.26 * r, -0.66 * r, hz + 0.055 * r), r * 0.088, mat_skin, 18, 12, scale=(1.28, 0.45, 0.55), rotation=(0, 0, s * math.radians(-6))))
-            detail_parts.append(add_sphere(f"BrowArch_{s}", (s * 0.27 * r, -0.71 * r, hz + 0.195 * r), r * 0.125, mat_skin, 16, 10, scale=(1.42, 0.24, 0.18), rotation=(0, s * math.radians(-8), s * math.radians(-10))))
-        else:
-            detail_parts.append(add_sphere(f"Eyeball_{s}", (s * 0.27 * r, -0.64 * r, hz + 0.055 * r), r * 0.092, mat_eye, 20, 14, scale=(1.08, 0.65, 0.80)))
-            detail_parts.append(add_sphere(f"Iris_{s}", (s * 0.27 * r, -0.695 * r, hz + 0.055 * r), r * 0.050, mat_iris, 16, 12, scale=(1.0, 0.42, 1.0)))
-            detail_parts.append(add_sphere(f"Eyebrow_{s}", (s * 0.28 * r, -0.71 * r, hz + 0.205 * r), r * 0.132, mat_hair, 16, 10, scale=(1.32, 0.26, 0.22), rotation=(0, s * math.radians(-8), s * math.radians(-10))))
-        if earrings and mat_gold:
-            detail_parts.append(add_cylinder(f"Kundala_{s}", (s * 0.80 * r, 0.0, hz - 0.32 * r), r * 0.14, r * 0.05, 20, mat_gold, rotation=(0, math.pi / 2, 0), bevel_width=0.01))
-    if tilak and mat_gold:
-        detail_parts.append(add_cube("ForeheadTilak", (0, -0.74 * r, hz + 0.32 * r), (r * 0.068, r * 0.038, r * 0.21), mat_gold, 0.01, 2))
-    # Flowing sculpted hair volume at back & sides of cranium
-    h_mat = mat_skin if temple_sculpt else mat_hair
-    detail_parts.append(add_sphere("HairCap", (0, 0.18 * r, hz + 0.20 * r), r * 0.86, h_mat, 28, 18, scale=(0.95, 1.02, 1.00)))
-    detail_parts.append(add_sphere("HairBack", (0, 0.54 * r, hz - 0.12 * r), r * 0.48, h_mat, 22, 14, scale=(1.02, 0.70, 1.12)))
-    if beard:
-        detail_parts.append(add_sphere("MustacheL", (-0.15 * r, -0.73 * r, hz - 0.28 * r), r * 0.105, h_mat, 16, 10, scale=(1.40, 0.58, 0.44), rotation=(0, math.radians(-12), math.radians(14))))
-        detail_parts.append(add_sphere("MustacheR", (0.15 * r, -0.73 * r, hz - 0.28 * r), r * 0.105, h_mat, 16, 10, scale=(1.40, 0.58, 0.44), rotation=(0, math.radians(12), math.radians(-14))))
-        detail_parts.append(add_sphere("RoyalBeard", (0, -0.52 * r, hz - 0.60 * r), r * 0.34, h_mat, 22, 14, scale=(1.00, 0.82, 0.96)))
 
 
 def _add_pleated_dhoti(parts, tz, radius_bot, height, mat_robe, mat_gold, flutes=20):
@@ -1141,8 +1201,13 @@ def build_cricket_player(spec):
     parts.append(add_cylinder("PitchTrim", (0, 0, 0.34), 1.28, 0.08, 24, mat_accent, bevel_width=0.015))
     top_z = 0.38
 
-    # Sculpted human head + neck fused via high-poly Voxel Remesh (clean clothed jersey below — zero clipping!)
-    hz = top_z + 3.04
+    # Silky-smooth Bal-Roop Chubby Kid Head & Neck (raised helmet reveals sparkling eyes & warm smile!)
+    hz = top_z + 2.94
+    skin_hex, blush_hex, lip_hex, hair_hex, _ = _chubby_skin_palette(spec.get("id", ""))
+    mat_skin = make_material("PlayerSkin", spec.get("skin_hex", skin_hex), roughness=0.46, metallic=0.0, subsurface=0.22)
+    mat_blush = make_material("PlayerBlush", blush_hex, roughness=0.58, metallic=0.0, subsurface=0.18)
+    mat_lip = make_material("PlayerLip", lip_hex, roughness=0.42, metallic=0.0)
+    mat_hair = make_material("PlayerHair", "#1E1613", roughness=0.52, metallic=0.04)
     skin_parts = []
     detail_parts = []
     _add_sculpted_human_anatomy(
@@ -1156,14 +1221,17 @@ def build_cricket_player(spec):
         mat_eye=mat_eye,
         mat_iris=mat_iris,
         mat_gold=None,
-        beard=True,
+        beard=False,
         tilak=False,
         earrings=False,
         athletic_build=1.0,
         arm_pose="heroic",
         include_torso=False,
+        mat_blush=mat_blush,
+        mat_lip=mat_lip,
+        chubby_kid=True,
     )
-    parts.append(_voxel_sculpt_fuse(skin_parts, "CricketPlayerHeadSculpt", mat_skin, voxel_size=0.014, smooth_iters=3))
+    parts.append(_voxel_sculpt_fuse(skin_parts, "CricketPlayerNeckSculpt", mat_skin, voxel_size=0.020, smooth_iters=2))
     parts.extend(detail_parts)
 
     # Legs with ribbed batting pads, knee rolls & spiked cricket boots
@@ -1213,27 +1281,25 @@ def build_cricket_player(spec):
     parts.append(add_cube("BatBlade", (0.46, -0.46, top_z + 0.64), (0.34, 0.14, 1.16), mat_bat, 0.04, 3, rotation=(0, math.radians(-10), 0)))
     parts.append(add_cube("BatSpine", (0.46, -0.37, top_z + 0.64), (0.14, 0.09, 1.04), mat_bat, 0.025, 3, rotation=(0, math.radians(-10), 0)))
 
-    # High-sitting open-face cricket helmet + peak + connected curved titanium grill anchored into BOTH ear guards
-    parts.append(add_sphere("HelmetShell", (0, 0.10, hz + 0.32), 0.54, mat_jersey, 32, 20, scale=(0.98, 1.02, 0.78)))
-    parts.append(add_cube("HelmetPeak", (0, -0.42, hz + 0.30), (0.76, 0.34, 0.075), mat_accent, 0.025, 2, rotation=(math.radians(8), 0, 0)))
+    # High-sitting open-face cricket helmet + wider curved grill anchored into BOTH ear guards (frames chubby kid face cleanly!)
+    parts.append(add_sphere("HelmetShell", (0, 0.12, hz + 0.44), 0.72, mat_jersey, 36, 24, scale=(1.05, 1.04, 0.72)))
+    parts.append(add_cube("HelmetPeak", (0, -0.58, hz + 0.42), (0.94, 0.36, 0.075), mat_accent, 0.025, 2, rotation=(math.radians(6), 0, 0)))
     for side in (-1, 1):
-        parts.append(add_cube(f"HelmetGuard_{side}", (side * 0.47, -0.06, hz - 0.12), (0.11, 0.38, 0.48), mat_jersey, 0.025, 2))
-    # Continuous curved grill bars anchoring smoothly from left ear guard around face to right ear guard
-    for gz in (-0.08, -0.22):
+        parts.append(add_cube(f"HelmetGuard_{side}", (side * 0.68, -0.06, hz - 0.12), (0.11, 0.42, 0.56), mat_jersey, 0.025, 2))
+    for gz in (-0.22, -0.37):
         arc_pts = [
-            (-0.47, -0.14, hz + gz),
-            (-0.42, -0.42, hz + gz),
-            (-0.20, -0.56, hz + gz),
-            (0.0, -0.59, hz + gz),
-            (0.20, -0.56, hz + gz),
-            (0.42, -0.42, hz + gz),
-            (0.47, -0.14, hz + gz),
+            (-0.68, -0.14, hz + gz),
+            (-0.60, -0.48, hz + gz),
+            (-0.30, -0.71, hz + gz),
+            (0.0, -0.76, hz + gz),
+            (0.30, -0.71, hz + gz),
+            (0.60, -0.48, hz + gz),
+            (0.68, -0.14, hz + gz),
         ]
-        parts.append(_add_swept_tube(f"GrillBar_{gz:.2f}", arc_pts, [0.019] * len(arc_pts), mat_pad, segments=10))
-    # Vertical center & side grill struts locking upper bar to lower bar and peak
-    for vx, vy in [(0.0, -0.59), (-0.28, -0.52), (0.28, -0.52)]:
-        top_z_g = hz + 0.28 if vx == 0.0 else hz - 0.05
-        parts.append(_add_limb_segment(f"GrillV_{vx:.2f}", (vx, vy, hz - 0.24), (vx, vy + (0.12 if vx == 0 else 0), top_z_g), 0.016, 0.016, mat_pad, segments=8))
+        parts.append(_add_swept_tube(f"GrillBar_{gz:.2f}", arc_pts, [0.018] * len(arc_pts), mat_pad, segments=10))
+    for vx, vy in [(0.0, -0.76), (-0.38, -0.66), (0.38, -0.66)]:
+        top_z_g = hz + 0.40 if vx == 0.0 else hz - 0.18
+        parts.append(_add_limb_segment(f"GrillV_{vx:.2f}", (vx, vy, hz - 0.38), (vx, vy + (0.16 if vx == 0 else 0), top_z_g), 0.015, 0.015, mat_pad, segments=8))
     return parts
 
 
@@ -1497,9 +1563,14 @@ def _add_lotus_plinth(parts, mat_base, mat_gold):
 
 
 def build_epic_archer(spec):
-    """Museum-grade Chola Bronze / Temple Stone Ramayana & Mahabharata Archer statue with Prabhavali arch, conical Mukuta, Vanamala garland, 5-finger hands & Kodanda bow."""
+    """Adorable Bal-Roop (Chubby-Kid Face) Ramayana & Mahabharata Archer statue with golden Prabhavali arch, conical Mukuta, Vanamala garland & swept Kodanda bow."""
+    skin_hex, blush_hex, lip_hex, hair_hex, is_elder = _chubby_skin_palette(spec.get("id", ""))
+    mat_skin = make_material("ArcherSkin", skin_hex, roughness=0.46, metallic=0.0, subsurface=0.22)
+    mat_blush = make_material("ArcherBlush", blush_hex, roughness=0.58, metallic=0.0, subsurface=0.18)
+    mat_lip = make_material("ArcherLip", lip_hex, roughness=0.42, metallic=0.0)
+    mat_hair = make_material("ArcherHair", hair_hex, roughness=0.50, metallic=0.04)
     mat_bronze = make_temple_material("CholaBronze", "#C99658", "#2B1B0E", roughness=0.32, metallic=0.68)
-    mat_robe = make_temple_material("TempleRobe", spec.get("primary_hex", "#B45309"), "#1E120A", roughness=0.40, metallic=0.38)
+    mat_robe = make_temple_material("TempleRobe", spec.get("primary_hex", "#B45309"), "#1E120A", roughness=0.40, metallic=0.32)
     mat_gold = make_temple_material("TempleGold", spec.get("accent_hex", "#EAB308"), "#3B2408", roughness=0.22, metallic=0.84)
     mat_dark = make_temple_material("TemplePlinth", spec.get("dark_hex", "#2A1F18"), "#0D0906", roughness=0.48, metallic=0.28)
 
@@ -1507,19 +1578,18 @@ def build_epic_archer(spec):
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
     _build_flared_sculpted_dhoti(parts, tz, height=1.14, mat_robe=mat_robe, mat_gold=mat_gold)
 
-    hz = tz + 2.88
+    hz = tz + 2.84
     skin_parts = []
     detail_parts = []
-    slug_low = spec.get("id", "").lower()
-    has_beard = any(k in slug_low for k in ("drona", "bhishma", "ravana", "parashu", "valmiki", "vyasa", "dasharatha"))
     _add_sculpted_human_anatomy(
         skin_parts, detail_parts, tz, hz, head_r=0.52,
-        mat_skin=mat_bronze, mat_hair=mat_bronze, mat_eye=mat_bronze, mat_iris=mat_bronze,
-        mat_gold=mat_gold, beard=has_beard, tilak=True, earrings=True,
-        athletic_build=1.02, arm_pose="archer", temple_sculpt=True,
+        mat_skin=mat_skin, mat_hair=mat_hair, mat_eye=mat_skin, mat_iris=mat_hair,
+        mat_gold=mat_gold, beard=is_elder, tilak=True, earrings=True,
+        athletic_build=1.02, arm_pose="archer", temple_sculpt=False,
+        mat_blush=mat_blush, mat_lip=mat_lip, chubby_kid=True,
     )
-    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_bronze, mat_gold, foot_y=-0.68, mat_nail=mat_gold)
-    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicArcherTempleSculpt", mat_bronze, voxel_size=0.014, smooth_iters=2))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold, foot_y=-0.68, mat_nail=mat_skin)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicArcherBodySculpt", mat_skin, voxel_size=0.015, smooth_iters=2))
     parts.extend(detail_parts)
 
     # Sacred Vanamala garland + Yajnopavita thread + Kaustubha jewel + Keyura armlets
@@ -1560,15 +1630,20 @@ def build_epic_archer(spec):
     parts.append(add_sphere("BowTipBot", bow_pts[-1], 0.062, mat_gold, 12, 10))
     parts.append(_add_limb_segment("BowString", bow_pts[0], bow_pts[-1], 0.018, 0.018, mat_gold, segments=8))
 
-    _build_conical_kirita_mukuta(parts, hz, 0.52, mat_gold)
-    _build_temple_prabhavali_arch(parts, tz, hz + 1.2, mat_bronze, mat_gold)
+    _build_conical_kirita_mukuta(parts, hz + 0.14, 0.56, mat_gold)
+    _build_temple_prabhavali_arch(parts, tz, hz + 1.35, mat_bronze, mat_gold)
     return parts
 
 
 def build_epic_mace(spec):
-    """Museum-grade Chola Bronze Gada Warrior statue (Hanuman / Bhima / Balarama) with Prabhavali arch, conical Mukuta, Vanamala & fluted Gada mace."""
+    """Adorable Bal-Roop (Chubby-Kid Face) Gada Warrior statue (Bal Hanuman / Bhima / Balarama) with golden Prabhavali arch, conical Mukuta & fluted Gada mace."""
+    skin_hex, blush_hex, lip_hex, hair_hex, is_elder = _chubby_skin_palette(spec.get("id", ""))
+    mat_skin = make_material("MaceSkin", skin_hex, roughness=0.46, metallic=0.0, subsurface=0.22)
+    mat_blush = make_material("MaceBlush", blush_hex, roughness=0.58, metallic=0.0, subsurface=0.18)
+    mat_lip = make_material("MaceLip", lip_hex, roughness=0.42, metallic=0.0)
+    mat_hair = make_material("MaceHair", hair_hex, roughness=0.50, metallic=0.04)
     mat_bronze = make_temple_material("MaceBronze", "#D29356", "#2B180B", roughness=0.32, metallic=0.68)
-    mat_robe = make_temple_material("MaceRobe", spec.get("primary_hex", "#C2410C"), "#1E1008", roughness=0.40, metallic=0.36)
+    mat_robe = make_temple_material("MaceRobe", spec.get("primary_hex", "#C2410C"), "#1E1008", roughness=0.40, metallic=0.32)
     mat_gold = make_temple_material("MaceGold", spec.get("accent_hex", "#F59E0B"), "#3B2206", roughness=0.22, metallic=0.84)
     mat_dark = make_temple_material("MaceBase", spec.get("dark_hex", "#291810"), "#0D0805", roughness=0.48, metallic=0.28)
 
@@ -1576,19 +1651,18 @@ def build_epic_mace(spec):
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
     _build_flared_sculpted_dhoti(parts, tz, height=1.14, mat_robe=mat_robe, mat_gold=mat_gold)
 
-    hz = tz + 2.90
+    hz = tz + 2.86
     skin_parts = []
     detail_parts = []
-    slug_low = spec.get("id", "").lower()
-    has_beard = any(k in slug_low for k in ("bhima", "duryodhana", "kumbhakarna", "shiva", "balarama", "sugriva", "vali", "jambavan"))
     _add_sculpted_human_anatomy(
         skin_parts, detail_parts, tz, hz, head_r=0.54,
-        mat_skin=mat_bronze, mat_hair=mat_bronze, mat_eye=mat_bronze, mat_iris=mat_bronze,
-        mat_gold=mat_gold, beard=has_beard, tilak=True, earrings=True,
-        athletic_build=1.12, arm_pose="heroic", temple_sculpt=True,
+        mat_skin=mat_skin, mat_hair=mat_hair, mat_eye=mat_skin, mat_iris=mat_hair,
+        mat_gold=mat_gold, beard=is_elder, tilak=True, earrings=True,
+        athletic_build=1.12, arm_pose="heroic", temple_sculpt=False,
+        mat_blush=mat_blush, mat_lip=mat_lip, chubby_kid=True,
     )
-    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_bronze, mat_gold, foot_y=-0.68, mat_nail=mat_gold)
-    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicMaceTempleSculpt", mat_bronze, voxel_size=0.014, smooth_iters=2))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold, foot_y=-0.68, mat_nail=mat_skin)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicMaceBodySculpt", mat_skin, voxel_size=0.015, smooth_iters=2))
     parts.extend(detail_parts)
 
     _add_vanamala_garland(parts, tz, mat_gold)
@@ -1609,15 +1683,20 @@ def build_epic_mace(spec):
     parts.append(add_cylinder("GadaCollar", (gx, gy, tz + 0.86), 0.20, 0.14, 20, mat_robe, bevel_width=0.02))
     parts.append(_add_lathe_profile("GadaPommel", [(0.11, 0.0), (0.14, 0.08), (0.08, 0.18), (0.0, 0.26)], mat_gold, segments=18, location=(gx, gy, tz + 2.00)))
 
-    _build_conical_kirita_mukuta(parts, hz, 0.54, mat_gold)
-    _build_temple_prabhavali_arch(parts, tz, hz + 1.2, mat_bronze, mat_gold)
+    _build_conical_kirita_mukuta(parts, hz + 0.14, 0.58, mat_gold)
+    _build_temple_prabhavali_arch(parts, tz, hz + 1.35, mat_bronze, mat_gold)
     return parts
 
 
 def build_epic_divine(spec):
-    """Museum-grade Chola Bronze / Sandstone ceremonial deity statue (Krishna / Sita / Draupadi / Bhishma / Sages) with Prabhavali arch, Abhaya Mudra & Vanamala."""
+    """Adorable Bal-Roop (Chubby-Kid Face) divine statue (Bal Krishna / Sita / Radha / Draupadi / Sages) with Prabhavali arch, Abhaya Mudra & Vanamala."""
+    skin_hex, blush_hex, lip_hex, hair_hex, is_elder = _chubby_skin_palette(spec.get("id", ""))
+    mat_skin = make_material("DivSkin", skin_hex, roughness=0.46, metallic=0.0, subsurface=0.22)
+    mat_blush = make_material("DivBlush", blush_hex, roughness=0.58, metallic=0.0, subsurface=0.18)
+    mat_lip = make_material("DivLip", lip_hex, roughness=0.42, metallic=0.0)
+    mat_hair = make_material("DivHair", hair_hex, roughness=0.50, metallic=0.04)
     mat_bronze = make_temple_material("DivBronze", "#CFA066", "#2A1C10", roughness=0.30, metallic=0.66)
-    mat_robe = make_temple_material("DivRobe", spec.get("primary_hex", "#1D4ED8"), "#0F172A", roughness=0.38, metallic=0.40)
+    mat_robe = make_temple_material("DivRobe", spec.get("primary_hex", "#1D4ED8"), "#0F172A", roughness=0.38, metallic=0.32)
     mat_gold = make_temple_material("DivGold", spec.get("accent_hex", "#FACC15"), "#3B2408", roughness=0.22, metallic=0.84)
     mat_dark = make_temple_material("DivBase", spec.get("dark_hex", "#1E293B"), "#0A0E14", roughness=0.48, metallic=0.28)
 
@@ -1625,19 +1704,18 @@ def build_epic_divine(spec):
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
     _build_flared_sculpted_dhoti(parts, tz, height=1.20, mat_robe=mat_robe, mat_gold=mat_gold)
 
-    hz = tz + 2.88
+    hz = tz + 2.84
     skin_parts = []
     detail_parts = []
-    slug_low = spec.get("id", "").lower()
-    has_beard = any(k in slug_low for k in ("bhishma", "vyasa", "valmiki", "vishwamitra", "vasishtha", "narada", "drona", "shiva"))
     _add_sculpted_human_anatomy(
         skin_parts, detail_parts, tz, hz, head_r=0.52,
-        mat_skin=mat_bronze, mat_hair=mat_bronze, mat_eye=mat_bronze, mat_iris=mat_bronze,
-        mat_gold=mat_gold, beard=has_beard, tilak=True, earrings=True,
-        athletic_build=0.96, arm_pose="divine", temple_sculpt=True,
+        mat_skin=mat_skin, mat_hair=mat_hair, mat_eye=mat_skin, mat_iris=mat_hair,
+        mat_gold=mat_gold, beard=is_elder, tilak=True, earrings=True,
+        athletic_build=0.96, arm_pose="divine", temple_sculpt=False,
+        mat_blush=mat_blush, mat_lip=mat_lip, chubby_kid=True,
     )
-    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_bronze, mat_gold, foot_y=-0.68, mat_nail=mat_gold)
-    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicDivineTempleSculpt", mat_bronze, voxel_size=0.014, smooth_iters=2))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold, foot_y=-0.68, mat_nail=mat_skin)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "EpicDivineBodySculpt", mat_skin, voxel_size=0.015, smooth_iters=2))
     parts.extend(detail_parts)
 
     _add_vanamala_garland(parts, tz, mat_gold)
@@ -1647,8 +1725,8 @@ def build_epic_divine(spec):
         parts.append(add_cylinder(f"Bangle_{side}", (side * 0.58, -0.36, tz + 1.46), 0.14, 0.09, 18, mat_gold, bevel_width=0.015))
     parts.append(add_cylinder("CeremonialFlute", (0.10, -0.46, tz + 1.48), 0.050, 1.56, 18, mat_gold, rotation=(0, math.radians(78), math.radians(-8)), bevel_width=0.015))
 
-    _build_conical_kirita_mukuta(parts, hz, 0.52, mat_gold, crest_mat=mat_robe)
-    _build_temple_prabhavali_arch(parts, tz, hz + 1.2, mat_bronze, mat_gold)
+    _build_conical_kirita_mukuta(parts, hz + 0.14, 0.56, mat_gold, crest_mat=mat_robe)
+    _build_temple_prabhavali_arch(parts, tz, hz + 1.35, mat_bronze, mat_gold)
     return parts
 
 
@@ -1672,12 +1750,19 @@ def build_epic_artifact(spec):
 
 
 def build_fullbody_mythic(spec):
-    """Museum-grade Chola Bronze / Temple Stone 4-arm & 2-arm Hindu deity statue with Prabhavali arch, conical Mukuta, Vanamala, 5-finger hands + fingernails & bare feet + toenails."""
+    """Adorable Bal-Roop (Chubby-Kid Face) 4-arm & 2-arm Hindu deity statue with golden Prabhavali arch, conical Mukuta, Vanamala, silky-smooth sparkling eyes & Modak/Trishul."""
+    skin_hex, blush_hex, lip_hex, hair_hex, is_elder = _chubby_skin_palette(spec.get("id", ""))
+    mat_skin = make_material("MythSkin", skin_hex, roughness=0.46, metallic=0.0, subsurface=0.22)
+    mat_blush = make_material("MythBlush", blush_hex, roughness=0.58, metallic=0.0, subsurface=0.18)
+    mat_lip = make_material("MythLip", lip_hex, roughness=0.42, metallic=0.0)
+    mat_hair = make_material("MythHair", hair_hex, roughness=0.50, metallic=0.04)
     mat_bronze = make_temple_material("MythBronze", "#CC985A", "#2A1B0E", roughness=0.31, metallic=0.68)
-    mat_robe = make_temple_material("MythRobe", spec.get("primary_hex", "#B45309"), "#1D1109", roughness=0.38, metallic=0.40)
+    mat_robe = make_temple_material("MythRobe", spec.get("primary_hex", "#B45309"), "#1D1109", roughness=0.38, metallic=0.32)
     mat_gold = make_temple_material("MythGold", spec.get("accent_hex", "#F59E0B"), "#3B2408", roughness=0.22, metallic=0.84)
     mat_dark = make_temple_material("MythBase", spec.get("dark_hex", "#1E1815"), "#0B0806", roughness=0.48, metallic=0.28)
-    mat_ivory = make_temple_material("MythIvory", "#EADBC8", "#5E4B38", roughness=0.28, metallic=0.12)
+    mat_ivory = make_temple_material("MythIvory", "#F4ECE0", "#8A7660", roughness=0.26, metallic=0.04)
+    gloss_eye = make_material("GanGlossIris", "#161110", roughness=0.05, metallic=0.04)
+    sparkle_w = make_material("GanSparkle", "#FFFFFF", roughness=0.04, metallic=0.0)
 
     parts = []
     tz = _add_lotus_plinth(parts, mat_dark, mat_gold)
@@ -1687,74 +1772,77 @@ def build_fullbody_mythic(spec):
     is_four_arm = is_ganesha or is_shiva or any(k in slug for k in ("durga", "lakshmi", "saraswati", "vishnu", "narayana", "kali", "brahma"))
 
     _build_flared_sculpted_dhoti(parts, tz, height=1.22, mat_robe=mat_robe, mat_gold=mat_gold)
-    hz = tz + 2.94
+    hz = tz + 2.88
     skin_parts = []
     detail_parts = []
 
     if is_ganesha:
-        skin_parts.append(add_sphere("GaneshaHead", (0, 0.0, hz), 0.54, mat_bronze, 32, 20, scale=(0.96, 1.0, 1.02)))
+        # Adorable silky-smooth Bal-Ganesha head with plump rosy cheeks & sparkling glossy eyes!
+        detail_parts.append(add_sphere("GaneshaHead", (0, 0.0, hz), 0.62, mat_skin, 56, 40, scale=(1.08, 1.0, 0.98)))
         for s in (-1, 1):
-            # Sculpted ears rooted cleanly into sides of cranium
-            skin_parts.append(add_sphere(f"GaneshaEar_{s}", (s * 0.62, 0.06, hz - 0.02), 0.36, mat_bronze, 24, 16, scale=(0.24, 0.72, 1.15), rotation=(0, s * math.radians(-16), s * math.radians(14))))
-            detail_parts.append(add_sphere(f"GaneshaEye_{s}", (s * 0.22, -0.47, hz + 0.08), 0.055, mat_bronze, 14, 10, scale=(1.25, 0.45, 0.55)))
-            detail_parts.append(_add_limb_segment(f"Tusk_{s}", (s * 0.16, -0.42, hz - 0.16), (s * 0.20, -0.62, hz - (0.34 if s == -1 else 0.24)), 0.048, 0.016, mat_ivory, segments=12))
-        # Continuous smooth S-curved tapering Ganesha trunk (ZERO stacked floating spheres!)
+            detail_parts.append(add_sphere(f"GaneshaCheek_{s}", (s * 0.38, -0.34, hz - 0.15), 0.23, mat_skin, 28, 20, scale=(1.04, 0.80, 0.86)))
+            detail_parts.append(add_sphere(f"GaneshaBlush_{s}", (s * 0.44, -0.52, hz - 0.15), 0.105, mat_blush, 20, 14, scale=(1.18, 0.12, 0.72), rotation=(0, s * math.radians(-10), s * math.radians(24))))
+            detail_parts.append(add_sphere(f"GaneshaEar_{s}", (s * 0.70, 0.06, hz - 0.02), 0.42, mat_skin, 28, 20, scale=(0.24, 0.74, 1.15), rotation=(0, s * math.radians(-16), s * math.radians(14))))
+            detail_parts.append(add_sphere(f"GaneshaEarIn_{s}", (s * 0.71, -0.02, hz - 0.02), 0.28, mat_blush, 22, 16, scale=(0.20, 0.62, 0.95), rotation=(0, s * math.radians(-16), s * math.radians(14))))
+            # Big sparkling glossy Bal-Ganesha eyes!
+            detail_parts.append(add_sphere(f"GaneshaEyeW_{s}", (s * 0.26, -0.52, hz + 0.10), 0.125, mat_ivory, 24, 18, scale=(1.05, 0.42, 1.08)))
+            detail_parts.append(add_sphere(f"GaneshaIris_{s}", (s * 0.25, -0.56, hz + 0.10), 0.098, gloss_eye, 24, 18, scale=(0.98, 0.36, 1.05)))
+            detail_parts.append(add_sphere(f"GaneshaSparkle_{s}", (s * 0.22 - 0.025, -0.60, hz + 0.145), 0.032, sparkle_w, 12, 8))
+            detail_parts.append(_add_limb_segment(f"Tusk_{s}", (s * 0.19, -0.46, hz - 0.18), (s * 0.24, -0.68, hz - (0.36 if s == -1 else 0.25)), 0.052, 0.018, mat_ivory, segments=12))
+        detail_parts.append(add_cube("GaneshaTilak", (0, -0.60, hz + 0.28), (0.048, 0.032, 0.16), mat_gold, 0.01, 2))
+        # Continuous smooth S-curved tapering Bal-Ganesha trunk holding golden Modak!
         trunk_pts = [
-            (0.0, -0.34, hz - 0.06),
-            (0.0, -0.52, hz - 0.16),
-            (0.0, -0.62, hz - 0.32),
-            (-0.02, -0.65, hz - 0.50),
-            (-0.08, -0.62, hz - 0.64),
-            (-0.18, -0.55, hz - 0.68),
-            (-0.24, -0.46, hz - 0.60),
+            (0.0, -0.36, hz - 0.04),
+            (0.0, -0.56, hz - 0.16),
+            (0.0, -0.68, hz - 0.32),
+            (-0.02, -0.71, hz - 0.50),
+            (-0.09, -0.68, hz - 0.64),
+            (-0.19, -0.60, hz - 0.68),
+            (-0.26, -0.50, hz - 0.59),
         ]
-        trunk_rads = [0.185, 0.155, 0.132, 0.112, 0.092, 0.076, 0.058]
-        skin_parts.append(_add_swept_tube("GaneshaTrunk", trunk_pts, trunk_rads, mat_bronze, segments=18))
-        # Modak sweet nestled right inside the curled trunk tip!
-        detail_parts.append(add_sphere("GaneshaModak", (-0.22, -0.48, hz - 0.53), 0.082, mat_gold, 16, 12, scale=(1.0, 1.0, 1.25)))
-        skin_parts.append(add_sphere("GaneshaBelly", (0, -0.10, tz + 1.54), 0.58, mat_bronze, 28, 18, scale=(1.06, 0.84, 0.96)))
-        skin_parts.append(add_sphere("GaneshaChest", (0, 0.0, tz + 2.02), 0.50, mat_bronze, 24, 16, scale=(1.08, 0.72, 0.88)))
+        trunk_rads = [0.20, 0.165, 0.14, 0.118, 0.098, 0.080, 0.062]
+        detail_parts.append(_add_swept_tube("GaneshaTrunk", trunk_pts, trunk_rads, mat_skin, segments=22))
+        detail_parts.append(add_sphere("GaneshaModak", (-0.24, -0.52, hz - 0.52), 0.092, mat_gold, 18, 14, scale=(1.0, 1.0, 1.25)))
+        skin_parts.append(add_sphere("GaneshaBelly", (0, -0.10, tz + 1.54), 0.60, mat_skin, 28, 18, scale=(1.08, 0.86, 0.96)))
+        skin_parts.append(add_sphere("GaneshaChest", (0, 0.0, tz + 2.02), 0.50, mat_skin, 24, 16, scale=(1.08, 0.72, 0.88)))
         for s in (-1, 1):
-            # Fully connected shoulder -> elbow -> forearm -> hand (ZERO floating cylinders!)
             sh_pt = (s * 0.52, -0.02, tz + 2.04)
             el_pt = (s * 0.74, -0.10, tz + 1.62)
             wr_pt = (s * 0.64, -0.34, tz + 1.82) if s == 1 else (s * 0.58, -0.38, tz + 1.48)
-            skin_parts.append(add_sphere(f"GaneshaDeltoid_{s}", sh_pt, 0.20, mat_bronze, 18, 12))
-            skin_parts.append(_add_limb_segment(f"ArmUpperF_{s}", sh_pt, el_pt, 0.145, 0.125, mat_bronze))
-            skin_parts.append(add_sphere(f"ArmElbowF_{s}", el_pt, 0.125, mat_bronze, 14, 10))
-            skin_parts.append(_add_limb_segment(f"ArmForeF_{s}", el_pt, wr_pt, 0.120, 0.095, mat_bronze))
-            _add_sculpted_hand(skin_parts, f"HandF_{s}", wr_pt, s, mat_bronze, scale=1.0, pose="blessing" if s == 1 else "grip", detail_parts=detail_parts, mat_nail=mat_gold)
+            skin_parts.append(add_sphere(f"GaneshaDeltoid_{s}", sh_pt, 0.20, mat_skin, 18, 12))
+            skin_parts.append(_add_limb_segment(f"ArmUpperF_{s}", sh_pt, el_pt, 0.145, 0.125, mat_skin))
+            skin_parts.append(add_sphere(f"ArmElbowF_{s}", el_pt, 0.125, mat_skin, 14, 10))
+            skin_parts.append(_add_limb_segment(f"ArmForeF_{s}", el_pt, wr_pt, 0.120, 0.095, mat_skin))
+            _add_sculpted_hand(skin_parts, f"HandF_{s}", wr_pt, s, mat_skin, scale=1.0, pose="blessing" if s == 1 else "grip", detail_parts=detail_parts, mat_nail=mat_skin)
             detail_parts.append(add_cylinder(f"BangleF_{s}", wr_pt, 0.128, 0.075, 16, mat_gold))
     else:
-        has_beard = any(k in slug for k in ("shiva", "brahma", "parashu", "agastya", "dattatreya", "narada"))
         _add_sculpted_human_anatomy(
             skin_parts, detail_parts, tz, hz, head_r=0.52,
-            mat_skin=mat_bronze, mat_hair=mat_bronze, mat_eye=mat_bronze, mat_iris=mat_bronze,
-            mat_gold=mat_gold, beard=has_beard, tilak=True, earrings=True,
-            athletic_build=1.02, arm_pose="divine", temple_sculpt=True,
+            mat_skin=mat_skin, mat_hair=mat_hair, mat_eye=mat_skin, mat_iris=mat_hair,
+            mat_gold=mat_gold, beard=is_elder, tilak=True, earrings=True,
+            athletic_build=1.02, arm_pose="divine", temple_sculpt=False,
+            mat_blush=mat_blush, mat_lip=mat_lip, chubby_kid=True,
         )
 
     if is_four_arm:
         for s in (-1, 1):
-            # Rear divine arms rooted firmly INSIDE the torso scapula & shoulder!
             sh_r = (s * 0.44, 0.12, tz + 2.08)
             el_r = (s * 0.88, 0.10, tz + 2.24)
             wr_r = (s * 0.96, -0.02, tz + 2.66)
-            skin_parts.append(add_sphere(f"RearShoulder_{s}", sh_r, 0.16, mat_bronze, 14, 10))
-            skin_parts.append(_add_limb_segment(f"UpperDivArm_{s}", sh_r, el_r, 0.125, 0.108, mat_bronze))
-            skin_parts.append(add_sphere(f"UpperDivElbow_{s}", el_r, 0.112, mat_bronze, 14, 10))
-            skin_parts.append(_add_limb_segment(f"UpperDivFore_{s}", el_r, wr_r, 0.105, 0.088, mat_bronze))
-            _add_sculpted_hand(skin_parts, f"UpperHand_{s}", wr_r, s, mat_bronze, scale=0.92, pose="blessing", detail_parts=detail_parts, mat_nail=mat_gold)
+            skin_parts.append(add_sphere(f"RearShoulder_{s}", sh_r, 0.16, mat_skin, 14, 10))
+            skin_parts.append(_add_limb_segment(f"UpperDivArm_{s}", sh_r, el_r, 0.125, 0.108, mat_skin))
+            skin_parts.append(add_sphere(f"UpperDivElbow_{s}", el_r, 0.112, mat_skin, 14, 10))
+            skin_parts.append(_add_limb_segment(f"UpperDivFore_{s}", el_r, wr_r, 0.105, 0.088, mat_skin))
+            _add_sculpted_hand(skin_parts, f"UpperHand_{s}", wr_r, s, mat_skin, scale=0.92, pose="blessing", detail_parts=detail_parts, mat_nail=mat_skin)
             detail_parts.append(add_cylinder(f"UpperBangle_{s}", wr_r, 0.118, 0.075, 16, mat_gold))
-            # Sacred attributes resting in upper palms (Lotus / Pasha / Ankusha style medallion)
             if is_ganesha:
                 if s == 1:
                     detail_parts.append(_add_lathe_profile("SacredLotusBud", [(0.04, 0.0), (0.14, 0.10), (0.11, 0.22), (0.0, 0.30)], mat_gold, segments=12, location=(s * 0.96, -0.04, tz + 2.84)))
                 else:
                     detail_parts.append(add_cylinder("SacredChakra", (s * 0.96, -0.04, tz + 2.94), 0.16, 0.055, 16, mat_gold, rotation=(math.pi / 2, 0, 0), bevel_width=0.015))
 
-    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_bronze, mat_gold, foot_y=-0.68, mat_nail=mat_gold)
-    parts.append(_voxel_sculpt_fuse(skin_parts, "FullBodyMythicTempleSculpt", mat_bronze, voxel_size=0.014, smooth_iters=2))
+    _add_sculpted_feet_and_anklets(skin_parts, detail_parts, tz, mat_skin, mat_gold, foot_y=-0.68, mat_nail=mat_skin)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "FullBodyMythicBodySculpt", mat_skin, voxel_size=0.015, smooth_iters=2))
     parts.extend(detail_parts)
 
     _add_vanamala_garland(parts, tz, mat_gold)
@@ -1767,8 +1855,8 @@ def build_fullbody_mythic(spec):
         for sp in (-1, 1):
             parts.append(add_cylinder(f"TrishulProng_{sp}", (-0.98 + sp * 0.22, -0.18, tz + 3.22), 0.040, 0.38, 12, mat_gold, rotation=(0, sp * math.radians(18), 0)))
         parts.append(add_cube("TrishulCross", (-0.98, -0.18, tz + 3.04), (0.48, 0.08, 0.09), mat_gold, 0.02, 2))
-    _build_conical_kirita_mukuta(parts, hz, 0.52, mat_gold, crest_mat=mat_robe)
-    _build_temple_prabhavali_arch(parts, tz, hz + 1.2, mat_bronze, mat_gold)
+    _build_conical_kirita_mukuta(parts, hz + 0.14, 0.56, mat_gold, crest_mat=mat_robe)
+    _build_temple_prabhavali_arch(parts, tz, hz + 1.35, mat_bronze, mat_gold)
     return parts
 
 
@@ -1796,16 +1884,20 @@ def build_fullbody_warrior(spec):
         parts.append(add_cylinder(f"WarThigh_{s}", (lx * 0.96, 0.0, tz + 1.38), 0.23, 0.62, 20, mat_dark, bevel_width=0.03))
         parts.append(add_cube(f"WarTasset_{s}", (lx * 1.15, -0.18, tz + 1.42), (0.38, 0.12, 0.48), mat_armor, 0.03, 2, rotation=(math.radians(-12), 0, s * math.radians(10))))
 
-    hz = tz + 3.26
+    hz = tz + 3.16
+    skin_hex, blush_hex, lip_hex, hair_hex, _ = _chubby_skin_palette(spec.get("id", ""))
+    mat_skin = make_material("WarSkin", spec.get("skin_hex", skin_hex), roughness=0.46, metallic=0.0, subsurface=0.22)
+    mat_blush = make_material("WarBlush", blush_hex, roughness=0.58, metallic=0.0, subsurface=0.18)
+    mat_lip = make_material("WarLip", lip_hex, roughness=0.42, metallic=0.0)
+    mat_hair = make_material("WarHair", "#1E1613", roughness=0.50, metallic=0.04)
     skin_parts = []
     detail_parts = []
-    slug = spec.get("id", "").lower()
-    has_beard = any(k in slug for k in ("viking", "spartan", "knight", "paladin", "samurai", "alchemist"))
     _add_sculpted_human_anatomy(
         skin_parts, detail_parts, tz + 0.35, hz, head_r=0.48,
         mat_skin=mat_skin, mat_hair=mat_hair, mat_eye=mat_eye, mat_iris=mat_iris,
-        mat_gold=mat_gold, beard=has_beard, tilak=False, earrings=False,
-        athletic_build=1.0, arm_pose="heroic", include_torso=False
+        mat_gold=mat_gold, beard=False, tilak=False, earrings=False,
+        athletic_build=1.0, arm_pose="heroic", include_torso=False,
+        mat_blush=mat_blush, mat_lip=mat_lip, chubby_kid=True,
     )
     # Vector-connected warrior arms (shoulder -> elbow -> wrist -> hand) — ZERO floating elbows!
     for s in (-1, 1):
@@ -1813,8 +1905,8 @@ def build_fullbody_warrior(spec):
         el_w = (s * 0.76, -0.08, tz + 2.02)
         wr_w = (s * 0.74, -0.34, tz + 1.66) if s == 1 else (s * 0.68, -0.22, tz + 1.56)
         skin_parts.append(_add_limb_segment(f"WarForearm_{s}", el_w, wr_w, 0.125, 0.098, mat_skin))
-        _add_sculpted_hand(skin_parts, f"WarHand_{s}", wr_w, s, mat_skin, scale=1.0, pose="grip", detail_parts=detail_parts, mat_nail=mat_nail)
-    parts.append(_voxel_sculpt_fuse(skin_parts, "FullBodyWarriorAnatomy", mat_skin, voxel_size=0.0145, smooth_iters=2))
+        _add_sculpted_hand(skin_parts, f"WarHand_{s}", wr_w, s, mat_skin, scale=1.0, pose="grip", detail_parts=detail_parts, mat_nail=mat_skin)
+    parts.append(_voxel_sculpt_fuse(skin_parts, "FullBodyWarriorAnatomy", mat_skin, voxel_size=0.0155, smooth_iters=2))
     parts.extend(detail_parts)
 
     # Layered warrior cuirass, shoulder sode plates, armored tassets & belt studs
@@ -1871,21 +1963,21 @@ def build_fullbody_warrior(spec):
         blade_bm.faces.new((b_rings[-1][k], b_rings[-1][kn], c_end))
     parts.append(_finalize_bmesh_obj("WeaponBlade", blade_bm, mat_gold, smooth=False))
 
-    # Sculpted Samurai Kabuto / Warrior Helm (hugging head properly with curved neck guard & sweeping golden kuwagata horns!)
-    parts.append(add_sphere("HelmCrown", (0, 0.05, hz + 0.22), 0.49, mat_armor, 32, 20, scale=(0.98, 1.04, 0.72)))
+    # Sculpted Samurai Kabuto / Warrior Helm (sized cleanly for chubby kid head with curved neck guard & sweeping golden kuwagata horns!)
+    parts.append(add_sphere("HelmCrown", (0, 0.09, hz + 0.28), 0.64, mat_armor, 36, 24, scale=(1.03, 1.04, 0.72)))
     # Curved shikoro neck guard skirting back & sides
     for s in (-1, 1):
-        parts.append(add_cube(f"HelmFlap_{s}", (s * 0.46, 0.14, hz - 0.08), (0.12, 0.56, 0.44), mat_armor, 0.025, 2, rotation=(math.radians(-14), s * math.radians(-16), 0)))
+        parts.append(add_cube(f"HelmFlap_{s}", (s * 0.56, 0.16, hz - 0.06), (0.12, 0.62, 0.48), mat_armor, 0.025, 2, rotation=(math.radians(-14), s * math.radians(-18), 0)))
         # Sweeping golden kuwagata crescent horns
         horn_pts = [
-            (s * 0.08, -0.44, hz + 0.34),
-            (s * 0.28, -0.48, hz + 0.54),
-            (s * 0.44, -0.44, hz + 0.78),
-            (s * 0.50, -0.36, hz + 0.96),
+            (s * 0.09, -0.56, hz + 0.38),
+            (s * 0.32, -0.58, hz + 0.60),
+            (s * 0.50, -0.52, hz + 0.86),
+            (s * 0.56, -0.44, hz + 1.05),
         ]
-        parts.append(_add_swept_tube(f"HelmHorn_{s}", horn_pts, [0.065, 0.055, 0.036, 0.012], mat_gold, segments=10, smooth=False))
-    parts.append(add_cube("HelmVisor", (0, -0.46, hz + 0.24), (0.68, 0.24, 0.075), mat_gold, 0.02, 2, rotation=(math.radians(16), 0, 0)))
-    parts.append(add_sphere("HelmCrestGem", (0, -0.46, hz + 0.36), 0.11, mat_gold, 16, 12, scale=(1.0, 0.45, 1.0)))
+        parts.append(_add_swept_tube(f"HelmHorn_{s}", horn_pts, [0.068, 0.058, 0.038, 0.012], mat_gold, segments=10, smooth=False))
+    parts.append(add_cube("HelmVisor", (0, -0.56, hz + 0.28), (0.84, 0.26, 0.078), mat_gold, 0.02, 2, rotation=(math.radians(14), 0, 0)))
+    parts.append(add_sphere("HelmCrestGem", (0, -0.58, hz + 0.40), 0.12, mat_gold, 16, 12, scale=(1.0, 0.45, 1.0)))
     return parts
 
 

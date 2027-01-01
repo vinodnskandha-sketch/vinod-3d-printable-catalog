@@ -4089,25 +4089,104 @@
     ],
     "summary": "Striker-01 Original Cricket Batter Figurine \u2014 copyright-free watertight STL + BLEND pre-scaled to 100 mm with low-filament home print cost guide.",
     "status": "verified",
-    "built_at": "2027-01-01T12:17:39.270742+00:00",
+    "built_at": "2027-01-01T12:54:31.133339+00:00",
     "qa": {
       "target_height_mm": 100.0,
       "dimensions_mm": {
-        "x": 70.17,
-        "y": 70.17,
+        "x": 68.25,
+        "y": 68.25,
         "z": 100.0
       },
-      "vertices": 57028,
-      "triangles": 113824,
+      "vertices": 44494,
+      "triangles": 88704,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 78.1,
+      "estimated_volume_cm3": 96.99,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "cricket-batter-blue-01",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:55:54.692256+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "4331.3 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "88,704 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=100.0mm vs target=100.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "96.99 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (974.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (924.9 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (998.5 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$4.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1836 chars"
+        }
+      ]
     }
   },
   {
@@ -4138,25 +4217,104 @@
     ],
     "summary": "AllRounder-02 Original Cricket Champion \u2014 copyright-free watertight STL + BLEND pre-scaled to 102 mm with low-filament home print cost guide.",
     "status": "verified",
-    "built_at": "2026-12-30T07:01:38.142911+00:00",
+    "built_at": "2027-01-01T12:55:59.404478+00:00",
     "qa": {
       "target_height_mm": 102.0,
       "dimensions_mm": {
-        "x": 71.23,
-        "y": 71.23,
+        "x": 69.61,
+        "y": 69.61,
         "z": 102.0
       },
-      "vertices": 58014,
-      "triangles": 115828,
+      "vertices": 44494,
+      "triangles": 88704,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 81.93,
+      "estimated_volume_cm3": 102.93,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "cricket-batter-emerald-02",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:55:59.404266+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "4331.3 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "88,704 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=102.0mm vs target=102.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "102.93 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (965.0 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (915.1 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (990.3 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$4.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1834 chars"
+        }
+      ]
     }
   },
   {
@@ -6229,7 +6387,7 @@
     ],
     "summary": "Shri Ram \u2014 Kodanda Archer Mini Figurine \u2014 public-domain Indian heritage stylized 3D-printable miniature (95 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2027-01-01T12:18:23.014826+00:00",
+    "built_at": "2027-01-01T12:55:09.323292+00:00",
     "qa": {
       "target_height_mm": 95.0,
       "dimensions_mm": {
@@ -6237,17 +6395,96 @@
         "y": 56.38,
         "z": 95.0
       },
-      "vertices": 80744,
-      "triangles": 160468,
+      "vertices": 67414,
+      "triangles": 133736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 48.44,
+      "estimated_volume_cm3": 56.16,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-ram-kodanda-01",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:55:09.323159+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6530.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "133,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=95.0mm vs target=95.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "56.16 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1010.1 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (925.5 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1034.6 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1828 chars"
+        }
+      ]
     }
   },
   {
@@ -6283,21 +6520,100 @@
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 56.49,
-        "y": 57.31,
+        "x": 56.16,
+        "y": 56.97,
         "z": 96.0
       },
-      "vertices": 102312,
-      "triangles": 203428,
+      "vertices": 74598,
+      "triangles": 148076,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 57.69,
+      "estimated_volume_cm3": 62.51,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-hanuman-gada-02",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:56:19.865103+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7230.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "148,076 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=96.0mm vs target=96.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "62.51 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1002.5 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (921.4 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1031.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1834 chars"
+        }
+      ]
     }
   },
   {
@@ -6333,21 +6649,100 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 89322,
-      "triangles": 177516,
+      "vertices": 66086,
+      "triangles": 131120,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 45.83,
+      "estimated_volume_cm3": 50.36,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-sita-devi-03",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:56:20.173830+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6402.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "131,120 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "50.36 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1000.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (921.9 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1028.0 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1815 chars"
+        }
+      ]
     }
   },
   {
@@ -6383,21 +6778,100 @@
     "qa": {
       "target_height_mm": 94.0,
       "dimensions_mm": {
-        "x": 55.32,
-        "y": 56.12,
+        "x": 54.99,
+        "y": 55.79,
         "z": 94.0
       },
-      "vertices": 94048,
-      "triangles": 186924,
+      "vertices": 67414,
+      "triangles": 133736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 50.55,
+      "estimated_volume_cm3": 54.41,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-lakshmana-04",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:56:35.991106+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6530.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "133,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=94.0mm vs target=94.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "54.41 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1012.4 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (926.9 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1033.5 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1816 chars"
+        }
+      ]
     }
   },
   {
@@ -6429,25 +6903,104 @@
     ],
     "summary": "Bharata \u2014 Ayodhya Paduka Devotee Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:05:28.549699+00:00",
+    "built_at": "2027-01-01T12:56:40.110017+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 89322,
-      "triangles": 177516,
+      "vertices": 66086,
+      "triangles": 131120,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 45.83,
+      "estimated_volume_cm3": 50.36,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-bharata-05",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:56:40.105831+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6402.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "131,120 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "50.36 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (990.2 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (912.7 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1018.0 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1815 chars"
+        }
+      ]
     }
   },
   {
@@ -6483,21 +7036,100 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 94048,
-      "triangles": 186924,
+      "vertices": 67414,
+      "triangles": 133736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 47.4,
+      "estimated_volume_cm3": 51.01,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-shatrughna-06",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:57:08.873589+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6530.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "133,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "51.01 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1005.5 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (920.3 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1027.6 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1811 chars"
+        }
+      ]
     }
   },
   {
@@ -6533,21 +7165,100 @@
     "qa": {
       "target_height_mm": 100.0,
       "dimensions_mm": {
-        "x": 58.85,
-        "y": 59.7,
+        "x": 58.5,
+        "y": 59.35,
         "z": 100.0
       },
-      "vertices": 102312,
-      "triangles": 203428,
+      "vertices": 74598,
+      "triangles": 148076,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 65.21,
+      "estimated_volume_cm3": 70.65,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-hanuman-panchamukhi-07",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:57:09.883647+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7230.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "148,076 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=100.0mm vs target=100.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "70.65 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1006.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (924.7 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1033.3 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$4.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1842 chars"
+        }
+      ]
     }
   },
   {
@@ -6583,21 +7294,100 @@
     "qa": {
       "target_height_mm": 90.0,
       "dimensions_mm": {
-        "x": 52.96,
-        "y": 53.73,
+        "x": 52.65,
+        "y": 53.41,
         "z": 90.0
       },
-      "vertices": 102892,
-      "triangles": 204576,
+      "vertices": 74598,
+      "triangles": 148076,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 47.65,
+      "estimated_volume_cm3": 51.51,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-sugriva-08",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:57:29.762795+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7230.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "148,076 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=90.0mm vs target=90.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "51.51 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (998.4 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (917.6 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1025.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1826 chars"
+        }
+      ]
     }
   },
   {
@@ -6629,25 +7419,104 @@
     ],
     "summary": "Angada \u2014 Steadfast Messenger Warrior Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (90 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:05:46.473908+00:00",
+    "built_at": "2027-01-01T12:57:34.385142+00:00",
     "qa": {
       "target_height_mm": 90.0,
       "dimensions_mm": {
-        "x": 52.96,
-        "y": 53.73,
+        "x": 52.65,
+        "y": 53.41,
         "z": 90.0
       },
-      "vertices": 102312,
-      "triangles": 203428,
+      "vertices": 74598,
+      "triangles": 148076,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 47.53,
+      "estimated_volume_cm3": 51.51,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-angada-09",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:57:34.384766+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7230.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "148,076 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=90.0mm vs target=90.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "51.51 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (997.3 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (916.5 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1023.7 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1822 chars"
+        }
+      ]
     }
   },
   {
@@ -6683,21 +7552,100 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 102892,
-      "triangles": 204576,
+      "vertices": 74598,
+      "triangles": 148076,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 50.9,
+      "estimated_volume_cm3": 55.02,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-jambavan-10",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:58:05.418146+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7230.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "148,076 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "55.02 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (993.5 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (912.2 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1016.7 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1813 chars"
+        }
+      ]
     }
   },
   {
@@ -6733,21 +7681,100 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 89322,
-      "triangles": 177516,
+      "vertices": 66086,
+      "triangles": 131120,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 45.83,
+      "estimated_volume_cm3": 50.36,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-vibhishana-11",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:58:04.077465+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6402.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "131,120 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "50.36 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1000.2 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (921.5 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1027.3 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1815 chars"
+        }
+      ]
     }
   },
   {
@@ -6833,21 +7860,100 @@
     "qa": {
       "target_height_mm": 90.0,
       "dimensions_mm": {
-        "x": 52.96,
-        "y": 53.73,
+        "x": 52.65,
+        "y": 53.41,
         "z": 90.0
       },
-      "vertices": 89902,
-      "triangles": 178664,
+      "vertices": 66740,
+      "triangles": 132416,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 43.01,
+      "estimated_volume_cm3": 47.27,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-valmiki-13",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:58:23.287253+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6465.7 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "132,416 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=90.0mm vs target=90.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "47.27 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (993.4 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (917.1 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1020.0 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1810 chars"
+        }
+      ]
     }
   },
   {
@@ -6879,25 +7985,104 @@
     ],
     "summary": "Rishi Vishwamitra \u2014 Vedic Mentor Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (90 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-31T09:07:25.502045+00:00",
+    "built_at": "2027-01-01T12:58:28.210577+00:00",
     "qa": {
       "target_height_mm": 90.0,
       "dimensions_mm": {
-        "x": 52.96,
-        "y": 53.73,
+        "x": 52.65,
+        "y": 53.41,
         "z": 90.0
       },
-      "vertices": 89902,
-      "triangles": 178664,
+      "vertices": 66740,
+      "triangles": 132416,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 43.01,
+      "estimated_volume_cm3": 47.27,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-vishwamitra-14",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:58:28.210093+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6465.7 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "132,416 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=90.0mm vs target=90.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "47.27 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1001.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (923.0 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1025.9 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1824 chars"
+        }
+      ]
     }
   },
   {
@@ -7033,21 +8218,100 @@
     "qa": {
       "target_height_mm": 98.0,
       "dimensions_mm": {
-        "x": 57.67,
-        "y": 58.51,
+        "x": 57.33,
+        "y": 58.16,
         "z": 98.0
       },
-      "vertices": 102312,
-      "triangles": 203428,
+      "vertices": 74598,
+      "triangles": 148076,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 61.37,
+      "estimated_volume_cm3": 66.5,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-hanuman-sanjeevani-17",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:59:01.285931+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7230.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "148,076 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=98.0mm vs target=98.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "66.50 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1009.6 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (927.4 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1038.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$4.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1846 chars"
+        }
+      ]
     }
   },
   {
@@ -7133,21 +8397,100 @@
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 56.49,
-        "y": 57.31,
+        "x": 56.16,
+        "y": 56.97,
         "z": 96.0
       },
-      "vertices": 89322,
-      "triangles": 177516,
+      "vertices": 66086,
+      "triangles": 131120,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 52.07,
+      "estimated_volume_cm3": 57.22,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-krishna-murali-01",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:58:57.108947+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6402.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "131,120 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=96.0mm vs target=96.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "57.22 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1003.0 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (925.0 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1028.7 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$4.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1848 chars"
+        }
+      ]
     }
   },
   {
@@ -7183,21 +8526,100 @@
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 56.49,
-        "y": 57.31,
+        "x": 56.16,
+        "y": 56.97,
         "z": 96.0
       },
-      "vertices": 94048,
-      "triangles": 186924,
+      "vertices": 67414,
+      "triangles": 133736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 53.85,
+      "estimated_volume_cm3": 57.95,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-arjuna-gandiva-02",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:59:19.422305+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6530.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "133,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=96.0mm vs target=96.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "57.95 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1011.8 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (926.8 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1035.5 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1832 chars"
+        }
+      ]
     }
   },
   {
@@ -7229,25 +8651,104 @@
     ],
     "summary": "Bhima \u2014 Mighty Gada Warrior Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (98 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:06:41.081377+00:00",
+    "built_at": "2027-01-01T12:59:25.076416+00:00",
     "qa": {
       "target_height_mm": 98.0,
       "dimensions_mm": {
-        "x": 57.67,
-        "y": 58.51,
+        "x": 57.33,
+        "y": 58.16,
         "z": 98.0
       },
-      "vertices": 102892,
-      "triangles": 204576,
+      "vertices": 74598,
+      "triangles": 148076,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 61.52,
+      "estimated_volume_cm3": 66.5,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-bhima-gada-03",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:59:25.075837+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7230.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "148,076 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=98.0mm vs target=98.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "66.50 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (998.9 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (917.5 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1026.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1818 chars"
+        }
+      ]
     }
   },
   {
@@ -7283,21 +8784,100 @@
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 56.49,
-        "y": 57.31,
+        "x": 56.16,
+        "y": 56.97,
         "z": 96.0
       },
-      "vertices": 94048,
-      "triangles": 186924,
+      "vertices": 67414,
+      "triangles": 133736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 53.85,
+      "estimated_volume_cm3": 57.95,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-karna-surya-04",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:59:57.835227+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6530.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "133,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=96.0mm vs target=96.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "57.95 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1009.1 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (923.1 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1030.4 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$4.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1832 chars"
+        }
+      ]
     }
   },
   {
@@ -7333,21 +8913,100 @@
     "qa": {
       "target_height_mm": 94.0,
       "dimensions_mm": {
-        "x": 55.32,
-        "y": 56.12,
+        "x": 54.99,
+        "y": 55.79,
         "z": 94.0
       },
-      "vertices": 89322,
-      "triangles": 177516,
+      "vertices": 66086,
+      "triangles": 131120,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 48.88,
+      "estimated_volume_cm3": 53.72,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-yudhishthira-05",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:59:51.813467+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6402.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "131,120 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=94.0mm vs target=94.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "53.72 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1007.4 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (928.3 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1031.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1834 chars"
+        }
+      ]
     }
   },
   {
@@ -7383,21 +9042,100 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 89322,
-      "triangles": 177516,
+      "vertices": 66086,
+      "triangles": 131120,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 45.83,
+      "estimated_volume_cm3": 50.36,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-draupadi-06",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:00:14.322110+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6402.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "131,120 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "50.36 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (999.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (920.9 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1026.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1821 chars"
+        }
+      ]
     }
   },
   {
@@ -7429,25 +9167,104 @@
     ],
     "summary": "Bhishma Pitamaha \u2014 Grand Patriarch Archer \u2014 public-domain Indian heritage stylized 3D-printable miniature (98 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:19:58.027814+00:00",
+    "built_at": "2027-01-01T13:00:22.478220+00:00",
     "qa": {
       "target_height_mm": 98.0,
       "dimensions_mm": {
-        "x": 57.67,
-        "y": 58.51,
+        "x": 57.33,
+        "y": 58.16,
         "z": 98.0
       },
-      "vertices": 94628,
-      "triangles": 188072,
+      "vertices": 68068,
+      "triangles": 135032,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 57.42,
+      "estimated_volume_cm3": 61.81,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-bhishma-07",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:00:22.477829+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6593.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "135,032 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=98.0mm vs target=98.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "61.81 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1001.4 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (917.3 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1020.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1830 chars"
+        }
+      ]
     }
   },
   {
@@ -7483,21 +9300,100 @@
     "qa": {
       "target_height_mm": 94.0,
       "dimensions_mm": {
-        "x": 55.32,
-        "y": 56.12,
+        "x": 54.99,
+        "y": 55.79,
         "z": 94.0
       },
-      "vertices": 94628,
-      "triangles": 188072,
+      "vertices": 68068,
+      "triangles": 135032,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 50.67,
+      "estimated_volume_cm3": 54.55,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-dronacharya-08",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:00:55.435380+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6593.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "135,032 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=94.0mm vs target=94.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "54.55 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (997.8 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (914.3 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1020.2 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1834 chars"
+        }
+      ]
     }
   },
   {
@@ -7533,21 +9429,100 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 94048,
-      "triangles": 186924,
+      "vertices": 67414,
+      "triangles": 133736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 47.4,
+      "estimated_volume_cm3": 51.01,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-abhimanyu-09",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:00:48.614830+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6530.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "133,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "51.01 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1005.4 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (919.8 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1028.4 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1829 chars"
+        }
+      ]
     }
   },
   {
@@ -7583,21 +9558,100 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 94048,
-      "triangles": 186924,
+      "vertices": 67414,
+      "triangles": 133736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 47.4,
+      "estimated_volume_cm3": 51.01,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-ekalavya-10",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:01:13.001335+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6530.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "133,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "51.01 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (992.3 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (909.0 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1013.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1823 chars"
+        }
+      ]
     }
   },
   {
@@ -7629,25 +9683,104 @@
     ],
     "summary": "Shri Balarama \u2014 Haladhara Guardian Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (96 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-31T09:09:47.842796+00:00",
+    "built_at": "2027-01-01T13:01:22.217336+00:00",
     "qa": {
       "target_height_mm": 96.0,
       "dimensions_mm": {
-        "x": 56.49,
-        "y": 57.31,
+        "x": 56.16,
+        "y": 56.97,
         "z": 96.0
       },
-      "vertices": 102892,
-      "triangles": 204576,
+      "vertices": 74598,
+      "triangles": 148076,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 57.83,
+      "estimated_volume_cm3": 62.51,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-balarama-11",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:01:22.216963+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7230.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "148,076 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=96.0mm vs target=96.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "62.51 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1014.8 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (929.9 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1039.2 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1828 chars"
+        }
+      ]
     }
   },
   {
@@ -7683,21 +9816,100 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 94048,
-      "triangles": 186924,
+      "vertices": 67414,
+      "triangles": 133736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 47.4,
+      "estimated_volume_cm3": 51.01,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-nakula-12",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:01:53.704987+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6530.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "133,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "51.01 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1006.1 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (920.1 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1028.5 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1823 chars"
+        }
+      ]
     }
   },
   {
@@ -7733,21 +9945,100 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 89322,
-      "triangles": 177516,
+      "vertices": 66086,
+      "triangles": 131120,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 45.83,
+      "estimated_volume_cm3": 50.36,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-sahadeva-13",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:01:44.635787+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6402.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "131,120 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "50.36 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1002.6 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (924.3 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1029.2 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1825 chars"
+        }
+      ]
     }
   },
   {
@@ -7783,21 +10074,100 @@
     "qa": {
       "target_height_mm": 98.0,
       "dimensions_mm": {
-        "x": 57.67,
-        "y": 58.51,
+        "x": 57.33,
+        "y": 58.16,
         "z": 98.0
       },
-      "vertices": 102312,
-      "triangles": 203428,
+      "vertices": 74598,
+      "triangles": 148076,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 61.37,
+      "estimated_volume_cm3": 66.5,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-ghatotkacha-14",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:02:13.747375+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7230.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "148,076 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=98.0mm vs target=98.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "66.50 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1000.5 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (919.6 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1028.6 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1826 chars"
+        }
+      ]
     }
   },
   {
@@ -7829,25 +10199,104 @@
     ],
     "summary": "Shri Radha \u2014 Vrindavan Lotus Grace Mini \u2014 public-domain Indian heritage stylized 3D-printable miniature (92 mm) on a lotus pedestal with watertight STL & BLEND source.",
     "status": "verified",
-    "built_at": "2026-12-30T08:07:39.260866+00:00",
+    "built_at": "2027-01-01T13:02:19.063062+00:00",
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 89322,
-      "triangles": 177516,
+      "vertices": 66086,
+      "triangles": 131120,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 45.83,
+      "estimated_volume_cm3": 50.36,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-radha-rani-15",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:02:19.062634+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6402.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "131,120 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "50.36 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1004.9 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (926.9 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1031.9 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$4.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1831 chars"
+        }
+      ]
     }
   },
   {
@@ -7883,21 +10332,100 @@
     "qa": {
       "target_height_mm": 92.0,
       "dimensions_mm": {
-        "x": 54.14,
-        "y": 54.93,
+        "x": 53.82,
+        "y": 54.6,
         "z": 92.0
       },
-      "vertices": 89902,
-      "triangles": 178664,
+      "vertices": 66740,
+      "triangles": 132416,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 45.94,
+      "estimated_volume_cm3": 50.49,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "epic-vyasa-16",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:02:50.509632+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6465.7 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "132,416 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=92.0mm vs target=92.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "50.49 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (992.0 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (915.5 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1018.9 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$3.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "8 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1821 chars"
+        }
+      ]
     }
   },
   {
@@ -8141,17 +10669,96 @@
         "y": 62.32,
         "z": 105.0
       },
-      "vertices": 118258,
-      "triangles": 235456,
+      "vertices": 79390,
+      "triangles": 157660,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 69.06,
+      "estimated_volume_cm3": 75.62,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "myth-ganesha-siddhi-01",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:02:45.926317+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7698.3 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "157,660 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=105.0mm vs target=105.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "75.62 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1004.6 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (929.4 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1042.2 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1859 chars"
+        }
+      ]
     }
   },
   {
@@ -8182,22 +10789,101 @@
     "qa": {
       "target_height_mm": 105.0,
       "dimensions_mm": {
-        "x": 61.79,
-        "y": 62.69,
+        "x": 61.42,
+        "y": 62.32,
         "z": 105.0
       },
-      "vertices": 131972,
-      "triangles": 262740,
+      "vertices": 79390,
+      "triangles": 157660,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 71.95,
+      "estimated_volume_cm3": 75.62,
       "watertight_pass": true
     },
     "built_at": "2026-12-31T09:11:06.834398+00:00",
     "verification": {
+      "slug": "myth-ganesha-bronze-02",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:03:14.413505+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7698.3 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "157,660 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=105.0mm vs target=105.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "75.62 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1003.8 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (926.8 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1038.9 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1845 chars"
+        }
+      ]
     }
   },
   {
@@ -8232,18 +10918,97 @@
         "y": 62.32,
         "z": 105.0
       },
-      "vertices": 118258,
-      "triangles": 235456,
+      "vertices": 79390,
+      "triangles": 157660,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 69.06,
+      "estimated_volume_cm3": 75.62,
       "watertight_pass": true
     },
-    "built_at": "2027-01-01T12:18:25.949940+00:00",
+    "built_at": "2027-01-01T13:03:19.928989+00:00",
     "verification": {
+      "slug": "myth-ganesha-ivory-03",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:03:19.926317+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7698.3 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "157,660 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=105.0mm vs target=105.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "75.62 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1005.9 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (929.8 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1041.3 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'US']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1839 chars"
+        }
+      ]
     }
   },
   {
@@ -8275,21 +11040,100 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 64.73,
-        "y": 65.67,
+        "x": 64.35,
+        "y": 65.28,
         "z": 110.0
       },
-      "vertices": 108194,
-      "triangles": 215176,
+      "vertices": 76924,
+      "triangles": 152736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 80.66,
+      "estimated_volume_cm3": 88.03,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "myth-shiva-mahadev-04",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:03:51.642815+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7457.9 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "152,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=110.0mm vs target=110.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "88.03 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1005.6 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (915.4 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1029.7 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$6.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1845 chars"
+        }
+      ]
     }
   },
   {
@@ -8322,21 +11166,100 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 64.73,
-        "y": 65.67,
+        "x": 64.35,
+        "y": 65.28,
         "z": 110.0
       },
-      "vertices": 108194,
-      "triangles": 215176,
+      "vertices": 76924,
+      "triangles": 152736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 80.66,
+      "estimated_volume_cm3": 88.03,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "myth-shiva-nataraja-05",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:03:47.129449+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7457.9 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "152,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=110.0mm vs target=110.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "88.03 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1010.9 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (920.2 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1034.3 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$6.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1845 chars"
+        }
+      ]
     }
   },
   {
@@ -8367,22 +11290,101 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 63.55,
-        "y": 64.48,
+        "x": 63.18,
+        "y": 64.1,
         "z": 108.0
       },
-      "vertices": 108194,
-      "triangles": 215176,
+      "vertices": 76924,
+      "triangles": 152736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 76.34,
+      "estimated_volume_cm3": 83.32,
       "watertight_pass": true
     },
     "built_at": "2026-12-31T09:11:20.475456+00:00",
     "verification": {
+      "slug": "myth-shiva-adiyogi-06",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:04:16.801156+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7457.9 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "152,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=108.0mm vs target=108.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "83.32 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1000.3 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (909.2 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1022.6 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1852 chars"
+        }
+      ]
     }
   },
   {
@@ -8413,22 +11415,101 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 63.55,
-        "y": 64.48,
+        "x": 63.18,
+        "y": 64.1,
         "z": 108.0
       },
-      "vertices": 107614,
-      "triangles": 214028,
+      "vertices": 76924,
+      "triangles": 152736,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 76.16,
+      "estimated_volume_cm3": 83.32,
       "watertight_pass": true
     },
-    "built_at": "2026-12-31T09:12:30.335123+00:00",
+    "built_at": "2027-01-01T13:04:22.112663+00:00",
     "verification": {
+      "slug": "myth-durga-shakti-07",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:04:22.109937+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7457.9 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "152,736 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=108.0mm vs target=108.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "83.32 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1016.2 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (925.0 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1039.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$6.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1844 chars"
+        }
+      ]
     }
   },
   {
@@ -8459,22 +11540,101 @@
     "qa": {
       "target_height_mm": 105.0,
       "dimensions_mm": {
-        "x": 61.79,
-        "y": 62.69,
+        "x": 61.42,
+        "y": 62.32,
         "z": 105.0
       },
-      "vertices": 107138,
-      "triangles": 213096,
+      "vertices": 76448,
+      "triangles": 151804,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 69.69,
+      "estimated_volume_cm3": 76.27,
       "watertight_pass": true
     },
     "built_at": "2026-12-31T09:12:30.052098+00:00",
     "verification": {
+      "slug": "myth-lakshmi-padma-08",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:04:54.489012+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7412.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "151,804 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=105.0mm vs target=105.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "76.27 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1005.4 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (924.4 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1032.9 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1851 chars"
+        }
+      ]
     }
   },
   {
@@ -8505,22 +11665,101 @@
     "qa": {
       "target_height_mm": 105.0,
       "dimensions_mm": {
-        "x": 61.79,
-        "y": 62.69,
+        "x": 61.42,
+        "y": 62.32,
         "z": 105.0
       },
-      "vertices": 107138,
-      "triangles": 213096,
+      "vertices": 76448,
+      "triangles": 151804,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 69.69,
+      "estimated_volume_cm3": 76.27,
       "watertight_pass": true
     },
     "built_at": "2026-12-31T09:12:39.146922+00:00",
     "verification": {
+      "slug": "myth-saraswati-veena-09",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:04:50.081695+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7412.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "151,804 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=105.0mm vs target=105.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "76.27 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1000.2 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (918.2 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1023.4 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1849 chars"
+        }
+      ]
     }
   },
   {
@@ -8552,21 +11791,100 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 64.73,
-        "y": 65.67,
+        "x": 64.35,
+        "y": 65.28,
         "z": 110.0
       },
-      "vertices": 107138,
-      "triangles": 213096,
+      "vertices": 76448,
+      "triangles": 151804,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 80.13,
+      "estimated_volume_cm3": 87.69,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "myth-vishnu-narayana-10",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:05:18.612982+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7412.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "151,804 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=110.0mm vs target=110.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "87.69 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1004.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (922.7 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1031.9 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$6.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1847 chars"
+        }
+      ]
     }
   },
   {
@@ -8597,22 +11915,101 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 63.55,
-        "y": 64.48,
+        "x": 63.18,
+        "y": 64.1,
         "z": 108.0
       },
-      "vertices": 93198,
-      "triangles": 185252,
+      "vertices": 69060,
+      "triangles": 137056,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 75.27,
+      "estimated_volume_cm3": 82.68,
       "watertight_pass": true
     },
-    "built_at": "2026-12-31T09:12:41.774715+00:00",
+    "built_at": "2027-01-01T13:05:20.395780+00:00",
     "verification": {
+      "slug": "myth-murugan-vel-11",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:05:20.395383+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6692.3 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "137,056 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=108.0mm vs target=108.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "82.68 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1012.8 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (925.7 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1037.0 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1840 chars"
+        }
+      ]
     }
   },
   {
@@ -8643,22 +12040,101 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 63.55,
-        "y": 64.48,
+        "x": 63.18,
+        "y": 64.1,
         "z": 108.0
       },
-      "vertices": 107138,
-      "triangles": 213096,
+      "vertices": 76448,
+      "triangles": 151804,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 75.84,
+      "estimated_volume_cm3": 83.0,
       "watertight_pass": true
     },
     "built_at": "2026-12-31T09:12:44.553784+00:00",
     "verification": {
+      "slug": "myth-kali-bhairavi-12",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:05:55.802869+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7412.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "151,804 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=108.0mm vs target=108.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "83.00 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (991.5 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (910.7 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1020.1 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$6.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1836 chars"
+        }
+      ]
     }
   },
   {
@@ -8689,22 +12165,101 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 63.55,
-        "y": 64.48,
+        "x": 63.18,
+        "y": 64.1,
         "z": 108.0
       },
-      "vertices": 107718,
-      "triangles": 214244,
+      "vertices": 76448,
+      "triangles": 151804,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 76.02,
+      "estimated_volume_cm3": 83.0,
       "watertight_pass": true
     },
     "built_at": "2026-12-31T09:13:57.695359+00:00",
     "verification": {
+      "slug": "myth-brahma-veda-13",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:05:52.869465+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "7412.4 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "151,804 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=108.0mm vs target=108.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "83.00 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1006.0 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (924.8 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1033.6 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1846 chars"
+        }
+      ]
     }
   },
   {
@@ -8736,21 +12291,100 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 63.55,
-        "y": 64.48,
+        "x": 63.18,
+        "y": 64.1,
         "z": 108.0
       },
-      "vertices": 93302,
-      "triangles": 185468,
+      "vertices": 68584,
+      "triangles": 136124,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 75.12,
+      "estimated_volume_cm3": 82.36,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "myth-parashurama-14",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:06:17.622605+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6646.8 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "136,124 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=108.0mm vs target=108.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "82.36 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (993.0 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (917.1 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1020.7 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1840 chars"
+        }
+      ]
     }
   },
   {
@@ -8781,22 +12415,101 @@
     "qa": {
       "target_height_mm": 105.0,
       "dimensions_mm": {
-        "x": 61.79,
-        "y": 62.69,
+        "x": 61.42,
+        "y": 62.32,
         "z": 105.0
       },
-      "vertices": 93302,
-      "triangles": 185468,
+      "vertices": 68584,
+      "triangles": 136124,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 69.03,
+      "estimated_volume_cm3": 75.69,
       "watertight_pass": true
     },
-    "built_at": "2026-12-31T09:14:01.263521+00:00",
+    "built_at": "2027-01-01T13:06:19.348176+00:00",
     "verification": {
+      "slug": "myth-dattatreya-15",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:06:19.347807+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6646.8 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "136,124 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=105.0mm vs target=105.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "75.69 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (996.6 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (920.8 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1026.3 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1839 chars"
+        }
+      ]
     }
   },
   {
@@ -8828,21 +12541,100 @@
     "qa": {
       "target_height_mm": 102.0,
       "dimensions_mm": {
-        "x": 60.02,
-        "y": 60.9,
+        "x": 59.67,
+        "y": 60.53,
         "z": 102.0
       },
-      "vertices": 93302,
-      "triangles": 185468,
+      "vertices": 68584,
+      "triangles": 136124,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 63.28,
+      "estimated_volume_cm3": 69.38,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "myth-narada-muni-16",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:06:56.428531+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6646.8 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "136,124 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=102.0mm vs target=102.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "69.38 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1007.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (929.2 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1032.2 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1839 chars"
+        }
+      ]
     }
   },
   {
@@ -8873,22 +12665,101 @@
     "qa": {
       "target_height_mm": 102.0,
       "dimensions_mm": {
-        "x": 60.02,
-        "y": 60.9,
+        "x": 59.67,
+        "y": 60.53,
         "z": 102.0
       },
-      "vertices": 93302,
-      "triangles": 185468,
+      "vertices": 69238,
+      "triangles": 137420,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 63.28,
+      "estimated_volume_cm3": 69.56,
       "watertight_pass": true
     },
     "built_at": "2026-12-31T09:14:06.005865+00:00",
     "verification": {
+      "slug": "myth-agastya-rishi-17",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:06:53.969315+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6710.0 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "137,420 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=102.0mm vs target=102.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "69.56 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (992.1 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (916.1 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1019.2 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1837 chars"
+        }
+      ]
     }
   },
   {
@@ -8919,22 +12790,101 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 63.55,
-        "y": 64.48,
+        "x": 63.18,
+        "y": 64.1,
         "z": 108.0
       },
-      "vertices": 92722,
-      "triangles": 184320,
+      "vertices": 68584,
+      "triangles": 136124,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 74.94,
+      "estimated_volume_cm3": 82.36,
       "watertight_pass": true
     },
     "built_at": "2026-12-31T09:14:06.619118+00:00",
     "verification": {
+      "slug": "myth-surya-deva-18",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:07:21.082560+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6646.8 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "136,124 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=108.0mm vs target=108.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "82.36 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1003.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (926.7 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1030.5 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$6.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1838 chars"
+        }
+      ]
     }
   },
   {
@@ -8965,22 +12915,101 @@
     "qa": {
       "target_height_mm": 106.0,
       "dimensions_mm": {
-        "x": 62.38,
-        "y": 63.28,
+        "x": 62.01,
+        "y": 62.91,
         "z": 106.0
       },
-      "vertices": 92722,
-      "triangles": 184320,
+      "vertices": 68584,
+      "triangles": 136124,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 70.85,
+      "estimated_volume_cm3": 77.87,
       "watertight_pass": true
     },
-    "built_at": "2026-12-31T09:14:31.927321+00:00",
+    "built_at": "2027-01-01T13:07:22.677059+00:00",
     "verification": {
+      "slug": "myth-indra-vajra-19",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:07:22.676257+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6646.8 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "136,124 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=106.0mm vs target=106.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "77.87 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (1004.2 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (926.4 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1030.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1843 chars"
+        }
+      ]
     }
   },
   {
@@ -9013,21 +13042,100 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 64.73,
-        "y": 65.67,
+        "x": 64.35,
+        "y": 65.28,
         "z": 110.0
       },
-      "vertices": 92722,
-      "triangles": 184320,
+      "vertices": 68584,
+      "triangles": 136124,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 79.18,
+      "estimated_volume_cm3": 87.02,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "myth-kalki-avatar-20",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:08:04.906085+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "6646.8 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "136,124 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=110.0mm vs target=110.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "87.02 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (995.0 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (917.5 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (1018.5 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$6.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1849 chars"
+        }
+      ]
     }
   },
   {
@@ -9056,25 +13164,104 @@
     "skin_hex": "#D4A373",
     "series": "Full-Body Collector Warriors Vol. 1",
     "summary": "Kurokage Ronin \u2014 Full-Body Samurai Katana Collector Statue \u2014 high-detail watertight 3D-printable STL + Blender source with micro-sculpted surface geometry and verified 0 non-manifold edges.",
-    "built_at": "2027-01-01T12:17:39.258888+00:00",
+    "built_at": "2027-01-01T12:55:16.044475+00:00",
     "qa": {
       "target_height_mm": 112.0,
       "dimensions_mm": {
-        "x": 70.03,
-        "y": 81.71,
+        "x": 70.19,
+        "y": 81.89,
         "z": 112.0
       },
-      "vertices": 33112,
-      "triangles": 65912,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 80.14,
+      "estimated_volume_cm3": 100.55,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "war-samurai-kuro-01",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T12:55:16.044278+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=112.0mm vs target=112.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "100.55 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (925.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (863.1 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (946.5 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['JP', 'US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1856 chars"
+        }
+      ]
     }
   },
   {
@@ -9106,22 +13293,101 @@
     "qa": {
       "target_height_mm": 112.0,
       "dimensions_mm": {
-        "x": 72.65,
-        "y": 85.45,
+        "x": 70.19,
+        "y": 81.89,
         "z": 112.0
       },
-      "vertices": 32180,
-      "triangles": 64140,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 88.64,
+      "estimated_volume_cm3": 100.55,
       "watertight_pass": true
     },
     "built_at": "2026-12-30T16:45:18.637447+00:00",
     "verification": {
+      "slug": "war-samurai-crimson-02",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:07:31.295449+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=112.0mm vs target=112.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "100.55 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (945.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (882.0 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (968.2 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['JP', 'US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1854 chars"
+        }
+      ]
     }
   },
   {
@@ -9152,22 +13418,101 @@
     "qa": {
       "target_height_mm": 112.0,
       "dimensions_mm": {
-        "x": 72.65,
-        "y": 85.45,
+        "x": 70.19,
+        "y": 81.89,
         "z": 112.0
       },
-      "vertices": 32180,
-      "triangles": 64140,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 88.64,
+      "estimated_volume_cm3": 100.55,
       "watertight_pass": true
     },
     "built_at": "2026-12-30T16:45:38.042767+00:00",
     "verification": {
+      "slug": "war-spartan-leon-03",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:08:04.649965+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=112.0mm vs target=112.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "100.55 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (952.8 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (887.8 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (974.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1836 chars"
+        }
+      ]
     }
   },
   {
@@ -9198,22 +13543,101 @@
     "qa": {
       "target_height_mm": 112.0,
       "dimensions_mm": {
-        "x": 72.65,
-        "y": 85.45,
+        "x": 70.19,
+        "y": 81.89,
         "z": 112.0
       },
-      "vertices": 32180,
-      "triangles": 64140,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 88.64,
+      "estimated_volume_cm3": 100.55,
       "watertight_pass": true
     },
-    "built_at": "2026-12-30T16:45:43.359990+00:00",
+    "built_at": "2027-01-01T13:08:05.897701+00:00",
     "verification": {
+      "slug": "war-knight-paladin-04",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:08:05.897360+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=112.0mm vs target=112.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "100.55 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (945.6 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (881.8 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (965.1 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1848 chars"
+        }
+      ]
     }
   },
   {
@@ -9244,22 +13668,101 @@
     "qa": {
       "target_height_mm": 112.0,
       "dimensions_mm": {
-        "x": 72.65,
-        "y": 85.45,
+        "x": 70.19,
+        "y": 81.89,
         "z": 112.0
       },
-      "vertices": 32180,
-      "triangles": 64140,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 88.64,
+      "estimated_volume_cm3": 100.55,
       "watertight_pass": true
     },
     "built_at": "2026-12-30T16:45:44.382875+00:00",
     "verification": {
+      "slug": "war-viking-jarl-05",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:08:45.642124+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=112.0mm vs target=112.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "100.55 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (926.4 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (865.0 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (951.4 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1836 chars"
+        }
+      ]
     }
   },
   {
@@ -9291,21 +13794,100 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 71.35,
-        "y": 83.93,
+        "x": 68.94,
+        "y": 80.43,
         "z": 110.0
       },
-      "vertices": 31600,
-      "triangles": 62992,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 83.76,
+      "estimated_volume_cm3": 95.26,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "war-valkyrie-gold-06",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:08:13.416510+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=110.0mm vs target=110.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "95.26 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (959.7 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (892.5 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (978.2 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1838 chars"
+        }
+      ]
     }
   },
   {
@@ -9336,22 +13918,101 @@
     "qa": {
       "target_height_mm": 108.0,
       "dimensions_mm": {
-        "x": 70.05,
-        "y": 82.4,
+        "x": 67.68,
+        "y": 78.96,
         "z": 108.0
       },
-      "vertices": 31600,
-      "triangles": 62992,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 79.27,
+      "estimated_volume_cm3": 90.16,
       "watertight_pass": true
     },
     "built_at": "2026-12-30T16:46:04.523355+00:00",
     "verification": {
+      "slug": "war-ninja-shadow-07",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:08:45.218643+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=108.0mm vs target=108.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "90.16 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (921.5 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (857.2 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (938.6 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['JP', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1834 chars"
+        }
+      ]
     }
   },
   {
@@ -9383,22 +14044,101 @@
     "qa": {
       "target_height_mm": 112.0,
       "dimensions_mm": {
-        "x": 72.65,
-        "y": 85.45,
+        "x": 70.19,
+        "y": 81.89,
         "z": 112.0
       },
-      "vertices": 31600,
-      "triangles": 62992,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 88.41,
+      "estimated_volume_cm3": 100.55,
       "watertight_pass": true
     },
-    "built_at": "2026-12-30T16:46:10.256563+00:00",
+    "built_at": "2027-01-01T13:08:46.418001+00:00",
     "verification": {
+      "slug": "war-cyber-sentinel-08",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:08:46.417220+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=112.0mm vs target=112.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "100.55 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (934.2 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (869.5 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (959.4 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['US', 'JP', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1850 chars"
+        }
+      ]
     }
   },
   {
@@ -9429,22 +14169,101 @@
     "qa": {
       "target_height_mm": 115.0,
       "dimensions_mm": {
-        "x": 74.59,
-        "y": 87.74,
+        "x": 72.07,
+        "y": 84.08,
         "z": 115.0
       },
-      "vertices": 31600,
-      "triangles": 62992,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 95.71,
+      "estimated_volume_cm3": 108.85,
       "watertight_pass": true
     },
     "built_at": "2026-12-30T16:46:11.302457+00:00",
     "verification": {
+      "slug": "war-obsidian-king-09",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:09:26.992873+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=115.0mm vs target=115.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "108.85 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (930.8 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (865.4 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (949.2 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$6.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1836 chars"
+        }
+      ]
     }
   },
   {
@@ -9476,21 +14295,100 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 71.35,
-        "y": 83.93,
+        "x": 68.94,
+        "y": 80.43,
         "z": 110.0
       },
-      "vertices": 31600,
-      "triangles": 62992,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 83.76,
+      "estimated_volume_cm3": 95.26,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "war-emerald-warden-10",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:08:53.749156+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=110.0mm vs target=110.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "95.26 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (949.5 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (882.5 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (970.0 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1842 chars"
+        }
+      ]
     }
   },
   {
@@ -9521,22 +14419,101 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 71.35,
-        "y": 83.93,
+        "x": 68.94,
+        "y": 80.43,
         "z": 110.0
       },
-      "vertices": 31600,
-      "triangles": 62992,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 83.76,
+      "estimated_volume_cm3": 95.26,
       "watertight_pass": true
     },
     "built_at": "2026-12-30T16:46:32.554347+00:00",
     "verification": {
+      "slug": "war-desert-nomad-11",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:09:26.426351+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=110.0mm vs target=110.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "95.26 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (958.3 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (891.3 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (974.5 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1836 chars"
+        }
+      ]
     }
   },
   {
@@ -9567,22 +14544,101 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 71.35,
-        "y": 83.93,
+        "x": 68.94,
+        "y": 80.43,
         "z": 110.0
       },
-      "vertices": 32180,
-      "triangles": 64140,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 83.98,
+      "estimated_volume_cm3": 95.26,
       "watertight_pass": true
     },
-    "built_at": "2026-12-30T16:46:38.505191+00:00",
+    "built_at": "2027-01-01T13:09:27.549873+00:00",
     "verification": {
+      "slug": "war-alchemist-steam-12",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:09:27.549542+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=110.0mm vs target=110.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "95.26 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (940.2 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (877.5 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (964.0 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1840 chars"
+        }
+      ]
     }
   },
   {
@@ -9613,22 +14669,101 @@
     "qa": {
       "target_height_mm": 112.0,
       "dimensions_mm": {
-        "x": 72.65,
-        "y": 85.45,
+        "x": 70.19,
+        "y": 81.89,
         "z": 112.0
       },
-      "vertices": 31600,
-      "triangles": 62992,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 88.41,
+      "estimated_volume_cm3": 100.55,
       "watertight_pass": true
     },
     "built_at": "2026-12-30T16:46:39.465236+00:00",
     "verification": {
+      "slug": "war-rajput-maharaja-13",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:10:02.487206+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=112.0mm vs target=112.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "100.55 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (965.0 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (897.7 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (987.1 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$6.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1846 chars"
+        }
+      ]
     }
   },
   {
@@ -9660,21 +14795,100 @@
     "qa": {
       "target_height_mm": 112.0,
       "dimensions_mm": {
-        "x": 72.65,
-        "y": 85.45,
+        "x": 70.19,
+        "y": 81.89,
         "z": 112.0
       },
-      "vertices": 31600,
-      "triangles": 62992,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 88.41,
+      "estimated_volume_cm3": 100.55,
       "watertight_pass": true
     },
     "verification": {
+      "slug": "war-maratha-mavala-14",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:09:34.670675+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=112.0mm vs target=112.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "100.55 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (950.5 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (886.6 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (974.8 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$6.49"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1840 chars"
+        }
+      ]
     }
   },
   {
@@ -9705,22 +14919,101 @@
     "qa": {
       "target_height_mm": 112.0,
       "dimensions_mm": {
-        "x": 72.65,
-        "y": 85.45,
+        "x": 70.19,
+        "y": 81.89,
         "z": 112.0
       },
-      "vertices": 31600,
-      "triangles": 62992,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 88.41,
+      "estimated_volume_cm3": 100.55,
       "watertight_pass": true
     },
     "built_at": "2026-12-30T16:47:02.582758+00:00",
     "verification": {
+      "slug": "war-chola-admiral-15",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:10:02.039119+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=112.0mm vs target=112.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "100.55 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (952.5 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (887.3 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (974.0 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['IN', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1834 chars"
+        }
+      ]
     }
   },
   {
@@ -9751,22 +15044,101 @@
     "qa": {
       "target_height_mm": 110.0,
       "dimensions_mm": {
-        "x": 71.35,
-        "y": 83.93,
+        "x": 68.94,
+        "y": 80.43,
         "z": 110.0
       },
-      "vertices": 31600,
-      "triangles": 62992,
+      "vertices": 26848,
+      "triangles": 53332,
       "non_manifold_edges": 0,
-      "estimated_volume_cm3": 83.76,
+      "estimated_volume_cm3": 95.26,
       "watertight_pass": true
     },
-    "built_at": "2026-12-30T16:47:08.740541+00:00",
+    "built_at": "2027-01-01T13:10:02.863555+00:00",
     "verification": {
+      "slug": "war-astral-mage-16",
       "passed": true,
       "score": 100.0,
       "checks_passed": 15,
-      "checks_total": 15
+      "checks_total": 15,
+      "checked_at": "2027-01-01T13:10:02.863047+00:00",
+      "checks": [
+        {
+          "check": "required_files_present",
+          "passed": true,
+          "detail": "all present"
+        },
+        {
+          "check": "stl_non_trivial_size",
+          "passed": true,
+          "detail": "2604.2 KB (min 50 KB)"
+        },
+        {
+          "check": "bundle_zip_integrity",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "check": "mesh_watertight",
+          "passed": true,
+          "detail": "non_manifold_edges=0"
+        },
+        {
+          "check": "triangle_count_range",
+          "passed": true,
+          "detail": "53,332 triangles (range 1,000\u2013500,000)"
+        },
+        {
+          "check": "scale_accuracy_mm",
+          "passed": true,
+          "detail": "actual=110.0mm vs target=110.0mm"
+        },
+        {
+          "check": "positive_print_volume",
+          "passed": true,
+          "detail": "95.26 cm3"
+        },
+        {
+          "check": "render_hero.png",
+          "passed": true,
+          "detail": "(768, 768) (960.8 KB)"
+        },
+        {
+          "check": "render_side.png",
+          "passed": true,
+          "detail": "(768, 768) (893.9 KB)"
+        },
+        {
+          "check": "render_back.png",
+          "passed": true,
+          "detail": "(768, 768) (979.7 KB)"
+        },
+        {
+          "check": "author_branded",
+          "passed": true,
+          "detail": "author='Vinod N'"
+        },
+        {
+          "check": "valid_price",
+          "passed": true,
+          "detail": "$5.99"
+        },
+        {
+          "check": "enough_tags",
+          "passed": true,
+          "detail": "6 tags (min 5)"
+        },
+        {
+          "check": "regions_tagged",
+          "passed": true,
+          "detail": "regions=['US', 'GLOBAL']"
+        },
+        {
+          "check": "description_quality",
+          "passed": true,
+          "detail": "1842 chars"
+        }
+      ]
     }
   },
   {
