@@ -588,104 +588,175 @@ def _add_sculpted_human_anatomy(
     mat_lip=None,
     chubby_kid=True,
 ):
-    """Build adorable silky-smooth chubby-kid (Bal-Roop / chibi collectible) face + connected anatomical torso/limbs/hands/nails."""
-    # Scale head slightly larger and rounder for irresistible chubby-kid appeal!
-    r = head_r * (1.20 if chubby_kid else 1.0)
-    # Put face directly in detail_parts so it stays silky-smooth 64x48 (NO lumpy voxel-remesh pits on the face!)
+    """Build studio-quality realistic sculpted face (80x60 seamless anatomy: brow ridge, orbital sockets, cheekbones,
+    sculpted nose bridge/tip/nostrils, Cupid's-bow lips, layered iris/pupil/eyelids) + connected torso/limbs/hands/nails."""
+    # Refined youthful collectible proportions (balanced natural head size!)
+    r = head_r * (1.14 if chubby_kid else 1.0)
+    # Route head directly to detail_parts so facial micro-planes stay silky-smooth (NO voxel-remesh pitting!)
     f_dst = detail_parts if chubby_kid else skin_parts
 
-    # --- 1. SILKY-SMOOTH SEAMLESS CHUBBY KID HEAD & ROSY BLUSH (facing -Y) ---
-    # Single deformed 64x48 UV sphere -> ZERO seam/crease where cheeks meet face!
+    # --- 1. SEAMLESS 80x60 SCULPTED HEAD (brow ridge, orbital sockets, cheekbones, jawline & chin) ---
+    base_r = r * 0.91
     bm_head = bmesh.new()
-    bmesh.ops.create_uvsphere(bm_head, u_segments=64, v_segments=48, radius=r * 0.92)
+    bmesh.ops.create_uvsphere(bm_head, u_segments=80, v_segments=60, radius=base_r)
     for v in bm_head.verts:
-        nx, ny, nz = v.co.x / (r * 0.92), v.co.y / (r * 0.92), v.co.z / (r * 0.92)
-        # Soft oval apple-head proportions
-        x = v.co.x * 1.12
-        y = v.co.y * 0.97
-        z = v.co.z * 0.95
-        # Smooth baby-cheek fullness across lower-front cheeks (pure Gaussian falloff, zero hard seam!)
-        cheek_gauss = math.exp(-((abs(nx) - 0.56) ** 2 / 0.16 + (ny + 0.48) ** 2 / 0.30 + (nz + 0.22) ** 2 / 0.18))
-        x += math.copysign(r * 0.085 * cheek_gauss, nx)
-        y -= r * 0.070 * cheek_gauss
-        # Subtle soft cute rounded chin cushion
-        chin_gauss = math.exp(-(nx ** 2 / 0.22 + (ny + 0.35) ** 2 / 0.32 + (nz + 0.85) ** 2 / 0.14))
-        z -= r * 0.045 * chin_gauss
-        y -= r * 0.025 * chin_gauss
-        # Gently flatten eye socket plane slightly so big glossy eyes hug the face cleanly
-        eye_flat = math.exp(-((abs(nx) - 0.34) ** 2 / 0.08 + (ny + 0.82) ** 2 / 0.16 + (nz - 0.08) ** 2 / 0.09))
-        y += r * 0.032 * eye_flat
-        v.co = Vector((x, y + 0.02 * r, hz + 0.02 * r + z))
+        nx, ny, nz = v.co.x / base_r, v.co.y / base_r, v.co.z / base_r
+        # Natural sculpted cranial oval (slightly taller & cleaner jaw taper than a balloon sphere)
+        x = v.co.x * 1.04
+        y = v.co.y * 0.98
+        z = v.co.z * 0.99
+        # Gentle jawline taper below the cheekbones toward a natural rounded chin
+        if nz < -0.18 and ny < 0.25:
+            jaw_t = min(1.0, (-0.18 - nz) / 0.82)
+            x *= (1.0 - 0.16 * (jaw_t ** 1.35))
+        # Subtle supraorbital brow ridge (anchors eyes realistically under forehead)
+        brow_g = math.exp(-(nx ** 2 / 0.34 + (ny + 0.86) ** 2 / 0.14 + (nz - 0.26) ** 2 / 0.032))
+        y -= r * 0.048 * brow_g
+        # Gently recessed orbital eye sockets so layered eyeballs sit naturally inside the skull
+        orbit_g = math.exp(-((abs(nx) - 0.34) ** 2 / 0.055 + (ny + 0.88) ** 2 / 0.14 + (nz - 0.06) ** 2 / 0.048))
+        y += r * 0.072 * orbit_g
+        # Subtle temple hollowing for realistic cranial structure
+        temple_g = math.exp(-((abs(nx) - 0.82) ** 2 / 0.06 + (ny + 0.36) ** 2 / 0.16 + (nz - 0.22) ** 2 / 0.09))
+        x -= math.copysign(r * 0.038 * temple_g, nx)
+        # Sculpted zygomatic cheekbones + soft youthful cheek fullness (zero hard seams!)
+        zygo_g = math.exp(-((abs(nx) - 0.56) ** 2 / 0.10 + (ny + 0.60) ** 2 / 0.22 + (nz + 0.08) ** 2 / 0.085))
+        x += math.copysign(r * 0.062 * zygo_g, nx)
+        y -= r * 0.058 * zygo_g
+        cheek_g = math.exp(-((abs(nx) - 0.46) ** 2 / 0.13 + (ny + 0.56) ** 2 / 0.24 + (nz + 0.26) ** 2 / 0.11))
+        x += math.copysign(r * 0.042 * cheek_g, nx)
+        y -= r * 0.046 * cheek_g
+        # Subtle muzzle/mouth barrel convexity + tiny philtrum dimple
+        muzzle_g = math.exp(-(nx ** 2 / 0.14 + (ny + 0.86) ** 2 / 0.18 + (nz + 0.36) ** 2 / 0.075))
+        y -= r * 0.042 * muzzle_g
+        philtrum_g = math.exp(-(nx ** 2 / 0.008 + (ny + 0.90) ** 2 / 0.08 + (nz + 0.23) ** 2 / 0.015))
+        y += r * 0.018 * philtrum_g
+        # Clean rounded chin cushion
+        chin_g = math.exp(-(nx ** 2 / 0.14 + (ny + 0.54) ** 2 / 0.26 + (nz + 0.80) ** 2 / 0.09))
+        z -= r * 0.055 * chin_g
+        y -= r * 0.052 * chin_g
+        v.co = Vector((x, y + 0.02 * r, hz + 0.03 * r + z))
     f_dst.append(_finalize_bmesh_obj("KidHeadCore", bm_head, mat_skin, smooth=True))
 
-    blush_mat = mat_blush if mat_blush is not None else make_material("KidBlushAuto", "#EC9185", roughness=0.58, metallic=0.0, subsurface=0.18)
-    lip_mat = mat_lip if mat_lip is not None else make_material("KidLipAuto", "#B85C52", roughness=0.40, metallic=0.0)
-    gloss_eye = make_material("KidGlossIris", "#141010", roughness=0.04, metallic=0.03)
-    sparkle_w = make_material("KidEyeSparkle", "#FFFFFF", roughness=0.04, metallic=0.0)
-    soft_sclera = make_material("KidSclera", "#FBF8F4", roughness=0.14, metallic=0.0)
+    blush_mat = mat_blush if mat_blush is not None else make_material("KidBlushAuto", "#E9958A", roughness=0.52, metallic=0.0, subsurface=0.22)
+    lip_mat = mat_lip if mat_lip is not None else make_material("KidLipAuto", "#A8544B", roughness=0.34, metallic=0.0, subsurface=0.16)
+    iris_brown = make_material("RealIrisWarm", "#4A2C1D", roughness=0.06, metallic=0.04)
+    pupil_blk = make_material("RealPupilBlack", "#0C0908", roughness=0.03, metallic=0.02)
+    sparkle_w = make_material("RealCorneaGlint", "#FFFFFF", roughness=0.02, metallic=0.0)
+    soft_sclera = make_material("RealSclera", "#F7F3EE", roughness=0.14, metallic=0.0)
+    lid_mat = make_material("RealLashLine", "#1C1513", roughness=0.42, metallic=0.02)
 
     for s in (-1, 1):
-        # Soft rosy blush pad hugging the seamless plump cheeks right below outer eye corners
-        detail_parts.append(add_sphere(f"KidBlush_{s}", (s * 0.55 * r, -0.765 * r, hz - 0.18 * r), r * 0.135, blush_mat, 24, 16, scale=(1.20, 0.16, 0.72), rotation=(0, s * math.radians(-10), s * math.radians(32))))
-        # Cute rounded small ears tucked cleanly behind jaw
-        f_dst.append(add_sphere(f"KidEar_{s}", (s * 0.99 * r, 0.06 * r, hz - 0.06 * r), r * 0.21, mat_skin, 28, 20, scale=(0.42, 0.72, 1.04), rotation=(0, s * math.radians(-10), s * math.radians(12))))
-        f_dst.append(add_sphere(f"KidEarInner_{s}", (s * 1.01 * r, 0.00 * r, hz - 0.06 * r), r * 0.105, blush_mat, 18, 12, scale=(0.34, 0.62, 0.88)))
+        # Soft translucent cheekbone blush hugging the sculpted zygomatic arch
+        detail_parts.append(add_sphere(f"KidBlush_{s}", (s * 0.52 * r, -0.72 * r, hz - 0.13 * r), r * 0.115, blush_mat, 24, 16, scale=(1.25, 0.12, 0.62), rotation=(0, s * math.radians(-10), s * math.radians(32))))
+        # Anatomically shaped ear (outer helix, recessed concha & earlobe for Kundala)
+        f_dst.append(add_sphere(f"KidEar_{s}", (s * 0.94 * r, 0.05 * r, hz - 0.02 * r), r * 0.21, mat_skin, 28, 20, scale=(0.38, 0.68, 1.08), rotation=(math.radians(-6), s * math.radians(-12), s * math.radians(14))))
+        f_dst.append(add_sphere(f"KidEarInner_{s}", (s * 0.955 * r, -0.01 * r, hz - 0.01 * r), r * 0.11, blush_mat, 20, 14, scale=(0.28, 0.56, 0.84), rotation=(math.radians(-6), s * math.radians(-12), s * math.radians(14))))
+        f_dst.append(add_sphere(f"KidEarlobe_{s}", (s * 0.92 * r, -0.01 * r, hz - 0.20 * r), r * 0.085, mat_skin, 16, 12, scale=(0.50, 0.72, 0.82)))
 
-    # --- 2. TINY CUTE BUTTON NOSE ---
-    f_dst.append(add_sphere("KidButtonNose", (0, -0.87 * r, hz - 0.12 * r), r * 0.078, mat_skin, 28, 20, scale=(1.14, 0.82, 0.84)))
-
-    # --- 3. WARM, SWEET, JOYFUL CRESCENT SMILE (seated flush on cheek curve!) ---
-    smile_pts = [
-        (-0.20 * r, -0.77 * r, hz - 0.29 * r),
-        (-0.10 * r, -0.805 * r, hz - 0.355 * r),
-        (0.0, -0.818 * r, hz - 0.375 * r),
-        (0.10 * r, -0.805 * r, hz - 0.355 * r),
-        (0.20 * r, -0.77 * r, hz - 0.29 * r),
+    # --- 2. REALISTIC SCULPTED NOSE (continuous bridge + rounded tip + twin alar nostril wings) ---
+    nose_pts = [
+        (0.0, -0.78 * r, hz + 0.16 * r),
+        (0.0, -0.835 * r, hz + 0.04 * r),
+        (0.0, -0.875 * r, hz - 0.07 * r),
+        (0.0, -0.895 * r, hz - 0.125 * r),
     ]
-    smile_rads = [0.016 * r, 0.023 * r, 0.027 * r, 0.023 * r, 0.016 * r]
-    detail_parts.append(_add_swept_tube("KidSmile", smile_pts, smile_rads, lip_mat, segments=12))
-    # Tiny gentle rosy lower-lip hint right beneath smile
-    detail_parts.append(add_sphere("KidLowerLip", (0, -0.785 * r, hz - 0.425 * r), r * 0.052, blush_mat, 18, 12, scale=(1.62, 0.32, 0.40)))
-
-    # --- 4. BIG, EXPRESSIVE, SPARKLING CHIBI EYES & HAPPY ARCHED BROWS ---
+    nose_rads = [0.050 * r, 0.048 * r, 0.058 * r, 0.068 * r]
+    f_dst.append(_add_swept_tube("RealNoseBridge", nose_pts, nose_rads, mat_skin, segments=18))
+    f_dst.append(add_sphere("RealNoseTip", (0, -0.905 * r, hz - 0.130 * r), r * 0.070, mat_skin, 28, 20, scale=(1.10, 0.80, 0.78)))
     for s in (-1, 1):
-        ex = s * 0.35 * r
-        ez = hz + 0.07 * r
-        # Soft sclera backing hugging the seamless front face
-        detail_parts.append(add_sphere(f"KidSclera_{s}", (ex, -0.77 * r, ez), r * 0.198, soft_sclera, 32, 22, scale=(1.04, 0.38, 1.06), rotation=(0, 0, s * math.radians(-16))))
-        # Large glossy deep-espresso iris covering most of the eye (pure Pixar/Bal-Rama charm!)
-        detail_parts.append(add_sphere(f"KidIris_{s}", (ex - s * 0.01 * r, -0.82 * r, ez - 0.005 * r), r * 0.164, gloss_eye, 32, 22, scale=(0.98, 0.34, 1.04), rotation=(0, 0, s * math.radians(-16))))
-        # Dual crisp white catchlight sparkles bringing the eyes to life!
-        detail_parts.append(add_sphere(f"KidSparkleBig_{s}", (ex - 0.055 * r, -0.875 * r, ez + 0.068 * r), r * 0.052, sparkle_w, 16, 12, scale=(1.0, 0.32, 1.0)))
-        detail_parts.append(add_sphere(f"KidSparkleSm_{s}", (ex + 0.052 * r, -0.872 * r, ez - 0.052 * r), r * 0.025, sparkle_w, 12, 8, scale=(1.0, 0.32, 1.0)))
-        # Soft curved upper eyelash arch framing top of each eye
-        lash_pts = [
-            (ex - 0.18 * r, -0.76 * r, ez + 0.12 * r),
-            (ex, -0.80 * r, ez + 0.205 * r),
-            (ex + 0.18 * r, -0.76 * r, ez + 0.12 * r),
-        ]
-        detail_parts.append(_add_swept_tube(f"KidLash_{s}", lash_pts, [0.020 * r, 0.032 * r, 0.020 * r], mat_hair, segments=10))
-        # Cute joyful gentle arched eyebrow (slightly calmer outer lift -> warm happy gaze!)
-        brow_pts = [
-            (ex - s * 0.13 * r, -0.75 * r, hz + 0.32 * r),
-            (ex, -0.79 * r, hz + 0.37 * r),
-            (ex + s * 0.14 * r, -0.73 * r, hz + 0.34 * r),
-        ]
-        detail_parts.append(_add_swept_tube(f"KidBrow_{s}", brow_pts, [0.020 * r, 0.028 * r, 0.018 * r], mat_hair, segments=10))
-        if earrings and mat_gold:
-            detail_parts.append(add_cylinder(f"Kundala_{s}", (s * 1.02 * r, -0.02 * r, hz - 0.30 * r), r * 0.135, r * 0.052, 20, mat_gold, rotation=(0, math.pi / 2, 0), bevel_width=0.01))
+        f_dst.append(add_sphere(f"RealNostril_{s}", (s * 0.070 * r, -0.85 * r, hz - 0.158 * r), r * 0.044, mat_skin, 20, 14, scale=(1.04, 0.84, 0.68)))
+        detail_parts.append(add_sphere(f"RealNostrilShade_{s}", (s * 0.058 * r, -0.872 * r, hz - 0.184 * r), r * 0.022, lip_mat, 14, 10, scale=(1.1, 0.50, 0.38)))
 
-    # --- 5. TILAK, SMOOTH WRAPPED HAIR & OPTIONAL GENTLE ELDER BEARD ---
+    # --- 3. SCULPTED LIPS WITH CUPID'S BOW, GRACEFUL LOWER LIP & SERENE SMILE LINE ---
+    # Upper lip M-arch (refined noble Cupid's bow, lifted corners -> warm serene smile)
+    ulip_pts = [
+        (-0.220 * r, -0.780 * r, hz - 0.285 * r),
+        (-0.105 * r, -0.835 * r, hz - 0.312 * r),
+        (-0.036 * r, -0.850 * r, hz - 0.300 * r),
+        (0.0, -0.845 * r, hz - 0.314 * r),
+        (0.036 * r, -0.850 * r, hz - 0.300 * r),
+        (0.105 * r, -0.835 * r, hz - 0.312 * r),
+        (0.220 * r, -0.780 * r, hz - 0.285 * r),
+    ]
+    ulip_rads = [0.010 * r, 0.020 * r, 0.024 * r, 0.020 * r, 0.024 * r, 0.020 * r, 0.010 * r]
+    detail_parts.append(_add_swept_tube("RealUpperLip", ulip_pts, ulip_rads, lip_mat, segments=14))
+    # Subtle serene smile parting line
+    mline_pts = [
+        (-0.228 * r, -0.776 * r, hz - 0.286 * r),
+        (-0.112 * r, -0.830 * r, hz - 0.328 * r),
+        (0.0, -0.844 * r, hz - 0.338 * r),
+        (0.112 * r, -0.830 * r, hz - 0.328 * r),
+        (0.228 * r, -0.776 * r, hz - 0.286 * r),
+    ]
+    detail_parts.append(_add_swept_tube("RealMouthLine", mline_pts, [0.009 * r, 0.012 * r, 0.014 * r, 0.012 * r, 0.009 * r], lid_mat, segments=10))
+    # Graceful lower lip cushion
+    llip_pts = [
+        (-0.165 * r, -0.790 * r, hz - 0.324 * r),
+        (-0.065 * r, -0.838 * r, hz - 0.358 * r),
+        (0.0, -0.846 * r, hz - 0.365 * r),
+        (0.065 * r, -0.838 * r, hz - 0.358 * r),
+        (0.165 * r, -0.790 * r, hz - 0.324 * r),
+    ]
+    llip_rads = [0.011 * r, 0.024 * r, 0.027 * r, 0.024 * r, 0.011 * r]
+    detail_parts.append(_add_swept_tube("RealLowerLip", llip_pts, llip_rads, lip_mat, segments=14))
+
+    # --- 4. REALISTIC LAYERED EYES (clear sclera + warm amber iris + pupil + dual corneal glint + upper/lower eyelids) ---
+    for s in (-1, 1):
+        ex = s * 0.32 * r
+        ez = hz + 0.075 * r
+        # Almond eyeball nested cleanly forward of orbital floor (zero cheek clipping!)
+        detail_parts.append(add_sphere(f"RealSclera_{s}", (ex, -0.775 * r, ez), r * 0.168, soft_sclera, 32, 24, scale=(1.12, 0.48, 0.94), rotation=(0, 0, s * math.radians(-16))))
+        # Natural rich dark-amber iris ring
+        detail_parts.append(add_sphere(f"RealIris_{s}", (ex - s * 0.008 * r, -0.835 * r, ez), r * 0.120, iris_brown, 28, 22, scale=(0.98, 0.28, 1.02), rotation=(0, 0, s * math.radians(-16))))
+        # Crisp glossy black pupil centered inside iris
+        detail_parts.append(add_sphere(f"RealPupil_{s}", (ex - s * 0.008 * r, -0.856 * r, ez), r * 0.068, pupil_blk, 22, 16, scale=(0.98, 0.24, 1.00), rotation=(0, 0, s * math.radians(-16))))
+        # Dual crisp corneal catchlights
+        detail_parts.append(add_sphere(f"RealGlintBig_{s}", (ex - 0.042 * r, -0.875 * r, ez + 0.044 * r), r * 0.030, sparkle_w, 14, 10, scale=(1.0, 0.28, 1.0)))
+        detail_parts.append(add_sphere(f"RealGlintSm_{s}", (ex + 0.038 * r, -0.872 * r, ez - 0.038 * r), r * 0.016, sparkle_w, 10, 8, scale=(1.0, 0.28, 1.0)))
+        # Sculpted skin-toned upper eyelid fold cradling the top of the eye
+        ulid_skin_pts = [
+            (ex - 0.18 * r, -0.76 * r, ez + 0.058 * r),
+            (ex - 0.06 * r, -0.822 * r, ez + 0.145 * r),
+            (ex + 0.07 * r, -0.818 * r, ez + 0.142 * r),
+            (ex + 0.18 * r, -0.75 * r, ez + 0.052 * r),
+        ]
+        f_dst.append(_add_swept_tube(f"RealUpperLid_{s}", ulid_skin_pts, [0.024 * r, 0.036 * r, 0.036 * r, 0.024 * r], mat_skin, segments=12))
+        # Subtle lower eyelid rim catching cheek light
+        llid_skin_pts = [
+            (ex - 0.165 * r, -0.755 * r, ez - 0.055 * r),
+            (ex, -0.812 * r, ez - 0.120 * r),
+            (ex + 0.165 * r, -0.745 * r, ez - 0.052 * r),
+        ]
+        f_dst.append(_add_swept_tube(f"RealLowerLid_{s}", llid_skin_pts, [0.018 * r, 0.026 * r, 0.018 * r], mat_skin, segments=10))
+        # Crisp dark upper lash margin
+        lash_pts = [
+            (ex - 0.175 * r, -0.785 * r, ez + 0.056 * r),
+            (ex - 0.04 * r, -0.848 * r, ez + 0.128 * r),
+            (ex + 0.06 * r, -0.845 * r, ez + 0.125 * r),
+            (ex + 0.175 * r, -0.780 * r, ez + 0.052 * r),
+        ]
+        detail_parts.append(_add_swept_tube(f"RealLash_{s}", lash_pts, [0.013 * r, 0.022 * r, 0.022 * r, 0.013 * r], lid_mat, segments=10))
+        # Natural tapered eyebrow following the sculpted supraorbital ridge
+        brow_pts = [
+            (ex - s * 0.145 * r, -0.81 * r, hz + 0.268 * r),
+            (ex - s * 0.02 * r, -0.828 * r, hz + 0.308 * r),
+            (ex + s * 0.155 * r, -0.755 * r, hz + 0.282 * r),
+        ]
+        detail_parts.append(_add_swept_tube(f"RealBrow_{s}", brow_pts, [0.020 * r, 0.025 * r, 0.012 * r], mat_hair, segments=10))
+        if earrings and mat_gold:
+            detail_parts.append(add_cylinder(f"Kundala_{s}", (s * 0.96 * r, -0.02 * r, hz - 0.30 * r), r * 0.130, r * 0.048, 22, mat_gold, rotation=(0, math.pi / 2, 0), bevel_width=0.01))
+
+    # --- 5. TILAK, SCULPTED WRAPPED HAIRLINE & OPTIONAL GENTLE ELDER BEARD ---
     if tilak and mat_gold:
-        detail_parts.append(add_cube("ForeheadTilak", (0, -0.84 * r, hz + 0.36 * r), (r * 0.068, r * 0.04, r * 0.20), mat_gold, 0.01, 2))
-    # Smooth wrapped hair cap hugging skull cleanly (NO protruding black temple blobs!)
-    detail_parts.append(add_sphere("KidHairCap", (0, 0.18 * r, hz + 0.20 * r), r * 0.94, mat_hair, 40, 28, scale=(1.08, 1.00, 0.92)))
-    detail_parts.append(add_sphere("KidHairBack", (0, 0.56 * r, hz - 0.14 * r), r * 0.58, mat_hair, 28, 18, scale=(1.12, 0.70, 1.06)))
+        detail_parts.append(add_cube("ForeheadTilak", (0, -0.845 * r, hz + 0.32 * r), (r * 0.062, r * 0.036, r * 0.19), mat_gold, 0.01, 2))
+    # Smooth cranial hair cap + tailored soft nape sweep (zero protruding side blobs!)
+    detail_parts.append(add_sphere("KidHairCap", (0, 0.16 * r, hz + 0.21 * r), r * 0.92, mat_hair, 44, 30, scale=(1.03, 1.01, 0.94)))
+    detail_parts.append(add_sphere("KidHairBack", (0, 0.54 * r, hz - 0.12 * r), r * 0.56, mat_hair, 30, 20, scale=(1.06, 0.72, 1.06)))
     if beard:
-        # Soft cute trimmed elder sage beard (kept compact below the warm smile!)
-        detail_parts.append(add_sphere("ElderMustacheL", (-0.13 * r, -0.84 * r, hz - 0.27 * r), r * 0.095, mat_hair, 16, 10, scale=(1.42, 0.48, 0.40), rotation=(0, math.radians(-12), math.radians(14))))
-        detail_parts.append(add_sphere("ElderMustacheR", (0.13 * r, -0.84 * r, hz - 0.27 * r), r * 0.095, mat_hair, 16, 10, scale=(1.42, 0.48, 0.40), rotation=(0, math.radians(12), math.radians(-14))))
-        detail_parts.append(add_sphere("ElderBeard", (0, -0.50 * r, hz - 0.64 * r), r * 0.32, mat_hair, 24, 16, scale=(1.12, 0.74, 0.78)))
+        # Refined sculpted elder mustache & compact trimmed sage beard framed cleanly below lower lip
+        detail_parts.append(add_sphere("ElderMustacheL", (-0.12 * r, -0.845 * r, hz - 0.255 * r), r * 0.088, mat_hair, 18, 12, scale=(1.42, 0.44, 0.36), rotation=(0, math.radians(-12), math.radians(16))))
+        detail_parts.append(add_sphere("ElderMustacheR", (0.12 * r, -0.845 * r, hz - 0.255 * r), r * 0.088, mat_hair, 18, 12, scale=(1.42, 0.44, 0.36), rotation=(0, math.radians(12), math.radians(-14))))
+        detail_parts.append(add_sphere("ElderBeard", (0, -0.52 * r, hz - 0.62 * r), r * 0.30, mat_hair, 26, 18, scale=(1.08, 0.72, 0.80)))
 
     # --- 6. SHORT CUTE NECK (+ CONNECTED ANATOMICAL TORSO & ARMS) ---
     neck_z = hz - 0.84 * r
@@ -1777,20 +1848,28 @@ def build_fullbody_mythic(spec):
     detail_parts = []
 
     if is_ganesha:
-        # Adorable silky-smooth Bal-Ganesha head with plump rosy cheeks & sparkling glossy eyes!
-        detail_parts.append(add_sphere("GaneshaHead", (0, 0.0, hz), 0.62, mat_skin, 56, 40, scale=(1.08, 1.0, 0.98)))
+        # Refined realistic Bal-Ganesha sculpture: layered iris/pupil/eyelids + organic ringed S-trunk + golden Modak!
+        gan_iris = make_material("GanIrisWarm", "#4B2B18", roughness=0.06, metallic=0.04)
+        gan_pupil = make_material("GanPupilBlack", "#0C0908", roughness=0.03, metallic=0.02)
+        gan_lid = make_material("GanLidDark", "#1F1613", roughness=0.40, metallic=0.02)
+        detail_parts.append(add_sphere("GaneshaHead", (0, 0.0, hz), 0.62, mat_skin, 64, 48, scale=(1.06, 1.0, 0.98)))
         for s in (-1, 1):
-            detail_parts.append(add_sphere(f"GaneshaCheek_{s}", (s * 0.38, -0.34, hz - 0.15), 0.23, mat_skin, 28, 20, scale=(1.04, 0.80, 0.86)))
-            detail_parts.append(add_sphere(f"GaneshaBlush_{s}", (s * 0.44, -0.52, hz - 0.15), 0.105, mat_blush, 20, 14, scale=(1.18, 0.12, 0.72), rotation=(0, s * math.radians(-10), s * math.radians(24))))
-            detail_parts.append(add_sphere(f"GaneshaEar_{s}", (s * 0.70, 0.06, hz - 0.02), 0.42, mat_skin, 28, 20, scale=(0.24, 0.74, 1.15), rotation=(0, s * math.radians(-16), s * math.radians(14))))
-            detail_parts.append(add_sphere(f"GaneshaEarIn_{s}", (s * 0.71, -0.02, hz - 0.02), 0.28, mat_blush, 22, 16, scale=(0.20, 0.62, 0.95), rotation=(0, s * math.radians(-16), s * math.radians(14))))
-            # Big sparkling glossy Bal-Ganesha eyes!
-            detail_parts.append(add_sphere(f"GaneshaEyeW_{s}", (s * 0.26, -0.52, hz + 0.10), 0.125, mat_ivory, 24, 18, scale=(1.05, 0.42, 1.08)))
-            detail_parts.append(add_sphere(f"GaneshaIris_{s}", (s * 0.25, -0.56, hz + 0.10), 0.098, gloss_eye, 24, 18, scale=(0.98, 0.36, 1.05)))
-            detail_parts.append(add_sphere(f"GaneshaSparkle_{s}", (s * 0.22 - 0.025, -0.60, hz + 0.145), 0.032, sparkle_w, 12, 8))
-            detail_parts.append(_add_limb_segment(f"Tusk_{s}", (s * 0.19, -0.46, hz - 0.18), (s * 0.24, -0.68, hz - (0.36 if s == -1 else 0.25)), 0.052, 0.018, mat_ivory, segments=12))
+            detail_parts.append(add_sphere(f"GaneshaCheek_{s}", (s * 0.36, -0.34, hz - 0.14), 0.24, mat_skin, 32, 22, scale=(1.04, 0.80, 0.86)))
+            detail_parts.append(add_sphere(f"GaneshaBlush_{s}", (s * 0.44, -0.52, hz - 0.14), 0.10, mat_blush, 20, 14, scale=(1.18, 0.11, 0.66), rotation=(0, s * math.radians(-10), s * math.radians(24))))
+            detail_parts.append(add_sphere(f"GaneshaEar_{s}", (s * 0.70, 0.06, hz - 0.02), 0.42, mat_skin, 32, 22, scale=(0.24, 0.74, 1.15), rotation=(0, s * math.radians(-16), s * math.radians(14))))
+            detail_parts.append(add_sphere(f"GaneshaEarIn_{s}", (s * 0.71, -0.02, hz - 0.02), 0.28, mat_blush, 24, 18, scale=(0.20, 0.62, 0.95), rotation=(0, s * math.radians(-16), s * math.radians(14))))
+            # Layered realistic eye (sclera + warm iris + pupil + dual catchlight + sculpted eyelids!)
+            ex, ez = s * 0.26, hz + 0.11
+            detail_parts.append(add_sphere(f"GaneshaEyeW_{s}", (ex, -0.515, ez), 0.116, mat_ivory, 28, 20, scale=(1.08, 0.46, 0.94)))
+            detail_parts.append(add_sphere(f"GaneshaIris_{s}", (ex, -0.558, ez), 0.082, gan_iris, 24, 18, scale=(0.98, 0.28, 1.02)))
+            detail_parts.append(add_sphere(f"GaneshaPupil_{s}", (ex, -0.574, ez), 0.048, gan_pupil, 20, 14, scale=(0.98, 0.24, 1.00)))
+            detail_parts.append(add_sphere(f"GaneshaSparkle_{s}", (ex - 0.026, -0.588, ez + 0.030), 0.022, sparkle_w, 12, 8))
+            detail_parts.append(add_sphere(f"GaneshaSparkleSm_{s}", (ex + 0.024, -0.586, ez - 0.024), 0.011, sparkle_w, 10, 8))
+            detail_parts.append(_add_swept_tube(f"GanULid_{s}", [(ex - 0.11, -0.50, ez + 0.04), (ex, -0.545, ez + 0.10), (ex + 0.11, -0.50, ez + 0.04)], [0.020, 0.032, 0.020], mat_skin, segments=10))
+            detail_parts.append(_add_swept_tube(f"GanLash_{s}", [(ex - 0.11, -0.525, ez + 0.035), (ex, -0.568, ez + 0.088), (ex + 0.11, -0.525, ez + 0.035)], [0.010, 0.017, 0.010], gan_lid, segments=10))
+            detail_parts.append(_add_limb_segment(f"Tusk_{s}", (s * 0.19, -0.46, hz - 0.18), (s * 0.24, -0.68, hz - (0.36 if s == -1 else 0.25)), 0.052, 0.018, mat_ivory, segments=14))
         detail_parts.append(add_cube("GaneshaTilak", (0, -0.60, hz + 0.28), (0.048, 0.032, 0.16), mat_gold, 0.01, 2))
-        # Continuous smooth S-curved tapering Bal-Ganesha trunk holding golden Modak!
+        # Continuous smooth S-curved tapering Bal-Ganesha trunk with subtle organic skin folds holding golden Modak!
         trunk_pts = [
             (0.0, -0.36, hz - 0.04),
             (0.0, -0.56, hz - 0.16),
@@ -1800,9 +1879,11 @@ def build_fullbody_mythic(spec):
             (-0.19, -0.60, hz - 0.68),
             (-0.26, -0.50, hz - 0.59),
         ]
-        trunk_rads = [0.20, 0.165, 0.14, 0.118, 0.098, 0.080, 0.062]
-        detail_parts.append(_add_swept_tube("GaneshaTrunk", trunk_pts, trunk_rads, mat_skin, segments=22))
-        detail_parts.append(add_sphere("GaneshaModak", (-0.24, -0.52, hz - 0.52), 0.092, mat_gold, 18, 14, scale=(1.0, 1.0, 1.25)))
+        trunk_rads = [0.20, 0.168, 0.142, 0.120, 0.098, 0.080, 0.064]
+        detail_parts.append(_add_swept_tube("GaneshaTrunk", trunk_pts, trunk_rads, mat_skin, segments=26))
+        for ri, (rx, ry, rz, rr) in enumerate([(0.0, -0.60, hz - 0.21, 0.156), (0.0, -0.69, hz - 0.34, 0.132), (-0.01, -0.71, hz - 0.45, 0.116)]):
+            detail_parts.append(add_sphere(f"TrunkFold_{ri}", (rx, ry, rz), rr, mat_skin, 20, 12, scale=(1.04, 0.88, 0.28)))
+        detail_parts.append(add_sphere("GaneshaModak", (-0.24, -0.52, hz - 0.52), 0.092, mat_gold, 20, 16, scale=(1.0, 1.0, 1.25)))
         skin_parts.append(add_sphere("GaneshaBelly", (0, -0.10, tz + 1.54), 0.60, mat_skin, 28, 18, scale=(1.08, 0.86, 0.96)))
         skin_parts.append(add_sphere("GaneshaChest", (0, 0.0, tz + 2.02), 0.50, mat_skin, 24, 16, scale=(1.08, 0.72, 0.88)))
         for s in (-1, 1):
@@ -1963,21 +2044,21 @@ def build_fullbody_warrior(spec):
         blade_bm.faces.new((b_rings[-1][k], b_rings[-1][kn], c_end))
     parts.append(_finalize_bmesh_obj("WeaponBlade", blade_bm, mat_gold, smooth=False))
 
-    # Sculpted Samurai Kabuto / Warrior Helm (sized cleanly for chubby kid head with curved neck guard & sweeping golden kuwagata horns!)
-    parts.append(add_sphere("HelmCrown", (0, 0.09, hz + 0.28), 0.64, mat_armor, 36, 24, scale=(1.03, 1.04, 0.72)))
+    # Sculpted Samurai Kabuto / Warrior Helm (raised cleanly above realistic eyes & brows!)
+    parts.append(add_sphere("HelmCrown", (0, 0.09, hz + 0.36), 0.61, mat_armor, 36, 24, scale=(1.02, 1.03, 0.72)))
     # Curved shikoro neck guard skirting back & sides
     for s in (-1, 1):
-        parts.append(add_cube(f"HelmFlap_{s}", (s * 0.56, 0.16, hz - 0.06), (0.12, 0.62, 0.48), mat_armor, 0.025, 2, rotation=(math.radians(-14), s * math.radians(-18), 0)))
+        parts.append(add_cube(f"HelmFlap_{s}", (s * 0.54, 0.16, hz + 0.00), (0.12, 0.60, 0.46), mat_armor, 0.025, 2, rotation=(math.radians(-14), s * math.radians(-18), 0)))
         # Sweeping golden kuwagata crescent horns
         horn_pts = [
-            (s * 0.09, -0.56, hz + 0.38),
-            (s * 0.32, -0.58, hz + 0.60),
-            (s * 0.50, -0.52, hz + 0.86),
-            (s * 0.56, -0.44, hz + 1.05),
+            (s * 0.09, -0.53, hz + 0.45),
+            (s * 0.32, -0.55, hz + 0.67),
+            (s * 0.50, -0.50, hz + 0.93),
+            (s * 0.56, -0.42, hz + 1.12),
         ]
         parts.append(_add_swept_tube(f"HelmHorn_{s}", horn_pts, [0.068, 0.058, 0.038, 0.012], mat_gold, segments=10, smooth=False))
-    parts.append(add_cube("HelmVisor", (0, -0.56, hz + 0.28), (0.84, 0.26, 0.078), mat_gold, 0.02, 2, rotation=(math.radians(14), 0, 0)))
-    parts.append(add_sphere("HelmCrestGem", (0, -0.58, hz + 0.40), 0.12, mat_gold, 16, 12, scale=(1.0, 0.45, 1.0)))
+    parts.append(add_cube("HelmVisor", (0, -0.54, hz + 0.36), (0.82, 0.26, 0.078), mat_gold, 0.02, 2, rotation=(math.radians(14), 0, 0)))
+    parts.append(add_sphere("HelmCrestGem", (0, -0.56, hz + 0.48), 0.12, mat_gold, 16, 12, scale=(1.0, 0.45, 1.0)))
     return parts
 
 
@@ -3278,9 +3359,9 @@ def setup_studio_and_render(outdir: Path, joined_obj, render_parts):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
-    scene.cycles.samples = 18
+    scene.cycles.samples = 24
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.045
+    scene.cycles.adaptive_threshold = 0.038
     scene.cycles.max_bounces = 6
     scene.cycles.diffuse_bounces = 3
     scene.cycles.glossy_bounces = 3
@@ -3316,9 +3397,9 @@ def setup_studio_and_render(outdir: Path, joined_obj, render_parts):
         light_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
         return light_obj
 
-    add_area_light("KeyLight", (4.8, -5.2, 6.4), 560.0, 5.2, (1.0, 0.96, 0.90))
-    add_area_light("FillLight", (-5.4, -3.8, 4.2), 290.0, 6.2, (0.78, 0.88, 1.0))
-    add_area_light("RimLight", (-0.8, 5.4, 5.2), 520.0, 4.4, (0.96, 0.98, 1.0))
+    add_area_light("KeyLight", (4.8, -5.2, 6.4), 580.0, 5.4, (1.0, 0.96, 0.91))
+    add_area_light("FillLight", (-5.4, -3.8, 4.2), 320.0, 6.4, (0.80, 0.89, 1.0))
+    add_area_light("RimLight", (-0.8, 5.4, 5.2), 540.0, 4.6, (0.96, 0.98, 1.0))
 
     # Camera helper
     cam_data = bpy.data.cameras.new("Camera")

@@ -110,7 +110,7 @@ def write_listing_files(spec: dict, qa: dict, config: dict, outdir: Path):
 **Geometry:** {qa['triangles']:,} triangles | {qa['vertices']:,} vertices | Non-manifold edges: {qa['non_manifold_edges']}
 
 ## Overview
-{spec['summary']}
+{spec.get('summary') or spec.get('description', '')}
 
 ## Micro-Detail Highlights
 - Layered armor panels with chamfered bevels for crisp highlights on FDM and resin printers
